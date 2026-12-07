@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://www.palangtuaylek.com/palangtuaylek.html">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b0907">
-<meta name="plk-base" content="2b2a215c0685ab8192407d7615a13eb4d9274175">
+<meta name="plk-base" content="9b87d8cfa96d3fc195d336b2ad7913cd8f0c4fa3">
 <script>
 /* ===== PLKPAY ระบบปลดล็อกแบบตรวจที่หลังบ้าน (ใช้ร่วมกันทุกหน้า: palangtuaylek ebook duang) =====
    หน้าเว็บไม่มีค่าลับใด ๆ รหัสปลดล็อกตรวจที่หลังบ้าน ผ่านแล้วหลังบ้านส่งใบรับรองที่มีลายเซ็นดิจิทัลกลับมา
@@ -200,6 +200,7 @@ footer{font-size:13px;color:var(--muted);text-align:center}
 .adv{margin:0;padding:10px 12px;border-radius:10px;background:var(--accent-soft)}
 .adv b{color:var(--accent)}
 .areas{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:0}
+.story{list-style:none;margin:8px 0 0;padding:0}.story>li{padding:10px 0;border-top:1px solid var(--line)}.story>li:first-child{border-top:0}.story h3.sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 6px}.story .sn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:13px}.story .para{margin:0 0 8px}
 .areas li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--line)}
 .areas .an{font-weight:600}
 .areas .at{grid-column:1/-1;color:var(--ink);opacity:.88;font-size:15px;line-height:1.7}
@@ -3629,7 +3630,7 @@ const CLOSE={money:{g:"เรื่องเงินโดยรวมถือ
 const NEG_RE=/ใช้เงินเร็ว|ใช้จ่ายหลายจุด|ดึงเงินออก|เสี่ยง|หลง|ไม่|เสีย|ระวัง|ขัด|รั่ว|ยาก|สะดุด|กลุ้มใจ|ผิดหวัง|ปัญหา|พลังอ่อน|ช้า|ด้านลบ|วุ่นวาย|น้อย|หมด|ภาระ|ฉุด|แรงเกิน|เหนื่อย|ขาด|ติดขัด|ใจร้อน|ใจอ่อน|ซ้ำเติม/;
 const POS_FIX=/แม้เลข \d จะเป็นพลังอ่อนในดวงคุณ|ชื่อเสียง|เสียงดี|ผลเสียเบาลง|ผลเสียจะเบาลง|อยาก|ไม่ใช่คู่เสีย|ไม่ยาก|ไม่เสีย|ไม่หนัก|ไม่ฟุ่มเฟือย|ไม่ค่อยรั่ว|ไม่รั่ว|ไม่ให้หนักเกินไป|ไม่ปิดโอกาส|เบาลง|ไม่พลาด|ไม่ตกอับ/g;
 function sPol(x){const c=x.replace(POS_FIX,"");return NEG_RE.test(c)?-1:1;}
-function smoothArea(key,out,g,stg){
+function smoothArea(key,out,g,stg,nocl){
   const strip=x=>x.replace(/^(แต่ยังดีที่|ยังดีที่|แต่|และ|ส่วน|ทั้งนี้|อีกทั้ง)\s*/,"").trim();
   let L=out.filter(x=>x&&!/^โดยรวม/.test(x)&&!/มีทั้งพลังดีและพลังอ่อนในดวงคุณ ผลจึงออกมาแบบประคองกันไป/.test(x)).map(strip).filter(Boolean);
   L=[...new Set(L)];
@@ -3643,6 +3644,7 @@ function smoothArea(key,out,g,stg){
     else if(o.p0<0) c="และ";
     else if(o.p0>0&&segs.length>1&&segs.length%2===0) c="อีกทั้ง";
     segs.push((c?c+(c==="ยังดีที่"?"":"")+(/^(และ|แต่)/.test(o.x)?" ":""):"")+o.x); prev=o.p1;});
+  if(nocl) return segs.join(" ").replace(/เป็นเป็น/g,"เป็น").replace(/\s{2,}/g," ").replace(/ยังดีที่ยังดีที่/g,"ยังดีที่").replace(/แต่แต่/g,"แต่");
   let cl=CLOSE[key]?CLOSE[key][g]:""; if(stg&&key==="work") cl=cl.replace("เรื่องงาน","เรื่องเรียน").replace("ยังต้องออกแรงเอง","ต้องตั้งใจเพิ่ม"); if(stg&&key==="love") cl=cl.replace("เรื่องหัวใจ","เรื่องเพื่อนและหัวใจ");
   const anyNeg=rest.some(o=>o.p0<0||o.p1<0)||sPol(head)<0, anyPos=rest.some(o=>o.p0>0)||sPol(head)>0;
   if(g==="g"&&anyNeg) cl="แม้มีบางจุดต้องระวัง แต่"+cl; else if(g==="b"&&anyPos&&rest.length) cl="แม้มีส่วนที่ช่วยอยู่บ้าง แต่"+cl.replace("จึงเป็น","ยังเป็น");
@@ -3713,7 +3715,7 @@ function areaPara(a,r,inp){
   const ntr=r.trips.filter(t=>t.pt!=="414").length; if((key==="love"||key==="self")&&ntr) pct-=12*ntr;
   if(sumHit&&sg==="b") pct-=8; if(LX) pct-=4*Math.min(3,LX.bad.length); if(key==="work"&&inp.job>=0) pct-=({g:0,m:8,b:15})[r.jobNote[0]];
   const rng={g:[70,93],m:[45,69],b:[8,44]}[g]; pct=Math.round(Math.max(rng[0],Math.min(rng[1],pct))); if(key==="work"&&r.jf&&!r.stg&&r.jf.ab.f<0.9) pct=Math.min(pct,g==="g"?82:pct);
-  return {name:(r.stg&&YNAME[r.stg][a.name])||a.name,g,pct,t:smoothArea(key,out,g,r.stg)};
+  return {name:(r.stg&&YNAME[r.stg][a.name])||a.name,key,g,pct,t:smoothArea(key,out,g,r.stg),b:smoothArea(key,out,g,r.stg,1)};
 }
 function simpleSummary(inp,r,nm){
   const who=inp.nick?"คุณ"+esc(inp.nick):"คุณ", f=inp.sex==="f";
@@ -3757,14 +3759,15 @@ function simpleSummary(inp,r,nm){
   {const nb=rows.filter(x=>x.g==="b"); if(fg==="g"&&nb.length) fg="m"; else if(fg==="m"&&nb.length>=2) fg="b"; nb.forEach(x=>agWhy.push(nmA(x)));}
   const agW=[...new Set(agWhy)];
   P3.push(["ตอนนี้"+who+"อายุ "+r.age+" ปี อยู่ใน"+r.AG.name+" เรื่องที่สำคัญที่สุดของวัยนี้คือ"+r.AG.txt+" "+((badF)=>fg==="g"?"ซึ่งเบอร์นี้หนุนได้ดี":fg==="m"?(badF?"ซึ่งเบอร์นี้ช่วยได้ปานกลาง":"ตำแหน่งที่ดูแลเรื่องนี้ไม่มีคู่ควรระวัง แต่"+(agW.length?"เรื่อง"+agW.join(" และ")+"ยังไม่เต็มที่ แรงหนุนโดยรวมจึงยังกลาง ๆ":"แรงหนุนโดยรวมยังกลาง ๆ")):badF?"ซึ่งเบอร์นี้ยังไม่ช่วยเรื่องนี้":"ตำแหน่งที่ดูแลเรื่องนี้ไม่มีคู่ควรระวัง แต่"+(agW.length?"เรื่อง"+agW.join(" และ")+"ยังอ่อน แรงหนุนโดยรวมจึงยังไม่มาก":"แรงหนุนโดยรวมยังไม่มาก"))(r.AG.focus.some(k=>{const q=r.pos.find(x=>x.k===k);return q&&posGrade(q,r,inp).g==="b";})),PV[fg]]);
-  {const AD=ageDrive(inp,r), jt=inp.jobText?"งาน"+esc(inp.jobText):"งานของคุณ";
+  const P3a=P3; const ADL=[], DBL=[];
+  {const P3=ADL; const AD=ageDrive(inp,r), jt=inp.jobText?"งาน"+esc(inp.jobText):"งานของคุณ";
    if(AD&&r.AG.k==="work"){
      if(AD.sc>=0.4) P3.push(["เบอร์นี้มีแรงขยันที่ช่วยผลักให้ลุยงาน"+(inp.jobText?" เข้ากับ"+jt:""),1]);
      else if(AD.sc<=-0.4) P3.push(["เบอร์นี้ยังขาดแรงผลักให้ลุยงาน ความขยันที่มีออกมาเป็นความเหนื่อยมากกว่าผลงาน",-1]);
      else P3.push(["แรงผลักเรื่องงานในเบอร์ยังกลาง ๆ",0]);
      const ms=AD.t.find(x=>/ควรเสริม/.test(x)); if(ms&&FREEV) P3.push(["วิธีเสริมแรงงานให้เบอร์นี้อยู่ในฉบับเต็ม",0]); else if(ms){const ds=[...new Set((ms.match(/เลข (\d)/g)||[]).map(x=>+x.slice(4)))].slice(0,2); if(ds.length) P3.push([AD.sc>=0.4?"ถ้าเสริมพลัง"+ds.map(d=>ENERGY[d]).join(" หรือพลัง")+"ได้อีก "+jt+"จะยิ่งไปได้ไว":jt+"ควรมีพลัง"+ds.map(d=>ENERGY[d]).join(" หรือพลัง")+"เพิ่มขึ้น",0,null,AD.sc>=0.4?"":"และ"]);}
      if((AD.RS||[]).some(x=>x.g!=="g")) P3.push(["เบอร์มีชุดเลขวนซ้ำ พลังวนอยู่กับที่ ทำให้ก้าวหน้าช้า",-1]);}}
-  dblFit(inp,r).forEach(x=>{const d=+x.v[0], E=ENERGY[d], wk=r.ds.cls[d]==="b", jc=x.why.some(w=>/ขัดกับงาน|ไม่ต้องการพลังนี้/.test(w)), yg=x.why.some(w=>/แรงเกินวัย/.test(w)), run=x.why.some(w=>/ติดกัน \d ตัว/.test(w));
+  dblFit(inp,r).forEach(x=>{const P3=DBL; const d=+x.v[0], E=ENERGY[d], wk=r.ds.cls[d]==="b", jc=x.why.some(w=>/ขัดกับงาน|ไม่ต้องการพลังนี้/.test(w)), yg=x.why.some(w=>/แรงเกินวัย/.test(w)), run=x.why.some(w=>/ติดกัน \d ตัว/.test(w));
     const why=run?"ซ้ำกันหลายตัวจนแรงเกินไป":wk?"ไม่ถูกกับดวงคุณ":jc?"ซ้ำกันจนแรงเกินสำหรับงานที่ทำ":yg?"แรงเกินวัย":"";
     P3.push([x.g==="g"?"พลัง"+E+"ที่ซ้ำกันในเบอร์เข้ากับคุณดี":x.g==="m"?"พลัง"+E+"ที่ซ้ำกันในเบอร์พอใช้ได้"+(why?" แต่"+why:" แต่ต้องคุมไม่ให้แรงเกิน"):"พลัง"+E+"ที่ซ้ำกันในเบอร์ไม่เหมาะกับคุณ"+(why?" เพราะ"+why:""),PV[x.g]]);});
   if(r.age<20&&r.pos.some(p=>p.info[5]==="young")) P3.push([(r.age<15?"สำหรับเด็กอายุ "+r.age+" ปี":"สำหรับวัยเรียน")+" เบอร์นี้มีพลังเรื่องเงินและความทะเยอทะยานที่แรงเกินวัย อาจทำให้ใจร้อนหรือไม่โฟกัสการเรียน",-1]);
@@ -3782,11 +3785,7 @@ function simpleSummary(inp,r,nm){
     <div class="meter" role="img" aria-label="คะแนน ${r.s1000} จาก 1000"><span style="width:${r.s1000/10}%"></span></div>
     <div class="hl">${gA.length?`<div class="hlb g"><b>จุดเด่น</b><span>${joinTh(gA)}</span></div>`:""}${bA.length||mA.length?`<div class="hlb ${bA.length?"b":"m"}"><b>${bA.length?"ต้องระวัง":"พอใช้"}</b><span>${joinTh(bA.length?bA:mA)}</span></div>`:""}</div>
     <p class="adv"><b>คำแนะนำ</b> ${advice}</p>
-    <div class="sumtxt">${ovH.map(x=>`<h3 class="sub sm">${x[0]}</h3><p class="para">${x[1]}</p>`).join("")}</div>
-    <h3 class="sub">เบอร์นี้ส่งผลกับชีวิตคุณอย่างไร</h3>
-    <ul class="areas arc">${rows.map(x=>`<li><span class="an">${x.name}</span><span class="pill ${x.g}">${x.pct}% ${PLAIN[x.g]}</span><span class="apb"><i class="${x.g}" style="width:${x.pct}%"></i></span><span class="at">${x.t}</span></li>`).join("")}</ul>
-    <button type="button" class="ghost tgl" data-tgl="arc" data-on="ย่อคำอธิบาย">อ่านคำอธิบายทีละเรื่อง</button>
-    <p class="note" style="margin:6px 0 0">เปอร์เซ็นต์บอกว่าเบอร์นี้หนุนเรื่องนั้นได้แค่ไหน เต็ม 100 ตั้งแต่ 70% ขึ้นไปถือว่าดี 45 ถึง 69% พอใช้ ต่ำกว่า 45% ต้องระวัง</p>
+    ${storyHtml(inp,r,{gA,mA,bA,lvT,failWhy,P2,P3:P3a,ADL,DBL,T3,fg})}
     <h3 class="sub">พลังของเลขแต่ละตัวในดวงคุณ</h3>
     <div class="lucky"><span class="lbl">เลขพลังดีที่ควรมีในเบอร์</span><div class="chs">${chips(good,"g")}</div></div>
     <div class="lucky"><span class="lbl">เลขพลังปานกลาง</span><div class="chs">${chips(mid,"m")}</div></div>
@@ -3794,6 +3793,74 @@ function simpleSummary(inp,r,nm){
     <p class="note">เลขพลังดีคือเลขที่ดาวในดวงคุณส่งผลดี ใส่ในเบอร์แล้วช่วยหนุน เลขพลังอ่อนยังใช้ได้ ถ้าร้อยเรียงคู่กับเลขพลังดีในตำแหน่งที่เหมาะ และควรร้อยเรียงให้เหมาะสมกับ${r.stg?"วัยและการเรียน":"อาชีพของคุณ"}</p>
     ${nameP}
   </div>`;
+}
+// ===== ผลฟรีแบบเล่าทีละเรื่อง เสียงอาจารย์ ไม่บอกคู่เลข (แก้แค่ข้อความ คะแนนและกฎเดิมทั้งหมด) =====
+const TEAM_JOB_RE=/เจ้าของ|ผู้บริหาร|ผู้จัดการ|หัวหน้า|ลูกน้อง|ลูกทีม|ทีม|รับเหมา|เถ้าแก่|กิจการ|ร้าน|โรงงาน|บริษัทของ/;
+function teamJob(inp){if(inp.age!=null&&inp.age<18)return false;const ks=(inp.jobs&&inp.jobs.length?inp.jobs:[inp.job]).filter(k=>k>=0);return ks.includes(3)||ks.includes(16)||TEAM_JOB_RE.test(inp.jobText||"");}
+function storyTxt(x){x=plainTxt(x||"");
+  x=x.replace(/(กลับเป็น|เป็น) \d{2,3} (?=[ก-๙])/g,"$1พลัง");
+  x=x.replace(/\s*\(\d\)/g,"");
+  x=x.replace(/กลับเป็น(?!พลัง|คู่)(?=[ก-๙])/g,"กลับเป็นพลัง");
+  x=x.replace(/ท้ายเบอร์ \d{2,3}(?= )/g,"เลขท้ายเบอร์แบบนี้");
+  x=x.replace(/คู่เลข หรือ หลักที่ \d ถึง \d /g,"คู่เลขที่เหมาะกับงานนี้ ");
+  x=x.replace(/(เลขพลังดี|เลขพลังอ่อน|เลขพลังปานกลาง) \d(?!\d)/g,"$1");
+  x=x.replace(/(ปิดด้วย|ปิดท้ายด้วย|ลงท้ายด้วย|ท้ายเบอร์คือ|ตัวท้าย|สามตัวท้าย|สองตัวท้าย|มี|วาง|เป็น|คือ|ทั้ง|และ|หรือ|กับ) ?\d{2,3}(?:(?: |และ|หรือ|กับ)+\d{2,3})*(?=[\sก-๙]|$)/g,"$1")
+   .replace(/(^|\s)\d{2,3}(?=\s|$)(?!\s*(?:ปี|%|คะแนน|บาท|เปอร์เซ็นต์|ครั้ง|หลัก|ตัว|ชั้น|วัน|เดือน|ถึง))/g,"$1")
+   .replace(/(ปิดด้วย|ปิดท้ายด้วย|ลงท้ายด้วย) ?ซึ่ง(?!เป็น)/g,"$1พลังที่").replace(/(ด้วย|คือ|ท้าย|วาง) ?ซึ่งเป็น/g,"$1").replace(/ท้าย เป็น/g,"ท้ายเป็น").replace(/(ด้วย|คือ) (?=[ก-๙])/g,"$1")
+   .replace(/\s{2,}/g," ").replace(/คู่เลข หรือ (?:ที่)?หลักที่ \d ถึง \d ?/g,"คู่เลขที่เหมาะกับงานนี้ ").trim();
+  return x;}
+function storyParas(x,max){x=String(x||"").trim();if(!x)return [];max=max||3;
+  const parts=x.split(/ (?=(?:อีกทั้ง|ยังดีที่|ส่วน|ท้ายเบอร์|ช่วงท้าย|ถ้า|แม้|เลขใน|ตำแหน่ง|พลัง|เบอร์นี้|ในเบอร์))/);
+  const n=Math.min(max,x.length<200?1:x.length<480?2:3), tgt=x.length/n, out=[];let cur="";
+  parts.forEach(p=>{if(cur&&cur.length>=tgt*0.8&&out.length<n-1){out.push(cur);cur=p;}else cur=cur?cur+" "+p:p;});
+  if(cur)out.push(cur);return out;}
+const ST_CL={self:{g:"ตัวตนที่เบอร์ส่งออกไปถือว่าดี คนรอบตัวไว้ใจคุณ",m:"ตัวตนผมให้อยู่ระดับพอใช้ ด้านดีมีให้เห็น แต่ด้านที่ต้องคุมก็ออกมาให้เห็นเหมือนกัน",b:"ตัวตนที่เบอร์ส่งออกไปยังไม่เข้ากับคุณ ด้านที่ไม่ดีออกมาให้คนเห็นง่าย"},
+ work:{g:"เรื่องงานผมให้ผ่าน เบอร์นี้ช่วยดันคุณได้จริง",m:"เรื่องงานผมให้อยู่ระดับพอใช้ เบอร์ช่วยได้บางส่วน ที่เหลือคุณต้องออกแรงเอง",b:"เรื่องงานผมมองว่าเป็นจุดอ่อนของเบอร์นี้ เหนื่อยแต่ผลไม่ค่อยกลับมา"},
+ team:{g:"เรื่องลูกน้องผมให้ผ่าน มีคนช่วยงานได้จริง",m:"เรื่องลูกน้องอยู่ระดับพอใช้ คุณต้องดูแลใกล้ชิดเอง",b:"เรื่องลูกน้องเป็นจุดที่ต้องระวัง อย่าปล่อยงานสำคัญให้คนอื่นทำทั้งหมด"},
+ money:{g:"เรื่องเงินผมให้ผ่าน เงินเข้าแล้วอยู่กับคุณได้",m:"เรื่องเงินผมให้อยู่ระดับพอใช้ หาได้ แต่ต้องคุมรายจ่ายเอง",b:"เรื่องเงินผมมองว่าต้องระวัง เงินมาแล้วไม่ค่อยอยู่กับคุณ"},
+ love:{g:"เรื่องหัวใจผมมองว่าดี คนข้างกายเป็นแรงหนุน",m:"เรื่องหัวใจผมให้อยู่ระดับพอใช้ ต้องประคองกันไป",b:"เรื่องหัวใจผมมองว่าต้องระวัง ความสัมพันธ์สะดุดง่าย"},
+ luck:{g:"โชคผมให้ผ่าน มีคนช่วยในจังหวะสำคัญ",m:"โชคมีบ้าง แต่อย่าหวังพึ่งโชคมาก อุปสรรคยังมีให้ตั้งรับ",b:"โชคไม่ค่อยเข้าข้าง อุปสรรคมาบ่อย ต้องตั้งรับไว้ก่อน"}};
+function storyHtml(inp,r,X){
+  const stg=r.stg, row=k=>r.rows.find(x=>x.key===k)||{g:"m",pct:50,b:""};
+  const T={work:stg?"การเรียน":"การงาน",money:stg==="child"?"การใช้เงินและความเป็นอยู่":"การเงิน",love:stg==="child"?"ครอบครัวและคนใกล้ชิด":stg?"เพื่อนสนิทและความรัก":"ความรักและชีวิตคู่"};
+  const cl=(k,g)=>stg&&(k==="work"||k==="love"||k==="money")?({g:"เรื่อง"+T[k]+"เบอร์นี้หนุนได้ดี",m:"เรื่อง"+T[k]+"อยู่ระดับพอใช้ ต้องประคองไป",b:"เรื่อง"+T[k]+"เป็นจุดที่ต้องระวัง"})[g]:ST_CL[k][g];
+  const txt=a=>a.map(x=>Array.isArray(x)?x[0]:x).filter(Boolean).map(storyTxt).join(" ");
+  const voice=(lead,body)=>{body=storyTxt(body);return lead&&body?lead+body:body;};
+  const S=[];
+  const fin=(ps,c)=>{if(ps.length>=3)ps[ps.length-1]+=" "+c;else ps.push(c);return ps;};
+  const add=(k,name,ps,g,pct)=>{ps=ps.filter(Boolean);if(ps.length)S.push({k,name,ps,g,pct});};
+  // 1 นิสัยและตัวตน
+  {const R=row("self"), flow=X.P2[1]?X.P2[1][0]:"";
+   const ps=storyParas(voice("ผมดูตัวคุณจากท้ายเบอร์ก่อน เพราะช่วงท้ายส่งผลกับชีวิตประจำวันแรงที่สุด ",R.b+" "+[flow].concat(X.DBL.map(x=>Array.isArray(x)?x[0]:x)).filter(Boolean).join(" ")),3);
+   fin(ps,cl("self",R.g)); add("self","นิสัยและตัวตน",ps,R.g,R.pct);}
+  // 2 การงาน
+  {const R=row("work"); const ps=storyParas(voice(stg?"เรื่องเรียน ผมมองว่า":"เรื่องงาน ผมมองว่า",R.b),3); fin(ps,cl("work",R.g)); add("work",T.work,ps,R.g,R.pct);}
+  // 3 ลูกน้อง เฉพาะงานที่มีทีมหรือเจ้าของกิจการ
+  if(!stg&&teamJob(Object.assign({age:r.age},inp))){const p=r.pos.find(x=>x.k==="CB"); if(p){const g=gradeOf(pairScore(p,r)), jt=inp.jobText?"งาน"+esc(inp.jobText):"งานของคุณ";
+    add("team","ลูกน้อง",["ผมดูเรื่องนี้ให้ด้วย เพราะ"+jt+"ต้องมีคนช่วย "+(ASPECT_T.CB[g]||""),cl("team",g)],g,null);}}
+  // 4 การเงิน
+  {const R=row("money"); const ps=storyParas(voice("เรื่องเงิน ผมดูทั้งทางเข้า ที่เก็บ และทางออกของเงิน ",R.b),3); fin(ps,cl("money",R.g)); add("money",T.money,ps,R.g,R.pct);}
+  // 5 ความรักและชีวิตคู่
+  {const R=row("love"); const ps=storyParas(voice(stg==="child"?"เรื่องครอบครัว ผมมองว่า":"เรื่องหัวใจ ผมมองว่า",R.b),3); fin(ps,cl("love",R.g)); add("love",T.love,ps,R.g,R.pct);}
+  // 6 โชคและอุปสรรค
+  {const R=row("luck"), n9=(X.P2.find(x=>/สัญชาตญาณ|ความเชื่อและความฝัน/.test(x[0]))||[])[0];
+   const ps=storyParas(voice("เรื่องโชค ผมมองว่า",R.b+(n9?" ส่วนเรื่องจังหวะในยุคออนไลน์ ผมมองว่า"+n9:"")),3); fin(ps,cl("luck",R.g)); add("luck","โชคและอุปสรรค",ps,R.g,R.pct);}
+  // 7 ช่วงวัยนี้
+  {const a=txt(X.P3), b=txt(X.ADL); add("age","ช่วงวัยนี้",[a,b],X.fg,null);}
+  // 8 ระยะยาว ผลรวม 2 หลัก ไม่ทอน
+  {const s=r.sum, si=r.sumInfo, det=(typeof SUM_OVR!=="undefined"&&SUM_OVR[s])?SUM_OVR[s][3]:LD[String(s)], cut=t=>String(t||"").replace(/^[ก-๙]+กับ[ก-๙]+ /,"").replace(/^[ก-๙]+ซ้อนกัน /,"").replace(/^คือ/,"");
+   const ps=["ผลรวมทั้งเบอร์ของคุณคือ <b>"+s+"</b> ผมอ่านเป็นเลขสองหลักตามที่บวกได้ ไม่ทอน ผลรวมไม่ได้บอกนิสัย แต่บอกภาพชีวิตระยะยาว 4 ถึง 5 ปีขึ้นไป "+({g:"ผลรวมนี้ดี",m:"ผลรวมนี้ให้ผลกลาง ๆ",b:"ผลรวมนี้ไม่ค่อยส่งเสริม"})[si[0]]];
+   if(det){ps.push("ในระยะยาว "+cut(det[0])+(det[1]?" เรื่องงานกับเงิน "+cut(det[1]):""));if(det[3])ps.push("ที่ต้องระวังในระยะยาวคือ "+cut(det[3]));}
+   else if(si[2]) ps.push("ในระยะยาวจะส่งผลไปทาง"+si[2]);
+   add("sum","ระยะยาว",ps.map(storyTxt),si[0],null);}
+  // 9 สรุปฟันธง
+  {const V={fail:"ผมฟันธงว่าเบอร์นี้ไม่แนะนำให้ใช้",bad:"ผมฟันธงว่าเบอร์นี้ไม่แนะนำให้ใช้",mid:"ผมฟันธงว่าเบอร์นี้ยังไม่ใช่เบอร์ของคุณ ให้ผลกลาง ๆ",ok:"ผมฟันธงว่าเบอร์นี้พอไปได้ แต่ยังมีจุดที่ต้องระวัง",good:"ผมฟันธงว่าเบอร์นี้เข้ากับดวงคุณดี"}[r.level];
+   const tm=S.find(x=>x.k==="team"), gA=X.gA.slice(), bA=X.bA.slice(), mA=X.mA.slice(); if(tm)(tm.g==="g"?gA:tm.g==="b"?bA:mA).push("ลูกน้อง");
+   const p1=V+(X.failWhy&&(r.level==="fail")?" จุดที่ทำให้ไม่ผ่านคือ"+storyTxt(X.failWhy.replace(/ ซึ่งเป็นคู่เสีย.*$/,"").replace(/ ข้อนี้ตัดทิ้งได้เลย$/,""))+" ต่อให้ส่วนอื่นดีก็ไม่คุ้มเสี่ยง":"");
+   const p2=(gA.length?"เบอร์นี้แข็งเรื่อง"+joinTh(gA):"เบอร์นี้ยังไม่มีเรื่องไหนที่หนุนคุณได้เต็มที่")+(bA.length?" ส่วนที่อ่อนคือเรื่อง"+joinTh(bA):"")+(mA.length?(bA.length?" และ":" ส่วน")+"เรื่อง"+joinTh(mA)+"ยังกลาง ๆ":"");
+   add("end","สรุปฟันธง",[p1,p2],r.level==="good"?"g":r.level==="ok"||r.level==="mid"?"m":"b",null);}
+  return `<ol class="story">${S.map((x,i)=>`<li${x.pct!=null?` data-g="${x.g}"`:""}><h3 class="sub sm"><span class="sn">${i+1}</span> ${x.name}${x.pct!=null?` <span class="pill ${x.g}">${x.pct}% ${PLAIN[x.g]}</span>`:""}</h3>${x.ps.map(p=>`<p class="para">${p}</p>`).join("")}</li>`).join("")}</ol>
+    <p class="note" style="margin:6px 0 0">เปอร์เซ็นต์บอกว่าเบอร์นี้หนุนเรื่องนั้นได้แค่ไหน เต็ม 100 ตั้งแต่ 70% ขึ้นไปถือว่าดี 45 ถึง 69% พอใช้ ต่ำกว่า 45% ต้องระวัง</p>`;
 }
 // ===== คำแนะนำคู่เลขตามเรื่องในดวง (12 ภพ) =====
 const HTHEME={1:"self",2:"money",5:"luck",7:"love",9:"work",10:"work",11:"money",12:"money"};
@@ -6540,7 +6607,7 @@ function freeHooks(){try{
   const R=$("result");if(!R)return;
   const fix=()=>{const n=document.createElement("p");n.className="note fixnote";n.style.cssText="margin:6px 0 0;color:var(--accent)";n.innerHTML='วิธีแก้อยู่ในฉบับเต็ม <a href="#" class="flink" data-gopay="1">ดู</a>';return n;};
   // จุดอ่อน: แถบรายเรื่องที่ไม่ได้ดี และคู่เลขที่ต้องระวัง
-  const areaWeak=[...R.querySelectorAll("ul.areas.arc > li")].filter(li=>{const m=li.innerText.match(/(\d+)%\s*(\S+)/);return m&&m[2]!=="ดี";});
+  const areaWeak=[...R.querySelectorAll("ul.areas.arc > li, ol.story > li[data-g]")].filter(li=>{if(li.dataset.g)return li.dataset.g!=="g";const m=li.innerText.match(/(\d+)%\s*(\S+)/);return m&&m[2]!=="ดี";});
   const pairWeak=[...R.querySelectorAll("ul.pairs > li")].filter(li=>{const h=li.querySelector("h3 .pill");return h&&/ระวัง/.test(h.textContent);});
   areaWeak.concat(pairWeak).forEach(li=>li.appendChild(fix()));
   const first=areaWeak[0]||pairWeak[0];
