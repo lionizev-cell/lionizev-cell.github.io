@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://www.palangtuaylek.com/palangtuaylek.html">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b0907">
-<meta name="plk-base" content="8e9e5e1b3285aea5047ae27cc06830486f39de4d">
+<meta name="plk-base" content="85c37c4ca920f3283509e783095d4a8d613f6482">
 <script>
 /* ===== PLKPAY ระบบปลดล็อกแบบตรวจที่หลังบ้าน (ใช้ร่วมกันทุกหน้า: palangtuaylek ebook duang) =====
    หน้าเว็บไม่มีค่าลับใด ๆ รหัสปลดล็อกตรวจที่หลังบ้าน ผ่านแล้วหลังบ้านส่งใบรับรองที่มีลายเซ็นดิจิทัลกลับมา
@@ -5484,7 +5484,10 @@ const DD_LONG={
 100:{o:"เป็นเลขแห่งความสำเร็จบริบูรณ์ ชีวิตสมบูรณ์เต็มที่ทั้งเรื่องงานและเรื่องส่วนตัว",w:"มีลาภยศ ความสำเร็จเต็มที่ ทำอะไรมักไปได้ถึงปลายทาง",l:"ครอบครัวสมบูรณ์ มีคนรอบข้างนับถือ",c:"เป็นเลขดี แต่ต้องอยู่ในความพอดี ไม่โลภจนเกินตัว"}
 };
 
+// ผลรวมชื่อเกิน 100: 101 ถึง 109 ตัดเลข 0 กลางออก อ่านแบบเลข 11 ถึง 19 เช่น 105 อ่านแบบ 15 และ 109 อ่านแบบ 19
+function nmRead(sum){return sum>100&&sum<=109?10+sum%10:sum;}
 function nameSumBook(sum,sex){
+  if(nmRead(sum)!==sum){const rd=nmRead(sum),x=nameSumBook(rd,sex).slice(),pre="ผลรวม "+sum+" เกิน 100 อ่านแบบเลข "+rd+" ";x[2]=pre+x[2];if(x[6]!==undefined)x[6]=pre+x[6];x.rd=rd;return x;}
   const b=DD_SUM[sum]||BOOK_SUM[sum];
   if(!b) return nameSumInfo(sum,sex);
   const base=BOOK_SUM_OVR[sum]||b[1];
@@ -5497,7 +5500,7 @@ function nameSumBook(sum,sex){
   return [g,name,b[0]+" "+tx,note,base,b[0],tx];
 }
 function sumRead(sum,inp,ds){
-  const info=nameSumBook(sum,inp.sex), ds2=[...new Set(String(sum).split("").map(Number))];
+  const info=nameSumBook(sum,inp.sex), ds2=[...new Set(String(nmRead(sum)).split("").map(Number))];
   const cl=ds2.map(d=>d+" "+DL[ds.cls[d]]).join(" ");
   const bad=ds2.filter(d=>ds.cls[d]==="b"), good=ds2.filter(d=>ds.cls[d]==="g").length;
   // ศาสตร์ตั้งชื่อ: ผลรวมส่งผลตามความหมายในตำราโดยตรง ไม่ใช้หลักเลขพลังอ่อนในดวง
@@ -5660,7 +5663,7 @@ function shadowHtml(sh,fname){if(!sh)return "";
    <p><b>พลังเงา ${sh.sum}</b> <span class="pill ${sh.info[0]}">${GL[sh.info[0]]}</span> <b>${sh.info[5]||sh.info[1]}</b> ${sh.info[6]||sh.info[2]}</p>
    <p><b>อายตนะ 6 ได้เลข ${sh.ayat}</b> (${String(sh.sum).split("").join("+")}${sh.sum>9?" บวกจนเหลือหลักเดียว":""}) <span class="pill ${sh.ay[0]}">${sh.ay[0]==="g"?"ให้คุณ":"ให้โทษ"}</span> ${sh.ay[1]}</p></div>`;}
 const PL3={g:"ดี",m:"กลาง",b:"ไม่ดี"};
-function sumLongHtml(sum,info){const d=DD_LONG[sum];
+function sumLongHtml(sum,info){const d=DD_LONG[nmRead(sum)];
   if(!d) return `${esc(info[6]||info[2])}${info[3]?" "+esc(info[3]):""}`;
   const c=info[3]?info[3]:d.c;
   const row=(lab,t)=>t?`<span style="display:block;margin-top:4px"><b>${lab}</b> ${esc(t)}</span>`:"";
@@ -5676,7 +5679,7 @@ function namePlain(inp,nm){
     C.push({k:"lead",t:"อักษรตัวแรกของชื่อ",g,short:"อักษรตัวแรกของชื่อ",
       what:"ตำราไทยถือว่าตัวอักษรแต่ละกลุ่มเป็นตัวแทนของดาวหนึ่งดวง อักษรตัวแรกของชื่อสำคัญที่สุด ถ้าดาวของอักษรนั้นดีในดวงคุณ ชื่อจะช่วยหนุนดวง",
       res:`อักษรตัวแรกคือ <b>${esc(bk.lead.ch)}</b> เป็นตัวแทนของ${nbName(e.N)} สำหรับคนเกิดวัน${day} อักษรกลุ่มนี้คุมเรื่อง${NB_ROLE_MEAN[e.rb]} ในดวงคุณถือว่า<b>${lvTxt}</b>${why}`});}
-  const sumRow=(k,t,short,what,x)=>{if(!x)return;C.push({k,t,g:x.info[0],short,what,res:`ได้เลข <b>${x.sum}</b> <b>${esc(x.info[5]||x.info[1])}</b>${sumLongHtml(x.sum,x.info)}`});};
+  const sumRow=(k,t,short,what,x)=>{if(!x)return;C.push({k,t,g:x.info[0],short,what,res:`ได้เลข <b>${x.sum}</b>${nmRead(x.sum)!==x.sum?` <span class="note">(เกิน 100 อ่านแบบ ${nmRead(x.sum)})</span>`:""} <b>${esc(x.info[5]||x.info[1])}</b>${sumLongHtml(x.sum,x.info)}`});};
   sumRow("fs","ความหมายของชื่อ","ความหมายของชื่อ","นำค่าของตัวอักษรทุกตัวในชื่อจริงมาบวกกัน ตัวเลขที่ได้มีความหมายประจำตัว เป็นพลังหลักของชื่อ",nm.fs);
   sumRow("ls","ความหมายของนามสกุล","ความหมายของนามสกุล","นำค่าของตัวอักษรทุกตัวในนามสกุลมาบวกกัน นามสกุลเป็นพลังของครอบครัวและพื้นฐานที่ติดตัวมา",nm.ls);
   sumRow("ts","ชื่อรวมกับนามสกุล","ผลรวมกับนามสกุล","บวกชื่อกับนามสกุลเข้าด้วยกัน ใช้ดูภาพรวมของชีวิตเมื่อเขียนชื่อเต็ม",nm.ts);
@@ -6014,7 +6017,7 @@ function surnameSuggest(inp,bk){
     const si=nameSumBook(c.sum,inp.sex); if(si[0]!=="g")return;
     let tot=null; if(fsum){const t=nameSumBook(fsum+c.sum,inp.sex); if(t[0]!=="g")return; tot={sum:fsum+c.sum,g:t[0]};}
     if(kalakiniIn(n,day).length)return;
-    out.push({n,sum:c.sum,title:si[5]||si[1],tot,nice,h:nmHash(pk+"|"+n),r:(nice?0:100)+(DD_LONG[c.sum]?0:1)+(tot&&DD_LONG[tot.sum]?0:1)});});
+    out.push({n,sum:c.sum,title:si[5]||si[1],tot,nice,h:nmHash(pk+"|"+n),r:(nice?0:100)+(DD_LONG[c.sum]?0:1)+(tot&&DD_LONG[nmRead(tot.sum)]?0:1)});});
   out.sort((x,y)=>x.r-y.r||x.h-y.h);
   return out;
 }
@@ -6056,7 +6059,7 @@ function fullNameSuggest(inp,bk,ds){
   const fs=nameSuggest({...inp,lname:""},bk,ds).out.filter(x=>!x.kk.length&&!x.shBad).slice(0,60);
   const ss=surnameSuggest({...inp,fname:""},bk).slice(0,150);
   const cand=[];
-  fs.forEach((f,i)=>ss.forEach((l,j)=>{const t=nameSumBook(f.sum+l.sum,inp.sex);if(t[0]!=="g")return;cand.push({f,l,ts:f.sum+l.sum,tt:t[5]||t[1],pr:f.r+i*0.1+j*0.05+(DD_LONG[f.sum+l.sum]?0:3)});}));
+  fs.forEach((f,i)=>ss.forEach((l,j)=>{const t=nameSumBook(f.sum+l.sum,inp.sex);if(t[0]!=="g")return;cand.push({f,l,ts:f.sum+l.sum,tt:t[5]||t[1],pr:f.r+i*0.1+j*0.05+(DD_LONG[nmRead(f.sum+l.sum)]?0:3)});}));
   cand.sort((a,b)=>a.pr-b.pr);
   const out=[],fc={},lc={};
   let tries=0;for(const c of cand){if(out.length>=30||++tries>1500)break;if((fc[c.f.n]||0)>=5||(lc[c.l.n]||0)>=2)continue;
