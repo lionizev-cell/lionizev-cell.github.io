@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://www.palangtuaylek.com/palangtuaylek.html">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b0907">
-<meta name="plk-base" content="c1207b0392fbcee3469097acafa675fd92b83b0a">
+<meta name="plk-base" content="1dd09d6de6adf543fbd3dbf9029b9c2cf49631e0">
 <script>
 /* ===== PLKPAY ระบบปลดล็อกแบบตรวจที่หลังบ้าน (ใช้ร่วมกันทุกหน้า: palangtuaylek ebook duang) =====
    หน้าเว็บไม่มีค่าลับใด ๆ รหัสปลดล็อกตรวจที่หลังบ้าน ผ่านแล้วหลังบ้านส่งใบรับรองที่มีลายเซ็นดิจิทัลกลับมา
@@ -10866,6 +10866,40 @@ const plkStage=(()=>{
 // นับขั้นการขายเพิ่ม (นับแบบไม่ระบุตัวตน ไม่ส่งเบอร์ ดวง สลิป หรือรหัส) analysis_complete ไม่นับซ้ำเพราะมี an-phone อยู่แล้ว
 (function(){const K={summary_view:"f-sum-view",sample_view:"f-sample-view",checkout_view:"f-checkout-view"};
  document.addEventListener("plk-stage",e=>{const k=K[e.detail];if(k)cntHit(k);});})();
+// ===== คลับสมาชิก: ปุ่มบันทึกผล (ปิดไว้จนกว่าจะเปิดคลับให้ลูกค้า) และมุมมองดวงประจำวันสำหรับสมาชิก =====
+const CLUB_ORIGIN="https://young-mud-5850.lionizev.workers.dev", CLUB_ON=false;
+if(CLUB_ON){
+ document.addEventListener("plk-stage",e=>{ if(e.detail!=="analysis_complete")return;
+  const h=document.querySelector("#result #h1r"),ph=(($("phone")||{}).value||"").replace(/\D/g,""),m=((document.querySelector("#result .verdict .score")||{}).textContent||"").match(/-?\d+/);
+  if(!h||!m||ph.length<4||$("clubSave"))return;
+  h.insertAdjacentHTML("afterend",`<p class="note" style="margin:4px 0"><a id="clubSave" class="flink" target="_blank" rel="noopener" href="${CLUB_ORIGIN}/#tail=${ph.slice(-4)}&score=${m[0]}">บันทึกเลขท้ายและคะแนนไว้ในคลับสมาชิก ฟรี</a></p>`);});
+ const ft=document.querySelector("footer"); if(ft)ft.insertAdjacentHTML("afterbegin",`<p style="margin:0 0 8px"><a class="flink" href="${CLUB_ORIGIN}/" target="_blank" rel="noopener">คลับสมาชิก ความลับพลังตัวเลข</a></p>`);
+}
+function clubMonthHtml(inp,ds){
+  const now=new Date(),dn=["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"],n={g:0,m:0,b:0};
+  const rows=Array.from({length:30},(_,i)=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i,12),I=tkDayInfo(d,inp,ds);n[I.lv]++;
+    return `<li style="display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)"><span style="width:22px;height:22px;border-radius:50%;background:${TK_COL[I.R[3]][1]};display:inline-block;border:1px solid var(--line)"></span><span>${i===0?"วันนี้":"วัน"+dn[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}<br><span class="note">สีเงิน${TK_COL[I.R[3]][0]} สีงาน${TK_COL[I.R[2]][0]}</span></span><span class="pill ${I.lv}">${I.lv==="g"?"วันดี":I.lv==="b"?"เลี่ยงเรื่องใหญ่":"วันปกติ"}</span></li>`;}).join("");
+  return `<section class="card" id="clubmonth"><h2>ปฏิทิน 30 วันของคุณ</h2><p class="para">ใน 30 วันข้างหน้า มีวันดี ${n.g} วัน วันปกติ ${n.m} วัน และวันที่ควรเลี่ยงเรื่องใหญ่ ${n.b} วัน ใช้หลักเดียวกับ 7 วันข้างหน้า คือดูดาวประจำวันเทียบกับพลังของดาวในดวงคุณ</p><ul style="list-style:none;padding:0;margin:0">${rows}</ul></section>`;
+}
+(function(){
+  if(location.hash!=="#clubview"||window.parent===window)return;
+  const res=$("result"); if(!res)return;
+  document.body.replaceChildren(res); document.body.style.padding="0 4px";
+  const tell=m=>parent.postMessage(Object.assign({plkClub:1},m),CLUB_ORIGIN);
+  addEventListener("message",e=>{
+    if(e.origin!==CLUB_ORIGIN||!e.data||e.data.plkClub!==1||!e.data.birth)return;
+    try{
+      const b=e.data.birth,pv=PROV.find(x=>x[0]===b.province),sex=b.sex==="หญิง"?"f":b.sex==="ชาย"?"m":"";
+      if(!pv||!sex||!(b.y>1900)||!(b.m>=1&&b.m<=12)||!(b.d>=1&&b.d<=31)||new Date(Date.UTC(b.y,b.m-1,b.d)).getUTCMonth()!==b.m-1){tell({error:"birth"});return;}
+      const notime=!/^\d\d:\d\d$/.test(b.time||"");
+      const inp=fixJobAge({fname:"",lname:"",nick:"",sex,jobText:"",job:jobOf(""),jobs:matchJobs(""),d:b.d,m:b.m,y:b.y,h:notime?6:+b.time.slice(0,2),mi:notime?0:+b.time.slice(3,5),notime,lat:pv[1],lon:pv[2],provName:pv[0],phone:"",lagOv:-1});
+      const ch=chartOnly(inp); MODE="today"; renderToday(inp,ch,ch.ds,"คุณ","");
+      res.insertAdjacentHTML("beforeend",clubMonthHtml(inp,ch.ds));
+      tell({height:document.documentElement.scrollHeight});
+    }catch(err){tell({error:"calc"});}
+  });
+  tell({ready:1});
+})();
 </script>
 
 </body></html>
