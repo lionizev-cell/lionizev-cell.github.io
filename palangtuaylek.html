@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://www.palangtuaylek.com/palangtuaylek.html">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b0907">
-<meta name="plk-base" content="63534a6e1c286ea2262d0cd56e1668c3c3281b96">
+<meta name="plk-base" content="7556604b52ced3015d7c9c5cc7343fa328ec9aa5">
 <script>
 /* ===== PLKPAY ระบบปลดล็อกแบบตรวจที่หลังบ้าน (ใช้ร่วมกันทุกหน้า: palangtuaylek ebook duang) =====
    หน้าเว็บไม่มีค่าลับใด ๆ รหัสปลดล็อกตรวจที่หลังบ้าน ผ่านแล้วหลังบ้านส่งใบรับรองที่มีลายเซ็นดิจิทัลกลับมา
@@ -471,6 +471,7 @@ details.fold[open]>summary{margin-bottom:12px}
 .dpin.dclamp{max-height:300px;overflow:hidden;position:relative}.dpin.dclamp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,var(--surface))}
 @media print{details.fold>summary::after{display:none}.dpin.dclamp{max-height:none}}
 /* สต็อก: ตัวกรองและการแสดงทีละชุด · ปุ่มอาชีพ: ตัวอักษรเข้มบนพื้นส้ม (ความต่างสีราว 6 ต่อ 1) พร้อมเครื่องหมายถูก */
+.payteaser~ul.plain li.pdup{display:none}.stfav[aria-pressed="true"]{border-color:var(--accent);font-weight:600}.stfav[aria-pressed="true"]::before{content:"✓ "}
 .stfgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stfgrid label{min-width:0}.stfgrid input{width:100%;box-sizing:border-box}
 .stclr{background:none;border:0;padding:8px 0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer;min-height:44px}
 .jobchips button{font-size:14px!important;padding:8px 12px!important;min-height:40px}
@@ -5044,7 +5045,8 @@ function topDeepCtaHtml(inp,r){
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('.topdeep a[data-top]');if(!a)return;e.preventDefault();cntHit("f-top-cta");const el=$("hpay");if(el)(el.closest("section")||el).scrollIntoView({behavior:"smooth",block:"start"});});
 function payHtml(inp,r){
   return `<section class="card pay" aria-labelledby="hpay">
-    <h2 id="hpay">วิเคราะห์แบบเจาะลึก ${PAY.amount} บาท</h2>
+    <h2 id="hpay">เจาะลึกเบอร์ของคุณ พร้อมแนวทางเลือกเลขที่เหมาะกับพื้นดวงและอาชีพ</h2>
+    <p class="note" style="margin:0 0 10px">รายงานเจาะลึก ${PAY.amount} บาท เป็นผลวิเคราะห์เฉพาะเบอร์และดวงของคุณ คนละอย่างกับอีบุ๊กสอนอ่านเบอร์ ซึ่งเป็นหนังสือสำหรับเรียนอ่านเอง</p>
     ${isB()?bOfferHtml(inp):""}
     <p class="cpbadge"><b>${PAY.amount} บาท ต่อ 1 พื้นดวง ตรวจได้ ${CP_N} เบอร์ ภายใน ${CP_DAYS} วัน</b><br><span class="note">จ่ายครั้งเดียว ดูเบอร์นี้ได้ทันที เบอร์ที่กำลังเล็งไว้อีก ${CP_N-1} เบอร์ ใส่วันเกิดเดิมในเครื่องนี้ แล้วกดวิเคราะห์ ผลเจาะลึกเปิดให้อัตโนมัติ${inp&&chartPass(inp)&&chartPass(inp).ph.length>=CP_N?" (สิทธิ์ "+CP_N+" เบอร์ของดวงนี้ใช้ครบแล้ว)":""}</span></p>
     <p style="margin:0">ได้ผลทันทีหลังโอน ไม่ต้องรอแอดมิน ถ้าเปิดผลไม่ได้ ผมแก้ให้ ถ้าแก้ไม่ได้ คืนเงินเต็มจำนวน</p>
@@ -5052,10 +5054,10 @@ function payHtml(inp,r){
     <ul class="plain">
       <li>วิเคราะห์ละเอียดครอบคลุมทุกตำแหน่งของเบอร์ พร้อมพื้นดวงเต็ม</li>
       <li>คุณภาพดาวทั้ง 0 ถึง 9 ในดวงคุณ ว่าตัวไหนพลังดี ตัวไหนพลังอ่อน เพราะอะไร</li>
-      <li>คู่เลขที่แนะนำให้มีในเบอร์ และควรวางตรงไหน</li>
-      <li>ตัวอย่างการจัดวางเลข 5 เบอร์ ที่เข้ากับดวงและอาชีพของคุณ</li>
+      <li class="pdup">คู่เลขที่แนะนำให้มีในเบอร์ และควรวางตรงไหน</li>
+      <li class="pdup">ตัวอย่างการจัดวางเลข 5 เบอร์ ที่เข้ากับดวงและอาชีพของคุณ</li>
       <li><b>แถมฟรี</b> ฤกษ์เปิดเบอร์ เฉพาะพื้นดวงของคุณ เรียงจากฤกษ์ที่ดีที่สุด พร้อมวิธีเปิดเบอร์และวันที่ควรเลี่ยง</li>
-      <li><b>แถมฟรี</b> รหัส 6 หลักสำหรับล็อกหน้าจอและ ATM ที่ดึงดูดเงินและโอกาส เลือกให้เข้ากับดวงและอาชีพของคุณ</li>
+      <li><b>แถมฟรี</b> รหัส 6 หลักสำหรับล็อกหน้าจอและ ATM เลือกคู่เลขให้เข้ากับดวงและอาชีพของคุณ</li>
     </ul>
     ${payReviewHtml()}
     <p class="note" style="margin:6px 0 0"><a href="#review" class="flink">ดูรีวิวจากลูกค้าที่เปลี่ยนเบอร์กับผมแล้ว</a></p>
@@ -6040,7 +6042,7 @@ const MODES={
  baby:{btn:"ดูชื่อที่แนะนำ",title:"ตั้งชื่อลูกตามวันเกิด"},
  chong:{btn:"ดูปีชง",title:"ปีชง ปีนี้คุณชงไหม"},
  dir:{btn:"ดูฮวงจุ้ยของฉัน",title:"ฮวงจุ้ยตามวันเกิด ทิศมงคล เลขกัว และสีบ้านมงคล"},
- pin:{btn:"ดูรหัสมงคลของฉัน",title:"รหัสล็อกหน้าจอ รหัส ATM ดูดเงิน เฉพาะดวงและอาชีพของคุณ"},
+ pin:{btn:"ดูรหัสมงคลของฉัน",title:"รหัสล็อกหน้าจอ รหัส ATM มงคล เฉพาะดวงและอาชีพของคุณ"},
  wall:{btn:"ดูวอลเปเปอร์ของฉัน",title:"วอลเปเปอร์เสริมดวงและการเงิน เฉพาะดวงและอาชีพของคุณ"},
  card:{btn:"ดูสีนามบัตรของฉัน",title:"นามบัตรมงคล ใช้สีตามพื้นดวงของคุณ"},
  logo:{btn:"ดูโลโก้มงคลของฉัน",title:"โลโก้มงคล ออกแบบตามพื้นดวงเจ้าของกิจการ"},
@@ -8389,7 +8391,12 @@ function stockCatOf(r){const note=String(r.note||""),ph=r.ph;
   if(/มงคล/.test(note)&&!/สวย/.test(note))return {c:"luck",why:""};
   const pt=stockPattern(ph); if(/สวย/.test(note)||pt||r.price>=10000)return {c:"pretty",why:pt};
   return {c:"luck",why:""};}
-let stockSort="new", stockNet="all", stockType="all", STK_ROWS=[], stkShown=0; const STK_PAGE=36;
+let stockSort="new", stockNet="all", stockType="all", stockFavOnly=false, STK_ROWS=[], stkShown=0; const STK_PAGE=36;
+// เบอร์ที่ชอบ เก็บไว้ในเครื่องของลูกค้าเท่านั้น ไม่ส่งออกไปที่ใด
+function stkFavs(){try{const a=JSON.parse(localStorage.getItem("plkFav")||"[]");return Array.isArray(a)?a.filter(x=>/^0\d{9}$/.test(x)):[];}catch(_){return window._plkFav||[];}}
+function stkFavToggle(ph){let a=stkFavs();const on=!a.includes(ph);a=on?a.concat(ph).slice(-200):a.filter(x=>x!==ph);window._plkFav=a;try{localStorage.setItem("plkFav",JSON.stringify(a));}catch(_){}return on;}
+function stkFavCount(){const e=$("stfavn");if(e){const live=new Set(STOCK.map(r=>String(r[0]).replace(/\D/g,"")));e.textContent="("+stkFavs().filter(p=>live.has(p)).length+")";}}
+function stkFee(note){const m=String(note||"").match(/เดือนละ\s*([\d,]+)/);return m?+m[1].replace(/,/g,""):null;}
 function stockRender(){
   const el=$("stock");
   if(!el.dataset.built){
@@ -8405,6 +8412,8 @@ function stockRender(){
      <label for="stq">ค้นหาเลขที่อยากได้<input id="stq" inputmode="numeric" placeholder="เช่น 789 หรือ 24"></label>
      <div class="stfgrid"><label for="stmin">งบต่ำสุด (บาท)<input id="stmin" inputmode="numeric" placeholder="ไม่กำหนด"></label><label for="stmax">งบสูงสุด (บาท)<input id="stmax" inputmode="numeric" placeholder="ไม่กำหนด"></label></div>
      <label for="stno">เลขที่ไม่ต้องการ<input id="stno" inputmode="numeric" placeholder="เช่น 0 หรือ 37"></label>
+     <div class="stfgrid"><label for="stfee">ค่าแพ็กต่อเดือนไม่เกิน (บาท)<input id="stfee" inputmode="numeric" placeholder="ไม่กำหนด"></label><label for="stsum">ผลรวมเบอร์<input id="stsum" inputmode="numeric" placeholder="เช่น 45"></label></div>
+     <div class="libfil stfavf" role="group" aria-label="เบอร์ที่ชอบ"><button type="button" id="stfavonly" aria-pressed="false">เฉพาะเบอร์ที่ชอบ <span id="stfavn"></span></button></div>
      <div class="libfil stnet" role="group" aria-label="เครือข่าย">${Object.entries(SM_NET).map(([v,t])=>`<button type="button" data-n="${v}" aria-pressed="${v===stockNet}">${t[0]}</button>`).join("")}</div>
      <div class="libfil sttype" role="group" aria-label="ประเภทซิม">${Object.entries(SM_TYPE).map(([v,t])=>`<button type="button" data-t="${v}" aria-pressed="${v===stockType}">${t[0]}</button>`).join("")}</div>
      <p class="note" style="margin:8px 0 0"><button type="button" class="stclr" id="stclr">ล้างตัวกรองทั้งหมด</button></p>
@@ -8416,15 +8425,17 @@ function stockRender(){
      <div class="btns"><a href="${CONFIG.chatUrl}" target="_blank" rel="noopener">ทักไลน์ถามสต็อก</a></div></section>
     <div><a href="#" class="libback">กลับไปวิเคราะห์เบอร์</a></div>`;
     el.dataset.built=1;
-    $("stq").oninput=stockList; ["stmin","stmax","stno"].forEach(k=>{$(k).oninput=stockList;});
+    $("stq").oninput=stockList; ["stmin","stmax","stno","stfee","stsum"].forEach(k=>{$(k).oninput=stockList;});
+    $("stfavonly").onclick=()=>{stockFavOnly=!stockFavOnly;$("stfavonly").setAttribute("aria-pressed",stockFavOnly);stockList();};
     $("stmore").onclick=()=>stkPaint(true);
-    $("stclr").onclick=()=>{["stq","stmin","stmax","stno"].forEach(k=>{$(k).value="";});stockNet="all";stockType="all";el.querySelectorAll(".stnet button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.n==="all"));el.querySelectorAll(".sttype button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.t==="all"));stockList();};
+    $("stclr").onclick=()=>{["stq","stmin","stmax","stno","stfee","stsum"].forEach(k=>{$(k).value="";});stockNet="all";stockType="all";stockFavOnly=false;$("stfavonly").setAttribute("aria-pressed",false);el.querySelectorAll(".stnet button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.n==="all"));el.querySelectorAll(".sttype button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.t==="all"));stockList();};
     el.querySelectorAll(".stnet button").forEach(b=>b.onclick=()=>{stockNet=b.dataset.n;el.querySelectorAll(".stnet button").forEach(x=>x.setAttribute("aria-pressed",x===b));stockList();});
     el.querySelectorAll(".sttype button").forEach(b=>b.onclick=()=>{stockType=b.dataset.t;el.querySelectorAll(".sttype button").forEach(x=>x.setAttribute("aria-pressed",x===b));stockList();});
     $("stlist").addEventListener("toggle",e=>{const d=e.target;if(d&&d.classList&&d.classList.contains("stkd")&&d.open&&!d.dataset.f){d.dataset.f=1;d.insertAdjacentHTML("beforeend",stockMeaning(d.dataset.mph));}},true);
-    el.querySelectorAll(".libfil:not(.stcat):not(.stnet):not(.sttype) button").forEach(b=>b.onclick=()=>{stockSort=b.dataset.s;el.querySelectorAll(".libfil:not(.stcat):not(.stnet):not(.sttype) button").forEach(x=>x.setAttribute("aria-pressed",x===b));stockList();});
+    el.querySelectorAll(".libfil:not(.stcat):not(.stfavf):not(.stnet):not(.sttype) button").forEach(b=>b.onclick=()=>{stockSort=b.dataset.s;el.querySelectorAll(".libfil:not(.stcat):not(.stfavf):not(.stnet):not(.sttype) button").forEach(x=>x.setAttribute("aria-pressed",x===b));stockList();});
     el.querySelectorAll(".stcat button").forEach(b=>b.onclick=()=>{stockCat=b.dataset.c;el.querySelectorAll(".stcat button").forEach(x=>x.setAttribute("aria-pressed",x===b));stockList();});
-    $("stlist").addEventListener("click",e=>{const bb=e.target.closest("button[data-buy]");if(bb){const slot=document.querySelector(`[data-buyslot="${bb.dataset.buy}"]`);if(slot.innerHTML){slot.innerHTML="";return;}slot.innerHTML=buyBoxHtml(bb.dataset.buy,+bb.dataset.price);buyWire(slot.firstElementChild);slot.scrollIntoView({behavior:"smooth",block:"start"});return;}
+    $("stlist").addEventListener("click",e=>{const fb=e.target.closest("button[data-fav]");if(fb){const on=stkFavToggle(fb.dataset.fav);fb.setAttribute("aria-pressed",on);fb.textContent=on?"ชอบแล้ว":"เก็บเบอร์ที่ชอบ";stkFavCount();if(stockFavOnly&&!on)stockList();return;}
+      const bb=e.target.closest("button[data-buy]");if(bb){const slot=document.querySelector(`[data-buyslot="${bb.dataset.buy}"]`);if(slot.innerHTML){slot.innerHTML="";return;}slot.innerHTML=buyBoxHtml(bb.dataset.buy,+bb.dataset.price);buyWire(slot.firstElementChild);slot.scrollIntoView({behavior:"smooth",block:"start"});return;}
       const b=e.target.closest("button[data-ph]");if(!b)return;
       $("phone").value=b.dataset.ph;try{history.replaceState(null,"",location.pathname+location.search);}catch(_){}showLib("");
       const inp=readForm(); if(inp.error){$("err").textContent=inp.error;$("err").hidden=false;$("phone").scrollIntoView({block:"center"});return;}
@@ -8538,15 +8549,21 @@ function stockList(){
    if(mn!=null) rows=rows.filter(r=>r.price&&r.price>=mn);
    if(mx!=null) rows=rows.filter(r=>r.price&&r.price<=mx);
    if(no.length) rows=rows.filter(r=>!no.some(d=>r.ph.slice(3).includes(d)));
+   const fee=num("stfee"), sm=num("stsum");
+   // ค่าแพ็กอ่านจากหมายเหตุของเบอร์ เบอร์ที่ไม่ได้ระบุค่าแพ็กจะไม่แสดงเมื่อกำหนดค่าแพ็ก
+   if(fee!=null) rows=rows.filter(r=>{const f=stkFee(r.note);return f!=null&&f<=fee;});
+   if(sm!=null) rows=rows.filter(r=>r.ph.split("").reduce((a,b)=>a+ +b,0)===sm);
+   if(stockFavOnly){const fv=new Set(stkFavs());rows=rows.filter(r=>fv.has(r.ph));}
    if(SM_NET[stockNet]&&SM_NET[stockNet][1]) rows=rows.filter(r=>SM_NET[stockNet][1].test(r.net));
    if(SM_TYPE[stockType]&&SM_TYPE[stockType][1]) rows=rows.filter(r=>SM_TYPE[stockType][1].test(r.net));}
   if(stockSort==="low") rows.sort((a,b)=>a.sold-b.sold||a.price-b.price);
   else if(stockSort==="high") rows.sort((a,b)=>a.sold-b.sold||b.price-a.price);
   else rows.sort((a,b)=>a.sold-b.sold||b.i-a.i);
-  STK_ROWS=rows; stkShown=0; stkPaint(false);
+  STK_ROWS=rows; stkShown=0; stkFavCount(); stkPaint(false);
 }
 // แสดงสต็อกทีละชุด ไม่สร้างรายการทุกเบอร์พร้อมกัน การค้นหาและตัวกรองยังทำกับสต็อกทั้งหมด
 function stkRowHtml(r){
+  const fv=stkRowHtml.fv||new Set();
   const fmt=p=>p.slice(0,3)+"-"+p.slice(3,6)+"-"+p.slice(6);
 
   const n=r.ph.split("").map(Number), sum=n.reduce((a,b)=>a+b,0), si=sumGen(sum), tail=libPair(r.ph.slice(-2));
@@ -8554,11 +8571,11 @@ function stkRowHtml(r){
       <div class="note"><span class="pill ${r.cat==="pretty"?"m":"g"}" style="margin-right:4px">${r.cat==="pretty"?"เบอร์สวย"+(r.catWhy?" · "+esc(r.catWhy):""):"เบอร์มงคล"}</span>${r.net?esc(netLbl(r.net))+" · ":""}ผลรวม ${sum} <span class="pill ${si[0]}">${String(si[1]).replace(/^ผลรวม\s*\d+\s*/,"")}</span> · ท้ายเบอร์ ${r.ph.slice(-2)} <span class="pill ${tail[0]}">${tail[1]}</span></div>
       ${r.note?`<p style="margin:2px 0 0">${esc(r.note)}</p>`:""}
       ${r.sold?"":`<details class="libd stkd" data-mph="${r.ph}"><summary>ดูความหมายเบอร์</summary></details>`}
-      ${r.sold?"":`<div class="btns">${r.price?`<button type="button" class="primary sm" data-buy="${r.ph}" data-price="${r.price}">ซื้อเบอร์นี้</button>`:""}<button type="button" class="ghost" data-ph="${r.ph}">ดูว่าเข้ากับดวงไหม</button><a class="ghost" href="${CONFIG.chatUrl}" target="_blank" rel="noopener">ถามทางไลน์</a></div><div data-buyslot="${r.ph}"></div>`}</li>`;}
+      ${r.sold?"":`<div class="btns">${r.price?`<button type="button" class="primary sm" data-buy="${r.ph}" data-price="${r.price}">ซื้อเบอร์นี้</button>`:""}<button type="button" class="ghost" data-ph="${r.ph}">ดูว่าเข้ากับดวงไหม</button><button type="button" class="ghost stfav" data-fav="${r.ph}" aria-pressed="${fv.has(r.ph)}">${fv.has(r.ph)?"ชอบแล้ว":"เก็บเบอร์ที่ชอบ"}</button><a class="ghost" href="${CONFIG.chatUrl}" target="_blank" rel="noopener">ถามทางไลน์</a></div><div data-buyslot="${r.ph}"></div>`}</li>`;}
 function stkPaint(more){
   const L=$("stlist"); if(!L) return; const rows=STK_ROWS, from=more?stkShown:0, to=Math.min(rows.length,from+STK_PAGE);
   if(!rows.length){L.innerHTML=`<li><p style="margin:0">${STOCK.length?"ไม่พบเบอร์ที่ตรงกับเงื่อนไข ลองลดตัวกรองหรือเปลี่ยนเลขที่ค้นหา":"กำลังอัปเดตสต็อกเบอร์ ทักไลน์มาถามเบอร์ที่มีตอนนี้ได้เลยครับ"}</p></li>`;}
-  else{const h=rows.slice(from,to).map(stkRowHtml).join(""); if(more) L.insertAdjacentHTML("beforeend",h); else L.innerHTML=h;}
+  else{stkRowHtml.fv=new Set(stkFavs());const h=rows.slice(from,to).map(stkRowHtml).join(""); if(more) L.insertAdjacentHTML("beforeend",h); else L.innerHTML=h;}
   stkShown=rows.length?to:0;
   const live=rows.filter(r=>!r.sold).length, c=$("stcount"); if(c) c.textContent=rows.length?`พบ ${rows.length.toLocaleString("th-TH")} เบอร์${live!==rows.length?" (พร้อมขาย "+live.toLocaleString("th-TH")+")":""} กำลังแสดง ${stkShown.toLocaleString("th-TH")} เบอร์`:"";
   const mb=$("stmorebox"); if(mb){const left=rows.length-stkShown; mb.hidden=left<=0; if(left>0) $("stmore").textContent=`ดูเพิ่มอีก ${Math.min(STK_PAGE,left)} เบอร์ (เหลือ ${left.toLocaleString("th-TH")})`;}
@@ -10918,9 +10935,9 @@ if(CLUB_ON){
   if(!h||!m||ph.length<4||$("clubSave"))return;
   h.insertAdjacentHTML("afterend",`<a id="clubSave" target="_blank" rel="noopener" href="${CLUB_ORIGIN}/#tail=${ph.slice(-4)}&score=${m[0]}" style="display:block;text-align:center;margin:10px 0 14px;padding:13px 14px;font-weight:700;font-size:16px;${CB}">บันทึกผลนี้ไว้ในคลับสมาชิก ฟรี</a>`);});
  const nv=document.querySelector("#appview > section.card");
- if(nv)nv.insertAdjacentHTML("afterend",`<a id="clubBar" href="${CLUB_ORIGIN}/" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:14px 16px;${CB}"><span><b style="display:block;font-size:17px">คลับสมาชิก สมัครฟรี</b><span style="font-size:14px;opacity:.85">เก็บเบอร์ที่สนใจ เทียบเบอร์ ดูสีมงคลประจำวัน</span></span><span style="background:var(--accent);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;white-space:nowrap;text-decoration:none;display:inline-block">เข้าคลับ</span></a>`);
+ if(nv)nv.insertAdjacentHTML("afterend",`<a id="clubBar" href="${CLUB_ORIGIN}/" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:14px 16px;${CB}"><span><b style="display:block;font-size:17px">คลับสมาชิก สมัครฟรี</b><span style="font-size:14px;opacity:.85">เก็บเบอร์ที่สนใจ เทียบเบอร์ ดูสีมงคลประจำวัน</span></span><span style="background:var(--accent);color:#140C05;border-radius:999px;padding:10px 18px;font-weight:700;white-space:nowrap;text-decoration:none;display:inline-block">เข้าคลับ</span></a>`);
  const ft=document.querySelector("footer");
- if(ft)ft.insertAdjacentHTML("afterbegin",`<div id="clubFoot" style="padding:16px;margin:0 0 18px;text-align:left;${CB}"><b style="font-size:18px">คลับสมาชิก ความลับพลังตัวเลข</b><p style="margin:8px 0 4px"><b>สมาชิกฟรี</b> เก็บเบอร์ที่สนใจและผลตรวจไว้ดูย้อนหลัง เทียบเบอร์ที่เก็บไว้ เข้าด้วย LINE ไม่ต้องตั้งรหัสผ่าน</p><p style="margin:4px 0 14px"><b>GOLD 199 บาท ต่อ 30 วัน</b> เบอร์ในสต็อกเรียงตามความเข้ากับดวงคุณ เทียบ 2 ถึง 5 เบอร์บนพื้นดวงเดียว รหัสมงคลฉบับเต็ม สีมงคลและปฏิทินวันดี 30 วัน บทเรียนอ่านเบอร์ และวอลเปเปอร์ ต่ออายุเอง ไม่หักเงินอัตโนมัติ</p><a href="${CLUB_ORIGIN}/" target="_blank" rel="noopener" style="background:var(--accent);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;white-space:nowrap;text-decoration:none;display:inline-block">เข้าคลับสมาชิก</a></div>`);
+ if(ft)ft.insertAdjacentHTML("afterbegin",`<div id="clubFoot" style="padding:16px;margin:0 0 18px;text-align:left;${CB}"><b style="font-size:18px">คลับสมาชิก ความลับพลังตัวเลข</b><p style="margin:8px 0 4px"><b>สมาชิกฟรี</b> เก็บเบอร์ที่สนใจและผลตรวจไว้ดูย้อนหลัง เทียบเบอร์ที่เก็บไว้ เข้าด้วย LINE ไม่ต้องตั้งรหัสผ่าน</p><p style="margin:4px 0 14px"><b>GOLD 199 บาท ต่อ 30 วัน</b> เบอร์ในสต็อกเรียงตามความเข้ากับดวงคุณ เทียบ 2 ถึง 5 เบอร์บนพื้นดวงเดียว รหัสมงคลฉบับเต็ม สีมงคลและปฏิทินวันดี 30 วัน บทเรียนอ่านเบอร์ และวอลเปเปอร์ ต่ออายุเอง ไม่หักเงินอัตโนมัติ</p><a href="${CLUB_ORIGIN}/" target="_blank" rel="noopener" style="background:var(--accent);color:#140C05;border-radius:999px;padding:10px 18px;font-weight:700;white-space:nowrap;text-decoration:none;display:inline-block">เข้าคลับสมาชิก</a></div>`);
 }
 function clubMonthHtml(inp,ds){
   const now=new Date(),dn=["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"],n={g:0,m:0,b:0};
