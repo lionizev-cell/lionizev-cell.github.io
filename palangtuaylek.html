@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://www.palangtuaylek.com/palangtuaylek.html">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b0907">
-<meta name="plk-base" content="4716307511443c77bb5eb9b83bb7e7d7c2ed9c23">
+<meta name="plk-base" content="54e4ba98ee9f9791c465296515a5127688153b41">
 <script>
 /* ===== PLKPAY ระบบปลดล็อกแบบตรวจที่หลังบ้าน (ใช้ร่วมกันทุกหน้า: palangtuaylek ebook duang) =====
    หน้าเว็บไม่มีค่าลับใด ๆ รหัสปลดล็อกตรวจที่หลังบ้าน ผ่านแล้วหลังบ้านส่งใบรับรองที่มีลายเซ็นดิจิทัลกลับมา
@@ -504,7 +504,7 @@ details.fold[open]>summary{margin-bottom:12px}
 <div id="appview" style="display:grid;gap:20px">
 <section class="card" aria-labelledby="fh">
   <div class="modetabs" role="group" aria-label="เลือกสิ่งที่ต้องการวิเคราะห์">
-    <div class="mgrp"><span class="mlab">วิเคราะห์ตัวเลข <small style="font-weight:500;opacity:.75">เลื่อนดูเพิ่ม ›</small></span><div class="mrow"><button type="button" data-m="phone" aria-pressed="true">เบอร์มือถือ</button><button type="button" data-m="plate" aria-pressed="false">ทะเบียนรถ</button><button type="button" data-m="house" aria-pressed="false">บ้านเลขที่</button><button type="button" data-m="shop" aria-pressed="false">เลขที่ร้าน</button><button type="button" data-m="bank" aria-pressed="false">เลขบัญชี</button><button type="button" data-m="idcard" aria-pressed="false">บัตรประชาชน</button><button type="button" data-m="cmp" aria-pressed="false">เทียบเบอร์</button></div></div><div class="mgrp mgrp2"><span class="mlab">ของมงคลเฉพาะดวง <small style="font-weight:500;opacity:.75">เลื่อนดูเพิ่ม ›</small></span><div class="mrow"><button type="button" data-m="pin" aria-pressed="false">รหัสมงคล</button><button type="button" data-m="wall" aria-pressed="false">วอลเปเปอร์</button><button type="button" data-m="card" aria-pressed="false">นามบัตรมงคล</button><button type="button" data-m="logo" aria-pressed="false">โลโก้มงคล</button><button type="button" data-m="spack" aria-pressed="false">แพ็กเปิดร้าน</button></div></div>
+    <div class="mgrp"><span class="mlab">วิเคราะห์ตัวเลข <small style="font-weight:500;opacity:.75">เลื่อนดูเพิ่ม ›</small></span><div class="mrow"><button type="button" data-m="phone" aria-pressed="true">เบอร์มือถือ</button><button type="button" data-m="plate" aria-pressed="false">ทะเบียนรถ</button><button type="button" data-m="house" aria-pressed="false">บ้านเลขที่</button><button type="button" data-m="shop" aria-pressed="false">เลขที่ร้าน</button><button type="button" data-m="bank" aria-pressed="false">เลขบัญชี</button><button type="button" data-m="idcard" aria-pressed="false">บัตรประชาชน</button><button type="button" data-m="cmp" aria-pressed="false">เทียบเบอร์</button></div></div><button type="button" class="mtog">ของมงคลเฉพาะดวง ▾</button><div class="mgrp mgrp2"><span class="mlab">ของมงคลเฉพาะดวง <small style="font-weight:500;opacity:.75">เลื่อนดูเพิ่ม ›</small></span><div class="mrow"><button type="button" data-m="pin" aria-pressed="false">รหัสมงคล</button><button type="button" data-m="wall" aria-pressed="false">วอลเปเปอร์</button><button type="button" data-m="card" aria-pressed="false">นามบัตรมงคล</button><button type="button" data-m="logo" aria-pressed="false">โลโก้มงคล</button><button type="button" data-m="spack" aria-pressed="false">แพ็กเปิดร้าน</button></div></div>
   </div>
   <h2 id="fh">วิเคราะห์เบอร์มือถือ</h2>
   <p class="trust"><img id="tlogo" alt="" width="28" height="28"><span>วิเคราะห์โดย <a href="#about" class="flink" id="tabout"><b>ธนวัตน์ จิระเมธาทรัพย์</b></a> · <a href="#review" class="flink" id="trev">รีวิวลูกค้า</a></span></p>
@@ -512,12 +512,12 @@ details.fold[open]>summary{margin-bottom:12px}
     <div class="phtop" data-show="phone cmp plate house shop bank idcard">
     <label for="phone" class="phbig" data-show="phone cmp"><span id="t_ph">เบอร์มือถือที่ต้องการวิเคราะห์</span><input id="phone" type="tel" inputmode="numeric" placeholder="0812345678" maxlength="16" autocomplete="off"></label>
     <p class="note smpph off" id="smpph" style="margin:0">เบอร์ตัวอย่าง <button type="button" id="smpclr">ล้างช่อง</button></p>
-    <label for="phone2" class="phbig" data-show="cmp">เบอร์ที่ 2<input id="phone2" type="tel" inputmode="numeric" placeholder="0898765432" maxlength="16" autocomplete="off"></label>
-    <label for="plate" class="phbig" data-show="plate">ทะเบียนรถ (ใส่ตัวอักษรและตัวเลข ไม่ต้องใส่จังหวัด)<input id="plate" placeholder="เช่น 1กข 2345" maxlength="12" autocomplete="off"></label>
-    <label for="house" class="phbig" data-show="house">บ้านเลขที่<input id="house" placeholder="เช่น 123/45" maxlength="20" autocomplete="off"></label>
-    <label for="shop" class="phbig" data-show="shop">เลขที่ร้าน หรือเลขห้องเช่า<input id="shop" placeholder="เช่น 88/9" maxlength="20" autocomplete="off"></label>
-    <label for="bank" class="phbig" data-show="bank">เลขบัญชีธนาคาร<input id="bank" type="tel" inputmode="numeric" placeholder="123-4-56789-0" maxlength="22" autocomplete="off"></label>
-    <label for="idcard" class="phbig" data-show="idcard">เลขบัตรประชาชน 13 หลัก<input id="idcard" type="tel" inputmode="numeric" placeholder="1 2345 67890 12 3" maxlength="17" autocomplete="off"></label>
+    <label for="phone2" class="phbig" data-show="cmp" hidden>เบอร์ที่ 2<input id="phone2" type="tel" inputmode="numeric" placeholder="0898765432" maxlength="16" autocomplete="off"></label>
+    <label for="plate" class="phbig" data-show="plate" hidden>ทะเบียนรถ (ใส่ตัวอักษรและตัวเลข ไม่ต้องใส่จังหวัด)<input id="plate" placeholder="เช่น 1กข 2345" maxlength="12" autocomplete="off"></label>
+    <label for="house" class="phbig" data-show="house" hidden>บ้านเลขที่<input id="house" placeholder="เช่น 123/45" maxlength="20" autocomplete="off"></label>
+    <label for="shop" class="phbig" data-show="shop" hidden>เลขที่ร้าน หรือเลขห้องเช่า<input id="shop" placeholder="เช่น 88/9" maxlength="20" autocomplete="off"></label>
+    <label for="bank" class="phbig" data-show="bank" hidden>เลขบัญชีธนาคาร<input id="bank" type="tel" inputmode="numeric" placeholder="123-4-56789-0" maxlength="22" autocomplete="off"></label>
+    <label for="idcard" class="phbig" data-show="idcard" hidden>เลขบัตรประชาชน 13 หลัก<input id="idcard" type="tel" inputmode="numeric" placeholder="1 2345 67890 12 3" maxlength="17" autocomplete="off"></label>
     <p class="note" style="margin:0">แล้วกรอกวันเกิดและอาชีพด้านล่าง เพื่อเทียบกับดวงของคุณ</p>
     <div class="privbox"><details class="privd"><summary>🔒 ไม่ต้องสมัคร ข้อมูลจำไว้ในเครื่องคุณ ลบได้ทุกเมื่อ</summary><p style="margin:6px 0 0">ตอนเช็กฟรี ทุกอย่างคำนวณในมือถือของคุณ ไม่มีการส่งเบอร์หรือวันเกิดออกไปที่ไหน</p><ul class="plain">
       <li>ตอนเช็กฟรี เบอร์ ชื่อ วันเกิด และเลขอื่นที่คุณกรอก คำนวณในมือถือเครื่องนี้ ไม่ถูกส่งออกไปที่ไหน</li>
@@ -526,15 +526,15 @@ details.fold[open]>summary{margin-bottom:12px}
       <li>เว็บนับแค่จำนวนคนเข้าและจำนวนครั้งที่กดใช้ ไม่เก็บตัวเลขที่คุณพิมพ์</li>
       <li>เว็บนี้ไม่ขอรหัส OTP รหัสผ่าน หรือเลขหลังบัตร ถ้ามีใครอ้างชื่อเพจมาขอ อย่าให้เด็ดขาด</li></ul><p style="margin:6px 0 0"><a href="privacy.html" class="flink">อ่านนโยบายความเป็นส่วนตัวฉบับเต็ม</a></p></details></div>
     </div>
-    <h3 class="sub" data-show="love" style="margin:0">คนที่ 1 ข้อมูลของคุณ</h3>
+    <h3 class="sub" data-show="love" style="margin:0" hidden>คนที่ 1 ข้อมูลของคุณ</h3>
     <div class="row" data-show="phone name plate house idcard cmp rk love bank shop today baby dir chong pin wall card logo spack">
       <label for="sex">เพศ<select id="sex"><option value="m">ชาย</option><option value="f">หญิง</option></select></label>
       <label for="nick" id="nicklab" hidden>ชื่อเล่น (ไม่ใส่ก็ได้)<input id="nick" autocomplete="nickname"></label>
       <p class="note" id="nickaddp" style="margin:0;align-self:end;padding-bottom:10px"><a href="#" id="nickadd" class="flink">ใส่ชื่อเล่น (ไม่ใส่ก็ได้)</a></p>
     </div>
-    <div class="row" data-show="name biz baby">
-      <label for="fname" data-show="name biz"><span id="fnhint">ชื่อจริง (ไม่ใส่ก็ได้)</span><input id="fname" autocomplete="given-name" maxlength="40"></label>
-      <label for="lname" data-show="name baby"><span id="lnhint">นามสกุล (ไม่ใส่ก็ได้)</span><input id="lname" autocomplete="family-name" maxlength="40"></label>
+    <div class="row" data-show="name biz baby" hidden>
+      <label for="fname" data-show="name biz" hidden><span id="fnhint">ชื่อจริง (ไม่ใส่ก็ได้)</span><input id="fname" autocomplete="given-name" maxlength="40"></label>
+      <label for="lname" data-show="name baby" hidden><span id="lnhint">นามสกุล (ไม่ใส่ก็ได้)</span><input id="lname" autocomplete="family-name" maxlength="40"></label>
     </div>
     <label for="job" data-show="phone name plate house idcard cmp bank shop pin wall card logo spack">อาชีพ<input id="job" placeholder="พิมพ์อาชีพ เช่น ขายของออนไลน์" maxlength="80"></label>
     <div class="jobpick" data-show="phone name plate house idcard cmp bank shop pin wall card logo spack"><span class="note">พิมพ์เองในช่องนี้ หรือแตะเลือกกลุ่มอาชีพด้านล่าง</span><div id="jobchips" class="jobchips"></div><p class="note" id="jobhint" aria-live="polite"></p></div>
@@ -549,8 +549,8 @@ details.fold[open]>summary{margin-bottom:12px}
     </div>
     <label class="check" for="notime"><input type="checkbox" id="notime"> <span id="t_nt">ไม่ทราบเวลาเกิด</span></label>
     <label for="prov"><span id="t_pv">จังหวัดที่เกิด</span><select id="prov"></select></label>
-    <div class="row" data-show="rk"><label for="rkact">งานที่จะทำ<select id="rkact"></select></label><label for="rkmon">ช่วงเวลาที่ต้องการ<select id="rkmon"></select></label></div>
-    <div data-show="love" style="display:grid;gap:12px;border-top:1px solid var(--line);padding-top:12px">
+    <div class="row" data-show="rk" hidden><label for="rkact">งานที่จะทำ<select id="rkact"></select></label><label for="rkmon">ช่วงเวลาที่ต้องการ<select id="rkmon"></select></label></div>
+    <div data-show="love" style="display:grid;gap:12px;border-top:1px solid var(--line);padding-top:12px" hidden>
       <h3 class="sub" style="margin:0">คนที่ 2 คู่ของคุณ</h3>
       <div class="row"><label for="nick2">ชื่อเล่น (ไม่ใส่ก็ได้)<input id="nick2"></label><label for="sex2">เพศ<select id="sex2"><option value="f">หญิง</option><option value="m">ชาย</option></select></label></div>
       <div class="row"><label for="dd2">วันเกิด<select id="dd2"></select></label><label for="mm2">เดือน<select id="mm2"></select></label><label for="yy2">ปี พ.ศ.<select id="yy2"></select></label></div>
@@ -558,8 +558,8 @@ details.fold[open]>summary{margin-bottom:12px}
       <label class="check" for="notime2"><input type="checkbox" id="notime2"> ไม่ทราบเวลาเกิด</label>
       <label for="prov2">จังหวัดที่เกิด<select id="prov2"></select></label>
     </div>
-    <div class="hsbox" data-show="house"><p class="note" style="margin:0">ข้อมูลด้านบนคือของเจ้าบ้าน อยากรู้ว่าบ้านนี้หนุนคนอื่นในบ้านไหม เพิ่มได้อีก 5 คน</p><div id="hsppl"></div><button type="button" class="ghost" id="hsadd">เพิ่มคนในบ้าน</button></div>
-    <label for="hdir" data-show="house shop">ทิศหน้าบ้าน หรือหน้าร้าน (ไม่ทราบไม่ต้องเลือก)<select id="hdir"><option value="">ไม่ทราบ หรือไม่ระบุ</option><option value="n">เหนือ</option><option value="ne">อีสาน (ตะวันออกเฉียงเหนือ)</option><option value="e">ตะวันออก</option><option value="se">อาคเนย์ (ตะวันออกเฉียงใต้)</option><option value="s">ใต้</option><option value="sw">หรดี (ตะวันตกเฉียงใต้)</option><option value="w">ตะวันตก</option><option value="nw">พายัพ (ตะวันตกเฉียงเหนือ)</option></select></label>
+    <div class="hsbox" data-show="house" hidden><p class="note" style="margin:0">ข้อมูลด้านบนคือของเจ้าบ้าน อยากรู้ว่าบ้านนี้หนุนคนอื่นในบ้านไหม เพิ่มได้อีก 5 คน</p><div id="hsppl"></div><button type="button" class="ghost" id="hsadd">เพิ่มคนในบ้าน</button></div>
+    <label for="hdir" data-show="house shop" hidden>ทิศหน้าบ้าน หรือหน้าร้าน (ไม่ทราบไม่ต้องเลือก)<select id="hdir"><option value="">ไม่ทราบ หรือไม่ระบุ</option><option value="n">เหนือ</option><option value="ne">อีสาน (ตะวันออกเฉียงเหนือ)</option><option value="e">ตะวันออก</option><option value="se">อาคเนย์ (ตะวันออกเฉียงใต้)</option><option value="s">ใต้</option><option value="sw">หรดี (ตะวันตกเฉียงใต้)</option><option value="w">ตะวันตก</option><option value="nw">พายัพ (ตะวันตกเฉียงเหนือ)</option></select></label>
     <p class="err" id="err" hidden></p>
     <button class="primary" type="submit" id="gobtn">วิเคราะห์เบอร์</button>
     <p class="note" style="margin:8px 0 0"><a href="#" id="frmclr" class="flink">ล้างฟอร์ม วิเคราะห์คนใหม่</a></p>
@@ -2048,6 +2048,8 @@ function sunriseMin(y,m,d,lat,lon){
   const ha=Math.acos(Math.cos(90.833*r)/(Math.cos(la)*Math.cos(de))-Math.tan(la)*Math.tan(de))/r;
   return 720-4*(lon+ha)-eq+420;
 }
+// ไม่ทราบเวลาเกิด: ใช้เวลาพระอาทิตย์ขึ้นจริงของวันและจังหวัดที่เกิด วันเกิดจึงตรงกับที่กรอก ไม่ข้ามไปวันก่อนหน้า (เจ้าของอนุมัติ 22 ธ.ค. 69)
+function ntTime(y,m,d,lat,lon){const t=Math.ceil(sunriseMin(y,m,d,lat,lon));return {h:Math.floor(t/60),mi:t%60};}
 function syCalc(y,m,d,h,mi){ // y = ค.ศ.
   return ThaiAstro.calculateThaiHoroscope({date:{year:y,era:"CE",month:m,day:d},time:{hour:h,minute:mi}});
 }
@@ -5263,7 +5265,8 @@ function pctHtml(inp,r,isSample){
   _pctLast=inp;
   const run=()=>{if(!document.getElementById(id)) return; pctWarm(inp,()=>{const el=document.getElementById(id); if(!el) return; const sv=_PCTX; let h=""; try{h=pctHtmlNow(inp,r);}catch(e){} _PCTX=sv; el.outerHTML=h;});};
   const later=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:isSample?4000:400}):setTimeout(f,isSample?1500:60);
-  setTimeout(()=>later(run),isSample?1200:30);
+  if(isSample&&window.IntersectionObserver) setTimeout(()=>{const el=document.getElementById(id);if(!el)return;const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();later(run);}},{rootMargin:"200px"});io.observe(el);},0);
+  else setTimeout(()=>later(run),isSample?1200:30);
   return `<div class="pctbox" id="${id}" style="min-height:92px"><p class="pctl note">กำลังเทียบกับเบอร์ทั่วไป...</p></div>`;
 }
 function pctHtmlNow(inp,r){let P;try{P=pctRank(inp,r.s1000);}catch(e){return "";} if(!P) return "";
@@ -5288,7 +5291,7 @@ function render(inp,r,isSample){
   const tailGood=[...new Set(r.n.slice(6).filter(d=>r.ds.cls[d]==="g"))];
   const strongD=good.join(" "), weakD=bad.join(" ");
   let chartLine="เลขพลังดีที่ควรมีในเบอร์ของ"+who+"คือ "+(strongD||"ไม่มีตัวที่เด่นชัด")+" ส่วนเลขพลังอ่อนคือ "+(weakD||"ไม่มี")+" เลขพลังอ่อนควรร้อยเรียงอย่างระวัง ถ้าประกบคู่กับเลขพลังดีเป็นคู่ดี และวางในตำแหน่งดี ก็ร้อยเรียงให้กลายเป็นเลขดีได้";
-  const unk=inp.notime?`<p class="note">ไม่ทราบเวลาเกิด ผมใช้เวลา 06:00 ลัคนาจึงเป็นค่าโดยประมาณ</p>`:"";
+  const unk=inp.notime?`<p class="note">ไม่ทราบเวลาเกิด ผมใช้เวลาพระอาทิตย์ขึ้นของวันและจังหวัดที่คุณเกิด (ราว ${pad(inp.h)}.${pad(inp.mi)} น.) ลัคนาจึงเป็นค่าโดยประมาณ</p>`:"";
   const NM=analyzeName(inp,r);
   FREEV=!isSample&&!phoneUnlocked(inp);
   const CTA=`<section class="cta">
@@ -5307,7 +5310,7 @@ function render(inp,r,isSample){
     <div class="num" aria-label="เบอร์ ${inp.phone}">${numHtml}</div>
     <div class="verdict"><div class="score">${r.s1000} <small>/ 1000</small></div><div><span class="pill ${r.band[0]}">${r.band[1]}</span></div></div>
     ${pctHtml(inp,r,isSample)}
-    <p class="sumline">ผลรวม <b>${r.sum}</b> <span class="pill ${r.sumInfo[0]}">${({g:"ดี",m:"กลาง",b:"ไม่ค่อยดี"})[r.sumInfo[0]]}</span> <span>${esc(r.sumInfo[1]||"")}</span></p>
+    <p class="sumline">ผลรวม <b>${r.sum}</b> <span class="pill ${r.sumInfo[0]}">${({g:"ดี",m:"กลาง",b:"ไม่ค่อยดี"})[r.sumInfo[0]]}</span> <span>${esc(r.sumInfo[1]||"")}</span></p>${unk}
     ${isSample||phoneUnlocked(inp)?"":isB()?(bRecoHtml(inp,r)||topDeepCtaHtml(inp,r)):topDeepCtaHtml(inp,r)}
     ${isSample?"":`<div class="lntop" style="margin:10px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)"><p style="margin:0 0 8px"><b>อยากให้ผมดูเบอร์นี้ให้</b> ส่งผลเบอร์นี้มาทาง LINE ได้เลย ผมเตรียมข้อมูลเบอร์ คะแนน และวันเกิดของคุณไว้ให้แล้ว ไม่ต้องพิมพ์ใหม่</p><button type="button" class="ghost" data-lntop="1" style="width:100%">ส่งผลเบอร์นี้ให้อาจารย์ทาง LINE</button></div>`}
     ${sumWhyHtml(inp,r)}
@@ -6042,7 +6045,7 @@ function readForm(){
   if(dt.getUTCMonth()!==m-1) return {error:"วันที่นี้ไม่มีในปฏิทิน ลองเช็กวันและเดือนเกิดอีกครั้ง"};
   const td=new Date(Date.now()+7*36e5); if(dt.getTime()>Date.UTC(td.getUTCFullYear(),td.getUTCMonth(),td.getUTCDate())) return {error:"วันเกิดนี้ยังมาไม่ถึง ลองเช็กปีเกิดอีกครั้ง"};
   const notime=$("notime").checked, pv=PROV[+$("prov").value];
-  return fixJobAge({fname:/^(name|biz)$/.test(MODE)?$("fname").value.trim():"",lname:MODE==="name"?$("lname").value.trim():"",nick:$("nick").value.trim(),sex:$("sex").value,jobText:$("job").value.trim(),job:jobOf($("job").value),jobs:matchJobs($("job").value),d,m,y,h:notime?6:+$("hh").value,mi:notime?0:+$("mi").value,notime,lat:pv[1],lon:pv[2],provName:pv[0],phone:ph,lagOv:-1});
+  return fixJobAge({fname:/^(name|biz)$/.test(MODE)?$("fname").value.trim():"",lname:MODE==="name"?$("lname").value.trim():"",nick:$("nick").value.trim(),sex:$("sex").value,jobText:$("job").value.trim(),job:jobOf($("job").value),jobs:matchJobs($("job").value),d,m,y,h:notime?ntTime(y,m,d,pv[1],pv[2]).h:+$("hh").value,mi:notime?ntTime(y,m,d,pv[1],pv[2]).mi:+$("mi").value,notime,lat:pv[1],lon:pv[2],provName:pv[0],phone:ph,lagOv:-1});
 }
 // ===== แยกช่องวิเคราะห์: เบอร์ ชื่อ ทะเบียนรถ บ้านเลขที่ บัตรประชาชน =====
 let MODE="phone";
@@ -6114,7 +6117,7 @@ function readMode(){
   const dt=new Date(Date.UTC(y,m-1,d));
   if(dt.getUTCMonth()!==m-1) return {error:"วันที่นี้ไม่มีในปฏิทิน ลองเช็กวันและเดือนเกิดอีกครั้ง"};
   const notime=$("notime").checked, pv=PROV[+$("prov").value];
-  const inp={fname:/^(name|biz)$/.test(MODE)?$("fname").value.trim():"",lname:/^(name|baby)$/.test(MODE)?$("lname").value.trim():"",nick:$("nick").value.trim(),sex:$("sex").value,jobText:$("job").value.trim(),job:jobOf($("job").value),jobs:matchJobs($("job").value),d,m,y,h:notime?6:+$("hh").value,mi:notime?0:+$("mi").value,notime,lat:pv[1],lon:pv[2],provName:pv[0],lagOv:-1};
+  const inp={fname:/^(name|biz)$/.test(MODE)?$("fname").value.trim():"",lname:/^(name|baby)$/.test(MODE)?$("lname").value.trim():"",nick:$("nick").value.trim(),sex:$("sex").value,jobText:$("job").value.trim(),job:jobOf($("job").value),jobs:matchJobs($("job").value),d,m,y,h:notime?ntTime(y,m,d,pv[1],pv[2]).h:+$("hh").value,mi:notime?ntTime(y,m,d,pv[1],pv[2]).mi:+$("mi").value,notime,lat:pv[1],lon:pv[2],provName:pv[0],lagOv:-1};
   fixJobAge(inp);
   if(MODE==="name"){ if(!inp.fname&&!inp.lname) return {error:"ใส่ชื่อจริง หรือนามสกุล อย่างน้อยหนึ่งช่อง"}; }
   if(MODE==="plate"){ const t=$("plate").value.replace(/\s+/g,""); const L=[...t].filter(c=>/[ก-ฮ]/.test(c)); const D=[...t].filter(c=>/\d/.test(c)).map(Number);
@@ -6127,7 +6130,7 @@ function readMode(){
   if(MODE==="rk"){ inp.act=$("rkact").value; inp.ms=$("rkmon").value; }
   if(MODE==="bank"){ const D=[...normDigits($("bank").value)].map(Number); if(D.length<10||D.length>15) return {error:"ใส่เลขบัญชีให้ครบ 10 ถึง 15 หลัก"}; inp.digits=D; inp.house=D.join(""); }
   if(MODE==="love"){ const d2=+$("dd2").value,m2=+$("mm2").value,y2=+$("yy2").value-543; const t2=new Date(Date.UTC(y2,m2-1,d2)); if(t2.getUTCMonth()!==m2-1) return {error:"วันเกิดของคนที่ 2 ไม่มีในปฏิทิน ลองเช็กอีกครั้ง"};
-    const nt2=$("notime2").checked, pv2=PROV[+$("prov2").value]; inp.B={nick:$("nick2").value.trim(),sex:$("sex2").value,d:d2,m:m2,y:y2,h:nt2?6:+$("hh2").value,mi:nt2?0:+$("mi2").value,notime:nt2,lat:pv2[1],lon:pv2[2]}; }
+    const nt2=$("notime2").checked, pv2=PROV[+$("prov2").value]; inp.B={nick:$("nick2").value.trim(),sex:$("sex2").value,d:d2,m:m2,y:y2,h:nt2?ntTime(y2,m2,d2,pv2[1],pv2[2]).h:+$("hh2").value,mi:nt2?ntTime(y2,m2,d2,pv2[1],pv2[2]).mi:+$("mi2").value,notime:nt2,lat:pv2[1],lon:pv2[2]}; }
   if(MODE==="idcard"){ const D=[...$("idcard").value].filter(c=>/\d/.test(c)).map(Number);
     if(D.length!==13) return {error:"ใส่เลขบัตรประชาชนให้ครบ 13 หลัก"}; inp.digits=D; }
   return inp;
@@ -9580,9 +9583,8 @@ function phPrefill(q){try{const ph=(q.get("ph")||"").replace(/\D/g,"");if(!/^0\d
 }catch(e){}}
 setTimeout(urlPrefill,20);
 (function(){try{const mt=document.querySelector(".modetabs"),g2=mt&&mt.querySelector(".mgrp2");if(!g2)return;
-  const b=document.createElement("button");b.type="button";b.className="mtog";b.textContent="ของมงคลเฉพาะดวง ▾";
+  const b=mt.querySelector(".mtog");
   b.onclick=()=>{const o=mt.classList.toggle("more");b.textContent=o?"ซ่อนของมงคลเฉพาะดวง ▴":"ของมงคลเฉพาะดวง ▾";};
-  g2.before(b);
   if(g2.querySelector('[aria-pressed="true"]'))mt.classList.add("more");
   new MutationObserver(()=>{if(g2.querySelector('[aria-pressed="true"]')&&!mt.classList.contains("more")){mt.classList.add("more");b.textContent="ซ่อนของมงคลเฉพาะดวง ▴";}}).observe(g2,{subtree:true,attributes:true,attributeFilter:["aria-pressed"]});
 }catch(e){}})();
@@ -10334,7 +10336,7 @@ function hsPersonEval(parts,p,hdir){
   const v=H.score>=700?["g","บ้านหนุน"]:H.score>=500?["m","อยู่ได้ปกติ"]:["b","บ้านถ่วง"];
   return {H,good,bad,v,ds};}
 function hsExtraRows(){return [...document.querySelectorAll("#hsppl .hsp")].map(r=>{const q=s=>r.querySelector(s);const d=+q(".hd").value,m=+q(".hm").value,y=+q(".hy").value-543;
-  if(!d||!m||!y)return null;const pv=PROV[+$("prov").value];return {nick:q(".hn").value.trim(),sex:q(".hs").value,d,m,y,h:6,mi:0,notime:true,lat:pv[1],lon:pv[2],job:-1,jobs:[]};}).filter(Boolean);}
+  if(!d||!m||!y)return null;const pv=PROV[+$("prov").value];return {nick:q(".hn").value.trim(),sex:q(".hs").value,d,m,y,...ntTime(y,m,d,pv[1],pv[2]),notime:true,lat:pv[1],lon:pv[2],job:-1,jobs:[]};}).filter(Boolean);}
 function hsAddRow(){const box=$("hsppl");if(!box||box.children.length>=5)return;const yo=Array.from({length:2569-2480+1},(_,i)=>2569-i).map(v=>`<option value="${v}"${v===2540?" selected":""}>${v}</option>`).join("");
   const row=document.createElement("div");row.className="hsp";
   row.innerHTML=`<div class="row"><label>ชื่อเล่น หรือความสัมพันธ์<input class="hn" placeholder="เช่น แม่ ลูกคนโต" maxlength="20"></label><label>เพศ<select class="hs"><option value="f">หญิง</option><option value="m">ชาย</option></select></label></div>
@@ -11081,7 +11083,7 @@ function clubPinHtml(inp,ch){
       const b=e.data.birth,pv=PROV.find(x=>x[0]===b.province),sex=b.sex==="หญิง"?"f":b.sex==="ชาย"?"m":"",job=String(b.job||"").slice(0,40);
       if(!pv||!sex||!(b.y>1900)||!(b.m>=1&&b.m<=12)||!(b.d>=1&&b.d<=31)||new Date(Date.UTC(b.y,b.m-1,b.d)).getUTCMonth()!==b.m-1){tell({error:"birth"});return;}
       const notime=!/^\d\d:\d\d$/.test(b.time||"");
-      const inp=fixJobAge({fname:"",lname:"",nick:"",sex,jobText:job,job:jobOf(job),jobs:matchJobs(job),d:b.d,m:b.m,y:b.y,h:notime?6:+b.time.slice(0,2),mi:notime?0:+b.time.slice(3,5),notime,lat:pv[1],lon:pv[2],provName:pv[0],phone:"",lagOv:-1});
+      const inp=fixJobAge({fname:"",lname:"",nick:"",sex,jobText:job,job:jobOf(job),jobs:matchJobs(job),d:b.d,m:b.m,y:b.y,h:notime?ntTime(b.y,b.m,b.d,pv[1],pv[2]).h:+b.time.slice(0,2),mi:notime?ntTime(b.y,b.m,b.d,pv[1],pv[2]).mi:+b.time.slice(3,5),notime,lat:pv[1],lon:pv[2],provName:pv[0],phone:"",lagOv:-1});
       const ch=chartOnly(inp), v=e.data.view||"day"; cur=inp;
       if(v==="stock")res.innerHTML=clubStockHtml(inp);
       else if(v==="cmp")res.innerHTML=clubCmpForm();

@@ -285,7 +285,7 @@ function baseInp(needBirth){
   const y=by>2400?by-543:by; const dt=new Date(Date.UTC(y,m-1,d)); if(dt.getUTCMonth()!==m-1) return {error:"วันเกิดนี้ไม่มีในปฏิทิน ลองเช็กวันและเดือนอีกครั้ง"};
   const notime=$("notime").checked||$("hh").value==="";
   const pv=E("PROV")[+$("prov").value];
-  return Object.assign(b,{d,m,y,h:notime?6:+toTh($("hh").value),mi:notime?0:+toTh($("mi").value||0),notime,lat:pv[1],lon:pv[2],provName:pv[0]});
+  return Object.assign(b,{d,m,y,h:notime?E("ntTime")(y,m,d,pv[1],pv[2]).h:+toTh($("hh").value),mi:notime?E("ntTime")(y,m,d,pv[1],pv[2]).mi:+toTh($("mi").value||0),notime,lat:pv[1],lon:pv[2],provName:pv[0]});
 }
 // ลัคนาที่เลือกเอง: แทนลัคนาในดวงที่เว็บคำนวณไว้
 function prepChart(inp){
