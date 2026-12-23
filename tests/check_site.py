@@ -120,7 +120,13 @@ def check_ga(path):
         page.locator("#plkGaEdit").evaluate("button => button.click()")
         box.locator('[data-choice="yes"]').click()
         page.wait_for_function("() => window.tagStubLoaded")
-        events = "() => window.dataLayer.filter(x => x[0] === 'event').map(x => [x[1], x[2].page_location])"
+        # Count both implicit config pageviews and explicit events, without contacting Google.
+        events = """() => window.dataLayer.flatMap(x => {
+            if (x[0] === 'config' && x[2].send_page_view !== false)
+                return [['page_view', x[2].page_location]];
+            return x[0] === 'event' ? [[x[1], x[2].page_location]] : [];
+        })"""
+        assert page.evaluate("() => window.dataLayer.find(x => x[0] === 'set')[1].page_location") == target
         page.evaluate("() => setMode('phone')")
         page.fill("#phone", "123")
         page.click("#gobtn")

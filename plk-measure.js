@@ -63,10 +63,11 @@
     added = true;
     tag('consent','default',{ad_storage:'denied',ad_user_data:'denied',
       ad_personalization:'denied',analytics_storage:'granted'});
+    // Configure one automatic page view with the clean URL, also for tag defaults.
+    tag('set', {...info});
     tag('js', new Date());
-    tag('config',id,{...info,send_page_view:false,allow_google_signals:false,
+    tag('config',id,{...info,send_page_view:true,allow_google_signals:false,
       allow_ad_personalization_signals:false, cookie_expires:15552000, cookie_update:false});
-    tag('event','page_view',{...info,send_to:id});
     const loader = document.createElement('script');
     loader.async = true;
     loader.referrerPolicy = 'no-referrer';
