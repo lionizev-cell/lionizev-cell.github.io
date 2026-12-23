@@ -142,6 +142,13 @@ def check_ga(path):
             ["page_view", target], ["analysis_complete", target]], "GA4 event or UTM mismatch"
         payload = page.evaluate("JSON.stringify(window.dataLayer)")
         assert all(s not in payload for s in (phone, "PRIVATE_INPUT", "private_fragment")), "private data in GA4"
+
+        # With saved consent, loading another post must not replay the previous result.
+        next_post = target.replace("utm_content=2410", "utm_content=2412")
+        page.goto(next_post, wait_until="domcontentloaded")
+        page.wait_for_function("() => window.tagStubLoaded")
+        assert not box.is_visible() and len(tags) == 2
+        assert page.evaluate(events) == [["page_view", next_post]], "unexpected event on returning visit"
         browser.close()
 
 
