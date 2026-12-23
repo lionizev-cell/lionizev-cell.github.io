@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>ดูลายมือจากรูปฟรี ให้ AI ช่วยหาแนวเส้นบนฝ่ามือ | ความลับพลังตัวเลข</title><meta name="description" content="เปิดรูปบนมือถือ แตะสามจุดตามรอยพับเพื่อดูเส้นชีวิต เส้นสมอง และเส้นหัวใจ อ่านรูปในเครื่องและลบได้ตลอดเวลา">
+<link rel="canonical" href="https://www.palangtuaylek.com/palm.html"><meta name="theme-color" content="#100c09">
+<meta property="og:type" content="website"><meta property="og:locale" content="th_TH"><meta property="og:site_name" content="ความลับพลังตัวเลข">
+<meta property="og:title" content="ดูลายมือจากรูปฟรี ให้ AI ช่วยหาแนวเส้นบนฝ่ามือ"><meta property="og:description" content="เปิดรูปบนมือถือ แตะสามจุดตามรอยพับเพื่อดูเส้นชีวิต เส้นสมอง และเส้นหัวใจ อ่านรูปในเครื่องและลบได้ตลอดเวลา"><meta property="og:url" content="https://www.palangtuaylek.com/palm.html"><meta property="og:image" content="https://www.palangtuaylek.com/og.png">
+<link rel="stylesheet" href="plk-guide.css"><style>.tips{display:flex;align-items:center;gap:16px;margin:10px 0 18px}.tips svg{width:26%;max-width:118px;flex:none}.tips p{line-height:1.55}#photo{display:block;width:auto;height:auto;max-width:100%;max-height:58vh;margin:8px auto;cursor:crosshair;background:#191613;touch-action:manipulation;border-radius:15px}#point{font-weight:bold;color:#ffe1b0}#state{color:#ffd19a}.lines button{flex:1;padding:10px 4px}.lines button:nth-child(1){border-bottom:4px solid #ff766a}.lines button:nth-child(2){border-bottom:4px solid #76bdff}.lines button:nth-child(3){border-bottom:4px solid #fa88cf}#work{scroll-margin-top:16px}#reading strong{color:var(--warm)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://www.palangtuaylek.com/palm.html", "inLanguage": "th", "name": "ดูลายมือจากรูปฟรี ให้ AI ช่วยหาแนวเส้นบนฝ่ามือ", "description": "เปิดรูปบนมือถือ แตะสามจุดตามรอยพับเพื่อดูเส้นชีวิต เส้นสมอง และเส้นหัวใจ อ่านรูปในเครื่องและลบได้ตลอดเวลา"}</script>
+</head><body>
+<header><a href="/"><img src="logo.jpg" alt="" width="40" height="40">ความลับพลังตัวเลข</a><a href="discover.html">รวมเครื่องมือ</a></header>
+<main><div class="hero"><div class="eyebrow">อ่านลายมือจากภาพ · รุ่นทดลอง</div>
+<h1>ลายมือของคุณบอกอะไรได้บ้าง</h1>
+<p>เริ่มจากรูปมือข้างที่ถนัด แตะตามแนวเส้นที่สนใจ 3 จุด ให้ AI ช่วยหารอยพับใกล้ ๆ แล้วตรวจเส้นสีก่อนอ่านคำอธิบาย</p>
+<p class="status">ทำบนเครื่องนี้เท่านั้น ไม่อัปโหลดภาพ ไม่ต้องสมัคร</p></div>
+<div class="sheet" id="upload">
+<h2>ถ่ายให้เห็นรอยพับชัด ๆ</h2>
+<div class="tips">
+<svg viewBox="0 0 140 170" aria-label="ภาพบอกตำแหน่งเส้นโดยประมาณ" role="img" fill="none" stroke="#deae80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M43 163C43 133 19 128 8 86Q8 71 21 83L37 102L27 34Q27 19 39 25L53 75L48 17Q49 4 61 11L70 69L74 15Q78 4 87 15L88 72L101 36Q112 26 116 40L112 83Q113 119 94 143L94 163Z"/><path d="M41 93 Q72 93 65 141" stroke="#ff766a" stroke-width="3.3"/><path d="M43 91 Q71 100 101 114" stroke="#76bdff" stroke-width="3.3"/><path d="M106 84 Q80 98 54 82" stroke="#fa88cf" stroke-width="3.3"/></svg>
+<div><p>หงายมือ กางนิ้วเล็กน้อย ใช้แสงสม่ำเสมอ ให้เห็นข้อมือถึงปลายนิ้ว เลี่ยงเงาและแสงสะท้อน</p>
+<p class="fine">ภาพตัวอย่างบอกตำแหน่งคร่าว ๆ เท่านั้น</p></div></div>
+<label>มือในภาพ <select id="side"><option value="ขวา">มือขวา</option><option value="ซ้าย">มือซ้าย</option></select></label>
+<div class="actions"><button class="hot" id="take">ถ่ายรูปฝ่ามือ</button><button id="pick">เลือกรูปจากเครื่อง</button></div>
+<input id="cam" type="file" accept="image/*" capture="environment" hidden><input type="file" id="disk" accept="image/jpeg,image/png,image/webp" hidden>
+<small>ใช้รูปฝ่ามือของตัวเองหนึ่งข้าง JPG, PNG หรือ WebP ไม่เกิน 12 MB</small>
+<p role="status" id="state"></p></div>
+<section id="work" hidden>
+<h2 id="which">เลือกเส้นที่อยากดู</h2>
+<div class="actions lines" id="lines"><button data-i="0" aria-pressed="true">เส้นชีวิต</button><button data-i="1" aria-pressed="false">เส้นสมอง</button><button data-i="2" aria-pressed="false">เส้นหัวใจ</button></div>
+<p id="hint"></p><p id="point" role="status"></p>
+<canvas id="photo" width="1" height="1" aria-label="แตะจุดเริ่ม ตรงกลาง และจุดปลายของเส้นที่เลือก"></canvas>
+<p id="found" class="status" role="status"></p>
+<div class="actions"><button class="hot" id="confirm" disabled>เส้นตรงกับภาพ อ่านคำอธิบาย</button><button id="reset">เลือกจุดใหม่</button><button id="rotate">หมุนรูป</button><button id="clear">ลบรูป</button></div>
+<div id="reading" aria-live="polite"></div>
+</section>
+<section class="sheet"><h2>อ่านผลอย่างไร</h2><p>สีแดงคือเส้นชีวิตที่โอบโคนนิ้วโป้ง สีฟ้าคือเส้นสมองกลางฝ่ามือ สีชมพูคือเส้นหัวใจใต้นิ้วทั้งสี่ ลองทีละเส้นได้ครับ</p>
+<details><summary>AI ทำอะไรกับภาพบ้าง</summary><p>โมเดลขนาดเล็กฝึกจากร่องเส้นจำลอง ช่วยหารอยเข้มใกล้จุดที่คุณแตะ ไม่ได้จำแนกว่าภาพเป็นฝ่ามือ จึงอาจจับเงาหรือรอยอื่นแทนได้ รูปทรงที่วัดขึ้นกับจุดที่เลือกด้วย ถ้าเส้นสีไม่ตรงให้เลือกใหม่</p><p>คำอ่านมาจากการตีความรูปทรงตามความเชื่อ ไม่ใช้ประเมินสุขภาพหรืออายุขัย ยังไม่ได้วัดความแม่นยำกับชุดภาพมือจริง</p></details></section>
+<div class="actions"><button id="invite">แชร์เฉพาะลิงก์ให้เพื่อนลอง</button><a class="btn" href="daily.html">เปิดไพ่วันนี้</a></div>
+<noscript>ต้องเปิด JavaScript เพื่อวิเคราะห์รูปในเครื่อง</noscript></main>
+<footer><nav><a href="/">หน้าแรก</a><a href="daily.html">ดวงวันนี้</a><a href="palangtuaylek.html">เช็กเบอร์</a><a href="privacy.html">ความเป็นส่วนตัว</a></nav>คำอ่านเป็นความเชื่อส่วนบุคคล ใช้เป็นแนวทางประกอบการตัดสินใจ</footer>
+<script src="plk-share.js"></script><script src="palm.js"></script>
+</body></html>
