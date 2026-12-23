@@ -4,7 +4,7 @@ name: ตรวจเว็บก่อนขึ้นจริง
 # เทียบ palangtuaylek.html เวอร์ชันใหม่กับเวอร์ชันก่อนหน้า ดูผลได้ที่แท็บ Actions หรือในหน้า PR
 on:
   pull_request:
-    paths: ["palangtuaylek.html", "tests/**", ".github/workflows/check-site.yml"]
+    paths: ["palangtuaylek.html", "palm*.js", "palm.html", "palm-model/**", "tests/**", ".github/workflows/check-site.yml"]
   push:
     branches: [main]
     paths: ["palangtuaylek.html"]
@@ -21,6 +21,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: ตรวจรอยพับจากภาพจำลองและกรณีที่ไม่ควรออกผล
+        run: node tests/check_palm.cjs
 
       - uses: actions/setup-python@v5
         with:
@@ -45,3 +48,6 @@ jobs:
 
       - name: ตรวจหน้าผลวิเคราะห์และค่าสำคัญ
         run: python tests/check_site.py /tmp/before.html palangtuaylek.html
+
+      - name: ตรวจหน้าอ่านลายมือและการประมวลผลบนเครื่อง
+        run: python tests/check_palm.py

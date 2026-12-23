@@ -1,43 +1,67 @@
 <!doctype html>
-<html lang="th"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<html lang="th"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; base-uri 'none'; form-action 'none'; connect-src 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<title>ดูลายมือจากรูปฟรี ให้ AI ช่วยหาแนวเส้นบนฝ่ามือ | ความลับพลังตัวเลข</title><meta name="description" content="เปิดรูปบนมือถือ แตะสามจุดตามรอยพับเพื่อดูเส้นชีวิต เส้นสมอง และเส้นหัวใจ อ่านรูปในเครื่องและลบได้ตลอดเวลา">
+<title>ดูลายมือจากรูปฟรี อ่าน 3 เส้นอัตโนมัติด้วย AI | ความลับพลังตัวเลข</title><meta name="description" content="ถ่ายรูปหรือเลือกภาพฝ่ามือ ระบบหาเส้นชีวิต เส้นสมอง และเส้นหัวใจให้อัตโนมัติ พร้อมคำอ่านจากแนวเส้นที่เห็น ประมวลผลในเครื่อง ไม่อัปโหลดรูป">
 <link rel="canonical" href="https://www.palangtuaylek.com/palm.html"><meta name="theme-color" content="#100c09">
 <meta property="og:type" content="website"><meta property="og:locale" content="th_TH"><meta property="og:site_name" content="ความลับพลังตัวเลข">
-<meta property="og:title" content="ดูลายมือจากรูปฟรี ให้ AI ช่วยหาแนวเส้นบนฝ่ามือ"><meta property="og:description" content="เปิดรูปบนมือถือ แตะสามจุดตามรอยพับเพื่อดูเส้นชีวิต เส้นสมอง และเส้นหัวใจ อ่านรูปในเครื่องและลบได้ตลอดเวลา"><meta property="og:url" content="https://www.palangtuaylek.com/palm.html"><meta property="og:image" content="https://www.palangtuaylek.com/og.png">
-<link rel="stylesheet" href="plk-guide.css"><style>.tips{display:flex;align-items:center;gap:16px;margin:10px 0 18px}.tips svg{width:26%;max-width:118px;flex:none}.tips p{line-height:1.55}#photo{display:block;width:auto;height:auto;max-width:100%;max-height:58vh;margin:8px auto;cursor:crosshair;background:#191613;touch-action:manipulation;border-radius:15px}#point{font-weight:bold;color:#ffe1b0}#state{color:#ffd19a}.lines button{flex:1;padding:10px 4px}.lines button:nth-child(1){border-bottom:4px solid #ff766a}.lines button:nth-child(2){border-bottom:4px solid #76bdff}.lines button:nth-child(3){border-bottom:4px solid #fa88cf}#work{scroll-margin-top:16px}#reading strong{color:var(--warm)}
+<meta property="og:title" content="ดูลายมือจากรูปฟรี อ่าน 3 เส้นอัตโนมัติด้วย AI"><meta property="og:description" content="ถ่ายรูปหรือเลือกภาพฝ่ามือ ระบบหาเส้นชีวิต เส้นสมอง และเส้นหัวใจให้อัตโนมัติ พร้อมคำอ่านจากแนวเส้นที่เห็น ประมวลผลในเครื่อง ไม่อัปโหลดรูป"><meta property="og:url" content="https://www.palangtuaylek.com/palm.html"><meta property="og:image" content="https://www.palangtuaylek.com/og.png">
+<link rel="stylesheet" href="plk-guide.css"><style>
+.hero{position:relative;isolation:isolate}.welcome{display:flex;align-items:center;gap:12px}.welcome>div{flex:1}.welcome svg{width:23%;max-width:128px;flex:none;filter:drop-shadow(0 0 15px #fb923c33)}.welcome p{margin-bottom:0}.welcome h1{font-size:clamp(1.65rem,5vw,2.45rem);margin-bottom:.32em}
+#upload .actions{margin:20px 0 13px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#upload button,#tools button{gap:7px;padding:12px 8px}button svg{width:20px;height:20px;flex:none}
+#upload .fine{margin:.5em 0}#upload small{display:block}#upload .status{display:flex;align-items:center;gap:7px;font-size:.94rem;margin-bottom:4px;color:#aae1bb}
+#cancel{margin-top:10px}#state:empty{display:none}#state{color:#ffe0b3;font-size:1rem;padding:12px 14px;background:#130f0b;border-radius:12px;margin:14px 0 0}
+#state.busy:before{content:"";display:inline-block;width:.78em;height:.78em;border:2px solid #80573f;border-top-color:var(--warm);border-radius:50%;margin-right:9px;animation:turn 1s linear infinite} @keyframes turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){#state.busy:before{animation:none}}
+#work{scroll-margin-top:10px}#work h2{margin:0 0 .3em}#photo{display:block;width:auto;max-width:100%;max-height:43vh;height:auto;object-fit:contain;margin:auto;border-radius:14px}
+#plot{background:#100d0b;border:1px solid var(--rim);padding:10px;border-radius:18px}
+#key{display:flex;justify-content:center;gap:5px 14px;flex-wrap:wrap;padding:9px 1px 1px;font-size:.94rem}
+#key span,#reading h3{display:flex;align-items:center;gap:7px}
+#key span:before,#reading h3:before{border-radius:50%;content:"";display:inline-block;width:10px;height:10px;background:var(--line);flex:none}
+#reading article{padding:18px 0;border-top:1px solid var(--rim)}
+#reading h3{margin:0 0 7px;color:var(--line);font-size:1.16em}#reading p{margin:.3em 0;line-height:1.65}
+#tools{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+#tools button{font-size:.92rem;padding:9px 13px}
+#clear{color:#ffdecd}#retry{margin-bottom:13px}#summary{max-width:60ch}
+@media(max-width:400px){#upload button{font-size:.94rem;gap:5px}#upload button svg{width:17px}.welcome svg{width:21%}.welcome p{font-size:.96rem}.welcome{gap:6px}}
+@media(max-width:355px){#upload .actions{grid-template-columns:1fr}.welcome svg{display:none}#key{gap:7px}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://www.palangtuaylek.com/palm.html", "inLanguage": "th", "name": "ดูลายมือจากรูปฟรี ให้ AI ช่วยหาแนวเส้นบนฝ่ามือ", "description": "เปิดรูปบนมือถือ แตะสามจุดตามรอยพับเพื่อดูเส้นชีวิต เส้นสมอง และเส้นหัวใจ อ่านรูปในเครื่องและลบได้ตลอดเวลา"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://www.palangtuaylek.com/palm.html", "inLanguage": "th", "name": "ดูลายมือจากรูปฟรี อ่าน 3 เส้นอัตโนมัติด้วย AI", "description": "ถ่ายรูปหรือเลือกภาพฝ่ามือ ระบบหาเส้นชีวิต เส้นสมอง และเส้นหัวใจให้อัตโนมัติ พร้อมคำอ่านจากแนวเส้นที่เห็น ประมวลผลในเครื่อง ไม่อัปโหลดรูป"}</script>
 </head><body>
 <header><a href="/"><img src="logo.jpg" alt="" width="40" height="40">ความลับพลังตัวเลข</a><a href="discover.html">รวมเครื่องมือ</a></header>
-<main><div class="hero"><div class="eyebrow">อ่านลายมือจากภาพ · รุ่นทดลอง</div>
-<h1>ลายมือของคุณบอกอะไรได้บ้าง</h1>
-<p>เริ่มจากรูปมือข้างที่ถนัด แตะตามแนวเส้นที่สนใจ 3 จุด ให้ AI ช่วยหารอยพับใกล้ ๆ แล้วตรวจเส้นสีก่อนอ่านคำอธิบาย</p>
-<p class="status">ทำบนเครื่องนี้เท่านั้น ไม่อัปโหลดภาพ ไม่ต้องสมัคร</p></div>
-<div class="sheet" id="upload">
-<h2>ถ่ายให้เห็นรอยพับชัด ๆ</h2>
-<div class="tips">
-<svg viewBox="0 0 140 170" aria-label="ภาพบอกตำแหน่งเส้นโดยประมาณ" role="img" fill="none" stroke="#deae80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M43 163C43 133 19 128 8 86Q8 71 21 83L37 102L27 34Q27 19 39 25L53 75L48 17Q49 4 61 11L70 69L74 15Q78 4 87 15L88 72L101 36Q112 26 116 40L112 83Q113 119 94 143L94 163Z"/><path d="M41 93 Q72 93 65 141" stroke="#ff766a" stroke-width="3.3"/><path d="M43 91 Q71 100 101 114" stroke="#76bdff" stroke-width="3.3"/><path d="M106 84 Q80 98 54 82" stroke="#fa88cf" stroke-width="3.3"/></svg>
-<div><p>หงายมือ กางนิ้วเล็กน้อย ใช้แสงสม่ำเสมอ ให้เห็นข้อมือถึงปลายนิ้ว เลี่ยงเงาและแสงสะท้อน</p>
-<p class="fine">ภาพตัวอย่างบอกตำแหน่งคร่าว ๆ เท่านั้น</p></div></div>
-<label>มือในภาพ <select id="side"><option value="ขวา">มือขวา</option><option value="ซ้าย">มือซ้าย</option></select></label>
-<div class="actions"><button class="hot" id="take">ถ่ายรูปฝ่ามือ</button><button id="pick">เลือกรูปจากเครื่อง</button></div>
-<input id="cam" type="file" accept="image/*" capture="environment" hidden><input type="file" id="disk" accept="image/jpeg,image/png,image/webp" hidden>
-<small>ใช้รูปฝ่ามือของตัวเองหนึ่งข้าง JPG, PNG หรือ WebP ไม่เกิน 12 MB</small>
-<p role="status" id="state"></p></div>
-<section id="work" hidden>
-<h2 id="which">เลือกเส้นที่อยากดู</h2>
-<div class="actions lines" id="lines"><button data-i="0" aria-pressed="true">เส้นชีวิต</button><button data-i="1" aria-pressed="false">เส้นสมอง</button><button data-i="2" aria-pressed="false">เส้นหัวใจ</button></div>
-<p id="hint"></p><p id="point" role="status"></p>
-<canvas id="photo" width="1" height="1" aria-label="แตะจุดเริ่ม ตรงกลาง และจุดปลายของเส้นที่เลือก"></canvas>
-<p id="found" class="status" role="status"></p>
-<div class="actions"><button class="hot" id="confirm" disabled>เส้นตรงกับภาพ อ่านคำอธิบาย</button><button id="reset">เลือกจุดใหม่</button><button id="rotate">หมุนรูป</button><button id="clear">ลบรูป</button></div>
-<div id="reading" aria-live="polite"></div>
+<main>
+<section class="hero" id="upload">
+<div class="welcome"><div><div class="eyebrow">AI อ่านลายมือ · รุ่นทดลอง</div>
+<h1>ดูลายมือจากรูป</h1>
+<p>ถ่ายรูปเดียว อ่านเส้นชีวิต เส้นสมอง และเส้นหัวใจให้อัตโนมัติ</p></div><svg viewBox="0 0 140 170" aria-label="ภาพบอกตำแหน่งเส้นโดยประมาณ" role="img" fill="none" stroke="#deae80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M43 163C43 133 19 128 8 86Q8 71 21 83L37 102L27 34Q27 19 39 25L53 75L48 17Q49 4 61 11L70 69L74 15Q78 4 87 15L88 72L101 36Q112 26 116 40L112 83Q113 119 94 143L94 163Z"/><path d="M41 93 Q72 93 65 141" stroke="#ff766a" stroke-width="3.3"/><path d="M43 91 Q71 100 101 114" stroke="#76bdff" stroke-width="3.3"/><path d="M106 84 Q80 98 54 82" stroke="#fa88cf" stroke-width="3.3"/></svg></div>
+<p class="fine">หงายฝ่ามือข้างเดียว กางนิ้วเล็กน้อย ถ่ายให้เห็นตั้งแต่ข้อมือถึงปลายนิ้วในแสงสว่างทั่วถึง</p>
+<div class="actions">
+<button class="hot" id="take"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>ถ่ายรูปฝ่ามือ</button>
+<button id="pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 17 4-4 3 3 5-6 5 6"/></svg>เลือกรูป</button>
+</div>
+<input id="cam" type="file" accept="image/*" capture="environment" hidden><input type="file" id="disk" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" hidden>
+<p class="status"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg>อ่านบนเครื่องนี้ ไม่ส่งรูปขึ้นเว็บ</p>
+<small>รูปไม่เกิน 16 MB · ครั้งแรกโหลด AI ราว 17 MB</small>
+<p id="state" role="status" aria-live="polite"></p>
+<button id="cancel" hidden>ยกเลิกและลบรูป</button>
 </section>
-<section class="sheet"><h2>อ่านผลอย่างไร</h2><p>สีแดงคือเส้นชีวิตที่โอบโคนนิ้วโป้ง สีฟ้าคือเส้นสมองกลางฝ่ามือ สีชมพูคือเส้นหัวใจใต้นิ้วทั้งสี่ ลองทีละเส้นได้ครับ</p>
-<details><summary>AI ทำอะไรกับภาพบ้าง</summary><p>โมเดลขนาดเล็กฝึกจากร่องเส้นจำลอง ช่วยหารอยเข้มใกล้จุดที่คุณแตะ ไม่ได้จำแนกว่าภาพเป็นฝ่ามือ จึงอาจจับเงาหรือรอยอื่นแทนได้ รูปทรงที่วัดขึ้นกับจุดที่เลือกด้วย ถ้าเส้นสีไม่ตรงให้เลือกใหม่</p><p>คำอ่านมาจากการตีความรูปทรงตามความเชื่อ ไม่ใช้ประเมินสุขภาพหรืออายุขัย ยังไม่ได้วัดความแม่นยำกับชุดภาพมือจริง</p></details></section>
+<section class="sheet" id="work" hidden tabindex="-1" aria-labelledby="resultTitle">
+<h2 id="resultTitle"></h2><p id="summary"></p>
+<div id="plot"><canvas id="photo" width="1" height="1" aria-label="ภาพฝ่ามือพร้อมแนวรอยพับที่ตรวจพบ"></canvas><div id="key"></div></div>
+<div id="tools"><button id="toggle" aria-pressed="true">ซ่อนเส้นสี</button><button id="retake">ถ่ายใหม่</button><button id="clear">ลบรูป</button></div>
+<p id="retry" class="fine" hidden></p><div id="reading"></div>
+<p class="fine">หากแนวสีคลาดจากรอยพับ ลองถ่ายใหม่ในแสงธรรมชาติ คำอ่านตามความเชื่อใช้ประกอบการทบทวนตัวเองเท่านั้น</p>
+</section>
+<section class="sheet"><h2>ถ่ายอย่างไรให้เห็นเส้นชัด</h2>
+<p>วางมือบนพื้นสีเรียบ ให้ฝ่ามืออยู่กลางภาพและใหญ่พอที่จะเห็นรอยพับ เลี่ยงแฟลช เงาโทรศัพท์ และฟิลเตอร์ปรับผิว</p>
+<details><summary>ระบบอ่านเส้นไหนบ้าง</summary>
+<p>สีส้มคือเส้นชีวิตที่โอบโคนนิ้วโป้ง สีฟ้าคือเส้นสมองกลางฝ่ามือ สีชมพูคือเส้นหัวใจใต้โคนนิ้ว ระบบแสดงเฉพาะช่วงที่เห็นรอยพับ แสง เงา และมุมกล้องอาจทำให้ผลคลาดเคลื่อน</p>
+<p>การหาเส้นไม่ครบอาจเกิดจากแสงหรือความคมชัดของรูป ไม่ได้บอกว่าเส้นนั้นไม่มี และไม่ใช้ประเมินสุขภาพหรืออายุขัย</p></details>
+<details><summary>รูปของฉันอยู่ที่ไหน</summary>
+<p>เบราว์เซอร์โหลดตัวตรวจจับมือ MediaPipe จากเว็บนี้ แล้วตรวจตำแหน่งมือและหารอยพับในเครื่อง รูปและผลอ่านอยู่ในหน่วยความจำของหน้าเว็บ คุณลบได้ทันที ปุ่มแชร์ส่งเฉพาะลิงก์สำหรับเปิดหน้านี้</p>
+<p>ใช้รูป JPG, PNG หรือ WebP ได้ รวมถึง HEIC บนเครื่องที่เปิดไฟล์ชนิดนี้ได้</p></details>
+</section>
 <div class="actions"><button id="invite">แชร์เฉพาะลิงก์ให้เพื่อนลอง</button><a class="btn" href="daily.html">เปิดไพ่วันนี้</a></div>
 <noscript>ต้องเปิด JavaScript เพื่อวิเคราะห์รูปในเครื่อง</noscript></main>
 <footer><nav><a href="/">หน้าแรก</a><a href="daily.html">ดวงวันนี้</a><a href="palangtuaylek.html">เช็กเบอร์</a><a href="privacy.html">ความเป็นส่วนตัว</a></nav>คำอ่านเป็นความเชื่อส่วนบุคคล ใช้เป็นแนวทางประกอบการตัดสินใจ</footer>
-<script src="plk-share.js"></script><script src="palm.js"></script>
+<script src="plk-share.js"></script><script src="palm-lines.js?v=1"></script><script src="palm.js?v=auto1"></script>
 </body></html>
