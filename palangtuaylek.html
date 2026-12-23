@@ -523,7 +523,7 @@ details.fold[open]>summary{margin-bottom:12px}
       <li>ตอนเช็กฟรี เบอร์ ชื่อ วันเกิด และเลขอื่นที่คุณกรอก คำนวณในมือถือเครื่องนี้ ไม่ถูกส่งออกไปที่ไหน</li>
       <li>เว็บจำวันเกิดและอาชีพไว้ในมือถือเครื่องนี้ ครั้งหน้าจะได้ไม่ต้องกรอกใหม่ กดล้างได้ทุกเมื่อ</li>
       <li>ข้อมูลจะถูกส่งออกเฉพาะตอนที่คุณกดเอง คือ จ่ายเงินเปิดผลละเอียด (ส่งสลิปกับเบอร์หรือวันเกิด เพื่อตรวจยอดโอนและบันทึกสิทธิ์เปิดผล) พิมพ์ถามคำถามเพิ่ม (ส่งคำถามกับคู่เลขในเบอร์ ไม่ส่งเบอร์เต็ม ชื่อ หรือวันเกิด) ซื้อเบอร์ ฝากขายเบอร์ และกดส่งผลทางไลน์</li>
-      <li>เว็บนับแค่จำนวนคนเข้าและจำนวนครั้งที่กดใช้ ไม่เก็บตัวเลขที่คุณพิมพ์</li>
+      <li>เว็บนับยอดใช้งานรายวัน หากคุณยินยอม เราใช้ Google Analytics วัดการเข้าเว็บและการวิเคราะห์สำเร็จด้วย โดยไม่ส่งเบอร์หรือข้อมูลที่กรอกให้ Google</li>
       <li>เว็บนี้ไม่ขอรหัส OTP รหัสผ่าน หรือเลขหลังบัตร ถ้ามีใครอ้างชื่อเพจมาขอ อย่าให้เด็ดขาด</li></ul><p style="margin:6px 0 0"><a href="privacy.html" class="flink">อ่านนโยบายความเป็นส่วนตัวฉบับเต็ม</a></p></details></div>
     </div>
     <h3 class="sub" data-show="love" style="margin:0" hidden>คนที่ 1 ข้อมูลของคุณ</h3>
@@ -7279,6 +7279,7 @@ $("f").addEventListener("submit",e=>{
   const inp=readForm();
   if(inp.error){$("err").textContent=inp.error;$("err").hidden=false;cntHit("an-err");return;}
   $("err").hidden=true;render(inp,analyze(inp),false);anOk();
+  document.dispatchEvent(new Event("plk-phone-analysis-complete"));
   $("result").scrollIntoView({behavior:"smooth",block:"start"});
 });
 
@@ -11108,4 +11109,5 @@ function clubPinHtml(inp,ch){
 })();
 </script>
 
+<script src="/plk-measure.js" defer></script>
 </body></html>
