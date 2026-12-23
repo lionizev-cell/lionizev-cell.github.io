@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>เทียบเบอร์คู่รัก หัวหน้ากับลูกน้อง หุ้นส่วน และชื่อกับเบอร์ | ความลับพลังตัวเลข</title>
+<meta name="description" content="เปรียบเทียบเบอร์มือถือ 2 เบอร์ ดูตัวตน วิธีทำงานและการใช้เงิน หรือเทียบผลรวมชื่อกับตำแหน่งเลขในเบอร์ คำนวณฟรีในเครื่อง ไม่ต้องสมัคร">
+<link rel="canonical" href="https://www.palangtuaylek.com/compat.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="th_TH">
+<meta property="og:title" content="เราเข้ากันตรงไหน ลองเทียบเบอร์ดู">
+<meta property="og:description" content="เลือกดูมุมคู่รัก การทำงาน หุ้นส่วน หรือชื่อกับเบอร์ อ่านผลได้ทันทีโดยไม่ต้องส่งเบอร์ให้ใคร">
+<meta property="og:url" content="https://www.palangtuaylek.com/compat.html">
+<meta property="og:image" content="https://www.palangtuaylek.com/og.png">
+<style>
+:root{color-scheme:dark;--ink:#fff5ec;--muted:#c9b7a8;--line:#483629;--gold:#ffb56c;--mint:#98dbc1}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0907;color:var(--ink);font:1rem/1.65 "IBM Plex Sans Thai","Noto Sans Thai",Tahoma,system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:var(--gold);text-underline-offset:4px}
+main,header,footer{max-width:734px;margin:auto;padding:0 20px}
+header,footer,.tools,.nav,.cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-block:20px;font-size:.91rem}
+header a,footer a,nav a{text-decoration:none}
+header a:first-child{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:700}
+header svg{width:34px;height:34px;color:var(--gold)}
+.hero{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:25px 0 21px}
+.hero svg{width:132px;color:var(--gold)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.5rem,5vw,2.05rem);line-height:1.4;letter-spacing:-.02em}
+h2{font-size:1.22rem;line-height:1.45}
+h3{font-size:1.04rem}
+p{color:var(--muted)}
+.hero p{margin-top:4px}
+nav,.fields,.readings{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+nav{grid-template-columns:repeat(4,1fr);margin-bottom:16px}
+nav a,.outline{border:1px solid var(--line);border-radius:13px;padding:12px 5px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:.94rem;background:#17130f}
+nav a[aria-current]{color:#ffd1a2;background:#3c2516;border-color:#e4893d;font-weight:bold}
+nav a:hover,.outline:hover{border-color:var(--gold)}
+svg{width:20px;height:20px;flex-shrink:0}
+.box,details{background:#17120f;padding:clamp(15px,4vw,24px);border:1px solid var(--line);border-radius:19px}
+.box>p{margin:6px 0 18px}
+.fields{margin-bottom:14px}
+label{font-weight:600;font-size:.95rem;min-width:0;display:block}
+input,button,textarea{font:inherit;color:inherit;border:1px solid var(--line);background:#0d0a08;padding:12px 14px;border-radius:12px;width:100%;font-size:1rem}
+input,textarea{margin-top:5px;font-weight:400;min-width:0}
+input::placeholder{color:#b5a697}
+input[aria-invalid]{border-color:#ff957a}
+button,summary{cursor:pointer}
+button{font-weight:700}
+.primary{background:#ffab60;color:#241306;border-color:#ffb973}
+.primary:hover{background:#ffc389}
+.small,.hint,.method,.foot{font-size:.87rem}
+.tools{margin-top:12px;gap:4px}
+.tools button{width:auto;padding:7px 0;border:0;background:transparent;font-size:.9rem;color:var(--gold)}
+.tools button:last-child{color:var(--muted)}
+.hint{display:flex;gap:9px;align-items:flex-start;margin:16px 2px;color:var(--muted)}
+.hint svg{color:var(--mint);margin-top:2px}
+#error{color:#ffad96;margin:0 0 10px}
+#error:empty,#notice:empty{display:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#result{scroll-margin:18px;margin:22px 0}
+#result:focus{outline:none}
+#result>p{margin:4px 0 14px}
+.topic{border-top:1px solid var(--line);padding:18px 0}
+.topic h3{margin-bottom:10px}
+.readings{margin-bottom:10px}
+.reading{padding:13px;background:#1b1511;border:1px solid #38291e;border-radius:13px}
+.reading:nth-child(2){background:#101916;border-color:#233e34}
+.reading strong{color:var(--gold);display:block;font-size:1.04rem;line-height:1.5;margin:5px 0}
+.reading:nth-child(2) strong{color:var(--mint)}
+.reading p,.topic>p{font-size:.94rem}
+.topic>p b{color:var(--ink)}
+.ask{font-size:.96rem;margin-top:8px}
+#summary{white-space:pre-line;color:var(--ink);margin:12px 0}
+#notice{color:var(--mint);margin-top:12px}
+details{margin:18px 0;font-size:.94rem}
+details[open] summary{margin-bottom:9px}
+details p+p{margin-top:8px}
+footer{font-size:.94rem;padding-block:5px 38px}
+.foot{width:100%;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:600px){nav{grid-template-columns:1fr 1fr;gap:8px}.hero svg{width:78px}.hero{padding:20px 0 15px}.hero p{font-size:.94rem}.fields{grid-template-columns:1fr}main,header,footer{padding-inline:15px}.hero{gap:6px}.reading{padding:10px}.readings{gap:7px}.reading p{font-size:.89rem}}
+@media(max-width:365px){.hero svg{display:none}.hero{display:block}.readings{grid-template-columns:1fr}nav a{font-size:.86rem}}
+</style>
+<script src="compat.js" defer></script>
+</head>
+<body>
+<header>
+<a href="/index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="18" cy="18" r="16"/><path d="M18 4q1 13 14 14-13 1-14 14Q17 19 4 18 17 17 18 4Z"/><circle cx="18" cy="18" r="2" fill="currentColor"/></svg>ความลับพลังตัวเลข</a>
+<a href="/discover.html">สำรวจเพิ่มเติม ›</a>
+</header>
+<main>
+<div class="hero">
+<div><h1>เราเข้ากันตรงไหน?</h1><p>เทียบคู่เลขในเบอร์ แล้วลองคุยกันจากเรื่องใกล้ตัว</p></div>
+<svg aria-hidden="true" viewBox="0 0 144 92" fill="none" stroke="currentColor"><circle cx="49" cy="46" r="38" fill="#352012"/><circle cx="95" cy="46" r="38" fill="#16382a" fill-opacity=".75" stroke="#98dbc1"/><path d="M72 16a38 38 0 0 1 0 60 38 38 0 0 1 0-60" fill="#ac6e32" fill-opacity=".55"/><circle cx="24" cy="17" r="3" fill="#ffb56c"/><circle cx="122" cy="73" r="3" fill="#98dbc1" stroke="#98dbc1"/><path d="M72 28q1 17 12 18-11 1-12 18-1-17-12-18 11-1 12-18" fill="#ffdda9" stroke="none"/></svg>
+</div>
+<nav aria-label="เลือกประเภทการเปรียบเทียบ">
+<a href="#love"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 21 4 13c-6-7 3-14 8-7 5-7 14 0 8 7Z"/></svg>คู่รัก</a>
+<a href="#team"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 3a4 4 0 0 1 0 8m2 3q4 1 4 7"/></svg>หัวหน้า–ลูกน้อง</a>
+<a href="#business"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="15" rx="3"/><path d="M8 6V3h8v3M2 11q10 4 20 0M12 11v5"/></svg>หุ้นส่วน</a>
+<a href="#name"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="2.2"/><path d="M4 17q4-7 8 0m2-7h5m-5 4h5"/></svg>ชื่อกับเบอร์</a>
+</nav>
+<noscript>ต้องเปิด JavaScript เพื่อคำนวณในเครื่อง</noscript>
+<form id="compare" class="box" autocomplete="off" hidden novalidate>
+<h2 id="title"></h2><p class="small" id="description"></p>
+<div class="fields">
+<label><span id="labelA"></span><input id="a" type="tel" autocomplete="off" maxlength="22" placeholder="0XX XXX XXXX" required></label>
+<label><span id="labelB"></span><input id="b" type="tel" autocomplete="off" maxlength="22" placeholder="0XX XXX XXXX" required></label>
+</div>
+<p role="alert" id="error"></p>
+<button class="primary" id="run" type="submit">ดูผลเปรียบเทียบ</button>
+<div class="tools"><button type="button" id="demo">ลองดูตัวอย่าง</button><button type="button" id="clear">ล้างข้อมูล</button></div>
+</form>
+<p class="hint"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 4v4"/></svg>คำนวณในเครื่อง ไม่บันทึกชื่อหรือเบอร์ ใช้ข้อมูลของอีกฝ่ายเมื่อเจ้าตัวยินยอมเท่านั้น</p>
+<section id="result" tabindex="-1" aria-labelledby="resultTitle" hidden>
+<h2 id="resultTitle"></h2>
+<p class="small" id="explain"></p>
+<div id="comparisons"></div>
+<div class="box">
+<h2>ส่งเรื่องนี้ไปคุยกัน</h2>
+<p id="summary"></p>
+<p class="small">แชร์เฉพาะข้อความด้านบนพร้อมลิงก์เครื่องมือ ไม่มีชื่อ เบอร์ หรือผลรายบุคคล</p>
+<div class="fields"><button class="primary" id="share">แชร์สรุป</button><button class="outline" id="copy">คัดลอกพร้อมลิงก์</button></div>
+<p id="notice" role="status" class="small"></p>
+<textarea rows="4" id="manual" aria-label="เลือกและคัดลอกข้อความเอง" readonly hidden></textarea>
+</div>
+</section>
+<details>
+<summary>อ่านตำแหน่งไหนบ้าง?</summary>
+<p>นับจากซ้ายรวมเลขศูนย์เป็นหลักแรก ผมดูตัวตนด้วยหลักที่ 10 ย้อนหา 9 ส่วน 9 ไป 10 อ่านเรื่องการใช้ชีวิตและการใช้เงิน เลขกลับด้านจึงอาจเล่าคนละเรื่อง</p>
+<p>หน้านี้หยิบเฉพาะตำแหน่งที่เกี่ยวกับโจทย์มาเทียบกัน ใช้ความหมายคู่เลขพื้นฐานและผลรวมอักษรไทย ยังไม่ได้ผูกดวง ดูอาชีพ หรือคำนวณคะแนนเต็มเบอร์</p>
+<p>คู่เลขตรงกันแปลว่ามีประเด็นร่วมให้ลองสังเกต คู่เลขต่างกันก็ทำงานหรืออยู่ด้วยกันได้ ใช้ผลเพื่อเปิดบทสนทนา โปรดใช้พฤติกรรมจริงในการตัดสินใจเรื่องความสัมพันธ์และการทำงาน</p>
+</details>
+</main>
+<footer>
+<a href="/palangtuaylek.html">วิเคราะห์เบอร์ตามวันเกิด ›</a>
+<a href="/sv-name.html">วิเคราะห์ชื่อและนามสกุล ›</a>
+<a href="/lek.html">อ่านความหมายคู่เลข ›</a>
+<p class="foot">การตีความตัวเลขเป็นความเชื่อส่วนบุคคล</p>
+</footer>
+</body>
+</html>
