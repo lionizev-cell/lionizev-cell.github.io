@@ -86,6 +86,59 @@ def analyse(path):
     return results
 
 
+def check_ga(path):
+    """Exercise the real page on a simulated production origin. Block all network access."""
+    origin = "https://www.palangtuaylek.com"
+    target = origin + "/palangtuaylek.html?utm_source=facebook&utm_medium=social&utm_campaign=ny70&utm_content=2410"
+    script = os.path.join(os.path.dirname(os.path.abspath(path)), "plk-measure.js")
+    tags = []
+
+    def local_only(route):
+        url = route.request.url
+        if url.startswith(origin + "/palangtuaylek.html?"):
+            return route.fulfill(path=os.path.abspath(path), content_type="text/html; charset=utf-8")
+        if url == origin + "/plk-measure.js":
+            return route.fulfill(path=script, content_type="application/javascript; charset=utf-8")
+        if url == "https://www.googletagmanager.com/gtag/js?id=G-EV7BGNEEB8":
+            tags.append(url)
+            return route.fulfill(body="window.tagStubLoaded=true", content_type="application/javascript")
+        return route.abort()
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 390, "height": 844}, service_workers="block")
+        page.route("**/*", local_only)
+        page.set_default_timeout(10000)
+        page.goto(target + "&extra=PRIVATE_INPUT#private_fragment", wait_until="domcontentloaded")
+        box = page.locator("#plkGaChoice")
+        box.wait_for(state="visible")
+        bounds = box.bounding_box()
+        assert bounds["x"] >= 0 and bounds["x"] + bounds["width"] <= 391, "cookie panel overflows"
+        box.locator('[data-choice="no"]').click()
+        page.reload(wait_until="domcontentloaded")
+        assert not tags and not box.is_visible() and not page.evaluate("!!window.dataLayer"), "decline ignored"
+        page.locator("#plkGaEdit").evaluate("button => button.click()")
+        box.locator('[data-choice="yes"]').click()
+        page.wait_for_function("() => window.tagStubLoaded")
+        events = "() => window.dataLayer.filter(x => x[0] === 'event').map(x => [x[1], x[2].page_location])"
+        page.evaluate("() => setMode('phone')")
+        page.fill("#phone", "123")
+        page.click("#gobtn")
+        assert page.evaluate(events) == [["page_view", target]], "invalid submission or duplicate page view"
+        phone = CASES[0][1]["#phone"]
+        page.fill("#phone", phone)
+        page.fill("#job", "PRIVATE_INPUT")
+        for key, val in BIRTH:
+            page.select_option("#" + key, label=val)
+        page.click("#gobtn")
+        page.wait_for_function("() => document.querySelector('#result').innerText.trim().length > 200")
+        assert len(tags) == 1 and page.evaluate(events) == [
+            ["page_view", target], ["analysis_complete", target]], "GA4 event or UTM mismatch"
+        payload = page.evaluate("JSON.stringify(window.dataLayer)")
+        assert all(s not in payload for s in (phone, "PRIVATE_INPUT", "private_fragment")), "private data in GA4"
+        browser.close()
+
+
 def main():
     old_path, new_path = sys.argv[1], sys.argv[2]
     fails, warns, oks = [], [], []
@@ -125,6 +178,12 @@ def main():
                          "ถ้าไม่ได้ตั้งใจเปลี่ยนกฎ ให้ตรวจก่อน Merge")
         else:
             oks.append(f"{label}: ออกผลปกติ ผลเหมือนเดิม")
+
+    try:
+        check_ga(new_path)
+        oks.append("GA4 ตรวจคุกกี้ ที่มาโพสต์ และการวิเคราะห์เบอร์สำเร็จโดยไม่ส่งข้อมูลจริง")
+    except Exception as exc:
+        fails.append("GA4 ไม่ผ่านการทดสอบในเบราว์เซอร์ " + str(exc)[:200])
 
     lines = ["## ผลตรวจเว็บ palangtuaylek", ""]
     lines += ["### ❌ ต้องแก้ก่อน Merge"] + [f"- {x}" for x in fails] + [""] if fails else []

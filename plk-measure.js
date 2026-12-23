@@ -1,0 +1,137 @@
+/* Consent-based GA4 interaction counts. No forms, link URLs, hashes or contact data. */
+(() => {
+  'use strict';
+  const id = 'G-EV7BGNEEB8';
+  if (!/^G-[A-Z0-9]{6,20}$/.test(id)) return;
+  const key = 'plk_ga_consent_v1';
+  const host = location.hostname;
+  const page = location.pathname;
+  const policy = page === '/privacy.html';
+  const phone = page === '/palangtuaylek.html';
+  const home = page === '/' || page === '/index.html';
+  if (window.top !== window || location.protocol !== 'https:' ||
+      !['www.palangtuaylek.com','palangtuaylek.com'].includes(host) ||
+      !(home || phone || policy) || document.getElementById('plkGaChoice')) return;
+
+  function excluded() {
+    try {
+      const q = new URLSearchParams(location.search);
+      if (q.get('notrack') === '1' || localStorage.getItem('plk_notrack') === '1' ||
+          ['r','ph','d','t','n','p','nick','dob','idcard'].some(k => q.has(k)) || q.get('app') === '1' || document.referrer.startsWith('android-app://') ||
+          sessionStorage.getItem('plk_app') === '1' || location.hash.startsWith('#owner') ||
+          location.hash.startsWith('#admin') || navigator.globalPrivacyControl === true) return true;
+      if (typeof isOwner === 'function' && isOwner()) return true;
+      return !!(localStorage.getItem('plk_ownoff') !== '1' &&
+        Object.keys(JSON.parse(localStorage.getItem('plk_rc') || '{}')).some(k => k.startsWith('o|')));
+    } catch (_) { return true; }
+  }
+  if (!policy && excluded()) return;
+
+  // Build a new URL. Never forward arbitrary URL parameters or fragments.
+  const clean = new URL(page, location.origin);
+  const q = new URLSearchParams(location.search);
+  const content = q.get('utm_content') || '';
+  const campaign = q.get('utm_campaign');
+  if (q.get('utm_source') === 'facebook' && q.get('utm_medium') === 'social' &&
+      ((campaign === 'ny70' && /^(?:24(?:10|12)|(?:2[5-9]|30)(?:08|12)|3108)$/.test(content)) ||
+       (campaign === 'ny70_test' && content === 'test'))) {
+    clean.searchParams.set('utm_source', 'facebook');
+    clean.searchParams.set('utm_medium', 'social');
+    clean.searchParams.set('utm_campaign', campaign);
+    clean.searchParams.set('utm_content', content);
+  }
+  let refer = '';
+  try {
+    const source = new URL(document.referrer);
+    if (/^https?:$/.test(source.protocol)) refer = source.origin + '/';
+  } catch (_) {}
+  const info = {page_location: clean.href, page_referrer: refer,
+    page_title: phone ? 'วิเคราะห์เบอร์มือถือและตัวเลข' : 'ความลับพลังตัวเลข'};
+
+  let enabled = false;
+  let added = false;
+  function tag() { window.dataLayer.push(arguments); }
+  function start() {
+    if (enabled || policy || excluded()) return;
+    window['ga-disable-' + id] = false;
+    enabled = true;
+    window.dataLayer = window.dataLayer || [];
+    if (added) {
+      tag('consent','update',{analytics_storage:'granted'});
+      return;
+    }
+    added = true;
+    tag('consent','default',{ad_storage:'denied',ad_user_data:'denied',
+      ad_personalization:'denied',analytics_storage:'granted'});
+    tag('js', new Date());
+    tag('config',id,{...info,send_page_view:false,allow_google_signals:false,
+      allow_ad_personalization_signals:false, cookie_expires:15552000, cookie_update:false});
+    tag('event','page_view',{...info,send_to:id});
+    const loader = document.createElement('script');
+    loader.async = true;
+    loader.referrerPolicy = 'no-referrer';
+    loader.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(loader);
+  }
+  function stop() {
+    enabled = false;
+    window['ga-disable-' + id] = true;
+    if (added) tag('consent','update',{analytics_storage:'denied'});
+    for (const cookie of ['_ga','_ga_'+id.slice(2)]) {
+      for (const domain of ['','; Domain=palangtuaylek.com','; Domain='+host]) {
+        document.cookie = cookie+'=; Path=/; Max-Age=0; Secure; SameSite=Lax'+domain;
+      }
+    }
+  }
+  function read() {
+    try {return localStorage.getItem(key);} catch (_) {return null;}
+  }
+  if (phone) {
+    document.addEventListener('plk-phone-analysis-complete', () => {
+      if (enabled && read() === 'yes' && !excluded()) {
+        tag('event','analysis_complete',{...info,send_to:id});
+      }
+    });
+  }
+  const style = document.createElement('style');
+  style.textContent =
+    '#plkGaChoice{box-sizing:border-box;position:fixed;z-index:2147483600;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(470px,calc(100vw - 22px));border:1px solid #d5bf8f;border-radius:15px;background:#fffaf0;color:#27233e;padding:14px 16px;box-shadow:0 4px 25px #10092238;text-align:left;font:15px/1.55 system-ui,sans-serif;max-height:60vh;overflow:auto}'+
+    '#plkGaChoice[hidden]{display:none!important}#plkGaChoice p{font:inherit;margin:0 0 10px;color:inherit}#plkGaChoice a{color:#503478;text-decoration:underline}'+
+    '#plkGaChoice div{display:flex;gap:10px}#plkGaChoice button{flex:1;font:600 15px system-ui,sans-serif;min-height:44px;cursor:pointer;padding:6px;border:1px solid #594072;border-radius:10px;background:#fff;color:#382550}'+
+    '#plkGaChoice button:hover,#plkGaChoice button:focus-visible{background:#e9def8;outline:2px solid #56406c}#plkGaEdit{font:inherit;font-size:14px;text-decoration:underline;padding:10px;background:none;color:inherit;cursor:pointer;border:none}'+
+    '@media print{#plkGaChoice,#plkGaEdit{display:none!important}}';
+  document.head.appendChild(style);
+  const box = document.createElement('aside');
+  box.id = 'plkGaChoice';
+  box.hidden = true;
+  box.setAttribute('aria-label','ตัวเลือกคุกกี้สถิติ');
+  box.innerHTML = '<p>อนุญาตให้ใช้คุกกี้ Google Analytics เพื่อดูว่าคุณมาจากโพสต์ไหนและวิเคราะห์เบอร์สำเร็จหรือไม่? เราไม่ส่งเบอร์หรือข้อมูลที่กรอกให้ Google ปฏิเสธได้และยังใช้เว็บได้ตามปกติ <a href="/privacy.html#analytics" target="_blank" rel="noopener">รายละเอียด</a></p>'+
+    '<div><button type="button" data-choice="no">ปฏิเสธ</button><button type="button" data-choice="yes">ยอมรับ</button></div>';
+  document.body.appendChild(box);
+  const edit = document.createElement('button');
+  edit.type = 'button';
+  edit.id = 'plkGaEdit';
+  const holder = document.getElementById('plkGaSettings') || document.querySelector('footer') || document.body;
+  holder.appendChild(edit);
+  function status() {
+    edit.textContent = 'ตั้งค่าคุกกี้สถิติ' + (read()==='yes' ? ' (เปิด)' : ' (ปิด)');
+  }
+  edit.addEventListener('click', () => {box.hidden = false; box.querySelector('button').focus();});
+  box.addEventListener('click', event => {
+    const choice = event.target.dataset.choice;
+    if (choice !== 'yes' && choice !== 'no') return;
+    try {localStorage.setItem(key,choice);} catch (_) {}
+    box.hidden = true;
+    if (choice === 'yes' && read() === 'yes') start(); else stop();
+    status();
+  });
+  function sync() {
+    const value = read();
+    status();
+    box.hidden = policy || excluded() || value === 'yes' || value === 'no';
+    if (value === 'yes' && !excluded()) start(); else if (enabled) stop();
+  }
+  window.addEventListener('storage', event => {if (event.key === key || event.key === 'plk_notrack' || event.key === null) sync();});
+  window.addEventListener('pageshow',sync);
+  sync();
+})();
