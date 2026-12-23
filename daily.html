@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>ดวงวันนี้ตามวันเกิด สีเสื้อมงคล ไพ่ประจำวัน และปฏิทินวันดี | ความลับพลังตัวเลข</title><meta name="description" content="ดูสีเสื้อมงคลประจำวัน เลือกวันเกิดเพื่ออ่านจังหวะงานและเงิน 7 วัน เปิดไพ่วันนี้ 1 ใบ และดูปฏิทินตามทักษา ฟรี ไม่ต้องสมัคร">
+<link rel="canonical" href="https://www.palangtuaylek.com/daily.html"><meta name="theme-color" content="#100c09">
+<meta property="og:type" content="website"><meta property="og:locale" content="th_TH"><meta property="og:site_name" content="ความลับพลังตัวเลข">
+<meta property="og:title" content="ดวงวันนี้ตามวันเกิด สีเสื้อมงคล ไพ่ประจำวัน และปฏิทินวันดี"><meta property="og:description" content="ดูสีเสื้อมงคลประจำวัน เลือกวันเกิดเพื่ออ่านจังหวะงานและเงิน 7 วัน เปิดไพ่วันนี้ 1 ใบ และดูปฏิทินตามทักษา ฟรี ไม่ต้องสมัคร"><meta property="og:url" content="https://www.palangtuaylek.com/daily.html"><meta property="og:image" content="https://www.palangtuaylek.com/og.png">
+<link rel="stylesheet" href="plk-guide.css"><style>html{scroll-padding-top:16px}
+.hero h1{margin-bottom:6px}
+.palette{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:18px 0 12px}
+.swatch{display:flex;align-items:center;gap:10px;background:#110c098c;border:1px solid #64462d;border-radius:14px;padding:12px;grid-column:span 2;line-height:1.45}
+.swatch:nth-child(-n+2){grid-column:span 3}
+.swatch i,.dot{display:inline-block;flex-shrink:0;border-radius:50%;width:24px;height:24px;border:1px solid #fff5;box-shadow:inset 0 4px 10px #fff2}
+.swatch:nth-child(-n+2) i{width:32px;height:32px}
+.swatch small,.swatch strong{display:block}
+.swatch strong{margin-top:4px}
+.shortcuts,.legend,.bar,#choices{display:flex;justify-content:center;align-items:center;gap:clamp(10px,4vw,25px)}
+.shortcuts{margin-bottom:19px;font-size:.93rem;flex-wrap:wrap}
+#birthdays{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+#birthdays button{padding-inline:3px}
+#personal:not(:empty),#picked,.day-row{border-top:1px solid var(--rim);padding:15px 0 5px}
+.day-row summary{display:flex;justify-content:space-between;align-items:center;gap:6px;list-style:none;padding:0 0 8px}
+.day-row summary::-webkit-details-marker{display:none}
+.day-row summary small{margin-left:auto}
+.day-row summary:after{content:'+'}
+.day-row[open] summary:after{content:'−'}
+.day-row p,#personal p,#picked p{font-size:.98rem;margin-bottom:8px}
+.reading b{color:var(--mint);margin-right:8px}
+.reading b.cash{color:var(--warm)}
+#personal h3,#picked h3{color:var(--warm);margin-top:3px}
+#monthTitle{text-align:center}
+#days,.labels{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.bar{justify-content:space-between;padding-bottom:18px}
+.bar button{font-size:1.7rem;line-height:1;width:48px}
+.labels{color:var(--soft);font-size:.9rem;margin-bottom:7px}
+#days button{padding:4px 0;background:transparent;color:var(--ink);border:1px solid var(--rim);font-size:1rem;flex-direction:column;gap:2px;border-radius:10px}
+#days button[aria-pressed=true]{background:#553318;border-color:var(--warm)}
+#days button[aria-current=date]{text-decoration:underline;text-underline-offset:3px;color:var(--warm)}
+.marks{height:9px;display:flex;align-items:center;justify-content:center;gap:4px}
+.legend{margin:15px 0 9px;flex-wrap:wrap}
+.dot{width:8px;height:8px;border:none;box-shadow:none}
+.work{background:var(--mint)}.money{background:var(--warm)}.support{background:#d7aaff}
+.legend .dot{margin-right:6px}
+#choices{margin:20px auto;gap:12px}
+.tarot{width:min(27%,117px);aspect-ratio:2/3;background:radial-gradient(ellipse at center,#644330,#331c13 75%);border:1px solid #db9b5f;color:#ffc77e;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;box-shadow:0 0 0 4px #29190f inset,0 0 0 5px #91623f inset;line-height:1.3;text-align:center;border-radius:12px;padding:6px;flex-shrink:0}
+.tarot svg{width:85%;height:auto}
+#choices .tarot:hover{transform:translateY(-4px)}
+#reveal{display:flex;align-items:center;gap:20px;margin:15px 0}
+#reveal .tarot{width:min(32%,110px)}
+#reveal h3{margin-bottom:4px}
+#reveal p{margin-top:6px}
+#card .fine{margin-top:15px}
+@media(max-width:570px){.palette{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.swatch,.swatch:nth-child(-n+2){grid-column:span 1;padding:9px;gap:7px}.swatch i,.swatch:nth-child(-n+2) i{width:19px;height:19px}.swatch small{font-size:.8rem}.swatch:last-child{grid-column:1/-1}.swatch:last-child small,.swatch:last-child strong{display:inline;margin-right:9px}.swatch strong{font-size:.92rem}#birthdays{gap:6px}#birthdays button{font-size:.9rem}#days,.labels{gap:3px}#days button{font-size:.9rem}#reveal{gap:13px}.shortcuts{gap:14px}}
+@media(max-width:390px){#birthdays{grid-template-columns:1fr 1fr}.shortcuts{font-size:.86rem;gap:10px}.swatch small{font-size:.76rem}.swatch{padding:7px}.day-row summary small{font-size:.81rem}.day-row summary{font-size:.93rem}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://www.palangtuaylek.com/daily.html", "inLanguage": "th", "name": "ดวงวันนี้ตามวันเกิด สีเสื้อมงคล ไพ่ประจำวัน และปฏิทินวันดี", "description": "ดูสีเสื้อมงคลประจำวัน เลือกวันเกิดเพื่ออ่านจังหวะงานและเงิน 7 วัน เปิดไพ่วันนี้ 1 ใบ และดูปฏิทินตามทักษา ฟรี ไม่ต้องสมัคร"}</script>
+</head><body>
+<header><a href="/"><img src="logo.jpg" alt="" width="40" height="40">ความลับพลังตัวเลข</a><a href="discover.html">รวมเครื่องมือ</a></header>
+<main><section class="hero">
+<div class="eyebrow" id="todayDate">ตามเวลาไทย</div>
+<h1>ดวงวันนี้</h1>
+<p class="lead">วันนี้มีนัดเรื่องอะไร ลองเลือกสีให้ตรงกับเรื่องนั้น</p>
+<div id="colors" class="palette"></div>
+<p class="fine" id="avoid"></p>
+</section>
+<noscript><p>เปิด JavaScript เพื่อดูสีประจำวันและคำนวณในเครื่อง</p></noscript>
+<nav class="shortcuts" aria-label="ดวงวันนี้"><a href="#birth">งานและเงิน</a><a href="#card">เปิดไพ่</a><a href="#week">ดู 7 วัน</a><a href="#month">ปฏิทิน</a></nav>
+<section class="sheet" id="birth">
+<h2>คุณเกิดวันไหน?</h2>
+<div id="birthdays" role="group" aria-label="เลือกวันเกิดตามทักษา"></div>
+<p class="fine">เลือกแค่วันในสัปดาห์ ไม่ต้องใส่ชื่อหรือวันเดือนปีเกิด เว็บไม่บันทึกวันเกิดที่เลือก</p>
+<div id="personal" aria-live="polite"></div>
+</section>
+<section class="sheet" id="card">
+<h2>ไพ่ประจำวัน</h2>
+<div id="deck">
+<p>นึกถึงเรื่องที่อยากรู้แล้วเลือกไพ่ 1 ใบ</p>
+<div id="choices" role="group" aria-label="เลือกไพ่หนึ่งใบ"></div>
+</div>
+<div id="reveal" role="status" hidden></div>
+<p class="fine" id="cardHint">จำเฉพาะวันที่และไพ่ที่เลือกในเบราว์เซอร์นี้ เปิดใบใหม่ได้หลังเที่ยงคืนเวลาไทย</p>
+<a href="duang.html#tarot">อยากเจาะเรื่องเดียว ลองเปิดไพ่ 3 ใบ ›</a>
+</section>
+<section class="sheet" id="week">
+<h2>งานและเงินใน 7 วัน</h2>
+<div id="weekRows"><a href="#birth">เลือกวันเกิดเพื่อดูคำอ่านของคุณ ›</a></div>
+</section>
+<section class="sheet" id="month">
+<h2>ปฏิทินวันดีตามทักษา</h2>
+<div id="calendarStart"><a href="#birth">เลือกวันเกิดเพื่อเปิดปฏิทิน ›</a></div>
+<div id="calendar" hidden>
+<div class="bar"><button id="previous" aria-label="เดือนก่อน">‹</button><b id="monthTitle" aria-live="polite"></b><button id="next" aria-label="เดือนถัดไป">›</button></div>
+<div class="labels"><span>อา.</span><span>จ.</span><span>อ.</span><span>พ.</span><span>พฤ.</span><span>ศ.</span><span>ส.</span></div>
+<div id="days"></div>
+<div class="legend fine"><span><i class="dot work"></i>งาน</span><span><i class="dot money"></i>เงิน</span><span><i class="dot support"></i>ผู้ใหญ่</span></div>
+<p class="fine">แตะวันที่เพื่อดูรายละเอียด วันพุธแยกช่วงก่อนและหลัง 18.00 น. จุดสีแสดงเรื่องเด่นของแต่ละช่วง</p>
+<div id="picked" aria-live="polite"></div>
+<button id="backToday">กลับมาวันนี้</button>
+</div>
+</section>
+<details class="sheet">
+<summary>สีวันนี้กับวันเด่นของฉัน ต่างกันอย่างไร?</summary>
+<p>สีเสื้อใช้ทักษาของวันปัจจุบันตามเวลาไทย ทุกคนจึงเห็นสีชุดเดียวกัน ส่วนวันเด่นใช้วันเกิดที่คุณเลือกเป็นจุดตั้งต้น แล้วเทียบดาวประจำวันตามลำดับทักษา</p>
+<p>ในปฏิทิน ผมทำจุดไว้ให้ 3 เรื่อง เดชสำหรับงาน ศรีสำหรับเงิน และมนตรีสำหรับผู้ใหญ่ วันอื่นก็ใช้ทำงานได้ตามปกติ</p>
+<p>ช่วงก่อนพระอาทิตย์ขึ้นให้นับวันเกิดเป็นวันก่อนหน้า พุธกลางคืนเริ่มตั้งแต่ 18.00 น. ถึงก่อนพระอาทิตย์ขึ้นของวันพฤหัสบดี ถ้าเกิดใกล้รอยต่อให้ใช้หน้าผูกดวงที่คำนวณจากเวลาและสถานที่เกิด</p>
+<p>คำอ่านที่นี่เป็นแนวทางทั่วไปตามวันเกิด ยังไม่ได้เทียบกำลังดาวในดวงกำเนิดแบบหน้าวิเคราะห์เต็มหรือปฏิทินสมาชิก</p>
+</details>
+<div class="actions">
+<a class="btn hot" href="palangtuaylek.html?m=today">ดูสีและเลขตามพื้นดวง</a>
+<button id="shareDay">แชร์ลิงก์ดวงวันนี้</button>
+</div></main>
+<footer><nav><a href="/">หน้าแรก</a><a href="daily.html">ดวงวันนี้</a><a href="palangtuaylek.html">เช็กเบอร์</a><a href="privacy.html">ความเป็นส่วนตัว</a></nav>คำอ่านเป็นความเชื่อส่วนบุคคล ใช้เป็นแนวทางประกอบการตัดสินใจ</footer>
+<script src="plk-share.js"></script><script src="daily.js"></script>
+<script>/* นับการเข้าเว็บทุกครั้งที่เปิดหน้า (ไม่นับเครื่องเจ้าของ) */(function(){try{if(!/github\.io$|palangtuaylek\.com$/.test(location.hostname))return;try{if(localStorage.getItem("plk_notrack")==="1")return;var o=JSON.parse(localStorage.getItem("plk_rc")||"{}");if(Object.keys(o).some(function(p){return p.indexOf("o|")===0})&&localStorage.getItem("plk_ownoff")!=="1")return;}catch(e){}var d=new Date(),day=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);["visit","visit-"+day].forEach(function(k){fetch("https://abacus.jasoncameron.dev/hit/palangtuaylek-lionizev/"+k,{mode:"cors"}).catch(function(){})});}catch(e){}})();</script>
+</body></html>
