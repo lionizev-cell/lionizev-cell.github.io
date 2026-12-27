@@ -152,6 +152,83 @@ def check_ga(path):
         browser.close()
 
 
+def check_sales(path):
+    """Use repository files only. Never open LINE or submit payment data."""
+    from urllib.parse import unquote, urlsplit
+    root = os.path.dirname(os.path.abspath(path))
+    origin = "https://www.palangtuaylek.com"
+    files = {"index.html", "quick.json", "palangtuaylek.html", "plk-measure.js",
+             "plk-site.css", "plk-share.js"}
+    def offline(route):
+        u = urlsplit(route.request.url)
+        name = u.path[1:] or "index.html"
+        if route.request.method == "GET" and u.netloc == "www.palangtuaylek.com" and name in files:
+            return route.fulfill(path=os.path.join(root, name))
+        return route.abort()
+
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        ctx = browser.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
+        ctx.route("**/*", offline)
+        page = ctx.new_page()
+        page.set_default_timeout(9000)
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(origin + "/")
+        page.locator('#plkGaChoice [data-choice="yes"]').click()
+        # Simulate link clicks without leaving the test page. GA is stubbed by blocking the loader.
+        def keyword(selector, text, event):
+            link = page.locator(selector)
+            assert unquote(link.get_attribute("href")) == "https://line.me/R/oaMessage/@367xgtjh/?" + text
+            counts = link.evaluate("""(a, name) => {
+                const count = () => window.dataLayer.filter(e=>e[0]==='event' && e[1]===name).length;
+                const before=count();
+                a.addEventListener('click',e=>e.preventDefault(),{once:true});
+                a.click();
+                return count()-before;
+            }""", event)
+            assert counts == 1, event
+        def consult():
+            keyword('.plk-next [data-plk-action="existing"]', "ปรึกษาเบอร์เดิม", "line_existing_click")
+            keyword('.plk-next [data-plk-action="new"]', "หาเบอร์ใหม่", "line_new_click")
+        keyword('[data-plk-action="plan"]', "สนใจวางเลข 2999", "line_plan_2999_click")
+        keyword('[data-plk-action="source"]', "สนใจเบอร์ 5999", "line_source_5999_click")
+        phone = "0800000042"
+        page.fill("#qkn", phone)
+        page.click('button[aria-controls="qko"]')
+        consult()
+        page.click('.plk-next [data-plk-action="start"]')
+        page.wait_for_url(origin + "/palangtuaylek.html#deep399")
+        page.wait_for_function("ph => document.querySelector('#phone').value === ph", arg=phone)
+        page.locator("#plkTryPhone").wait_for(state="attached")
+        assert not page.locator("#copy,#plkReviewText,#payqr,#slipfile").count()
+        page.fill("#job", "PRIVATE_INPUT")
+        for key, val in BIRTH:
+            page.select_option("#" + key, label=val)
+        page.click("#gobtn")
+        consult()
+        page.locator(".plk-next .plk-preview").click()
+        page.wait_for_function("() => Math.abs(document.querySelector('section.pay .smp').getBoundingClientRect().top)<200")
+        page.locator('.plk-next [data-plk-action="buy"]').click()
+        page.wait_for_function("() => Math.abs(document.querySelector('#plkCheck').getBoundingClientRect().top)<200")
+        assert phone[-4:] in page.inner_text("#plkCheck")
+        assert page.inner_text("#payamt") == "399" and page.is_disabled("#slipgo")
+        assert page.locator("#payqr, #slipfile").count() == 2
+        assert page.evaluate("window.dataLayer.filter(e=>e[1]==='report_399_click').length") == 1
+        assert page.locator("#plkOpenLine").get_attribute("hidden") is not None
+        assert phone in page.input_value("#plkReviewText")
+        assert "?" not in page.get_attribute("#plkOpenLine", "href")
+        payload = page.evaluate("JSON.stringify(window.dataLayer)")
+        assert phone not in payload and "PRIVATE_INPUT" not in payload
+        page.fill("#phone", "0800000043")
+        assert not page.locator("#payqr,#plkReviewText").count()
+        page.goto(origin + "/palangtuaylek.html#sample399")
+        page.wait_for_selector("#plkDeepIntro details[open] .smp")
+        assert page.locator("#plkDeepIntro .smpb").count() == 3
+        assert not errors, errors[:1]
+        browser.close()
+
+
 def main():
     old_path, new_path = sys.argv[1], sys.argv[2]
     fails, warns, oks = [], [], []
@@ -197,6 +274,12 @@ def main():
         oks.append("GA4 ตรวจคุกกี้ ที่มาโพสต์ และการวิเคราะห์เบอร์สำเร็จโดยไม่ส่งข้อมูลจริง")
     except Exception as exc:
         fails.append("GA4 ไม่ผ่านการทดสอบในเบราว์เซอร์ " + str(exc)[:200])
+
+    try:
+        check_sales(new_path)
+        oks.append("ตรวจเส้นทางรายงาน 399 บาท ปรึกษาเบอร์เดิม หาเบอร์ใหม่ และปุ่มแพ็กเกจแบบออฟไลน์")
+    except Exception as exc:
+        fails.append("เส้นทางซื้อและปรึกษาไม่ผ่าน " + str(exc)[:350])
 
     lines = ["## ผลตรวจเว็บ palangtuaylek", ""]
     lines += ["### ❌ ต้องแก้ก่อน Merge"] + [f"- {x}" for x in fails] + [""] if fails else []

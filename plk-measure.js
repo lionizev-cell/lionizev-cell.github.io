@@ -87,6 +87,19 @@
   function read() {
     try {return localStorage.getItem(key);} catch (_) {return null;}
   }
+  // Count deliberate actions only, using fixed names. Never inspect the LINE draft or contact URL.
+  const actions = new Map([
+    ['start', 'report_399_start'], ['buy', 'report_399_click'],
+    ['existing', 'line_existing_click'], ['new', 'line_new_click'],
+    ['plan', 'line_plan_2999_click'], ['source', 'line_source_5999_click']
+  ]);
+  if (home || phone) document.addEventListener('click', event => {
+    if (!enabled || read() !== 'yes') return;
+    const button = event.target.closest && event.target.closest('[data-plk-action]');
+    const name = button && actions.get(button.dataset.plkAction);
+    if (!name || excluded()) return;
+    tag('event', name, {...info,send_to:id});
+  }, true);
   if (phone) {
     document.addEventListener('plk-phone-analysis-complete', () => {
       if (enabled && read() === 'yes' && !excluded()) {
