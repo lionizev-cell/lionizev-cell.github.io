@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://www.palangtuaylek.com/palangtuaylek.html">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b0907">
-<meta name="plk-base" content="08338a3e4ef59d6166bdb1b84a8d5841e3352d9b">
+<meta name="plk-base" content="ac06cc83a35217d8f0e20b205018be84c9620bd2">
 <script>/* ลิงก์ลงเบอร์ฝากขายในแชตไลน์: เก็บข้อมูลไว้ในแท็บนี้แล้วเปิดหน้าแอดมิน ตัดเบอร์ออกจากลิงก์ก่อนตัววัดผลทำงาน */(function(){function g(){try{var m=location.hash.match(/^#fak-(0\d{9}-\d{1,7}-[0-4])$/);if(!m)return false;sessionStorage.setItem("plk_fak",m[1]);history.replaceState(null,"",location.pathname+"#admin");return true}catch(e){return false}}g();window.addEventListener("hashchange",function(){if(g())location.reload()})})();</script>
 <script>
 /* ===== PLKPAY ระบบปลดล็อกแบบตรวจที่หลังบ้าน (ใช้ร่วมกันทุกหน้า: palangtuaylek ebook duang) =====
@@ -2256,6 +2256,7 @@ const CONFIG={visitBase:0, // ยอดเข้าชมจริงก่อ�
  
   chatUrl:"https://lin.ee/TJ05Mnd", // ลิงก์แอดไลน์
   thunderKey:"", // API key จาก developer.thunder.in.th (ตรวจสลิปอัตโนมัติ)
+  club:"https://young-mud-5850.lionizev.workers.dev", // หลังบ้านคลับสมาชิกและเบอร์ที่ลูกค้าลงขายเอง
   consignCsv:"", // ลิงก์ CSV ของแท็บ เว็บ ที่เผยแพร่จาก Google ชีต
   lineOA:"@367xgtjh", // ไอดีบัญชีไลน์ทางการ เช่น @abc1234 ใส่แล้วข้อความจะถูกพิมพ์ในแชทให้อัตโนมัติ ว่างไว้ = คัดลอกแล้วให้ลูกค้าวางเอง
   slipApi:"https://script.google.com/macros/s/AKfycbxTojydK9-0hlZb_IlFDYwtOhIzPoJHjiF71VTKvUFm6O1akDukpyhdnuVtocREeQ-a/exec", // ลิงก์ระบบตรวจสลิป (Google Apps Script ลงท้าย /exec) ว่างไว้ = ให้ลูกค้าส่งสลิปทางไลน์
@@ -6810,8 +6811,17 @@ function stockLoad(){
     if(!Array.isArray(d)||!d.length) return;
     STOCK.splice(0,STOCK.length,...d.filter(x=>Array.isArray(x)&&/^0\d{9}$/.test(String(x[0]).replace(/\D/g,""))));
     if($("stq")) try{stockList();}catch(e){}
-  }).catch(()=>{}).finally(rdy);
+  }).catch(()=>{}).then(()=>Promise.race([sellLoad(),new Promise(f=>setTimeout(f,5000))])).finally(rdy);
 }
+// เบอร์ที่ลูกค้าลงขายเองผ่านหน้าคลับ แสดงรวมกับสต็อก แต่ไม่บันทึกลง stock.json (ช่องที่ 7 เป็น "c")
+function sellLoad(){
+  return fetch(CONFIG.club+"/sell.json").then(r=>r.ok?r.json():null).then(d=>{
+    if(!Array.isArray(d)) return; const have=new Set(STOCK.map(r=>String(r[0]).replace(/\D/g,""))); let n=0;
+    d.forEach(x=>{if(!Array.isArray(x)||!/^0\d{9}$/.test(x[0])||!(+x[1]>0)||have.has(x[0]))return;have.add(x[0]);STOCK.push([x[0],+x[1],String(x[2]||""),"ฝากขาย",+x[4]===2?2:0,0,"c"]);n++;});
+    if(n&&$("stq")) try{stockList();}catch(e){}
+  }).catch(()=>{});
+}
+function ownStock(){return STOCK.filter(r=>r[6]!=="c");}
 stockLoad();
 let ADMS=null;
 function stockToJson(rows){return "[\n"+rows.map(r=>" "+JSON.stringify([String(r[0]),+r[1]||0,r[2]||"",r[3]||"",+r[4]||0,+r[5]||0])).join(",\n")+"\n]\n";}
@@ -6844,7 +6854,7 @@ function fakUI(k){const B=$("fakbox"); if(!B) return; const n=v=>v.toLocaleStrin
   const inf=()=>{const g=pr()-k.w;$("fkinfo").innerHTML=g>0?`ขายได้ คุณได้ <b>${n(g)} บาท</b>${pr()<mn?` ต่ำกว่าขั้นต่ำที่ตั้งไว้ ${n(mn-k.w)} บาท`:""}`:"ราคาขายต้องสูงกว่าราคาที่ผู้ฝากอยากได้";$("fkgo").disabled=g<=0;};
   $("fkpr").oninput=inf; inf(); $("fkno").onclick=()=>{clr();B.innerHTML="";};
   $("fkgo").onclick=async()=>{const b=$("fkgo"),st=t=>{$("fkst").textContent=t;},p=pr();
-    if(stockToJson(ADMS)!==stockToJson(STOCK)) return st("มีรายการสต็อกที่แก้ค้างไว้ กดบันทึกขึ้นเว็บด้านล่างก่อน แล้วค่อยลงเบอร์นี้");
+    if(stockToJson(ADMS)!==stockToJson(ownStock())) return st("มีรายการสต็อกที่แก้ค้างไว้ กดบันทึกขึ้นเว็บด้านล่างก่อน แล้วค่อยลงเบอร์นี้");
     if(p<mn&&!confirm("ราคานี้คุณได้ "+n(p-k.w)+" บาท ต่ำกว่าขั้นต่ำ จะลงขายไหม")) return;
     const net=other?($("fknet").value.trim()||"ระบบเติมเงิน"):k.net; b.disabled=true; st("กำลังลงขาย...");
     try{const L=admNorm(await ghStock()), at=L.findIndex(r=>r[0]===k.ph);
@@ -6852,17 +6862,17 @@ function fakUI(k){const B=$("fakbox"); if(!B) return; const n=v=>v.toLocaleStrin
       if(at>=0) L.splice(at,1);
       L.push([k.ph,p,net,"ฝากขาย",0,0]); await ghSave(stockToJson(L));
       try{const w=csWant();w[k.ph]=k.w;localStorage.setItem("plk_want",JSON.stringify(w));}catch(e){}
-      clr(); STOCK.splice(0,STOCK.length,...L.map(r=>r.slice())); ADMS=L; admStockUI();
+      clr(); STOCK.splice(0,STOCK.length,...L.map(r=>r.slice()));sellLoad(); ADMS=L; admStockUI();
       $("fakbox").innerHTML=`<p class="csfee">ลงขาย ${phFull(k.ph)} ราคา ${n(p)} บาทแล้ว ขึ้นเว็บภายในประมาณ 1 นาที</p>`;
     }catch(e){st(e.message);b.disabled=false;}};
 }
 function admStockUI(){
   const box=$("admstock"); if(!box) return;
-  if(!ADMS) ADMS=STOCK.map(r=>[String(r[0]).replace(/\D/g,""),+r[1]||0,r[2]||"",r[3]||"",+r[4]||0,+r[5]||0]);
+  if(!ADMS) ADMS=ownStock().map(r=>[String(r[0]).replace(/\D/g,""),+r[1]||0,r[2]||"",r[3]||"",+r[4]||0,+r[5]||0]);
   const fmt=p=>p.slice(0,3)+"-"+p.slice(3,6)+"-"+p.slice(6);
   const WT=csWant();
   box.innerHTML=`<div id="fakbox"></div><h2>จัดการสต็อกเบอร์</h2>
-   <p class="note" style="margin:0">เพิ่ม ลบ หรือติดป้ายขายแล้ว แล้วกดบันทึกขึ้นเว็บ ลูกค้าจะเห็นสต็อกใหม่ภายในประมาณ 1 นาที ตอนนี้มี ${ADMS.length} เบอร์</p>
+   <p class="note" style="margin:0">เพิ่ม ลบ หรือติดป้ายขายแล้ว แล้วกดบันทึกขึ้นเว็บ ลูกค้าจะเห็นสต็อกใหม่ภายในประมาณ 1 นาที ตอนนี้มี ${ADMS.length} เบอร์ เบอร์ที่ลูกค้าลงเองไม่อยู่ในรายการนี้ <a href="${CONFIG.club}/" target="_blank" rel="noopener" class="flink">จัดการที่แท็บเจ้าของในคลับ</a></p>
    <div class="admadd"><label>เบอร์<input id="asph" inputmode="numeric" maxlength="12" placeholder="0812345678"></label><label>ราคา<input id="aspr" inputmode="numeric" maxlength="7" placeholder="2990"></label>
     <label>เครือข่าย<select id="asnet"><option>AIS ระบบเติมเงิน</option><option>True ระบบเติมเงิน</option><option>Dtac ระบบเติมเงิน</option><option>my NT ระบบเติมเงิน</option></select></label>
     <label>หมายเหตุ (ไม่ใส่ก็ได้)<input id="asnote" maxlength="60"></label><button type="button" class="primary" id="asadd">เพิ่มเบอร์</button><p class="err" id="aserr" hidden></p></div>
@@ -6904,7 +6914,7 @@ function admStockUI(){
     $("asph").scrollIntoView({behavior:"smooth",block:"center"});};
   $("asdl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([stockToJson(ADMS)],{type:"application/json"}));a.download="stock.json";document.body.appendChild(a);a.click();a.remove();st("ดาวน์โหลดแล้ว เอาไฟล์ stock.json ไปอัปโหลดขึ้น GitHub ที่เดียวกับไฟล์เว็บ");};
   $("assave").onclick=async()=>{const b=$("assave");b.disabled=true;st("กำลังบันทึก...");
-    try{await ghSave(stockToJson(ADMS));STOCK.splice(0,STOCK.length,...ADMS.map(r=>r.slice()));st("บันทึกขึ้นเว็บแล้ว ลูกค้าจะเห็นสต็อกใหม่ภายในประมาณ 1 นาที");}
+    try{await ghSave(stockToJson(ADMS));STOCK.splice(0,STOCK.length,...ADMS.map(r=>r.slice()));sellLoad();st("บันทึกขึ้นเว็บแล้ว ลูกค้าจะเห็นสต็อกใหม่ภายในประมาณ 1 นาที");}
     catch(e){st(e.message+" ใช้ปุ่มดาวน์โหลดไฟล์แทนได้");} b.disabled=false;};
   $("astok").addEventListener("focus",()=>{if($("astok").value.startsWith("•"))$("astok").value="";});
   $("astoksave").onclick=async()=>{const v=$("astok").value.replace(/•/g,"").replace(/\s+/g,"");if(!v){st("วางรหัส GitHub ในช่องก่อน แล้วค่อยกดบันทึก");return;}
@@ -7324,17 +7334,19 @@ function consignRender(){
    <div class="prose"><p>บอกเบอร์กับราคาที่อยากได้รับ ผมหาคนซื้อให้ ขายไม่ได้ไม่มีค่าใช้จ่าย</p>
    <p class="csfee"><b>คุณได้รับเต็มตามราคาที่แจ้ง</b> ผมเป็นคนตั้งราคาขายบนเว็บ ส่วนที่เกินจากราคาของคุณเป็นค่าบริการของผม</p>
    <p class="csfee"><b>รับเฉพาะเบอร์เติมเงินที่ไม่ติดสัญญา</b> และผู้ฝากต้องเป็นเจ้าของชื่อที่จดทะเบียน</p></div></section>
-  <section class="card"><form id="csf" novalidate style="display:grid;gap:12px">
+  <section class="cta"><h2>ลงเบอร์เองได้เลย</h2><p>เข้าด้วย LINE ใส่เบอร์กับราคา ลงพร้อมกันได้ครั้งละ 100 เบอร์ ขึ้นหน้าสต็อกทันที แก้ราคาและถอนเบอร์เองได้ทุกเมื่อ</p><div class="btns"><a class="primary" id="csself" href="${CONFIG.club}/#sell">ลงเบอร์ขายเอง</a></div></section>
+  <section class="card"><details class="libd" id="csalt"><summary>ไม่อยากเข้าด้วย LINE ส่งให้ผมลงแทน (ทีละเบอร์)</summary><form id="csf" novalidate style="display:grid;gap:12px">
    <label for="csph">เบอร์ที่ฝากขาย<input id="csph" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="0812345678"></label>
    <div class="row"><label for="cspr">ราคาที่อยากได้รับ (บาท)<input id="cspr" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="8000"></label>
     <label for="csnet">ค่าย (เติมเงิน)<select id="csnet"><option value="">เลือกค่าย</option>${["AIS","True","Dtac","my NT","ค่ายอื่น"].map((t,i)=>`<option value="${i}">${t}</option>`).join("")}</select></label></div>
    <label class="check" for="csok"><input type="checkbox" id="csok" style="flex:none;width:24px;height:24px;min-width:24px"> เบอร์นี้จดทะเบียนเป็นชื่อฉัน เป็นเติมเงิน ไม่ติดสัญญา เปลี่ยนชื่อให้ผู้ซื้อได้ และยอมรับว่าราคาขายส่วนที่เกินเป็นค่าบริการ</label>
    <p class="err" id="cserr" role="alert" hidden></p>
-   <button class="primary" type="submit">ส่งฝากขายทางไลน์</button></form></section>
+   <button class="primary" type="submit">ส่งฝากขายทางไลน์</button></form></details></section>
   <div id="csout" aria-live="polite" style="display:grid;gap:16px"></div>
-  <section class="card"><h2>ขั้นตอนหลังส่ง</h2><ol class="plain"><li>ในไลน์ ส่งภาพหน้าจอแอปค่ายมือถือ 1 ภาพ ให้เห็นเบอร์ ชื่อเจ้าของ และคำว่าเติมเงิน</li><li>ผมตรวจแล้วลงขายให้ บนเว็บผมปิดเลขกลาง 3 ตัว ไม่แสดงชื่อหรือช่องทางติดต่อของคุณ</li><li>มีคนสนใจ ผมทักถามคุณก่อนว่าเบอร์ยังอยู่ไหม ซิมคุณเก็บไว้เองจนกว่าจะขายได้</li><li>ผู้ซื้อโอนเงินเข้าร้านก่อน พอผู้ซื้อได้ซิมและเปลี่ยนชื่อเรียบร้อย ผมโอนให้คุณเต็มตามราคาที่แจ้ง</li></ol></section>
+  <section class="card"><h2>เมื่อมีคนสนใจ</h2><ol class="plain"><li>ผมทักถามคุณก่อนว่าเบอร์ยังอยู่ไหม และขอภาพหน้าจอแอปค่ายมือถือที่เห็นเบอร์ ชื่อเจ้าของ และคำว่าเติมเงิน</li><li>บนเว็บผมปิดเลขกลาง 3 ตัว ไม่แสดงชื่อหรือช่องทางติดต่อของคุณ ซิมคุณเก็บไว้เองจนกว่าจะขายได้</li><li>ผู้ซื้อโอนเงินเข้าร้านก่อน พอผู้ซื้อได้ซิมและเปลี่ยนชื่อเรียบร้อย ผมโอนให้คุณเต็มตามราคาที่แจ้ง</li></ol></section>
   <div><a href="#stock" class="libback">กลับไปสต็อกเบอร์</a></div>`;
   el.dataset.built=1;
+  $("csself").onclick=()=>{try{cntHit("consign");}catch(x){}};
   $("csf").onsubmit=e=>{e.preventDefault();
     const er=(t,k)=>{$("cserr").textContent=t;$("cserr").hidden=false;$(k).focus();};
     const dg=k=>$(k).value.replace(/[๐-๙]/g,c=>String(c.charCodeAt(0)-3664)).replace(/\D/g,"");
@@ -7437,7 +7449,7 @@ function stockState(r){const ph=String(r[0]).replace(/\D/g,""), st=+r[4]||0; if(
 async function rsvLoadAll(){
   if(RSV_LOADED) return; RSV_LOADED=true;
   try{const loc=JSON.parse(localStorage.getItem("plk_rsv")||"{}");Object.assign(RSV,loc);}catch(e){}
-  const list=STOCK.filter(r=>!(+r[4])).map(r=>String(r[0]).replace(/\D/g,"")).filter(p=>/^0\d{9}$/.test(p));
+  const list=STOCK.filter(r=>!(+r[4])&&r[6]!=="c").map(r=>String(r[0]).replace(/\D/g,"")).filter(p=>/^0\d{9}$/.test(p));
   const vals=await Promise.all(list.map(p=>cntGet(rsvKey(p))));
   let ch=false; list.forEach((p,i)=>{const v=vals[i]; if(v&&v>(RSV[p]||0)){RSV[p]=v;ch=true;}});
   if(ch&&$("stq")) try{stockList();}catch(e){}
@@ -11321,7 +11333,7 @@ const plkStage=(()=>{
 (function(){const K={summary_view:"f-sum-view",sample_view:"f-sample-view",checkout_view:"f-checkout-view"};
  document.addEventListener("plk-stage",e=>{const k=K[e.detail];if(k)cntHit(k);});})();
 // ===== คลับสมาชิก: ปุ่มบันทึกผล (ปิดไว้จนกว่าจะเปิดคลับให้ลูกค้า) และมุมมองดวงประจำวันสำหรับสมาชิก =====
-const CLUB_ORIGIN="https://young-mud-5850.lionizev.workers.dev", CLUB_ON=true;
+const CLUB_ORIGIN=CONFIG.club, CLUB_ON=true;
 if(CLUB_ON){
  const CB="border:1px solid var(--accent);border-radius:14px;background:rgba(224,112,31,.12);color:var(--ink);text-decoration:none";
  document.addEventListener("plk-stage",e=>{ if(e.detail!=="analysis_complete")return;
