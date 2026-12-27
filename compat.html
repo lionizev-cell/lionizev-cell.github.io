@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-imyxxn3UXnHX8qiEPq0MdBvwPVxSFYSw7ZYV8bNzz74='; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; form-action 'none'; base-uri 'none'; connect-src 'none'">
 <title>เทียบเบอร์คู่รัก หัวหน้ากับลูกน้อง หุ้นส่วน และชื่อกับเบอร์ | ความลับพลังตัวเลข</title>
 <meta name="description" content="เปรียบเทียบเบอร์มือถือ 2 เบอร์ ดูตัวตน วิธีทำงานและการใช้เงิน หรือเทียบผลรวมชื่อกับตำแหน่งเลขในเบอร์ คำนวณฟรีในเครื่อง ไม่ต้องสมัคร">
 <link rel="canonical" href="https://www.palangtuaylek.com/compat.html">
@@ -85,12 +85,14 @@ footer{font-size:.94rem;padding-block:5px 38px}
 @media(max-width:365px){.hero svg{display:none}.hero{display:block}.readings{grid-template-columns:1fr}nav a{font-size:.86rem}}
 </style>
 <script src="compat.js" defer></script>
+<meta name="theme-color" content="#0b0907">
+<link rel="stylesheet" href="plk-site.css">
 </head>
-<body>
-<header>
-<a href="/index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="18" cy="18" r="16"/><path d="M18 4q1 13 14 14-13 1-14 14Q17 19 4 18 17 17 18 4Z"/><circle cx="18" cy="18" r="2" fill="currentColor"/></svg>ความลับพลังตัวเลข</a>
-<a href="/discover.html">สำรวจเพิ่มเติม ›</a>
-</header>
+<body class="pk tool t-compat">
+<header class="pk-mast"><a class="pk-brand" href="/"><img src="plk-mark.png" alt="โลโก้ ความลับพลังตัวเลข" width="48" height="48">ความลับพลังตัวเลข</a><button type="button" id="pkm" aria-expanded="false" aria-controls="pkn" aria-label="เปิดเมนู"><i></i></button></header>
+<div class="pk-nav" role="navigation" id="pkn" aria-label="เมนูทุกหน้า" hidden><div><b>เบอร์มือถือ</b><a href="/">หน้าแรก</a><a href="palangtuaylek.html">วิเคราะห์เบอร์</a><a href="palangtuaylek.html#stock">เลือกซื้อเบอร์</a><a href="compat.html" aria-current="page">เทียบเบอร์</a><a href="sv-name.html">วิเคราะห์ชื่อ</a></div><div><b>ดูดวง</b><a href="duang.html">ผูกดวง</a><a href="daily.html">ดวงวันนี้</a><a href="chong-2570.html">ดวงปี 2570</a><a href="fan.html">ทำนายฝัน</a><a href="palm.html">ดูลายมือ</a></div><div><b>เรียนรู้เรื่องตัวเลข</b><a href="lek.html">คู่เลข 00 ถึง 99</a><a href="bt-sum.html">ผลรวมเบอร์</a><a href="bt-triples.html">เลข 3 ตัว</a><a href="discover.html">บทความและเครื่องมือ</a><a href="ebook.html">อีบุ๊ก</a></div><div><b>ช่วยเหลือ</b><a href="faq.html">คำถามที่พบบ่อย</a><a href="palangtuaylek.html#policy">วิธีซื้อและนโยบายร้าน</a><a href="privacy.html">ความเป็นส่วนตัว</a><a href="https://lin.ee/TJ05Mnd" class="ln" target="_blank" rel="noopener">แอดไลน์</a></div></div>
+
+
 <main>
 <div class="hero">
 <div><h1>เราเข้ากันตรงไหน?</h1><p>เทียบคู่เลขในเบอร์ แล้วลองคุยกันจากเรื่องใกล้ตัว</p></div>
@@ -133,12 +135,9 @@ footer{font-size:.94rem;padding-block:5px 38px}
 <p>หน้านี้หยิบเฉพาะตำแหน่งที่เกี่ยวกับโจทย์มาเทียบกัน ใช้ความหมายคู่เลขพื้นฐานและผลรวมอักษรไทย ยังไม่ได้ผูกดวง ดูอาชีพ หรือคำนวณคะแนนเต็มเบอร์</p>
 <p>คู่เลขตรงกันแปลว่ามีประเด็นร่วมให้ลองสังเกต คู่เลขต่างกันก็ทำงานหรืออยู่ด้วยกันได้ ใช้ผลเพื่อเปิดบทสนทนา โปรดใช้พฤติกรรมจริงในการตัดสินใจเรื่องความสัมพันธ์และการทำงาน</p>
 </details>
+<h2 class="ru">สำรวจเพิ่มเติม</h2><ul class="nav"><li><a href="/palangtuaylek.html">วิเคราะห์เบอร์ตามวันเกิด</a></li><li><a href="/sv-name.html">วิเคราะห์ชื่อและนามสกุล</a></li><li><a href="/lek.html">อ่านความหมายคู่เลข</a></li></ul><p class="fine">การตีความตัวเลขเป็นความเชื่อส่วนบุคคล</p>
 </main>
-<footer>
-<a href="/palangtuaylek.html">วิเคราะห์เบอร์ตามวันเกิด ›</a>
-<a href="/sv-name.html">วิเคราะห์ชื่อและนามสกุล ›</a>
-<a href="/lek.html">อ่านความหมายคู่เลข ›</a>
-<p class="foot">การตีความตัวเลขเป็นความเชื่อส่วนบุคคล</p>
-</footer>
+<footer class="pk-foot"><h2>อยากให้ผมดูเบอร์ให้ ทักมาได้ครับ</h2><a class="pk-line" href="https://lin.ee/TJ05Mnd" target="_blank" rel="noopener">แอดไลน์</a><p>ตอบไลน์ทุกวัน 9.00 ถึง 21.00 น.</p><p class="fl"><a href="https://www.facebook.com/share/1DrFcWc5it/" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@chv_numerology" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/share/g/1EbxvHQ6F6/" target="_blank" rel="noopener">กลุ่มพูดคุยเรื่องเบอร์</a></p><p class="fl"><a href="palangtuaylek.html#policy">วิธีซื้อและนโยบายร้าน</a><a href="privacy.html">นโยบายความเป็นส่วนตัว</a></p><p class="fine">การวิเคราะห์ตัวเลขเป็นศาสตร์ความเชื่อ ใช้ประกอบการตัดสินใจ ไม่ใช่การรับประกันผล</p></footer>
+<script>(function(){var b=document.getElementById("pkm"),n=document.getElementById("pkn");function s(o){n.hidden=!o;b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"ปิดเมนู":"เปิดเมนู")}b.onclick=function(){s(n.hidden)};document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!n.hidden){s(false);b.focus()}});try{if(sessionStorage.getItem("plk_app")==="1")document.documentElement.classList.add("plk-app")}catch(e){}var f=document.getElementById("pkf");if(f)f.onsubmit=function(e){e.preventDefault();var i=f.querySelector("input"),r=f.querySelector(".err"),p=i.value.replace(/[๐-๙]/g,function(c){return c.charCodeAt(0)-3664}).replace(/\D/g,"");if(p.length===11&&p.indexOf("66")===0)p="0"+p.slice(2);if(!/^0\d{9}$/.test(p)){r.textContent="ใส่เบอร์ 10 หลัก ขึ้นต้นด้วย 0 ตอนนี้มี "+p.length+" หลัก";r.hidden=false;i.focus();return}try{sessionStorage.setItem("plkPh",p)}catch(x){}location.href=f.getAttribute("action")}})();</script>
 </body>
 </html>
