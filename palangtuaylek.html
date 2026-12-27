@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://www.palangtuaylek.com/palangtuaylek.html">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b0907">
-<meta name="plk-base" content="ac06cc83a35217d8f0e20b205018be84c9620bd2">
+<meta name="plk-base" content="f2ad69b090601f8c7076d4e3a422d679fcd8fb7b">
 <script>/* ลิงก์ลงเบอร์ฝากขายในแชตไลน์: เก็บข้อมูลไว้ในแท็บนี้แล้วเปิดหน้าแอดมิน ตัดเบอร์ออกจากลิงก์ก่อนตัววัดผลทำงาน */(function(){function g(){try{var m=location.hash.match(/^#fak-(0\d{9}-\d{1,7}-[0-4])$/);if(!m)return false;sessionStorage.setItem("plk_fak",m[1]);history.replaceState(null,"",location.pathname+"#admin");return true}catch(e){return false}}g();window.addEventListener("hashchange",function(){if(g())location.reload()})})();</script>
 <script>
 /* ===== PLKPAY ระบบปลดล็อกแบบตรวจที่หลังบ้าน (ใช้ร่วมกันทุกหน้า: palangtuaylek ebook duang) =====
@@ -6902,7 +6902,7 @@ function admStockUI(){
     const er=t=>{$("aserr").textContent=t;$("aserr").hidden=false;};
     if(!/^0\d{9}$/.test(p)) return er("ใส่เบอร์ 10 หลัก ขึ้นต้นด้วย 0"); if(!pr) return er("ใส่ราคา"); if(ADMS.some(r=>r[0]===p)) return er("เบอร์นี้มีในสต็อกแล้ว");
     ADMS.unshift([p,pr,$("asnet").value,$("asnote").value.trim(),0]); admStockUI(); st("เพิ่มแล้ว อย่าลืมกดบันทึกขึ้นเว็บ");};
-  box.querySelectorAll("[data-lnk]").forEach(b=>b.onclick=()=>{const p=b.dataset.lnk,t="https://www.palangtuaylek.com/index-1.html#buy-"+(isCons((ADMS.find(r=>r[0]===p)||[])[3])?p.slice(0,3)+p.slice(6):p);const done=()=>{st("คัดลอกลิงก์ซื้อเบอร์ "+b.dataset.lnk+" แล้ว เอาไปแปะในโพสต์ได้เลย");};try{navigator.clipboard.writeText(t).then(done,()=>fallback(t,done));}catch(e){fallback(t,done);}});
+  box.querySelectorAll("[data-lnk]").forEach(b=>b.onclick=()=>{const p=b.dataset.lnk,t="https://www.palangtuaylek.com/index-1.html#buy-"+p;const done=()=>{st("คัดลอกลิงก์ซื้อเบอร์ "+b.dataset.lnk+" แล้ว เอาไปแปะในโพสต์ได้เลย");};try{navigator.clipboard.writeText(t).then(done,()=>fallback(t,done));}catch(e){fallback(t,done);}});
   box.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const i=+b.dataset.del;if(!confirm("ลบเบอร์ "+ADMS[i][0]+" ออกจากสต็อก?"))return;ADMS.splice(i,1);admStockUI();st("ลบแล้ว อย่าลืมกดบันทึกขึ้นเว็บ");});
   box.querySelectorAll("[data-sold]").forEach(b=>b.onclick=async()=>{const i=+b.dataset.sold, r=ADMS[i], s=stockState(r);
     if(s==="ok") r[4]=2; else if(s==="rsv") r[4]=1; else {r[4]=0; const v=await cntGet(rsvKey(r[0])); r[5]=Math.max(+r[5]||0,v||0,RSV[r[0]]&&RSV[r[0]]<1000?RSV[r[0]]:0);}
@@ -7302,12 +7302,8 @@ const CS_NET=["AIS ระบบเติมเงิน","True ระบบเ�
 function csMin(w){return Math.max(w+500,Math.ceil(w*11/100)*10);}
 function isCons(note){return /ฝากขาย/.test(String(note||""));}
 function phFull(p){return p.slice(0,3)+"-"+p.slice(3,6)+"-"+p.slice(6);}
-function phMask(p){return p.slice(0,3)+"-xxx-"+p.slice(6);}
-// เบอร์ฝากขายปิดเลขกลาง 3 ตัว และไม่แสดงคู่เลขที่เฉลยเลขที่ปิดไว้
-function phShow(p,note){return isCons(note)?phMask(p):phFull(p);}
-function stkWhy(o){return isCons(o.note)?o.why.filter(w=>!/ดูดทรัพย์|ด้วยคู่/.test(w)):o.why;}
 function oaUrl(t){return CONFIG.lineOA?"https://line.me/R/oaMessage/"+encodeURIComponent(CONFIG.lineOA)+"/?"+encodeURIComponent(t):CONFIG.chatUrl;}
-const CS_ASK="เบอร์ฝากขาย ผมปิดเลขกลางไว้ กดสนใจแล้วผมเช็กกับเจ้าของและบอกเบอร์เต็มให้ทางไลน์ ยืนยันว่าเบอร์ยังอยู่แล้วค่อยโอน";
+const CS_ASK="เบอร์ฝากขาย กดสนใจเบอร์นี้แล้วทักไลน์มาก่อน ผมเช็กกับเจ้าของว่าเบอร์ยังอยู่ แล้วค่อยโอน ผมดูแลตั้งแต่โอนเงินจนเปลี่ยนชื่อเรียบร้อย";
 function consAskBtn(ph,price,sc){return `<a class="primary sm" style="text-decoration:none" href="${CONFIG.chatUrl}" target="_blank" rel="noopener" data-stkint="${ph}" data-stkpr="${price||""}"${sc?` data-stksc="${sc}"`:""}>สนใจเบอร์นี้</a>`;}
 function csvRows(t){const rows=[];let row=[],cur="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
   if(q){if(c==='"'){if(t[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
@@ -7343,7 +7339,7 @@ function consignRender(){
    <p class="err" id="cserr" role="alert" hidden></p>
    <button class="primary" type="submit">ส่งฝากขายทางไลน์</button></form></details></section>
   <div id="csout" aria-live="polite" style="display:grid;gap:16px"></div>
-  <section class="card"><h2>เมื่อมีคนสนใจ</h2><ol class="plain"><li>ผมทักถามคุณก่อนว่าเบอร์ยังอยู่ไหม และขอภาพหน้าจอแอปค่ายมือถือที่เห็นเบอร์ ชื่อเจ้าของ และคำว่าเติมเงิน</li><li>บนเว็บผมปิดเลขกลาง 3 ตัว ไม่แสดงชื่อหรือช่องทางติดต่อของคุณ ซิมคุณเก็บไว้เองจนกว่าจะขายได้</li><li>ผู้ซื้อโอนเงินเข้าร้านก่อน พอผู้ซื้อได้ซิมและเปลี่ยนชื่อเรียบร้อย ผมโอนให้คุณเต็มตามราคาที่แจ้ง</li></ol></section>
+  <section class="card"><h2>เมื่อมีคนสนใจ</h2><ol class="plain"><li>ผมทักถามคุณก่อนว่าเบอร์ยังอยู่ไหม และขอภาพหน้าจอแอปค่ายมือถือที่เห็นเบอร์ ชื่อเจ้าของ และคำว่าเติมเงิน</li><li>บนเว็บแสดงเบอร์เต็มกับราคาขาย ไม่แสดงชื่อหรือช่องทางติดต่อของคุณ ถ้ามีคนโทรมาถามซื้อเบอร์นี้โดยตรง ให้บอกให้ทักไลน์ผม ซิมคุณเก็บไว้เองจนกว่าจะขายได้</li><li>ผู้ซื้อโอนเงินเข้าร้านก่อน พอผู้ซื้อได้ซิมและเปลี่ยนชื่อเรียบร้อย ผมโอนให้คุณเต็มตามราคาที่แจ้ง</li></ol></section>
   <div><a href="#stock" class="libback">กลับไปสต็อกเบอร์</a></div>`;
   el.dataset.built=1;
   $("csself").onclick=()=>{try{cntHit("consign");}catch(x){}};
@@ -8498,7 +8494,7 @@ function policyRender(){
   <section class="card"><h2 id="hpol">วิธีซื้อเบอร์</h2>
    <ol class="plain">
     <li>เลือกเบอร์ในหน้า <a href="#stock" class="flink">สต็อกเบอร์</a> กดซื้อเบอร์นี้ หรือทักไลน์ถามก่อนก็ได้ เบอร์รายเดือนที่ยังไม่ระบุระยะสัญญา ให้ทักไลน์ถามเงื่อนไขก่อนโอน</li>
-    <li>เบอร์ฝากขาย ผมปิดเลขกลาง 3 ตัวไว้ กดสนใจเบอร์นี้ ผมเช็กกับเจ้าของและบอกเบอร์เต็มให้ทางไลน์ ยืนยันว่าเบอร์ยังอยู่แล้วค่อยโอน</li>
+    <li>เบอร์ฝากขาย กดสนใจเบอร์นี้แล้วทักไลน์มาก่อน ผมเช็กกับเจ้าของว่าเบอร์ยังอยู่ แล้วค่อยโอน</li>
     <li>ชำระเต็มจำนวนเข้าบัญชี ${esc(PAY.name)} ${esc(PAY.bank)} ไม่รับจองโดยไม่โอน เพราะเบอร์มีเบอร์เดียว</li>
     <li>เบอร์เติมเงิน ผมส่งซิมให้ฟรี ผมออกค่าส่งเอง ส่งแล้วแจ้งทางไลน์ เบอร์ทรูรายเดือน ลงทะเบียนออนไลน์แล้วรับซิมที่ศูนย์ทรูได้ทุกสาขา</li>
     <li>ซื้อเบอร์ในสต็อก แถมวิเคราะห์เบอร์ใหม่กับดวงแบบละเอียด (ปกติ 399 บาท) ฟรี ผมส่งผลให้ทางไลน์หลังโอน</li>
@@ -8893,31 +8889,31 @@ function stkMatchShow(reset){
    else if(so==="fee") list=list.slice().sort((a,b)=>{const x=tm(a),y=tm(b);return (x.pre?0:x.fee==null?big:x.fee)-(y.pre?0:y.fee==null?big:y.fee);});
    else if(so==="tot") list=list.slice().sort((a,b)=>{const x=tm(a),y=tm(b);return (x.pre?(a.price||big):x.total==null?big:x.total)-(y.pre?(b.price||big):y.total==null?big:y.total);});}
   const near=GF&&GF.any?base0.filter(o=>!GF.ok(o)&&goalOk(o)).slice(0,5):[];
-  const nearHtml=near.length?`<h3 class="sub" style="margin-top:18px">ตัวเลือกเพิ่มเติมที่ใกล้เคียงกับเงื่อนไขของคุณ</h3><p class="note" style="margin:0">เบอร์กลุ่มนี้เข้ากับดวงคุณ แต่ไม่ตรงตัวกรองบางข้อ</p><ul class="stk">${near.map(o=>`<li><div class="stn"><b class="exn">${phShow(o.ph,o.note)}</b><span class="stp">${o.price?o.price.toLocaleString("th-TH")+" บาท":"สอบถามราคา"}</span></div><div class="note">${o.net?esc(netLbl(o.net))+" · ":""}คะแนนกับดวงคุณ <span class="pill ${o.x.s1000>=750?"g":"m"}">${o.x.s1000} / 1000</span></div>${stkTermsHtml(o.note,o.price,o.net,true)}<p style="margin:2px 0 0"><b>ไม่ตรงเงื่อนไข:</b> ${GF.why(o).join(" ")}</p><div class="stkact">${isCons(o.note)?consAskBtn(o.ph,o.price,o.x.s1000):`<button type="button" class="stklink" data-smph="${o.ph}">ดูผลเบอร์นี้กับดวงคุณ</button>`}</div></li>`).join("")}</ul>`:"";
+  const nearHtml=near.length?`<h3 class="sub" style="margin-top:18px">ตัวเลือกเพิ่มเติมที่ใกล้เคียงกับเงื่อนไขของคุณ</h3><p class="note" style="margin:0">เบอร์กลุ่มนี้เข้ากับดวงคุณ แต่ไม่ตรงตัวกรองบางข้อ</p><ul class="stk">${near.map(o=>`<li><div class="stn"><b class="exn">${phFull(o.ph)}</b><span class="stp">${o.price?o.price.toLocaleString("th-TH")+" บาท":"สอบถามราคา"}</span></div><div class="note">${o.net?esc(netLbl(o.net))+" · ":""}คะแนนกับดวงคุณ <span class="pill ${o.x.s1000>=750?"g":"m"}">${o.x.s1000} / 1000</span></div>${stkTermsHtml(o.note,o.price,o.net,true)}<p style="margin:2px 0 0"><b>ไม่ตรงเงื่อนไข:</b> ${GF.why(o).join(" ")}</p><div class="stkact">${isCons(o.note)?consAskBtn(o.ph,o.price,o.x.s1000):""}<button type="button" class="stklink" data-smph="${o.ph}">ดูผลเบอร์นี้กับดวงคุณ</button></div></li>`).join("")}</ul>`:"";
   const fmt=p=>p.slice(0,3)+"-"+p.slice(3,6)+"-"+p.slice(6), cur=window._smCur;
   if(!list.length&&GF&&GF.any&&base0.some(goalOk)){out.innerHTML=`<p class="para" style="margin-top:12px">ไม่มีเบอร์ที่เข้ากับดวงคุณและตรงตัวกรองครบทุกข้อ ลองเพิ่มงบ เพิ่มค่าแพ็กเกจหรือระยะสัญญาที่รับได้ หรือลบเลขที่ค้นหาออก</p>${nearHtml}`;return;}
   if(!list.length){out.innerHTML=`<p class="para" style="margin-top:12px">${window._smAll.length?(base.length?"ยังไม่มีเบอร์ที่เด่นเรื่อง"+SM_GOAL[smGoal][0]+"ครบทุกตำแหน่งสำหรับดวงคุณ ลองเลือก ทุกเรื่อง ดูก่อน":"ไม่มีเบอร์ที่เข้ากับดวงคุณในค่ายหรืองบที่เลือก ลองเปลี่ยนค่ายหรือเพิ่มงบดู"):(cur?"ตอนนี้ยังไม่มีเบอร์ในสต็อกที่เข้ากับดวงคุณมากกว่าเบอร์เดิม":"ตอนนี้ยังไม่มีเบอร์ในสต็อกที่เข้ากับดวงและงานของคุณพอที่ผมจะแนะนำ")} ทักไลน์มาได้ครับ ผมหาและร้อยเรียงเบอร์ให้เฉพาะคุณได้</p><div class="btns"><a href="${CONFIG.chatUrl}" target="_blank" rel="noopener">ทักไลน์ให้ผมหาเบอร์</a></div>`;return;}
   const show=list.slice(0,window._smShown||10);
   out.innerHTML=`<h3 class="sub" style="margin-top:14px">เบอร์ที่เข้ากับดวงคุณ${smGoal!=="all"?" เด่นเรื่อง"+SM_GOAL[smGoal][0]:""} ${list.length.toLocaleString("th-TH")} เบอร์</h3><p class="note" style="margin:0">${(($("smsort")||{}).value||"rec")==="rec"?"อันดับแนะนำดูจากคะแนนรวมร่วมกับความเข้ากับงาน เลขท้ายเบอร์ ผลรวม และเรือนในดวงที่ควรเสริม เบอร์คะแนนสูงสุดจึงไม่ได้อยู่อันดับแรกเสมอ":"เรียงตามที่คุณเลือก"}${cur?" ทุกเบอร์เข้ากับดวงคุณมากกว่าเบอร์ "+fmt(cur.ph):""}${GF&&GF.any?" กรองตามตัวกรองด้านล่างแล้ว":""}</p>
-   <ul class="stk">${show.map(o=>{const gw=G.length?"เด่นเรื่อง"+SM_GOAL[smGoal][0]+": "+G.map(k=>{const q=P(o,k);return (POS.find(z=>z.k===k)||{}).n+(isCons(o.note)?"":" "+q.s);}).join(" "):"";
-     return `<li><div class="stn"><b class="exn">${phShow(o.ph,o.note)}</b><span class="stp">${o.price?o.price.toLocaleString("th-TH")+" บาท":"สอบถามราคา"}</span></div>
+   <ul class="stk">${show.map(o=>{const gw=G.length?"เด่นเรื่อง"+SM_GOAL[smGoal][0]+": "+G.map(k=>{const q=P(o,k);return (POS.find(z=>z.k===k)||{}).n+" "+q.s;}).join(" "):"";
+     return `<li><div class="stn"><b class="exn">${phFull(o.ph)}</b><span class="stp">${o.price?o.price.toLocaleString("th-TH")+" บาท":"สอบถามราคา"}</span></div>
      <div class="note">${o.net?esc(netLbl(o.net))+" · ":""}คะแนนกับดวงคุณ <span class="pill ${o.x.s1000>=750?"g":"m"}">${o.x.s1000} / 1000</span></div>${stkTermsHtml(o.note,o.price,o.net)}
-     ${gw?`<p style="margin:2px 0 0"><b>${gw}</b></p>`:""}<p style="margin:2px 0 0">${stkWhy(o).join(" ")||"ไม่มีคู่เสียในตำแหน่งสำคัญ"}</p>
-     <details class="libd stkd"><summary>ดูความหมายเบอร์</summary>${recMeaning(o.x,isCons(o.note))}</details>
-      ${isCons(o.note)?`<p class="note" style="margin:2px 0 0">${CS_ASK}</p><div class="stkact">${consAskBtn(o.ph,o.price,o.x.s1000)}</div></li>`:`<div class="stkact">${o.price&&!stkNeedAsk(o.note,o.price,o.net)?`<button type="button" class="primary sm" data-smbuy="${o.ph}" data-price="${o.price}">ซื้อเบอร์นี้</button>`:""}<a class="${stkNeedAsk(o.note,o.price,o.net)?"primary sm":"stklink"}" ${stkNeedAsk(o.note,o.price,o.net)?'style="text-decoration:none"':""} href="${CONFIG.chatUrl}" target="_blank" rel="noopener" data-stkint="${o.ph}" data-stksc="${o.x.s1000}" data-stkpr="${o.price||""}" data-cur="${cur?cur.ph:""}" data-cursc="${cur?cur.s:""}">${stkNeedAsk(o.note,o.price,o.net)?"สอบถามเงื่อนไขผ่าน LINE":"ทักไลน์ถามเบอร์นี้"}</a><button type="button" class="stklink" data-smph="${o.ph}">ดูผลเบอร์นี้กับดวงคุณ</button></div><div data-smslot="${o.ph}"></div></li>`}`;}).join("")}</ul>
+     ${gw?`<p style="margin:2px 0 0"><b>${gw}</b></p>`:""}<p style="margin:2px 0 0">${o.why.join(" ")||"ไม่มีคู่เสียในตำแหน่งสำคัญ"}</p>
+     <details class="libd stkd"><summary>ดูความหมายเบอร์</summary>${recMeaning(o.x)}</details>
+      ${isCons(o.note)?`<p class="note" style="margin:2px 0 0">${CS_ASK}</p><div class="stkact">${consAskBtn(o.ph,o.price,o.x.s1000)}<button type="button" class="stklink" data-smph="${o.ph}">ดูผลเบอร์นี้กับดวงคุณ</button></div></li>`:`<div class="stkact">${o.price&&!stkNeedAsk(o.note,o.price,o.net)?`<button type="button" class="primary sm" data-smbuy="${o.ph}" data-price="${o.price}">ซื้อเบอร์นี้</button>`:""}<a class="${stkNeedAsk(o.note,o.price,o.net)?"primary sm":"stklink"}" ${stkNeedAsk(o.note,o.price,o.net)?'style="text-decoration:none"':""} href="${CONFIG.chatUrl}" target="_blank" rel="noopener" data-stkint="${o.ph}" data-stksc="${o.x.s1000}" data-stkpr="${o.price||""}" data-cur="${cur?cur.ph:""}" data-cursc="${cur?cur.s:""}">${stkNeedAsk(o.note,o.price,o.net)?"สอบถามเงื่อนไขผ่าน LINE":"ทักไลน์ถามเบอร์นี้"}</a><button type="button" class="stklink" data-smph="${o.ph}">ดูผลเบอร์นี้กับดวงคุณ</button></div><div data-smslot="${o.ph}"></div></li>`}`;}).join("")}</ul>
    ${list.length>show.length?`<div class="btns"><button type="button" class="ghost" data-smmore="1">ดูเพิ่มอีก ${Math.min(10,list.length-show.length)} เบอร์</button></div>`:""}${nearHtml}`;
 }
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-stkall]");if(!a)return;window._stkAuto=1;try{cntHit("stk-all");}catch(x){}},true);
 
-function stockMeaning(ph,own){const cs=!own&&isCons(stkNoteOf(ph).note);
+function stockMeaning(ph,own){
   const n=ph.split("").map(Number), sum=n.reduce((a,b)=>a+b,0), si=sumGen(sum);
-  const rows=POS.filter(p=>!cs||!p.i.some(i=>i>2&&i<6)).map(p=>{const k=""+n[p.i[0]]+n[p.i[1]], x=libPair(k);
+  const rows=POS.map(p=>{const k=""+n[p.i[0]]+n[p.i[1]], x=libPair(k);
     return `<li><span class="pv sm ${x[0]}">${k}</span><span><b>${p.n}</b> ${x[1]} ${x[2]}</span></li>`;}).join("");
   const goods=POS.filter(p=>libPair(""+n[p.i[0]]+n[p.i[1]])[0]==="g").length, bads=POS.filter(p=>libPair(""+n[p.i[0]]+n[p.i[1]])[0]==="b").length;
   return `<p><b>ผลรวม ${sum}</b> <span class="pill ${si[0]}">${si[1]}</span> ${si[2]} ผลรวมส่งผลกับชีวิตในระยะยาว</p>
     <p class="note">อ่านจากท้ายเบอร์ซึ่งส่งผลแรงที่สุด ไปหาหัวเบอร์ ในเบอร์นี้มีคู่ดี ${goods} ตำแหน่ง${bads?" และคู่ควรระวัง "+bads+" ตำแหน่ง":" ไม่มีคู่ควรระวัง"}</p>
     <ul class="pp">${rows}</ul>
-    <p class="note">นี่คือความหมายทั่วไปของเบอร์ ผลจริงขึ้นกับพื้นดวง อาชีพ เพศ และวัยของคนใช้ ${own?"":cs?"แสดงเฉพาะคู่ที่ไม่ได้ปิดเลข อยากรู้ว่าเข้ากับดวงไหม กดสนใจเบอร์นี้แล้วบอกวันเกิดผมทางไลน์":'กดปุ่ม "ดูว่าเข้ากับดวงไหม" เพื่ออ่านกับดวงของคุณ'}</p>`;
+    <p class="note">นี่คือความหมายทั่วไปของเบอร์ ผลจริงขึ้นกับพื้นดวง อาชีพ เพศ และวัยของคนใช้ ${own?"":'กดปุ่ม "ดูว่าเข้ากับดวงไหม" เพื่ออ่านกับดวงของคุณ'}</p>`;
 }
 function stockList(){
   const q=($("stq").value||"").replace(/\D/g,"");
@@ -8940,12 +8936,12 @@ function stkRowHtml(r){
   const fv=stkRowHtml.fv||new Set();
   const cs=isCons(r.note);
   const n=r.ph.split("").map(Number), sum=n.reduce((a,b)=>a+b,0), si=sumGen(sum), tail=libPair(r.ph.slice(-2));
-    return `<li class="${r.sold?"sold":""}"><div class="stn"><b class="exn">${phShow(r.ph,r.note)}</b>${r.st==="sold"?'<span class="pill b">ขายแล้ว</span>':r.st==="rsv"?'<span class="pill m">จองแล้ว</span>':`<span class="stp">${r.price?r.price.toLocaleString("th-TH")+" บาท":"สอบถามราคา"}</span>`}</div>
-      <div class="note"><span class="pill ${r.cat==="pretty"?"m":"g"}" style="margin-right:4px">${r.cat==="pretty"?"เบอร์สวย"+(r.catWhy?" · "+esc(cs?r.catWhy.replace(/\s*\d[\d\s-]*/g,""):r.catWhy):""):"เบอร์มงคล"}</span>${r.net?esc(netLbl(r.net))+" · ":""}ผลรวม ${sum} <span class="pill ${si[0]}">${String(si[1]).replace(/^ผลรวม\s*\d+\s*/,"")}</span> · ท้ายเบอร์ ${r.ph.slice(-2)} <span class="pill ${tail[0]}">${tail[1]}</span></div>
+    return `<li class="${r.sold?"sold":""}"><div class="stn"><b class="exn">${phFull(r.ph)}</b>${r.st==="sold"?'<span class="pill b">ขายแล้ว</span>':r.st==="rsv"?'<span class="pill m">จองแล้ว</span>':`<span class="stp">${r.price?r.price.toLocaleString("th-TH")+" บาท":"สอบถามราคา"}</span>`}</div>
+      <div class="note"><span class="pill ${r.cat==="pretty"?"m":"g"}" style="margin-right:4px">${r.cat==="pretty"?"เบอร์สวย"+(r.catWhy?" · "+esc(r.catWhy):""):"เบอร์มงคล"}</span>${r.net?esc(netLbl(r.net))+" · ":""}ผลรวม ${sum} <span class="pill ${si[0]}">${String(si[1]).replace(/^ผลรวม\s*\d+\s*/,"")}</span> · ท้ายเบอร์ ${r.ph.slice(-2)} <span class="pill ${tail[0]}">${tail[1]}</span></div>
       ${stkTermsHtml(r.note,r.price,r.net)||(r.note?`<p style="margin:2px 0 0">${esc(r.note)}</p>`:"")}
       ${r.sold?"":`<details class="libd stkd" data-mph="${r.ph}"><summary>ดูความหมายเบอร์</summary></details>`}
       ${cs&&!r.sold?`<p class="note" style="margin:2px 0 0">${CS_ASK}</p>`:""}
-      ${r.sold?"":`<div class="btns">${cs?consAskBtn(r.ph,r.price):stkNeedAsk(r.note,r.price,r.net)?`<a class="primary sm" style="text-decoration:none" href="${CONFIG.chatUrl}" target="_blank" rel="noopener">สอบถามเงื่อนไขผ่าน LINE</a>`:r.price?`<button type="button" class="primary sm" data-buy="${r.ph}" data-price="${r.price}">ซื้อเบอร์นี้</button>`:""}${cs?"":`<button type="button" class="ghost" data-ph="${r.ph}">ดูว่าเข้ากับดวงไหม</button>`}<button type="button" class="ghost stfav" data-fav="${r.ph}" aria-pressed="${fv.has(r.ph)}">${fv.has(r.ph)?"ชอบแล้ว":"เก็บเบอร์ที่ชอบ"}</button>${cs||stkNeedAsk(r.note,r.price,r.net)?"":`<a class="ghost" href="${CONFIG.chatUrl}" target="_blank" rel="noopener">ถามทางไลน์</a>`}</div><div data-buyslot="${r.ph}"></div>`}</li>`;}
+      ${r.sold?"":`<div class="btns">${cs?consAskBtn(r.ph,r.price):stkNeedAsk(r.note,r.price,r.net)?`<a class="primary sm" style="text-decoration:none" href="${CONFIG.chatUrl}" target="_blank" rel="noopener">สอบถามเงื่อนไขผ่าน LINE</a>`:r.price?`<button type="button" class="primary sm" data-buy="${r.ph}" data-price="${r.price}">ซื้อเบอร์นี้</button>`:""}<button type="button" class="ghost" data-ph="${r.ph}">ดูว่าเข้ากับดวงไหม</button><button type="button" class="ghost stfav" data-fav="${r.ph}" aria-pressed="${fv.has(r.ph)}">${fv.has(r.ph)?"ชอบแล้ว":"เก็บเบอร์ที่ชอบ"}</button>${cs||stkNeedAsk(r.note,r.price,r.net)?"":`<a class="ghost" href="${CONFIG.chatUrl}" target="_blank" rel="noopener">ถามทางไลน์</a>`}</div><div data-buyslot="${r.ph}"></div>`}</li>`;}
 function stkPaint(more){
   const L=$("stlist"); if(!L) return; const rows=STK_ROWS, from=more?stkShown:0, to=Math.min(rows.length,from+STK_PAGE);
   if(!rows.length&&$("stferr")&&!$("stferr").hidden){L.innerHTML="";}
@@ -9692,7 +9688,7 @@ function stockTeaserHtml(inp,r,place){
   if(!res.length) return "";
   const fmt=p=>p.slice(0,3)+"-"+p.slice(3,6)+"-"+p.slice(6);
   return `<section class="card stktz" style="border-color:var(--accent)"><h2>${place==="after"?"เบอร์ในสต็อกที่เข้ากับดวงคุณมากกว่า":"เบอร์นี้ได้ "+r.s1000+" คะแนน ผมมีเบอร์ที่เข้ากับดวงคุณมากกว่า"}</h2>
-   <ul class="plain" style="margin:6px 0;padding:0;list-style:none">${res.map(o=>`<li style="display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line)"><b class="exn" style="font-family:var(--f-mono)">${phShow(o.ph,o.note)}</b><span>${o.price?o.price.toLocaleString("th-TH")+" บาท":"สอบถามราคา"}</span><span class="note" style="margin:0">คะแนนกับดวงคุณ <span class="pill g">${o.x.s1000} / 1000</span>${(t=>t.fee!=null?"<br>"+esc(netLbl(o.net))+" แพ็กเกจ"+(t.from?"เริ่มต้น ":" ")+t.fee.toLocaleString("th-TH")+" บาทต่อเดือน"+(t.mon?" สัญญา "+t.mon+" เดือน":""):t.post?"<br>ซิมรายเดือน ตรวจสอบค่าแพ็กเกจก่อนซื้อ":"")(stkTerms(o.note,o.price,o.net))}</span><a href="${CONFIG.chatUrl}" target="_blank" rel="noopener" data-stkint="${o.ph}" data-stksc="${o.x.s1000}" data-stkpr="${o.price||""}" data-cur="${inp.phone}" data-cursc="${r.s1000}" style="justify-self:end;color:var(--accent);font-weight:600">สนใจเบอร์นี้</a></li>`).join("")}</ul>
+   <ul class="plain" style="margin:6px 0;padding:0;list-style:none">${res.map(o=>`<li style="display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line)"><b class="exn" style="font-family:var(--f-mono)">${phFull(o.ph)}</b><span>${o.price?o.price.toLocaleString("th-TH")+" บาท":"สอบถามราคา"}</span><span class="note" style="margin:0">คะแนนกับดวงคุณ <span class="pill g">${o.x.s1000} / 1000</span>${(t=>t.fee!=null?"<br>"+esc(netLbl(o.net))+" แพ็กเกจ"+(t.from?"เริ่มต้น ":" ")+t.fee.toLocaleString("th-TH")+" บาทต่อเดือน"+(t.mon?" สัญญา "+t.mon+" เดือน":""):t.post?"<br>ซิมรายเดือน ตรวจสอบค่าแพ็กเกจก่อนซื้อ":"")(stkTerms(o.note,o.price,o.net))}</span><a href="${CONFIG.chatUrl}" target="_blank" rel="noopener" data-stkint="${o.ph}" data-stksc="${o.x.s1000}" data-stkpr="${o.price||""}" data-cur="${inp.phone}" data-cursc="${r.s1000}" style="justify-self:end;color:var(--accent);font-weight:600">สนใจเบอร์นี้</a></li>`).join("")}</ul>
    <p class="note" style="margin:6px 0 0">เทียบกับดวง อาชีพ เพศ และวัยของคุณแล้ว <a href="#" class="dgo" data-j2="hsr">ดูเหตุผลและเบอร์อื่น</a></p></section>`;}
 function stockRecHtml(inp,r){
   const res=stockRecList(inp,r); if(!res.length&&!STOCK.length) return "";
@@ -9700,11 +9696,11 @@ function stockRecHtml(inp,r){
   const who=inp.nick?"คุณ"+esc(inp.nick):"คุณ";
   return `<section class="card" id="stockrec" aria-labelledby="hsr"><h2 id="hsr">เบอร์ในสต็อกที่เข้ากับดวง${who}</h2>
    ${res.length?`<p class="note" style="margin:0 0 10px">ผมเทียบทุกเบอร์ที่ลงขายกับพื้นดวง อาชีพ เพศ และวัยของคุณ แล้วคัดเบอร์ที่เข้ากันที่สุดมาให้</p>
-   <ul class="stk">${res.map(o=>`<li><div class="stn"><b class="exn">${phShow(o.ph,o.note)}</b><span class="stp">${o.price?o.price.toLocaleString("th-TH")+" บาท":"สอบถามราคา"}</span></div>
+   <ul class="stk">${res.map(o=>`<li><div class="stn"><b class="exn">${phFull(o.ph)}</b><span class="stp">${o.price?o.price.toLocaleString("th-TH")+" บาท":"สอบถามราคา"}</span></div>
      <div class="note">${o.net?esc(netLbl(o.net))+" · ":""}คะแนนกับดวงคุณ <span class="pill ${o.x.s1000>=750?"g":"m"}">${o.x.s1000} / 1000</span></div>${stkTermsHtml(o.note,o.price,o.net)}
-     <p style="margin:2px 0 0">${stkWhy(o).join(" ")||"ไม่มีคู่เสียในตำแหน่งสำคัญ"}</p>
-     <details class="libd stkd"><summary>ดูความหมายเบอร์</summary>${recMeaning(o.x,isCons(o.note))}</details>
-     <div class="stkact"><a class="stkbuy" href="${CONFIG.chatUrl}" target="_blank" rel="noopener" data-stkint="${o.ph}" data-stksc="${o.x.s1000}" data-stkpr="${o.price||""}" data-cur="${inp.phone||""}" data-cursc="${r.s1000||""}">สนใจเบอร์นี้</a>${isCons(o.note)?"":`<button type="button" class="stklink" data-ph="${o.ph}">ดูผลเบอร์นี้กับดวงคุณ</button>`}</div></li>`).join("")}</ul>
+     <p style="margin:2px 0 0">${o.why.join(" ")||"ไม่มีคู่เสียในตำแหน่งสำคัญ"}</p>
+     <details class="libd stkd"><summary>ดูความหมายเบอร์</summary>${recMeaning(o.x)}</details>
+     <div class="stkact"><a class="stkbuy" href="${CONFIG.chatUrl}" target="_blank" rel="noopener" data-stkint="${o.ph}" data-stksc="${o.x.s1000}" data-stkpr="${o.price||""}" data-cur="${inp.phone||""}" data-cursc="${r.s1000||""}">สนใจเบอร์นี้</a><button type="button" class="stklink" data-ph="${o.ph}">ดูผลเบอร์นี้กับดวงคุณ</button></div></li>`).join("")}</ul>
    <p class="note" style="margin:8px 0 0">ซื้อเบอร์ในสต็อก แถมวิเคราะห์เบอร์ใหม่กับดวงแบบละเอียด (ปกติ 399 บาท) ฟรี ผมส่งผลให้ทางไลน์หลังโอน</p>
    <p class="note"><a href="#stock" class="flink" data-stkall="1">ดูเบอร์ทั้งหมดที่เข้ากับดวงคุณ เลือกตามเรื่องที่อยากเสริม</a></p>`
    :`<p class="para">ตอนนี้ยังไม่มีเบอร์ในสต็อกที่เข้ากับดวงและงานของคุณพอที่ผมจะแนะนำ ทักไลน์มาได้ครับ ผมหาและร้อยเรียงเบอร์ให้เฉพาะคุณได้</p><div class="btns" style="margin-top:8px"><a class="ghost" href="${CONFIG.chatUrl}" target="_blank" rel="noopener">ทักไลน์ให้ผมหาเบอร์</a></div>`}
@@ -9715,7 +9711,7 @@ function stockRecHtml(inp,r){
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-lntop]");if(!b)return;e.preventDefault();try{cntHit("line-top");}catch(x){}const c=$("copy");if(c)c.click();else location.href=CONFIG.chatUrl;});
 // กด "สนใจเบอร์นี้" ในสต็อก: คัดลอกเบอร์ที่สนใจพร้อมวันเกิด แล้วเปิด LINE
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-stkint]");if(!a)return;const cs=isCons(stkNoteOf(a.dataset.stkint).note);if(!cs)e.preventDefault();
-  const fmt=p=>String(p).replace(/^(\d{3})(\d{3})(\d{4})$/,"$1-$2-$3");let L=[(cs?"สนใจเบอร์ฝากขาย "+phMask(a.dataset.stkint):"สนใจเบอร์ "+fmt(a.dataset.stkint))+(a.dataset.stkpr?" ราคา "+(+a.dataset.stkpr).toLocaleString("th-TH")+" บาท":"")+" ครับ/ค่ะ"];
+  const fmt=p=>String(p).replace(/^(\d{3})(\d{3})(\d{4})$/,"$1-$2-$3");let L=[(cs?"สนใจเบอร์ฝากขาย ":"สนใจเบอร์ ")+fmt(a.dataset.stkint)+(a.dataset.stkpr?" ราคา "+(+a.dataset.stkpr).toLocaleString("th-TH")+" บาท":"")+" ครับ/ค่ะ"];
   if(cs)L.push("ช่วยเช็กกับเจ้าของให้หน่อยว่าเบอร์ยังอยู่ไหม");if(a.dataset.stksc)L.push("เว็บเทียบกับดวงแล้วได้ "+a.dataset.stksc+" คะแนน");
   if(a.dataset.stksc)try{const i=readFormLoose();if(i.d&&i.m&&i.y)L.push("เกิด "+pad(i.d)+"/"+pad(i.m)+"/"+(i.y+543)+($("notime")&&$("notime").checked?" ไม่ทราบเวลาเกิด":" เวลา "+pad(+$("hh").value)+":"+pad(+$("mi").value)));const j=($("job").value||"").trim();if(j)L.push("อาชีพ "+j);}catch(x){}
   if(a.dataset.cur)L.push("เบอร์ที่ใช้อยู่ "+fmt(a.dataset.cur)+(a.dataset.cursc?" ได้ "+a.dataset.cursc+" คะแนน":""));
@@ -9770,11 +9766,11 @@ function jobFit(k,jt){
 })();
 function smpClear(){const R=$("result");if(R)R.classList.remove("smpcol");const m=$("smpmore");if(m)m.remove();}
 
-function recMeaning(x,cs){
-  const keys=["GF","FG","FE","DE","AB","GA"].filter(k=>!cs||!/[ABC]/.test(k));
+function recMeaning(x){
+  const keys=["GF","FG","FE","DE","AB","GA"];
   const rows=keys.map(k=>{const p=x.pos.find(q=>q.k===k), g=p.info[0];
     return `<li><span class="pv sm ${g}">${p.s}</span><span><b>${p.n}</b> ${p.info[1]} ${CTX[k][g]}</span></li>`;}).join("");
-  return `<ul class="pp">${rows}</ul><p style="margin:6px 0 0"><b>ผลรวม ${x.sum}</b> <span class="pill ${x.sumInfo[0]}">${GL[x.sumInfo[0]]}</span> ${x.sumInfo[2]}</p><p class="note">อ่านเฉพาะตำแหน่งหลัก เทียบกับดวงและเพศของคุณแล้ว ${cs?"ไม่แสดงคู่ที่ปิดเลขไว้":'กด "ดูผลเบอร์นี้กับดวงคุณ" เพื่ออ่านครบทุกด้าน'}</p>`;
+  return `<ul class="pp">${rows}</ul><p style="margin:6px 0 0"><b>ผลรวม ${x.sum}</b> <span class="pill ${x.sumInfo[0]}">${GL[x.sumInfo[0]]}</span> ${x.sumInfo[2]}</p><p class="note">อ่านเฉพาะตำแหน่งหลัก เทียบกับดวงและเพศของคุณแล้ว กด "ดูผลเบอร์นี้กับดวงคุณ" เพื่ออ่านครบทุกด้าน</p>`;
 }
 modeTabsInit();
 
@@ -11354,7 +11350,7 @@ function clubMonthHtml(inp,ds){
 function clubFmt(p){return p.slice(0,3)+"-"+p.slice(3,6)+"-"+p.slice(6);}
 function clubStockHtml(inp){
   const L=STOCK.filter(s=>stockState(s)==="ok").map(s=>{try{const q={...inp,phone:String(s[0]).replace(/\D/g,"")},x=analyze(q);finalScore(q,x);const best=x.rows.slice().sort((a,b)=>b.pct-a.pct)[0];return {s,x,band:bandOfLevel(x),best};}catch(e){return null;}}).filter(Boolean).sort((a,b)=>b.x.s1000-a.x.s1000);
-  const rows=L.slice(0,20).map((o,i)=>`<li style="padding:12px 0;border-top:${i?"1px solid var(--line)":"0"}"><b style="font-size:19px;letter-spacing:.5px">${phShow(String(o.s[0]).replace(/\D/g,""),o.s[3])}</b> <span class="pill ${o.band[0]}">${o.x.s1000} / 1000</span><br><span class="note">${o.s[1].toLocaleString("en-US")} บาท · ${esc(netLbl(o.s[2]))} · เด่น${esc(o.best.name)} ${o.best.pct}%</span>${stkTermsHtml(o.s[3]||"",+o.s[1]||0,o.s[2]||"")}</li>`).join("");
+  const rows=L.slice(0,20).map((o,i)=>`<li style="padding:12px 0;border-top:${i?"1px solid var(--line)":"0"}"><b style="font-size:19px;letter-spacing:.5px">${phFull(String(o.s[0]).replace(/\D/g,""))}</b> <span class="pill ${o.band[0]}">${o.x.s1000} / 1000</span><br><span class="note">${o.s[1].toLocaleString("en-US")} บาท · ${esc(netLbl(o.s[2]))} · เด่น${esc(o.best.name)} ${o.best.pct}%</span>${stkTermsHtml(o.s[3]||"",+o.s[1]||0,o.s[2]||"")}</li>`).join("");
   return `<section class="card" id="clubstock"><h2>เบอร์ในสต็อกที่เข้ากับดวงคุณ</h2><p class="para">ผมเอาเบอร์ในสต็อกทั้ง ${L.length} เบอร์มาเทียบกับพื้นดวง${inp.jobText?"และงาน"+esc(inp.jobText):""}ของคุณ แล้วเรียงจากคะแนนสูงสุด แสดง 20 เบอร์แรก คะแนนนี้ใช้เกณฑ์เดียวกับหน้าวิเคราะห์เบอร์</p><ul style="list-style:none;padding:0;margin:0">${rows}</ul><div class="btns" style="margin-top:14px"><a href="${CONFIG.chatUrl}" target="_blank" rel="noopener">สนใจเบอร์ไหน ทักไลน์</a></div></section>`;
 }
 function clubCmpForm(){return `<section class="card" id="clubcmp" style="min-width:0"><h2>เทียบ 2 ถึง 5 เบอร์ กับดวงคุณ</h2><p class="note" style="margin:0 0 8px">ใส่เบอร์ละบรรทัด เบอร์ที่ใส่อยู่ในเครื่องคุณ ไม่ถูกบันทึกไว้ที่ไหน</p><textarea id="clubnums" rows="5" inputmode="numeric" placeholder="0812345678" style="width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit"></textarea><p id="clubcmperr" class="note" style="color:var(--accent)" role="alert"></p><button type="button" id="clubcmpgo" class="primary" style="width:100%">เทียบเบอร์</button></section><div id="clubcmpout"></div>`;}
