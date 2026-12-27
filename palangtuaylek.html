@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://www.palangtuaylek.com/palangtuaylek.html">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b0907">
-<meta name="plk-base" content="f2ad69b090601f8c7076d4e3a422d679fcd8fb7b">
+<meta name="plk-base" content="91fe048e2cf2c19c2e845fd850a89a5989463968">
 <script>/* ลิงก์ลงเบอร์ฝากขายในแชตไลน์: เก็บข้อมูลไว้ในแท็บนี้แล้วเปิดหน้าแอดมิน ตัดเบอร์ออกจากลิงก์ก่อนตัววัดผลทำงาน */(function(){function g(){try{var m=location.hash.match(/^#fak-(0\d{9}-\d{1,7}-[0-4])$/);if(!m)return false;sessionStorage.setItem("plk_fak",m[1]);history.replaceState(null,"",location.pathname+"#admin");return true}catch(e){return false}}g();window.addEventListener("hashchange",function(){if(g())location.reload()})})();</script>
 <script>
 /* ===== PLKPAY ระบบปลดล็อกแบบตรวจที่หลังบ้าน (ใช้ร่วมกันทุกหน้า: palangtuaylek ebook duang) =====
@@ -7327,44 +7327,17 @@ function consignRender(){
   const el=$("consignpage"); if(el.dataset.built) return;
   el.innerHTML=`<div><a href="#stock" class="libback">กลับไปสต็อกเบอร์</a></div>
   <section class="card"><h2 id="hcons">ฝากขายเบอร์ของคุณ</h2>
-   <div class="prose"><p>บอกเบอร์กับราคาที่อยากได้รับ ผมหาคนซื้อให้ ขายไม่ได้ไม่มีค่าใช้จ่าย</p>
+   <div class="prose"><p>เข้าด้วย LINE ใส่เบอร์กับราคาที่อยากได้รับ เบอร์ขึ้นหน้าสต็อกทันที แก้ราคาและถอนเบอร์เองได้ทุกเมื่อ</p>
    <p class="csfee"><b>คุณได้รับเต็มตามราคาที่แจ้ง</b> ผมเป็นคนตั้งราคาขายบนเว็บ ส่วนที่เกินจากราคาของคุณเป็นค่าบริการของผม</p>
-   <p class="csfee"><b>รับเฉพาะเบอร์เติมเงินที่ไม่ติดสัญญา</b> และผู้ฝากต้องเป็นเจ้าของชื่อที่จดทะเบียน</p></div></section>
-  <section class="cta"><h2>ลงเบอร์เองได้เลย</h2><p>เข้าด้วย LINE ใส่เบอร์กับราคา ลงพร้อมกันได้ครั้งละ 100 เบอร์ ขึ้นหน้าสต็อกทันที แก้ราคาและถอนเบอร์เองได้ทุกเมื่อ</p><div class="btns"><a class="primary" id="csself" href="${CONFIG.club}/#sell">ลงเบอร์ขายเอง</a></div></section>
-  <section class="card"><details class="libd" id="csalt"><summary>ไม่อยากเข้าด้วย LINE ส่งให้ผมลงแทน (ทีละเบอร์)</summary><form id="csf" novalidate style="display:grid;gap:12px">
-   <label for="csph">เบอร์ที่ฝากขาย<input id="csph" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="0812345678"></label>
-   <div class="row"><label for="cspr">ราคาที่อยากได้รับ (บาท)<input id="cspr" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="8000"></label>
-    <label for="csnet">ค่าย (เติมเงิน)<select id="csnet"><option value="">เลือกค่าย</option>${["AIS","True","Dtac","my NT","ค่ายอื่น"].map((t,i)=>`<option value="${i}">${t}</option>`).join("")}</select></label></div>
-   <label class="check" for="csok"><input type="checkbox" id="csok" style="flex:none;width:24px;height:24px;min-width:24px"> เบอร์นี้จดทะเบียนเป็นชื่อฉัน เป็นเติมเงิน ไม่ติดสัญญา เปลี่ยนชื่อให้ผู้ซื้อได้ และยอมรับว่าราคาขายส่วนที่เกินเป็นค่าบริการ</label>
-   <p class="err" id="cserr" role="alert" hidden></p>
-   <button class="primary" type="submit">ส่งฝากขายทางไลน์</button></form></details></section>
-  <div id="csout" aria-live="polite" style="display:grid;gap:16px"></div>
+   <p class="csfee"><b>รับเฉพาะเบอร์เติมเงินที่ไม่ติดสัญญา</b> และผู้ฝากต้องเป็นเจ้าของชื่อที่จดทะเบียน</p></div>
+   <div class="btns"><a class="primary" id="csself" href="${CONFIG.club}/#sell">ลงเบอร์ขายเอง</a></div></section>
+  <section class="card"><h2>ลงได้กี่เบอร์</h2><ul class="plain"><li><b>ลองฟรี 1 เบอร์</b> เข้าด้วย LINE แล้วลงได้เลย</li><li><b>GOLD 199 บาท</b> ลงขายพร้อมกันได้ 300 เบอร์</li><li><b>GOLD PLUS 499 บาท</b> ลงขายพร้อมกันได้ 1,000 เบอร์</li><li><b>GOLD PRO 990 บาท</b> ลงขายพร้อมกันได้ 3,000 เบอร์</li></ul>
+   <p class="note">ทุกแพ็กเกจใช้ได้ 30 วัน ต่อเอง ไม่หักเงินอัตโนมัติ ขายได้หรือถอนเบอร์แล้วลงเบอร์ใหม่แทนได้ ค่าแพ็กเกจไม่ได้รับประกันว่าเบอร์จะขายได้</p>
+   <p class="note">มีหลายเบอร์ วางทีเดียวทั้งรายการ หรืออัปโหลดไฟล์ Excel หรือ CSV ได้ กรอกเบอร์โทรและไลน์ครั้งเดียว ไม่ต้องกรอกใหม่ทุกเบอร์</p></section>
   <section class="card"><h2>เมื่อมีคนสนใจ</h2><ol class="plain"><li>ผมทักถามคุณก่อนว่าเบอร์ยังอยู่ไหม และขอภาพหน้าจอแอปค่ายมือถือที่เห็นเบอร์ ชื่อเจ้าของ และคำว่าเติมเงิน</li><li>บนเว็บแสดงเบอร์เต็มกับราคาขาย ไม่แสดงชื่อหรือช่องทางติดต่อของคุณ ถ้ามีคนโทรมาถามซื้อเบอร์นี้โดยตรง ให้บอกให้ทักไลน์ผม ซิมคุณเก็บไว้เองจนกว่าจะขายได้</li><li>ผู้ซื้อโอนเงินเข้าร้านก่อน พอผู้ซื้อได้ซิมและเปลี่ยนชื่อเรียบร้อย ผมโอนให้คุณเต็มตามราคาที่แจ้ง</li></ol></section>
   <div><a href="#stock" class="libback">กลับไปสต็อกเบอร์</a></div>`;
   el.dataset.built=1;
   $("csself").onclick=()=>{try{cntHit("consign");}catch(x){}};
-  $("csf").onsubmit=e=>{e.preventDefault();
-    const er=(t,k)=>{$("cserr").textContent=t;$("cserr").hidden=false;$(k).focus();};
-    const dg=k=>$(k).value.replace(/[๐-๙]/g,c=>String(c.charCodeAt(0)-3664)).replace(/\D/g,"");
-    let ph=dg("csph");if(ph.length===11&&ph.startsWith("66"))ph="0"+ph.slice(2);
-    const w=+dg("cspr"), ni=$("csnet").value;
-    if(!/^0[689]\d{8}$/.test(ph)) return er("ใส่เบอร์มือถือ 10 หลัก ขึ้นต้นด้วย 06 08 หรือ 09","csph");
-    if(!w||w<100||w>9999999) return er("ใส่ราคาที่อยากได้รับ เป็นตัวเลขอย่างเดียว","cspr");
-    if(ni==="") return er("เลือกค่ายของเบอร์นี้ก่อน","csnet");
-    if(!$("csok").checked) return er("ติ๊กยืนยันว่าเป็นเจ้าของเบอร์ก่อน","csok");
-    if(STOCK.some(r=>String(r[0]).replace(/\D/g,"")===ph&&+r[4]!==1)) return er("เบอร์นี้มีอยู่ในสต็อกแล้ว ถ้าอยากแก้ราคา ทักไลน์มาได้เลย","csph");
-    $("cserr").hidden=true;
-    const net=["AIS","True","Dtac","my NT","ค่ายอื่น"][+ni], th=w.toLocaleString("th-TH");
-    const msg=`ขอฝากขายเบอร์ครับ/ค่ะ\nเบอร์ ${phFull(ph)}\nราคาที่อยากได้รับ ${th} บาท\nค่าย ${net} เติมเงิน ไม่ติดสัญญา\nเดี๋ยวส่งภาพหน้าจอแอปค่ายมือถือตามมาครับ/ค่ะ\n\nลิงก์นี้สำหรับแอดมิน\nhttps://www.palangtuaylek.com/palangtuaylek.html?openExternalBrowser=1#fak-${ph}-${w}-${ni}`, u=oaUrl(msg);
-    $("csout").innerHTML=`<section class="cta"><h2>เหลือกดส่งในไลน์</h2><p>เบอร์ ${phFull(ph)} ขายได้แล้วคุณได้รับ <b>${th} บาท</b> เต็มจำนวน</p><p>ในไลน์มีข้อความพิมพ์ไว้ให้แล้ว กดส่ง แล้วส่งภาพหน้าจอแอปค่ายมือถือตามมา 1 ภาพ</p>
-      <div class="btns"><a class="primary" href="${esc(u)}" target="_blank" rel="noopener">เปิดไลน์</a></div>
-      <details class="libd"><summary>ไลน์ไม่ขึ้นข้อความให้</summary><p class="note">คัดลอกข้อความนี้ แล้ววางในแชตไลน์ของผม</p><pre class="cspre">${esc(msg)}</pre><div class="btns"><button type="button" class="ghost" id="cscopy">คัดลอกข้อความ</button></div></details></section>
-     <section class="card"><details class="libd"><summary>ดูความหมายเบอร์ ${phFull(ph)}</summary>${stockMeaning(ph,true)}</details></section>`;
-    $("cscopy").onclick=()=>{const done=()=>{$("cscopy").textContent="คัดลอกแล้ว";};try{navigator.clipboard.writeText(msg).then(done,()=>fallback(msg,done));}catch(x){fallback(msg,done);}};
-    try{cntHit("consign");}catch(x){}
-    $("csout").scrollIntoView({behavior:"smooth",block:"start"});
-    const x=window.open(u,"_blank");if(x){try{x.opener=null;}catch(_){}}
-  };
 }
 
 // ===== สร้างคิวอาร์พร้อมเพย์ตามยอดเงิน =====
@@ -8535,10 +8508,12 @@ function buyDeep(){
   showLib("stock");
   const ph=m[1]; if(!ph) return;
   {const go=n=>{const r=STOCK.find(x=>{const p=String(x[0]).replace(/\D/g,"");return isCons(x[3])&&(ph.length===10?p===ph:p.slice(0,3)+p.slice(6)===ph);});
-    if(r&&$("stq")){const p=String(r[0]).replace(/\D/g,"");$("stq").value=p.slice(6);stockCat="all";document.querySelectorAll("#stock .stcat button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));stockList();const b=document.querySelector(`#stlist [data-stkint="${p}"]`);if(b)setTimeout(()=>b.closest("li").scrollIntoView({behavior:"smooth",block:"start"}),50);return;}
+    if(r&&$("stq")){const p=String(r[0]).replace(/\D/g,"");$("stq").value=p;stockCat="all";document.querySelectorAll("#stock .stcat button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));stockList();const b=document.querySelector(`#stlist [data-stkint="${p}"]`);if(b)setTimeout(()=>b.closest("li").scrollIntoView({behavior:"smooth",block:"start"}),50);return;}
     if(n>0)setTimeout(()=>go(n-1),400);};
    if(ph.length===7){go(8);return;} if(STOCK.some(x=>isCons(x[3])&&String(x[0]).replace(/\D/g,"")===ph)){go(0);return;}}
-  const tryOpen=n=>{const b=document.querySelector(`button[data-buy="${ph}"]`);
+  const tryOpen=n=>{const it=STOCK.find(x=>String(x[0]).replace(/\D/g,"")===ph);if(it&&$("stq")&&$("stq").value!==ph){$("stq").value=ph;stockCat="all";document.querySelectorAll("#stock .stcat button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));stockList();}
+    if(it&&isCons(it[3])){const c=document.querySelector("#stlist li");if(c)setTimeout(()=>c.scrollIntoView({behavior:"smooth",block:"start"}),50);return;}
+    const b=document.querySelector(`button[data-buy="${ph}"]`);
     if(b){const slot=document.querySelector(`[data-buyslot="${ph}"]`);if(!slot.innerHTML)b.click();setTimeout(()=>b.closest("li").scrollIntoView({behavior:"smooth",block:"start"}),50);return;}
     if(n>0) setTimeout(()=>tryOpen(n-1),400);};
   tryOpen(8);
@@ -8781,7 +8756,7 @@ function stockRender(){
      <div class="libfil" role="group" aria-label="เรียงลำดับ">${[["new","ล่าสุด"],["low","ราคาต่ำไปสูง"],["high","ราคาสูงไปต่ำ"]].map(([v,t])=>`<button type="button" data-s="${v}" aria-pressed="${v===stockSort}">${t}</button>`).join("")}</div>
     </section>
     <section class="card"><div id="stchips" class="stchips"></div><p class="note" id="stcount" aria-live="polite" style="margin:0 0 8px"></p><ul class="stk" id="stlist"></ul><div class="btns" id="stmorebox" hidden style="margin-top:12px"><button type="button" class="ghost" id="stmore"></button></div></section>
-    <section class="card"><h2>มีเบอร์สวยอยากขาย</h2><p class="para">บอกเบอร์กับราคาที่อยากได้รับ ขายได้แล้วคุณได้เต็มตามที่แจ้ง ผมเป็นคนตั้งราคาขายและหาคนซื้อให้ ขายไม่ได้ไม่มีค่าใช้จ่าย</p><div class="btns"><a href="#consign" class="ghost">ฝากขายเบอร์ของคุณ</a></div></section>
+    <section class="card"><h2>มีเบอร์สวยอยากขาย</h2><p class="para">บอกเบอร์กับราคาที่อยากได้รับ ขายได้แล้วคุณได้เต็มตามที่แจ้ง ผมเป็นคนตั้งราคาขายและหาคนซื้อให้ ลองลงฟรี 1 เบอร์ มีหลายเบอร์เริ่ม 199 บาทต่อ 30 วัน</p><div class="btns"><a href="#consign" class="ghost">ฝากขายเบอร์ของคุณ</a></div></section>
     <section class="cta"><h2>ไม่เจอเบอร์ที่ใช่</h2><p>บอกวันเกิด อาชีพ และเลขที่ชอบ ผมร้อยเรียงเบอร์ให้เฉพาะคุณได้</p>${pkgListHtml()}
      <div class="btns"><a href="${CONFIG.chatUrl}" target="_blank" rel="noopener">ทักไลน์ถามสต็อก</a></div></section>
     <div><a href="#" class="libback">กลับไปวิเคราะห์เบอร์</a></div>`;
@@ -8928,7 +8903,7 @@ function stockList(){
    if(stockFavOnly){const fv=new Set(stkFavs());rows=rows.filter(r=>fv.has(r.ph));}}
   if(stockSort==="low") rows.sort((a,b)=>a.sold-b.sold||a.price-b.price);
   else if(stockSort==="high") rows.sort((a,b)=>a.sold-b.sold||b.price-a.price);
-  else rows.sort((a,b)=>a.sold-b.sold||b.i-a.i);
+  else{const cs=r=>isCons(r.note)?1:0;rows.sort((a,b)=>a.sold-b.sold||cs(a)-cs(b)||b.i-a.i);} // เบอร์ร้านก่อน แล้วตามด้วยเบอร์ฝากขาย
   STK_ROWS=rows; stkShown=0; stkFavCount(); stkChips(); stkPaint(false);
 }
 // แสดงสต็อกทีละชุด ไม่สร้างรายการทุกเบอร์พร้อมกัน การค้นหาและตัวกรองยังทำกับสต็อกทั้งหมด
@@ -9660,7 +9635,13 @@ function stockRecAll(inp,r){const ck=[inp.d,inp.m,inp.y,inp.h,inp.mi,inp.sex,inp
   const cand=STOCK.filter(x=>!x[4]&&stockState(x)==="ok").map(x=>({ph:String(x[0]).replace(/\D/g,""),price:+x[1]||0,net:x[2]||"",note:x[3]||""})).filter(x=>/^0\d{9}$/.test(x.ph)&&x.ph!==inp.phone);
   if(!cand.length) return [];
   const HN=houseNeeds(inp,r);
-  const res=cand.map(c=>{const i2={...inp,phone:c.ph},x=analyze(i2); finalScore(i2,x);
+  const HOT0=hotChart(r).length;analyze(inp);const PC0=_PCTX;
+  const pre=c=>{_PCTX={...PC0,ph:c.ph};const t=c.ph.slice(3),t2=+c.ph.slice(-2);
+    if(TRI_FRAUD.some(q=>t.includes(q))||(isNight(inp)&&/59|95/.test(t)))return false;
+    for(let i=3;i<9;i++){const a=+c.ph[i],b=+c.ph[i+1];if(pairInfoG(a*10+b,inp.sex)[0]==="b"||pairInfoG(b*10+a,inp.sex)[0]==="b")return false;}
+    if(HOT0&&([+c.ph[8],+c.ph[9]].some(q=>HOT_D.includes(q))||[c.ph.slice(3,5),c.ph.slice(7,9)].some(q=>q.includes("3"))))return false;
+    return !(tailBad(inp,t2)||(tailRule(inp,t2)||{}).lv==="warn");};
+  const res=cand.filter(pre).map(c=>{const i2={...inp,phone:c.ph},x=analyze(i2); finalScore(i2,x);
     const tail=[...new Set(x.n.slice(6))], tg=tail.filter(d=>x.ds.cls[d]==="g"), tb=tail.filter(d=>x.ds.cls[d]==="b");
     let sc=x.score+(x.jobNote[0]==="g"?6:x.jobNote[0]==="b"?-6:0)+tg.length*2-tb.length*4+(x.sumInfo[0]==="g"?3:x.sumInfo[0]==="b"?-5:0);
     if(x.strong) sc-=40; sc+=Math.round(typeScore(inp,x).sc*12);
@@ -11339,7 +11320,7 @@ if(CLUB_ON){
  const nv=document.querySelector("#appview > section.card");
  if(nv)nv.insertAdjacentHTML("afterend",`<a id="clubBar" href="${CLUB_ORIGIN}/" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:14px 16px;${CB}"><span><b style="display:block;font-size:17px">คลับสมาชิก สมัครฟรี</b><span style="font-size:14px;opacity:.85">เก็บเบอร์ที่สนใจและผลตรวจ เทียบเบอร์ที่เก็บไว้</span></span><span style="background:var(--accent);color:#140C05;border-radius:999px;padding:10px 18px;font-weight:700;white-space:nowrap;text-decoration:none;display:inline-block">เข้าคลับ</span></a>`);
  const ft=document.querySelector("footer");
- if(ft)ft.insertAdjacentHTML("afterbegin",`<div id="clubFoot" style="padding:16px;margin:0 0 18px;text-align:left;${CB}"><b style="font-size:18px">คลับสมาชิก ความลับพลังตัวเลข</b><p style="margin:8px 0 4px"><b>สมาชิกฟรี</b> เก็บเบอร์ที่สนใจและผลตรวจไว้ดูย้อนหลัง เทียบเบอร์ที่เก็บไว้ เข้าด้วย LINE ไม่ต้องตั้งรหัสผ่าน</p><p style="margin:4px 0 14px"><b>GOLD 199 บาท ต่อ 30 วัน</b> เบอร์ในสต็อกเรียงตามความเข้ากับดวงคุณ เทียบ 2 ถึง 5 เบอร์บนพื้นดวงเดียว รหัสมงคลฉบับเต็ม สีมงคลและปฏิทินวันดี 30 วัน บทเรียนอ่านเบอร์ และวอลเปเปอร์ ต่ออายุเอง ไม่หักเงินอัตโนมัติ</p><a href="${CLUB_ORIGIN}/" target="_blank" rel="noopener" style="background:var(--accent);color:#140C05;border-radius:999px;padding:10px 18px;font-weight:700;white-space:nowrap;text-decoration:none;display:inline-block">เข้าคลับสมาชิก</a></div>`);
+ if(ft)ft.insertAdjacentHTML("afterbegin",`<div id="clubFoot" style="padding:16px;margin:0 0 18px;text-align:left;${CB}"><b style="font-size:18px">คลับสมาชิก ความลับพลังตัวเลข</b><p style="margin:8px 0 4px"><b>สมาชิกฟรี</b> เก็บเบอร์ที่สนใจและผลตรวจไว้ดูย้อนหลัง เทียบเบอร์ที่เก็บไว้ เข้าด้วย LINE ไม่ต้องตั้งรหัสผ่าน</p><p style="margin:4px 0 14px"><b>GOLD 199 บาท ต่อ 30 วัน</b> ลงขายเบอร์พร้อมกันได้ 300 เบอร์ เบอร์ในสต็อกเรียงตามความเข้ากับดวงคุณ เทียบ 2 ถึง 5 เบอร์บนพื้นดวงเดียว รหัสมงคลฉบับเต็ม สีมงคลและปฏิทินวันดี 30 วัน บทเรียนอ่านเบอร์ และวอลเปเปอร์ ต่ออายุเอง ไม่หักเงินอัตโนมัติ</p><a href="${CLUB_ORIGIN}/" target="_blank" rel="noopener" style="background:var(--accent);color:#140C05;border-radius:999px;padding:10px 18px;font-weight:700;white-space:nowrap;text-decoration:none;display:inline-block">เข้าคลับสมาชิก</a></div>`);
 }
 function clubMonthHtml(inp,ds){
   const now=new Date(),dn=["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"],n={g:0,m:0,b:0};
