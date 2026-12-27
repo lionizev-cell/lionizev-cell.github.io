@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://www.palangtuaylek.com/palangtuaylek.html">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b0907">
-<meta name="plk-base" content="85a73459acb09a87fe7aa40aee5227713796fce0">
+<meta name="plk-base" content="f5a74e315ca064ae6c8164addd67125704948454">
 <script>
 /* ===== PLKPAY ระบบปลดล็อกแบบตรวจที่หลังบ้าน (ใช้ร่วมกันทุกหน้า: palangtuaylek ebook duang) =====
    หน้าเว็บไม่มีค่าลับใด ๆ รหัสปลดล็อกตรวจที่หลังบ้าน ผ่านแล้วหลังบ้านส่งใบรับรองที่มีลายเซ็นดิจิทัลกลับมา
@@ -633,6 +633,20 @@ footer{border-top:1px solid var(--line);font-size:16px;padding-top:20px}footer .
 #stock ul.stk>li>.note{line-height:2;margin:3px 0 6px}#stock .stterm{background:none;border-left:3px solid var(--rule);border-radius:0;padding:2px 0 2px 12px;font-size:16px;color:var(--body2);margin:8px 0}
 #stock .stkd>summary{border:0;padding:0;color:var(--link);font-weight:700;min-height:46px;display:inline-flex;align-items:center;background:none}#stock ul.stk .btns{display:grid;grid-template-columns:1fr 1fr;gap:9px}#stock ul.stk .btns>*{min-height:48px;font-size:16.5px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 8px;border-radius:9px;margin:0;width:100%;box-sizing:border-box;text-decoration:none}#stock ul.stk .btns .primary{background:#122119;border:1px solid #3c7653;color:var(--good)}#stock ul.stk .btns .ghost:not([data-ph]){border-color:var(--line);color:var(--body2);font-weight:400}
 @media(max-width:359px){#stock .stn .exn{font-size:22px}}
+</style>
+<style>
+#result .plk-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:9px;min-width:0;margin:20px 0 12px}
+#result .plk-next a{display:flex;align-items:center;justify-content:center;min-height:49px;min-width:0;padding:11px 10px;text-align:center;line-height:1.45;font-size:16px;font-weight:700;background:#11251c;color:#bce8c5;border:1px solid #447658;border-radius:10px;text-decoration:none;overflow-wrap:anywhere}
+#result .plk-next a:first-child{grid-column:1/-1;background:#f4bd77;color:#231508;border-color:#f4bd77;font-size:18px}
+#result .plk-next a:hover{text-decoration:underline}
+#result .plk-next a:focus-visible{outline:3px solid #f4bd77;outline-offset:3px}
+#result .plk-next small{grid-column:1/-1;text-align:center;font-size:14px;line-height:1.55;color:inherit}
+@media print{.plk-next,.plk-deep-intro{display:none!important}}
+#plkDeepIntro{background:var(--surface);border:1px solid var(--line);padding:14px 16px;border-radius:12px;margin:0 0 12px;min-width:0;line-height:1.55}
+#plkDeepIntro strong{font-size:19px;color:var(--accent)}
+#plkDeepIntro p{margin:6px 0;font-size:16px}
+#plkDeepIntro summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--accent);font-weight:700}
+#plkDeepIntro details{min-width:0}
 </style>
 </head>
 <body>
@@ -5156,7 +5170,7 @@ function slipToBase64(file){return new Promise((ok,no)=>{const fr=new FileReader
     if(![...R.querySelectorAll('[id$="deep"]')].some(e=>!e.hidden))return;
     R.querySelectorAll("section.pay:not(.paiddone)").forEach(s=>{
       const st=[...s.querySelectorAll('[id$="slipst"]')].map(e=>e.textContent.trim()).filter(t=>/ผ่าน/.test(t)).join(" ");
-      s.classList.add("paiddone");R.querySelectorAll(".midcta,.fixnote").forEach(e=>e.remove());
+      s.classList.add("paiddone");R.querySelectorAll(".midcta,.fixnote,.plk-next").forEach(e=>e.remove());
       const m=document.createElement("div");m.className="paidmsg";
       m.innerHTML='<h2 style="margin:0 0 6px">ปลดล็อกแล้ว</h2><p class="para" style="margin:0">ผลวิเคราะห์ของคุณอยู่ด้านล่าง ไม่ต้องจ่ายหรือแนบสลิปอีกครับ</p>'+(st?'<p class="note" style="margin:6px 0 0;color:var(--good)"></p>':'');
       if(st)m.lastChild.textContent=st;
@@ -5444,6 +5458,16 @@ function pctHtmlNow(inp,r){let P;try{P=pctRank(inp,r.s1000);}catch(e){return "";
     <p class="note" style="margin:8px 0 0">${t} เทียบกับเบอร์สุ่ม 400 เบอร์ที่วิเคราะห์กับดวงของคุณแบบเดียวกัน เบอร์ทั่วไปได้ราว ${P.med} คะแนน ท็อป 10% ได้ ${P.top10} ขึ้นไป</p>
     <details class="libd"><summary>คะแนนกับเปอร์เซ็นต์ต่างกันอย่างไร</summary><p class="note" style="margin:6px 0 0">คะแนนจาก 1000 คือคะแนนของเบอร์นี้กับดวงคุณ ส่วนเปอร์เซ็นต์บอกว่าเบอร์นี้อยู่ตรงไหนเมื่อเทียบกับเบอร์สุ่มชุดนั้น เป็นคนละตัวเลขกัน</p></details></div>`;}
 function bandOfLevel(r){return ({fail:["b","ไม่แนะนำให้ใช้"],bad:["b","คะแนนน้อย สามารถปรับให้ดีขึ้นกว่านี้ได้"],mid:["m","กลาง ๆ สามารถปรับให้ดีขึ้นกว่านี้ได้"],ok:["g","ใช้ได้ สามารถปรับให้ดีขึ้นกว่านี้ได้"],good:r.s1000>=850?["g","เบอร์ดีมาก เข้ากับคุณ"]:["g","เบอร์ดี สามารถปรับให้ดีขึ้นกว่านี้ได้"]}[r.level]);}
+// Links contain fixed keywords only. Existing payment and access checks stay in place.
+function phoneNextSteps(){
+  if(document.documentElement.classList.contains("plk-app"))return "";
+  return `<div class="plk-next noprint" role="group" aria-label="บริการหลังเช็กเบอร์">
+      <a href="#hpay" data-gopay="1">ดูผลวิเคราะห์เจาะลึก ${PAY.amount} บาท</a>
+      <a href="https://line.me/R/oaMessage/%40367xgtjh/?%E0%B8%9B%E0%B8%A3%E0%B8%B6%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%A1" rel="noopener noreferrer" target="_blank">ปรึกษาผมเรื่องเบอร์นี้</a>
+      <a href="https://line.me/R/oaMessage/%40367xgtjh/?%E0%B8%AB%E0%B8%B2%E0%B9%80%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88" rel="noopener noreferrer" target="_blank">ให้ผมหาเบอร์ใหม่ตามงบ</a>
+      <small>สองปุ่มสีเขียวจะเปิด LINE ให้กดส่งเอง โดยไม่แนบเบอร์หรือวันเกิด</small>
+    </div>`;
+}
 function render(inp,r,isSample){
   finalScore(inp,r);
   r.band=bandOfLevel(r);
@@ -5481,6 +5505,7 @@ function render(inp,r,isSample){
     ${isSample?"":`<div class="lntop" style="margin:10px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)"><p style="margin:0 0 8px"><b>อยากให้ผมดูเบอร์นี้ให้</b> ส่งผลเบอร์นี้มาทาง LINE ได้เลย ผมเตรียมข้อมูลเบอร์ คะแนน และวันเกิดของคุณไว้ให้แล้ว ไม่ต้องพิมพ์ใหม่</p><button type="button" class="ghost" data-lntop="1" style="width:100%">ส่งผลเบอร์นี้ให้อาจารย์ทาง LINE</button></div>`}
     ${sumWhyHtml(inp,r)}
     ${simpleSummary(inp,r,NM)}
+    ${isSample||phoneUnlocked(inp)?"":phoneNextSteps()}
   </section>
   ${s1000Html(r)}
   ${freePairsHtml(inp,r)}
@@ -9796,6 +9821,36 @@ function phPrefill(q){try{const ph=(q.get("ph")||"").replace(/\D/g,"");if(!/^0\d
   setTimeout(()=>{$("f").scrollIntoView({block:"start"});const s=$("sex");if(s)s.focus({preventScroll:true});},60);
 }catch(e){}}
 setTimeout(urlPrefill,20);
+// LINE can open the offer or the existing fictional sample, never a checkout for a sample.
+(function(){
+  if(document.documentElement.classList.contains("plk-app"))return;
+  const form=$("f");
+  function offer(){
+    const sample=location.hash==="#sample399";
+    const previous=$("plkDeepIntro");
+    if(previous)previous.remove();
+    if(!sample&&location.hash!=="#deep399")return;
+    if(MODE!=="phone")setMode("phone");
+    const card=document.createElement("aside");
+    card.id="plkDeepIntro";
+    card.className="plk-deep-intro noprint";
+    card.dataset.show="phone";
+    card.innerHTML=`<strong>วิเคราะห์เจาะลึก ${PAY.amount} บาท</strong>
+      <p>1 ดวง ตรวจได้ ${CP_N} เบอร์ใน ${CP_DAYS} วัน ค่าบริการนี้ไม่รวมซิม</p>
+      <details><summary>ดูตัวอย่างรายงาน</summary></details>
+      <p>กรอกข้อมูลด้านล่างแล้วกดวิเคราะห์ เมื่อเห็นผลฟรี ให้กด “เจาะลึก ${PAY.amount}” เพื่อดูขั้นตอนชำระเงินครับ</p>`;
+    const d=card.querySelector("details");
+    function preview(){
+      if(d.open&&!d.querySelector(".smp"))d.insertAdjacentHTML("beforeend",sampleHtml("phone"));
+    }
+    d.addEventListener("toggle",preview);
+    form.prepend(card);
+    if(sample){d.open=true;preview();}
+    card.scrollIntoView({block:"start"});
+  }
+  offer();
+  window.addEventListener("hashchange",offer);
+})();
 (function(){try{const mt=document.querySelector(".modetabs"),g2=mt&&mt.querySelector(".mgrp2");if(!g2)return;
   const b=mt.querySelector(".mtog");
   b.onclick=()=>{const o=mt.classList.toggle("more");b.textContent=o?"ซ่อนของมงคลเฉพาะดวง ▴":"ของมงคลเฉพาะดวง ▾";};

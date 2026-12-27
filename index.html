@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0907">
-<meta name="plk-base" content="2144063754a62b89e3e910637556d0738da62ee9">
+<meta name="plk-base" content="211ab1159f7c94cdbd1bad88124ed87fc02a2987">
 <title>เช็คเบอร์มงคล วิเคราะห์เบอร์มือถือ ตามวันเกิด | ความลับพลังตัวเลข</title>
 <meta name="description" content="ทำนายเบอร์มือถือ วิเคราะห์เบอร์ เช็คเบอร์มงคล เทียบกับพื้นดวงจริงของคุณ ดูการงาน การเงิน ความรัก ตามวันเกิด อาชีพ และวัย โดย ความลับพลังตัวเลข">
 <meta name="keywords" content="วิเคราะห์เบอร์มือถือ,ดูเบอร์มงคล,เบอร์มงคล,เบอร์ถูกโฉลก,ผลรวมเบอร์,วิเคราะห์เบอร์ฟรี,เลขศาสตร์,ทะเบียนรถมงคล,บ้านเลขที่มงคล,ความลับพลังตัวเลข">
@@ -286,6 +286,15 @@ aside#plkGaChoice{background:#1b1510!important;color:#f3e9dc!important;border-co
 aside#plkGaChoice p{margin:0 0 8px!important}aside#plkGaChoice a{color:#ffbc81!important}
 aside#plkGaChoice button{background:#2a2018!important;color:#f3e9dc!important;border-color:#8a6a45!important;font-size:14px!important;min-height:44px!important;padding:4px!important}
 </style>
+<style>
+#qko .plk-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:9px;min-width:0;margin:20px 0 12px}
+#qko .plk-next a{display:flex;align-items:center;justify-content:center;min-height:49px;min-width:0;padding:11px 10px;text-align:center;line-height:1.45;font-size:16px;font-weight:700;background:#11251c;color:#bce8c5;border:1px solid #447658;border-radius:10px;text-decoration:none;overflow-wrap:anywhere}
+#qko .plk-next a:first-child{grid-column:1/-1;background:#f4bd77;color:#231508;border-color:#f4bd77;font-size:18px}
+#qko .plk-next a:hover{text-decoration:underline}
+#qko .plk-next a:focus-visible{outline:3px solid #f4bd77;outline-offset:3px}
+#qko .plk-next small{grid-column:1/-1;text-align:center;font-size:14px;line-height:1.55;color:inherit}
+@media print{.plk-next,.plk-deep-intro{display:none!important}}
+</style>
 </head>
 <body id="home">
 <svg class="assets" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
@@ -371,7 +380,7 @@ aside#plkGaChoice button{background:#2a2018!important;color:#f3e9dc!important;bo
       <span class="note">ค่าแพ็กเกจรายเดือนแยกจากค่าซิม</span>
     </a>
     <div class="chips"><p>เลือกตามงบค่าซิม หรือแบบซิม</p><a data-pre='{"max":1000}' href="palangtuaylek.html#stock">ไม่เกิน 1,000 บาท</a><a data-pre='{"max":2000}' href="palangtuaylek.html#stock">ไม่เกิน 2,000 บาท</a><a data-pre='{"max":3000}' href="palangtuaylek.html#stock">ไม่เกิน 3,000 บาท</a><a data-pre='{"max":5000}' href="palangtuaylek.html#stock">ไม่เกิน 5,000 บาท</a><a data-pre='{"type":"pre"}' href="palangtuaylek.html#stock">ซิมเติมเงิน</a><a data-pre='{"type":"post"}' href="palangtuaylek.html#stock">ซิมรายเดือน</a></div>
-    <a class="service" href="palangtuaylek.html">
+    <a class="service" href="palangtuaylek.html#deep399">
       <span class="row"><strong>วิเคราะห์เจาะลึก</strong><span class="price"><b>399</b> บาท</span><svg class="next" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></span>
       <span class="note">1 ดวง ตรวจได้ 5 เบอร์ ภายใน 30 วัน</span>
       <span class="note">ได้ผลทันทีหลังแนบสลิป</span>
@@ -524,6 +533,20 @@ aside#plkGaChoice button{background:#2a2018!important;color:#f3e9dc!important;bo
   }
   function go(phone) { try { if (phone) sessionStorage.setItem('plkPh', phone); } catch (_) {} location.href = 'palangtuaylek.html'; }
   function cta(phone) { const b = el('button', 'cta', phone ? 'เทียบเบอร์นี้กับดวงของคุณ ฟรี' : 'เทียบเบอร์ของคุณกับดวง ฟรี', icon('#i-arrow')); b.type = 'button'; b.onclick = () => go(phone); return b; }
+  function nextSteps(phone) {
+    const nav = el('div', 'plk-next');
+    nav.setAttribute('role', 'group');
+    nav.setAttribute('aria-label', 'บริการหลังเช็กเบอร์');
+    nav.innerHTML = `<a href="palangtuaylek.html#deep399">ดูผลวิเคราะห์เจาะลึก 399 บาท</a>
+      <a href="https://line.me/R/oaMessage/%40367xgtjh/?%E0%B8%9B%E0%B8%A3%E0%B8%B6%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%A1" rel="noopener noreferrer" target="_blank">ปรึกษาผมเรื่องเบอร์นี้</a>
+      <a href="https://line.me/R/oaMessage/%40367xgtjh/?%E0%B8%AB%E0%B8%B2%E0%B9%80%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88" rel="noopener noreferrer" target="_blank">ให้ผมหาเบอร์ใหม่ตามงบ</a>
+      <small>สองปุ่มสีเขียวจะเปิด LINE ให้กดส่งเอง โดยไม่แนบเบอร์หรือวันเกิด</small>`;
+    // Use the same per-tab handoff as the free chart. Keep the phone out of URLs.
+    nav.firstElementChild.addEventListener('click', () => {
+      try { sessionStorage.setItem('plkPh', phone); } catch (_) {}
+    });
+    return nav;
+  }
   function dismiss(text) { const b = el('button', '', text, icon('#i-up')); b.type = 'button'; b.dataset.dismiss = ''; return b; }
   function line(n, where, v, small) {
     const k = kind(v[0]);
@@ -552,7 +575,7 @@ aside#plkGaChoice button{background:#2a2018!important;color:#f3e9dc!important;bo
     box.append(el('div', 'result-title', h, dismiss('ซ่อนผล')),
       el('p', 'notice', sample ? 'นี่คือเบอร์ตัวอย่างที่ลงท้าย 56 ใส่เบอร์ของคุณด้านบนเพื่อดูผลจริงครับ' : 'นี่คือความหมายพื้นฐานของแต่ละคู่ ยังไม่ได้เทียบกับดวงของคุณครับ'),
       el('div', 'summary', ...Object.keys(n).map(k => el('p', k, word[k] + ' ', el('b', '', String(n[k]))))),
-      cta(sample ? '' : p), el('h3', 'example-title', 'ท้ายเบอร์ ส่งผลแรงที่สุด'), duo, list, cta(sample ? '' : p));
+      cta(sample ? '' : p), el('h3', 'example-title', 'ท้ายเบอร์ ส่งผลแรงที่สุด'), duo, list, sample ? cta('') : nextSteps(p));
     const end = dismiss('ซ่อนผล'); end.className = 'end'; box.append(end);
     return box;
   }
