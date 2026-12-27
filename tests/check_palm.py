@@ -8,6 +8,8 @@ origin = "https://palm.test"
 paths = []
 unexpected = []
 errors = []
+# Check the common header assets on the same origin, with no parameters or bodies.
+header_assets = {"plk-site.css": "stylesheet", "plk-mark.png": "image"}
 
 
 def local(route):
@@ -17,6 +19,9 @@ def local(route):
     allowed = {"palm.html", "palm.js", "palm-lines.js", "plk-share.js",
                "plk-guide.css", "logo.jpg", "favicon.ico", "palm-model/hand_landmarker.task",
                "palm-model/vision_bundle.mjs"}
+    if (path in header_assets and req.url == origin + "/" + path
+            and req.resource_type == header_assets[path]):
+        allowed.add(path)
     allowed.update("palm-model/wasm/vision_wasm_" + name + ext
                    for name in ["internal", "nosimd_internal"] for ext in [".js", ".wasm"])
     if (req.method != "GET" or not req.url.startswith(origin + "/") or path not in allowed
@@ -38,6 +43,10 @@ with sync_playwright() as p:
     page.route("**/*", local)
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.goto(origin + "/palm.html")
+    assert set(header_assets).issubset(paths), "Missing shared header assets"
+    assert page.locator(".pk-brand img").evaluate("img => img.complete && img.naturalWidth > 0")
+    assert page.evaluate("""() => [...document.styleSheets].some(sheet =>
+        sheet.href === location.origin + '/plk-site.css' && sheet.cssRules.length > 0)""")
     assert not any(s.startswith("palm-model/") for s in paths)
     assert not page.locator("#confirm, #lines, #side").count()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
