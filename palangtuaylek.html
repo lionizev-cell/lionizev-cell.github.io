@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://www.palangtuaylek.com/palangtuaylek.html">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b0907">
-<meta name="plk-base" content="9dadf62be4f8fd41532ec00437ee50fa712a8930">
+<meta name="plk-base" content="31ebd3a7136ff43cae4ab66204ea5009ba05df3f">
 <script>
 /* ===== PLKPAY ระบบปลดล็อกแบบตรวจที่หลังบ้าน (ใช้ร่วมกันทุกหน้า: palangtuaylek ebook duang) =====
    หน้าเว็บไม่มีค่าลับใด ๆ รหัสปลดล็อกตรวจที่หลังบ้าน ผ่านแล้วหลังบ้านส่งใบรับรองที่มีลายเซ็นดิจิทัลกลับมา
@@ -614,7 +614,7 @@ aside#plkGaChoice button{background:#2a2018!important;color:#f3e9dc!important;bo
   
   
   
-  <p class="fnote">ตอบไลน์ทุกวัน 9.00 ถึง 21.00 น. · ส่งซิมฟรีทั่วประเทศ</p>
+  <p class="fnote">ตอบไลน์ทุกวัน 9.00 ถึง 21.00 น. · เบอร์เติมเงินส่งซิมฟรีทั่วประเทศ เบอร์ทรูรายเดือนรับซิมที่ศูนย์ทรู</p>
   <p class="fnote"><a href="faq.html" class="flink">คำถามที่พบบ่อย</a> · <a href="bt-jobs.html" class="flink">คู่มือพิจารณาเบอร์ตามลักษณะงาน</a></p>
   <p class="fnote">ความลับพลังตัวเลข · การวิเคราะห์ตัวเลขเป็นศาสตร์ความเชื่อ ใช้ประกอบการตัดสินใจ ไม่ใช่การรับประกันผล · ตอนเช็กฟรี ข้อมูลที่คุณกรอกอยู่ในเครื่องคุณ ไม่ส่งออกไปที่ไหน</p>
 </footer>
@@ -7244,6 +7244,8 @@ async function thunderCheckAmt(dataUrl,amount){const AMTX=amount;
   if(amt&&amt<amount) return {ok:false,msg:"ยอดเงินในสลิป "+amt.toLocaleString("th-TH")+" บาท ยังไม่ครบ "+amount.toLocaleString("th-TH")+" บาท"};
   return {ok:true,ref:String(rs.transRef||d.transRef||""),amt:amt||amount};
 }
+// เบอร์ทรูรายเดือน ลูกค้าลงทะเบียนออนไลน์แล้วรับซิมที่ศูนย์ทรู ไม่มีการส่งซิม จึงไม่ขอที่อยู่
+function stkPickup(ph){const n=String(stkNoteOf(ph).net||"");return /true|ทรู/i.test(n)&&/รายเดือน/.test(n);}
 function buyBoxHtml(ph,price){
   const fmt=ph.slice(0,3)+"-"+ph.slice(3,6)+"-"+ph.slice(6), id="b"+ph;
   {const o=stkNoteOf(ph); if(stkNeedAsk(o.note,price,o.net)) return `<div class="buybox" id="${id}" data-w="1"><h3 class="sub">เบอร์ ${fmt}</h3>${stkTermsHtml(o.note,price,o.net)}<p class="para">เบอร์นี้ยังไม่เปิดให้สแกนจ่ายในหน้าเว็บ ทักไลน์มาให้ผมยืนยันแพ็กเกจและระยะสัญญาก่อนครับ</p><div class="btns"><a class="primary" style="text-decoration:none" href="${CONFIG.chatUrl}" target="_blank" rel="noopener">สอบถามเงื่อนไขผ่าน LINE</a></div></div>`;}
@@ -7251,29 +7253,30 @@ function buyBoxHtml(ph,price){
    <h3 class="sub">ซื้อเบอร์ ${fmt}</h3>
    <p class="para">สแกนคิวอาร์หรือโอนเต็มจำนวน <b>${price.toLocaleString("th-TH")} บาท</b> แล้วแนบสลิป เว็บจะตรวจสลิปทันที ถ้าถูกต้อง เบอร์นี้จะขึ้นสถานะจองให้คุณทันที คนอื่นซื้อซ้ำไม่ได้</p>
    ${(o=>{const h=stkTermsHtml(o.note,price,o.net);return h?`<div class="sttermbox"><b>ตรวจสอบก่อนโอน</b> ${esc(netLbl(o.net))}${h}</div>`:"";})(stkNoteOf(ph))}
+   ${stkPickup(ph)?`<p class="para"><b>วิธีรับซิม</b> ลงทะเบียนออนไลน์ แล้วรับซิมที่ศูนย์ทรูได้ทุกสาขา ผมแนะนำให้ทุกขั้นตอน เบอร์นี้ไม่มีการส่งซิมทางไปรษณีย์</p>`:""}
    <p class="note">ซื้อเบอร์ในสต็อก แถมวิเคราะห์เบอร์ใหม่กับดวงแบบละเอียด (ปกติ 399 บาท) ฟรี ผมส่งผลให้ทางไลน์หลังโอน</p>
    <div class="buyqr">${qrSvg(ppPayload(price),200)}<p class="note" style="margin:0">สแกนจ่ายด้วยแอปธนาคาร ยอด ${price.toLocaleString("th-TH")} บาท ขึ้นอัตโนมัติ<br>พร้อมเพย์ ${PAY.name}</p></div>
    <div class="payinfo"><p><span class="note">หรือโอนเข้าบัญชี</span><br>${PAY.bank}<br><b class="acc">${PAY.acc}</b><br>${PAY.name}</p><button type="button" class="ghost" data-copyacc="1">คัดลอกเลขบัญชี</button></div>
-   <h3 class="sub" style="margin-top:4px">ข้อมูลสำหรับจัดส่งซิม</h3>
-   <label>ชื่อ นามสกุล ผู้รับ<input data-f="nm" maxlength="60" autocomplete="name"></label>
-   <label>เบอร์โทรผู้รับ<input data-f="ct" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="0812345678"></label>
-   <label>ที่อยู่จัดส่ง<textarea data-f="ad" rows="3" maxlength="300" autocomplete="street-address" placeholder="บ้านเลขที่ หมู่ ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์"></textarea></label>
+   <h3 class="sub" style="margin-top:4px">${stkPickup(ph)?"ข้อมูลผู้ลงทะเบียนเบอร์":"ข้อมูลสำหรับจัดส่งซิม"}</h3>
+   <label>ชื่อ นามสกุล ${stkPickup(ph)?"ผู้ลงทะเบียน":"ผู้รับ"}<input data-f="nm" maxlength="60" autocomplete="name"></label>
+   <label>${stkPickup(ph)?"เบอร์โทรที่ติดต่อได้":"เบอร์โทรผู้รับ"}<input data-f="ct" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="0812345678"></label>
+   ${stkPickup(ph)?"":`<label>ที่อยู่จัดส่ง<textarea data-f="ad" rows="3" maxlength="300" autocomplete="street-address" placeholder="บ้านเลขที่ หมู่ ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์"></textarea></label>`}
    <label>ไอดีไลน์ (ไม่ใส่ก็ได้)<input data-f="ln" maxlength="40"></label>
-   <p class="note" data-f="need">กรอกชื่อ เบอร์โทร และที่อยู่ให้ครบ แล้วแนบสลิป ปุ่มตรวจสลิปจะกดได้</p>
+   <p class="note" data-f="need">${stkPickup(ph)?"กรอกชื่อและเบอร์โทรให้ครบ":"กรอกชื่อ เบอร์โทร และที่อยู่ให้ครบ"} แล้วแนบสลิป ปุ่มตรวจสลิปจะกดได้</p>
    <label class="slipup"><input type="file" accept="image/*" data-f="slip"><span data-f="slipname">แตะเพื่อเลือกรูปสลิป</span></label>
    <button type="button" class="primary" data-buygo="${ph}" data-price="${price}" disabled>ตรวจสลิปและจองเบอร์</button>
    <p class="note" data-f="st" aria-live="polite"></p>
-   <p class="note">ไม่รับจองโดยไม่โอน ชำระเต็มจำนวนเท่านั้น หลังจองแล้วผมจะจัดส่งซิมตามที่อยู่ที่กรอกไว้ ส่งฟรี ผมออกค่าส่งเอง ข้อมูลที่อยู่ใช้สำหรับจัดส่งเท่านั้น ไม่แสดงบนเว็บ</p></div>`;
+   <p class="note">ไม่รับจองโดยไม่โอน ชำระเต็มจำนวนเท่านั้น ${stkPickup(ph)?"หลังจองแล้วผมจะแนะนำขั้นตอนลงทะเบียนและรับซิมทางไลน์ ข้อมูลที่กรอกใช้สำหรับเบอร์นี้เท่านั้น ไม่แสดงบนเว็บ":"หลังจองแล้วผมจะจัดส่งซิมตามที่อยู่ที่กรอกไว้ ส่งฟรี ผมออกค่าส่งเอง ข้อมูลที่อยู่ใช้สำหรับจัดส่งเท่านั้น ไม่แสดงบนเว็บ"}</p></div>`;
 }
 function buyWire(box){
   if(!box||box.dataset.w) return; box.dataset.w=1;
   const q=s=>box.querySelector(`[data-f="${s}"]`), go=box.querySelector("[data-buygo]");
   box.querySelector("[data-copyacc]").onclick=e=>{const t=PAY.acc.replace(/\D/g,"");const done=()=>{e.target.textContent="คัดลอกแล้ว";};try{navigator.clipboard.writeText(t).then(done,()=>fallback(t,done));}catch(x){fallback(t,done);}};
-  const telOk=()=>/^0\d{8,9}$/.test(normDigits(q("ct").value)), adOk=()=>{const a=q("ad").value.replace(/[๐-๙]/g,c=>"๐๑๒๓๔๕๖๗๘๙".indexOf(c));return a.trim().length>=15&&/\d{5}/.test(a);};
-  const chk=()=>{const miss=[];if(!q("nm").value.trim())miss.push("ชื่อผู้รับ");if(!telOk())miss.push("เบอร์โทร 10 หลัก");if(!adOk())miss.push("ที่อยู่พร้อมรหัสไปรษณีย์");if(!q("slip").files[0])miss.push("สลิป");
+  const pick=!q("ad"), telOk=()=>/^0\d{8,9}$/.test(normDigits(q("ct").value)), adOk=()=>{if(pick)return true;const a=q("ad").value.replace(/[๐-๙]/g,c=>"๐๑๒๓๔๕๖๗๘๙".indexOf(c));return a.trim().length>=15&&/\d{5}/.test(a);};
+  const chk=()=>{const miss=[];if(!q("nm").value.trim())miss.push(pick?"ชื่อผู้ลงทะเบียน":"ชื่อผู้รับ");if(!telOk())miss.push("เบอร์โทร 10 หลัก");if(!adOk())miss.push("ที่อยู่พร้อมรหัสไปรษณีย์");if(!q("slip").files[0])miss.push("สลิป");
     go.disabled=miss.length>0; q("need").textContent=miss.length?"ยังขาด "+miss.join(" "):"ข้อมูลครบแล้ว กดตรวจสลิปได้เลย";};
   q("slip").onchange=()=>{const f=q("slip").files[0];q("slipname").textContent=f?f.name:"แตะเพื่อเลือกรูปสลิป";chk();};
-  q("nm").oninput=chk; q("ct").oninput=chk; q("ad").oninput=chk;
+  q("nm").oninput=chk; q("ct").oninput=chk; if(!pick)q("ad").oninput=chk;
   go.onclick=async()=>{const ph=go.dataset.buygo, price=+go.dataset.price, st=q("st");
     if(stockState(STOCK.find(r=>String(r[0]).replace(/\D/g,"")===ph)||[ph,price])!=="ok"){st.textContent="เบอร์นี้มีคนจองไปแล้ว";return;}
     if(!CONFIG.thunderKey&&!CONFIG.slipApi){st.textContent="ตรวจสลิปผ่านเว็บยังไม่เปิด ทักไลน์ส่งสลิปมาได้เลย";return;}
@@ -7282,9 +7285,9 @@ function buyWire(box){
     if(!r.ok){st.style.color="var(--bad)";st.textContent=r.msg;go.disabled=false;return;}
     rsvMark(ph); cntHit("buy");
     const fmt=ph.slice(0,3)+"-"+ph.slice(3,6)+"-"+ph.slice(6);
-    const msg=`ซื้อเบอร์จากเว็บ ชำระแล้ว\nเบอร์: ${fmt}\nยอดโอน: ${r.amt.toLocaleString("th-TH")} บาท${r.ref?"\nเลขอ้างอิงสลิป: "+r.ref:""}\n\nข้อมูลจัดส่ง\nชื่อผู้รับ: ${q("nm").value.trim()}\nเบอร์โทร: ${normDigits(q("ct").value)}\nที่อยู่: ${q("ad").value.trim().replace(/\s*\n\s*/g," ")}${q("ln").value.trim()?"\nไลน์: "+q("ln").value.trim():""}`;
+    const msg=`ซื้อเบอร์จากเว็บ ชำระแล้ว\nเบอร์: ${fmt}\nยอดโอน: ${r.amt.toLocaleString("th-TH")} บาท${r.ref?"\nเลขอ้างอิงสลิป: "+r.ref:""}\n\n${pick?"ทรูรายเดือน รับซิมที่ศูนย์ทรู\nชื่อผู้ลงทะเบียน":"ข้อมูลจัดส่ง\nชื่อผู้รับ"}: ${q("nm").value.trim()}\nเบอร์โทร: ${normDigits(q("ct").value)}${pick?"":"\nที่อยู่: "+q("ad").value.trim().replace(/\s*\n\s*/g," ")}${q("ln").value.trim()?"\nไลน์: "+q("ln").value.trim():""}`;
     box.innerHTML=`<h3 class="sub">จองเบอร์ ${fmt} เรียบร้อยแล้ว</h3><p class="unlocked">ตรวจสลิปผ่าน เบอร์นี้ขึ้นสถานะจองให้คุณแล้ว ขอบคุณครับ</p>
-     <p class="para"><b>ขั้นสุดท้าย สำคัญมาก</b> กดปุ่มด้านล่างเพื่อส่งข้อมูลการซื้อและที่อยู่จัดส่งให้ผมทางไลน์ ผมจะจัดส่งซิมตามที่อยู่นี้</p>
+     <p class="para"><b>ขั้นสุดท้าย สำคัญมาก</b> กดปุ่มด้านล่าง${pick?"เพื่อส่งข้อมูลการซื้อให้ผมทางไลน์ ผมจะแนะนำขั้นตอนลงทะเบียนออนไลน์และรับซิมที่ศูนย์ทรู":"เพื่อส่งข้อมูลการซื้อและที่อยู่จัดส่งให้ผมทางไลน์ ผมจะจัดส่งซิมตามที่อยู่นี้"}</p>
      <pre class="cspre">${esc(msg)}</pre>
      <div class="btns"><button type="button" class="primary" id="buyline">คัดลอกข้อมูลแล้วเปิดไลน์</button></div><p class="note" id="buyok" hidden>คัดลอกแล้ว วางในแชตไลน์แล้วกดส่งได้เลย</p>`;
     $("buyline").onclick=()=>{const done=()=>{$("buyok").hidden=false;setTimeout(()=>{location.href=CONFIG.chatUrl;},700);};try{navigator.clipboard.writeText(msg).then(done,()=>fallback(msg,done));}catch(e){fallback(msg,done);}};
@@ -8262,9 +8265,9 @@ function policyRender(){
    <ol class="plain">
     <li>เลือกเบอร์ในหน้า <a href="#stock" class="flink">สต็อกเบอร์</a> กดซื้อเบอร์นี้ หรือทักไลน์ถามก่อนก็ได้ เบอร์รายเดือนที่ยังไม่ระบุระยะสัญญา ให้ทักไลน์ถามเงื่อนไขก่อนโอน</li>
     <li>ชำระเต็มจำนวนเข้าบัญชี ${esc(PAY.name)} ${esc(PAY.bank)} ไม่รับจองโดยไม่โอน เพราะเบอร์มีเบอร์เดียว</li>
-    <li>ผมส่งซิมให้ฟรี ผมออกค่าส่งเอง ส่งแล้วแจ้งทางไลน์</li>
+    <li>เบอร์เติมเงิน ผมส่งซิมให้ฟรี ผมออกค่าส่งเอง ส่งแล้วแจ้งทางไลน์ เบอร์ทรูรายเดือน ลงทะเบียนออนไลน์แล้วรับซิมที่ศูนย์ทรูได้ทุกสาขา</li>
     <li>ซื้อเบอร์ในสต็อก แถมวิเคราะห์เบอร์ใหม่กับดวงแบบละเอียด (ปกติ 399 บาท) ฟรี ผมส่งผลให้ทางไลน์หลังโอน</li>
-    <li>ได้ซิมแล้ว การลงทะเบียนซิมหรือย้ายค่าย ผมแนะนำทุกขั้นตอน ติดตรงไหนทักถามได้ตลอด</li>
+    <li>การลงทะเบียนซิม รับซิม หรือย้ายค่าย ผมแนะนำทุกขั้นตอน ติดตรงไหนทักถามได้ตลอด</li>
    </ol></section>
   <section class="card"><h2>วิเคราะห์เจาะลึก 399 บาท</h2>
    <p class="para">โอนแล้วอัปสลิป ผลเจาะลึกเปิดให้ทันที ถ้าเปิดผลไม่ได้ ทักไลน์มาพร้อมสลิป ผมแก้ให้ ถ้าแก้ไม่ได้ คืนเงินเต็มจำนวน</p></section>
@@ -8524,7 +8527,7 @@ function stockRender(){
     <section class="card"><h2 id="hstock">สต็อกเบอร์ที่ลงขาย</h2>
      <div class="prose"><p>เบอร์ที่ผมคัดและลงขายในเพจ ใส่วันเกิดกับอาชีพในกล่องด้านล่าง ผมจะเทียบทุกเบอร์กับดวงคุณแล้วคัดเบอร์ที่เข้ากันที่สุดมาให้ หรือเลื่อนลงไปเลือกเองแล้วกด "ดูว่าเข้ากับดวงไหม" ทีละเบอร์ก็ได้</p>
      <p><b>ซื้อเบอร์ในสต็อก แถมวิเคราะห์เบอร์ใหม่กับดวงแบบละเอียด (ปกติ 399 บาท) ฟรี ผมส่งผลให้ทางไลน์หลังโอน</b></p>
-     <p class="note">สนใจเบอร์ไหนทักไลน์มาได้เลย เบอร์มีจำนวนจำกัด ไม่รับจอง ชำระเต็มจำนวนเท่านั้น ส่งซิมฟรีทั่วประเทศ <a href="#policy" class="flink">ดูขั้นตอนซื้อ</a></p></div></section>
+     <p class="note">สนใจเบอร์ไหนทักไลน์มาได้เลย เบอร์มีจำนวนจำกัด ไม่รับจอง ชำระเต็มจำนวนเท่านั้น เบอร์เติมเงินส่งซิมฟรีทั่วประเทศ เบอร์ทรูรายเดือนรับซิมที่ศูนย์ทรู <a href="#policy" class="flink">ดูขั้นตอนซื้อ</a></p></div></section>
     ${stkMatchCard()}
     <section class="card libtools">
      <div class="libfil stcat" role="group" aria-label="หมวดเบอร์">${[["all","ทั้งหมด"],["luck","เบอร์มงคล"],["pretty","เบอร์สวย"]].map(([v,t])=>`<button type="button" data-c="${v}" aria-pressed="${v===stockCat}">${t} <span class="stcn" data-cn="${v}"></span></button>`).join("")}</div>
