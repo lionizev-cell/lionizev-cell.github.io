@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://www.palangtuaylek.com/palangtuaylek.html">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b0907">
-<meta name="plk-base" content="fe06b18a71e2332a51f1d099c66328ff4160d867">
+<meta name="plk-base" content="85a73459acb09a87fe7aa40aee5227713796fce0">
 <script>
 /* ===== PLKPAY ระบบปลดล็อกแบบตรวจที่หลังบ้าน (ใช้ร่วมกันทุกหน้า: palangtuaylek ebook duang) =====
    หน้าเว็บไม่มีค่าลับใด ๆ รหัสปลดล็อกตรวจที่หลังบ้าน ผ่านแล้วหลังบ้านส่งใบรับรองที่มีลายเซ็นดิจิทัลกลับมา
@@ -620,6 +620,19 @@ footer{border-top:1px solid var(--line);font-size:16px;padding-top:20px}footer .
 .ncats .navlist a:hover,.ncats .navlist a:active{background:none!important;color:var(--link)!important}
 @media(max-width:374px){.skintro .heavens{width:54px;top:-13px}.skintro h1#fh{padding-right:48px}}
 #f .row+#err,#f label+#err{margin-top:-8px}
+/* ---- หน้าสต็อก ---- */
+#stock{gap:0!important}#stock .libback{background:none;border:0;padding:8px 0;color:var(--body2)}
+#stock>section.card{background:none;border:0;border-top:1px solid var(--rule);border-radius:0;box-shadow:none;padding:20px 0}#stock>section.skhd{border-top:0;padding-top:2px;position:relative;isolation:isolate}
+#stock .skhd .heavens{position:absolute;top:-34px;right:-6px;width:84px;height:auto;z-index:-1;color:#df9953;fill:none;stroke:currentColor;stroke-width:1}
+#stock .skhd h2{font-size:clamp(25px,7.4vw,36px);margin:0 0 14px;padding-right:74px}.skgo{display:grid;gap:10px;margin:0 0 12px}.skgo button{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;font-size:18px;justify-self:stretch}
+.skf{border-top:1px solid var(--line)}.skf>summary{display:flex;align-items:center;justify-content:space-between;min-height:54px;cursor:pointer;list-style:none;font-weight:700;gap:10px}.skf>summary::-webkit-details-marker{display:none}.skf>summary:after{content:"";flex:none;width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-5px 6px 0 0}.skf[open]>summary{color:var(--link)}.skf[open]>summary:after{transform:rotate(225deg);margin-top:5px}
+#stock .skshut{display:none}#stock label{font-size:16.5px;font-weight:700;color:var(--ink);gap:5px;margin:0 0 12px}#stock label.check{font-weight:400;align-items:flex-start;padding:6px 0}#stock label.check input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--accent);margin:0}
+#stock input:not([type=checkbox]),#stock select{min-height:50px;border:1px solid #806955;background-color:var(--surface);border-radius:9px;font-size:17px;padding:8px 10px;font-weight:400}#stock #stq{font:700 21px/1.4 var(--f-mono),"Thai Body",serif}
+#stock .libfil{gap:8px;margin:0 0 12px}#stock .libfil button{min-height:44px;font-size:16px;padding:6px 14px;border:1px solid #806144;border-radius:99px;background:var(--surface);color:var(--ink);font-weight:400}#stock .libfil button[aria-pressed="true"]{background:#322012;border-color:var(--link);color:#ffc08b;font-weight:700}#stock .smgrid2,#stock .smgrid{gap:10px}#stock #smgo{width:100%;font-size:19px}
+#stock ul.stk>li{padding:18px 0;border-top:1px solid var(--rule)}#stock .stn{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}#stock .stn .exn{font:700 25px/1.4 var(--f-mono);letter-spacing:.03em}#stock .stn .stp{font:700 21px/1.4 var(--f-mono),"Thai Body",serif;color:var(--link)}#stock .stn .stp:before{content:"ค่าซิม ";font:400 16px var(--f-body);color:var(--soft)}
+#stock ul.stk>li>.note{line-height:2;margin:3px 0 6px}#stock .stterm{background:none;border-left:3px solid var(--rule);border-radius:0;padding:2px 0 2px 12px;font-size:16px;color:var(--body2);margin:8px 0}
+#stock .stkd>summary{border:0;padding:0;color:var(--link);font-weight:700;min-height:46px;display:inline-flex;align-items:center;background:none}#stock ul.stk .btns{display:grid;grid-template-columns:1fr 1fr;gap:9px}#stock ul.stk .btns>*{min-height:48px;font-size:16.5px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 8px;border-radius:9px;margin:0;width:100%;box-sizing:border-box;text-decoration:none}#stock ul.stk .btns .primary{background:#122119;border:1px solid #3c7653;color:var(--good)}#stock ul.stk .btns .ghost:not([data-ph]){border-color:var(--line);color:var(--body2);font-weight:400}
+@media(max-width:359px){#stock .stn .exn{font-size:22px}}
 </style>
 </head>
 <body>
@@ -6871,9 +6884,19 @@ async function ghBatch(files,msg,prog){const tok=ghTok(),B=`https://api.github.c
     const d=await crypto.subtle.digest("SHA-1",u);return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,"0")).join("");};
   const todo=[];for(const f of files){let s="";try{s=await gsha(f.b64);}catch(e){}if(!s||have[f.name]!==s)todo.push(f);}
   if(!todo.length){if(prog)prog(0,0,"ทุกไฟล์บนเว็บเป็นเวอร์ชันล่าสุดอยู่แล้ว");return 0;}
-  const tree=[];let i=0;
-  for(const f of todo){i++;if(prog)prog(i,todo.length,f.name);const bl=await J("/git/blobs",{method:"POST",body:JSON.stringify({content:f.b64,encoding:"base64"})},f.name);tree.push({path:f.name,mode:"100644",type:"blob",sha:bl.sha});await sleep(900);}
-  const t=await J("/git/trees",{method:"POST",body:JSON.stringify({base_tree:base.tree.sha,tree})});
+  const tree=[];let i=0,cur=base.tree.sha;
+  // ไฟล์ข้อความส่งรวมเป็นกลุ่ม กลุ่มละไม่เกิน 60 ไฟล์ ราว 1.2 ล้านตัวอักษร เร็วกว่าส่งทีละไฟล์ กลุ่มไหนไม่ผ่านกลับไปส่งทีละไฟล์
+  const one=[];if(todo.length>25){const G=[];let g=[],n=0;const dec=new TextDecoder("utf-8",{fatal:true,ignoreBOM:true});
+    for(const f of todo){let t=null;if(/\.(html|xml|txt|json|css)$/.test(f.name)&&f.b64.length<1.2e6){try{t=dec.decode(b64Bytes(f.b64));}catch(e){}}
+      if(t===null){one.push(f);continue;}if(g.length>=60||n+t.length>1.2e6){G.push(g);g=[];n=0;}g.push({f,t});n+=t.length;}
+    if(g.length)G.push(g);
+    for(const q of G){if(prog)prog(i+q.length,todo.length,q[0].f.name);
+      try{const r=await J("/git/trees",{method:"POST",body:JSON.stringify({base_tree:cur,tree:q.map(x=>({path:x.f.name,mode:"100644",type:"blob",content:x.t}))})},q[0].f.name);cur=r.sha;i+=q.length;}
+      catch(e){if(/\(401\)|\(404\)/.test(e.message))throw e;q.forEach(x=>one.push(x.f));}
+      await sleep(1200);}}
+  else one.push(...todo);
+  for(const f of one){i++;if(prog)prog(i,todo.length,f.name);const bl=await J("/git/blobs",{method:"POST",body:JSON.stringify({content:f.b64,encoding:"base64"})},f.name);tree.push({path:f.name,mode:"100644",type:"blob",sha:bl.sha});await sleep(900);}
+  const t=tree.length?await J("/git/trees",{method:"POST",body:JSON.stringify({base_tree:cur,tree})}):{sha:cur};
   const c=await J("/git/commits",{method:"POST",body:JSON.stringify({message:msg,tree:t.sha,parents:[ref.object.sha]})});
   await J("/git/refs/heads/"+br,{method:"PATCH",body:JSON.stringify({sha:c.sha})});return todo.length;}
 async function ghDel(path,sha){const tok=ghTok();const p=await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${encodeURIComponent(path)}`,{method:"DELETE",headers:{"Authorization":"Bearer "+tok,"Accept":"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({message:"ลบ "+path,sha})});if(!p.ok) throw new Error("ลบ "+path+" ไม่สำเร็จ ("+p.status+")");}
@@ -6948,7 +6971,7 @@ function admUpdUI(){
     try{const L=await ghList();UPD.sha=Object.fromEntries(L.map(f=>[f.name,f.sha]));}catch(err){st(err.message);return;}
     let packN=0;
     for(const f of fs){const isTxt=!/\.png$/i.test(f.name);const txt=isTxt?await f.text():"";
-      if(/\.json$/i.test(f.name)&&/^\s*\{\s*"plkPack"/.test(txt)){try{const P=JSON.parse(txt);const BS=P.base||{};for(const [n,b64] of Object.entries(P.files||{})){if(!/^[\w.-]+\.(html|xml|txt|jpg|png|json)$/.test(n))continue;UPD.push({b64,t:[n,"ชุดหน้าเว็บ"],pack:1,base:BS[n]||""});packN++;}}catch(e){}continue;}
+      if(/\.json$/i.test(f.name)&&/^\s*\{\s*"plkPack2?"/.test(txt)){try{const P=JSON.parse(txt);const nd=(P.need||[]).filter(n=>!UPD.sha[n]&&!(P.files||{})[n]);if(nd.length){alert("ชุดนี้ต้องอัปหลังชุดที่มีไฟล์ "+nd.join(" ")+" อัปชุดนั้นก่อน แล้วรอ 1 ถึง 3 นาที");continue;}const BS=P.base||{};for(const [n,b64] of Object.entries(P.files||{})){if(!/^[\w.-]+\.(html|xml|txt|jpg|png|json|css)$/.test(n))continue;UPD.push({b64,t:[n,"ชุดหน้าเว็บ"],pack:1,base:BS[n]||""});packN++;}}catch(e){}continue;}
       if(isEbookPlain(f.name,txt)){try{const R=await ebEncPage(txt,st);UPD.push({b64:R.b64,t:["ebook.html","เนื้อหาอีบุ๊กฉบับใหม่ เข้ารหัสในเครื่องนี้แล้ว ไฟล์เนื้อหาไม่ขึ้นเว็บ"],base:R.base,ebx:f.name});}catch(err){st(err.message);return;}continue;}
       const t=updTarget(f.name,txt,next), mb=(txt.match(/<meta name="plk-base" content="([0-9a-f]{40})"/)||[])[1]||"";
       UPD.push({f,t,base:mb});}
@@ -11345,6 +11368,23 @@ function clubPinHtml(inp,ch){
    const up=()=>{w=0;if(!nav.isConnected){removeEventListener("scroll",on);return;}let c=A[0];A.forEach(a=>{const s=g(a);if(s&&s.getBoundingClientRect().top<140)c=a;});A.forEach(a=>a===c?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"));},on=()=>{if(!w)w=requestAnimationFrame(up);};
    addEventListener("scroll",on,{passive:true});up();}
  }
+  /* หน้าสต็อก: สองทางเลือกบนสุด ตัวกรองหลักก่อน ที่เหลือพับไว้ ย้ายของเดิมเท่านั้น */
+ function stockSkin(){const S=$("stock");if(!S||S.dataset.sk||!$("stlist")||!$("stkmatch"))return;S.dataset.sk="1";
+  const h=$("hstock"),C=h.closest("section"),pr=C.querySelector(".prose"),M=$("stkmatch"),F=$("stq").closest("section");
+  C.classList.add("skhd");const hv=document.querySelector(".skintro .heavens");if(hv)C.append(hv.cloneNode(true));
+  const g=document.createElement("div");g.className="skgo";g.innerHTML='<button type="button" class="primary" aria-expanded="false" aria-controls="stkmatch">'+ic("star")+'ให้ผมคัดเบอร์ที่เข้ากับดวง</button><button type="button" class="ghost">เลือกดูเอง</button>';
+  h.after(g);const b=g.firstChild,op=o=>{M.classList.toggle("skshut",!o);b.setAttribute("aria-expanded",o);};op(!!$("smout").innerHTML.trim());
+  const go0=M.scrollIntoView.bind(M);M.scrollIntoView=x=>{op(true);go0(x);};
+  b.onclick=()=>{const o=M.classList.contains("skshut");op(o);if(o)go0({behavior:"smooth",block:"start"});};g.lastChild.onclick=()=>F.scrollIntoView({behavior:"smooth",block:"start"});
+  new MutationObserver(()=>{if($("smout").innerHTML.trim())op(true);}).observe($("smout"),{childList:true});
+  if(pr){const d=document.createElement("details");d.className="skf";d.innerHTML="<summary>ซื้อเบอร์ในสต็อก ได้อะไรบ้างและซื้ออย่างไร</summary>";pr.before(d);d.append(pr);}
+  const row=e=>e&&(e.closest("div.stfgrid")||e.closest("label")),d=document.createElement("details");d.className="skf skmoref";d.innerHTML="<summary>ตัวกรองเพิ่มเติม</summary>";
+  const nt=F.querySelector(".stnet"),ty=F.querySelector(".sttype"),mm=row($("stmin")),fe=row($("stfee")),co=row($("stcon")),no=$("stno").closest("label"),fv=F.querySelector(".stfavf"),clr=$("stclr").closest("p"),so=F.querySelector('.libfil[aria-label="เรียงลำดับ"]'),er=$("stferr"),n2=co&&co.nextElementSibling;
+  const at=$("stq").closest("label");[mm,nt,ty].reduce((p,e)=>{if(e){p.after(e);return e;}return p;},at);
+  [no,fe,co,n2&&n2.matches("p.note")?n2:null].forEach(e=>e&&d.append(e));ty.after(d);[er,so,fv,clr].reduce((p,e)=>{if(e){p.after(e);return e;}return p;},d);
+  ["stno","stfee","stsum","stcon","sttot"].forEach(i=>{const e=$(i);if(e&&e.value)d.open=true;});}
+ {const S=$("stock");if(S){new MutationObserver(()=>{try{stockSkin();}catch(e){console.warn("stock",e);}}).observe(S,{childList:true,subtree:true});try{stockSkin();}catch(e){}}}
+
  const r0=render;render=function(inp,r,isSample){const o=r0.apply(this,arguments);try{skin(!!isSample);}catch(e){console.warn("skin",e);}setTimeout(extras,0);setTimeout(extras,400);return o;};
  document.addEventListener("plk-stage",()=>setTimeout(extras,0));
  new MutationObserver(()=>{const R=$("result");if(!R.querySelector("#h1r"))R.classList.remove("sk");}).observe($("result"),{childList:true});
