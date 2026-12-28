@@ -5,7 +5,7 @@
 <script>if(location.protocol==="http:"&&/(^|\.)palangtuaylek\.com$/.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0907">
-<meta name="plk-base" content="b395981736dc98ce6afbf12aa888272d5cf5fac0">
+<meta name="plk-base" content="fbd5cf76f648fa3250a361bb740296c9c0174038">
 <title>เช็คเบอร์มงคล วิเคราะห์เบอร์มือถือ ตามวันเกิด | ความลับพลังตัวเลข</title>
 <meta name="description" content="ทำนายเบอร์มือถือ วิเคราะห์เบอร์ เช็คเบอร์มงคล เทียบกับพื้นดวงจริงของคุณ ดูการงาน การเงิน ความรัก ตามวันเกิด อาชีพ และวัย โดย ความลับพลังตัวเลข">
 <meta name="keywords" content="วิเคราะห์เบอร์มือถือ,ดูเบอร์มงคล,เบอร์มงคล,เบอร์ถูกโฉลก,ผลรวมเบอร์,วิเคราะห์เบอร์ฟรี,เลขศาสตร์,ทะเบียนรถมงคล,บ้านเลขที่มงคล,ความลับพลังตัวเลข">
@@ -296,7 +296,7 @@ aside#plkGaChoice button{background:#2a2018!important;color:#f3e9dc!important;bo
 #qko .plk-next a:focus-visible{outline:3px solid #f4bd77;outline-offset:3px}
 #qko .plk-next small{grid-column:1/-1;text-align:center;font-size:14px;line-height:1.55;color:inherit}
 @media print{.plk-next,.plk-deep-intro{display:none!important}}
-.reading strong{font-size:clamp(1.9rem,9vw,2.3rem)}.rough{background:var(--surface,#16120f);border:1px solid var(--line,#493324);border-radius:14px;padding:14px 16px 15px;margin:14px 0}.rough-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px}.rough-num{white-space:nowrap;color:var(--body)}.rough-num strong{font:700 2.1rem/1.2 var(--numbers);color:var(--orange);font-variant-numeric:tabular-nums}.rough-bar{height:7px;border-radius:9px;background:#3a2a1f;margin:8px 0 10px;overflow:hidden}.rough-bar i{display:block;height:100%;width:0;background:var(--orange);border-radius:9px;transition:width .5s}.rough p{margin:0;color:var(--body)}@media(prefers-reduced-motion:reduce){.rough-bar i{transition:none}}</style>
+.reading strong{font-size:clamp(1.9rem,9vw,2.3rem)}.rough{background:var(--surface,#16120f);border:1px solid var(--line,#493324);border-radius:14px;padding:14px 16px 15px;margin:14px 0}.rough-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px}.rough-num{white-space:nowrap;color:var(--body)}.rough-num strong{font:700 2.1rem/1.2 var(--numbers);color:var(--orange);font-variant-numeric:tabular-nums}.rough-bar{height:7px;border-radius:9px;background:#3a2a1f;margin:8px 0 10px;overflow:hidden}.rough-bar i{display:block;height:100%;width:0;background:var(--orange);border-radius:9px;transition:width .5s}.rough p{margin:0;color:var(--body)}@media(prefers-reduced-motion:reduce){.rough-bar i{transition:none}}.bal p{margin-top:7px}.bal strong{color:var(--ink)}.bal .bal-note{font-size:.95em;opacity:.85}</style>
 </head>
 <body id="home">
 <svg class="assets" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
@@ -565,7 +565,7 @@ aside#plkGaChoice button{background:#2a2018!important;color:#f3e9dc!important;bo
   function dismiss(text) { const b = el('button', '', text, icon('#i-up')); b.type = 'button'; b.dataset.dismiss = ''; return b; }
   function line(n, where, v, small) {
     const k = kind(v[0]);
-    return el('li', '', el('div', 'row', el('b', 'pair-number', n), el('strong', '', where), el('span', 'grade ' + k, word[k])), el('p', '', el('b', '', v[1]), v[2]), ...(small ? [el('p', '', small)] : []));
+    return el('li', '', el('div', 'row', el('b', 'pair-number', n), el('strong', '', where), el('span', 'grade ' + k, word[k])), el('p', '', el('b', '', v[1]), ' ', v[2]), ...(small ? [el('p', '', small)] : []));
   }
   function count() {
     try {
@@ -598,22 +598,66 @@ aside#plkGaChoice button{background:#2a2018!important;color:#f3e9dc!important;bo
     }).catch(() => box.remove());
     return box;
   }
+  // คำอ่านตามตำแหน่ง: คู่เดียวกันอยู่คนละตำแหน่ง อ่านคนละเรื่อง (ฟิลด์: ลักษณะคน ด้านที่ช่วย ด้านที่ต้องระวัง ทางหาเงิน ทางเงินออก การเก็บทรัพย์ โชค ปัญหา งาน)
+  function posRead(T,k,s,g){
+    const r=T[[...s].sort().join("")]; if(!r) return "";
+    const [w,h,x,e,o,t,l,p,j]=r, who=(S,a,b,c)=>g==="g"?`${a} ${S}มักเป็นคน${w} ${h} ข้อที่ต้องระวังคือ${x}`:g==="m"?`${b} ${S}มักเป็นคน${w} ด้านดีคือ${h} ด้านที่ต้องระวังคือ${x}`:`${c} ${S}มักเป็นคน${w} ระวังเรื่อง${x} ส่วนด้านที่ยังพึ่งได้คือ${h}`;
+    switch(k){
+      case "GF":return `คนรอบตัวเห็นคุณเป็นคน${w} เรื่องที่ต้องคุมตัวเองคือ${p}`;
+      case "FG":return `เงินมักออกไปกับ${o}${g==="b"?" จุดนี้รั่วง่าย ต้องตั้งงบไว้ก่อน":g==="g"?" แต่ใช้แล้วได้ประโยชน์คืน":" ใช้พอดีก็ไม่เสียหาย"}`;
+      case "FE":return `${g==="g"?"รายได้เข้าดี":g==="m"?"รายได้พอไปได้":"รายได้สะดุดง่าย"} มาจาก${e}`;
+      case "EF":return who("ผู้ใหญ่ที่เข้ามาในชีวิต","มีผู้ใหญ่หนุนจริง","ผู้ใหญ่ช่วยเป็นบางเรื่อง","แรงหนุนจากผู้ใหญ่อ่อน");
+      case "ED":return who("เพื่อนและคนรอบตัว","เพื่อนช่วยได้จริง","มีเพื่อนดีแต่ต้องเลือกคบ","ระวังเพื่อนพาเสีย");
+      case "CB":return who("ลูกน้องหรือคนที่คุณดูแล","คนในความดูแลพึ่งได้","คนในความดูแลช่วยได้บางเรื่อง","คนในความดูแลเป็นภาระ");
+      case "GA":return who("คู่ครอง","คู่ครองเป็นแรงหนุน","ชีวิตคู่ต้องปรับเข้าหากัน","เรื่องคู่ต้องประคอง");
+      case "DE":return `${g==="g"?"งานเดินหน้าดี":g==="m"?"งานพอไปได้ ต้องเลือกให้ตรงทาง":"งานติดขัดง่าย"} พลังนี้เหมาะกับ${j}`;
+      case "CD":return l;
+      case "DC":return t;
+      case "BC":return `${g==="g"?"อุปสรรคไม่หนัก ที่ต้องกันไว้คือ":g==="m"?"มีเรื่องให้แก้เป็นระยะ มักมาจาก":"จุดนี้ต้องระวังเป็นพิเศษ อุปสรรคมักมาจาก"}${p}`;
+      case "AB":return `${g==="g"?"ทรัพย์เข้าหาง่าย":g==="m"?"ทรัพย์เข้าได้ แต่ต้องใช้ให้ตรงทาง":"ทรัพย์เข้ายากหรือเข้าไม่นิ่ง"} เข้ามาทาง${e}`;
+      case "BA":return `${g==="g"?"ปัญหาที่เข้ามามักเป็นเรื่องเล็ก เริ่มจาก":g==="m"?"ปัญหามักเริ่มจาก":"ปัญหาเข้ามาบ่อย มักเริ่มจาก"}${p}`;
+      case "A2":return `ตัวเชื่อมช่วงหน้ากับช่วงหลัง ส่งผลน้อยราว 5% เสริมให้คุณดู${w}`;
+      case "21":return `คนที่เห็นคุณห่าง ๆ มองว่าเป็นคน${w} ส่งผลน้อยกว่าท้ายเบอร์`;
+    }
+    return "";
+  }
+  // สมดุลพลังของ 7 ตัวหลัง: ดีเกินไปก็เสียสมดุล (ดูจากตัวเลขล้วน ยังไม่รวมอาชีพ อายุ และพื้นดวง)
+  function numBalance(ph){
+    const s=[...String(ph)].slice(3).map(Number),c=d=>s.filter(x=>x===d).length,drv=s.filter(d=>[1,3,7,8].includes(d)).length,o=[];
+    const c45=c(4)+c(5),c56=c(5)+c(6),soft=s.filter(d=>[2,4,5,6].includes(d)).length;
+    if(c56>=4&&drv<=1) o.push(["นิ่งเกินไป","มีเลข 5 กับ 6 รวม "+c56+" ตัว แต่"+(drv?"มีเลขขยัน 1 3 7 8 แค่ "+drv+" ตัว":"ไม่มีเลขขยัน 1 3 7 8 เลย")+" คู่ 56 65 เป็นคู่ดี แต่พอมีเกือบทั้งเบอร์จะทำให้ช้า รักสบาย ผัดงาน"]);
+    if(c45>=5||(c45>=4&&c(4)>=1&&c(5)>=3)) o.push(["คิดเยอะเกินไป","มีเลข 4 กับ 5 รวม "+c45+" ตัว คู่ 45 54 ให้ปัญญา แต่พอมีเกือบทั้งเบอร์จะคิดนาน พิจารณานาน จนพลาดจังหวะ"]);
+    if(!o.length&&soft>=5&&drv===0) o.push(["ขาดแรงผลัก","7 ตัวหลังเป็นเลขศุภเคราะห์ 2 4 5 6 เกือบทั้งหมด ไม่มีเลขขยัน 1 3 7 8 เลย ชีวิตราบรื่นแต่เฉยได้ง่าย"]);
+    if(drv>=5) o.push(["แรงเกินไป","มีเลขขยัน 1 3 7 8 ถึง "+drv+" ตัว ลุยเก่งแต่เหนื่อย ใจร้อน พักไม่เป็น"]);
+    const OV={0:"เรื่องฉับพลันเข้ามาบ่อย แผนไม่นิ่ง",1:"ศักดิ์ศรีสูง ไม่ยอมใคร",2:"ใจอ่อน อารมณ์ขึ้นลง",3:"ใจร้อน ปะทะง่าย",4:"พูดเยอะ คิดหลายเรื่องพร้อมกัน",5:"คิดเยอะ ตัดสินใจช้า",6:"รักสบาย ใช้เงินตามใจ",7:"เครียด แบกภาระ",8:"อยากได้เร็ว เสี่ยงเกินตัว",9:"เชื่อความรู้สึกมากกว่าเหตุผล"};
+    for(let d=0;d<10;d++) if(c(d)>=3&&!(d===5&&o.some(x=>/คิดเยอะ|นิ่ง/.test(x[0])))&&!(d===6&&o.some(x=>/นิ่ง/.test(x[0])))) o.push(["เลข "+d+" ซ้ำ "+c(d)+" ตัว","พลังด้านเดียวแรงเกิน "+OV[d]]);
+    return {list:o.slice(0,2),still:o.some(x=>/นิ่ง|คิดเยอะ|แรงผลัก/.test(x[0])||/^เลข [256] ซ้ำ/.test(x[0])),drive:drv>=5};
+  }
+  function balance(p) {
+    const b = numBalance(p), box = el('div', 'rough bal', el('b', '', 'สมดุลของเบอร์'));
+    if (!b.list.length) box.append(el('p', '', 'พลังใน 7 ตัวหลังไม่หนักไปด้านเดียว'));
+    for (const [t, x] of b.list) box.append(el('p', '', el('strong', '', t + ' '), x));
+    if (b.list.length) box.append(el('p', 'bal-note', (b.still ? 'ถ้าคุณอยู่ในวัยสร้างตัวหรือทำงานที่ต้องลงมือเร็ว จะเห็นผลเสียชัด ถ้าเกษียณแล้วหรืองานใช้ความคิดจะเบากว่า' : 'จะหนักหรือเบาขึ้นกับงานที่ทำ') + ' ต้องเทียบอาชีพ อายุ และพื้นดวงก่อนสรุป'));
+    return box;
+  }
+  const KEY = {'98': 'GF', '89': 'FG', '87': 'FE', '78': 'EF', '67': 'DE', '76': 'ED', '56': 'CD', '65': 'DC', '54': 'CB', '45': 'BC', '34': 'AB', '43': 'BA', '93': 'GA', '32': 'A2', '21': '21'}, GK = {good: 'g', fair: 'm', warn: 'b'};
   function build(p, d, sample) {
+    const at = (a, b, t, v) => (d.r && posRead(d.r, KEY['' + a + b], t, GK[kind(v[0])])) || v[2];
     const n = {good: 0, fair: 0, warn: 0}, box = document.createDocumentFragment(), duo = el('div', 'duo'), list = el('ul', 'pairs');
     const read = (a, b) => { const t = p[a] + p[b], v = d.p[t]; n[kind(v[0])]++; return [t, v]; };
     for (const [where, a, b, way, ic] of TAIL) {
       const [t, v] = read(a, b), k = kind(v[0]);
-      duo.append(el('div', '', el('div', 'reading', el('strong', '', t), el('span', '', icon(ic), way)), el('b', '', where), el('div', 'pair-label', el('span', '', v[1]), el('span', 'grade ' + k, word[k])), el('p', '', v[2]), ...(a === 8 && v[3] ? [el('p', '', 'เรื่องการวางท้ายเบอร์ ' + v[3])] : [])));
+      duo.append(el('div', '', el('div', 'reading', el('strong', '', t), el('span', '', icon(ic), way)), el('b', '', where), el('div', 'pair-label', el('span', '', v[1]), el('span', 'grade ' + k, word[k])), el('p', '', at(a, b, t, v)), ...(a === 8 && v[3] ? [el('p', '', 'เรื่องการวางท้ายเบอร์ ' + v[3])] : [])));
     }
-    for (const [title, ...rows] of GROUPS) { list.append(el('li', 'grp', title)); for (const [where, a, b] of rows) { const [t, v] = read(a, b); list.append(line(t, where, v)); } }
+    for (const [title, ...rows] of GROUPS) { list.append(el('li', 'grp', title)); for (const [where, a, b] of rows) { const [t, v] = read(a, b); list.append(line(t, where, [v[0], v[1], at(a, b, t, v)])); } }
     const sum = [...p].reduce((s, c) => s + +c, 0), S = d.s[sum];
     if (S) list.append(el('li', 'grp', 'ผลรวมทั้งเบอร์ ภาพระยะยาว'), line(String(sum), 'บวกทั้ง 10 หลัก', S));
     const h = el('h2', '', sample ? 'ตัวอย่างผล 15 ตำแหน่ง' : 'ผลครบ 15 ตำแหน่ง'); h.tabIndex = -1;
     box.append(el('div', 'result-title', h, dismiss('ซ่อนผล')),
-      el('p', 'notice', sample ? 'นี่คือเบอร์ตัวอย่างที่ลงท้าย 56 ใส่เบอร์ของคุณด้านบนเพื่อดูผลจริงครับ' : 'นี่คือความหมายพื้นฐานของแต่ละคู่ ยังไม่ได้เทียบกับดวงของคุณครับ'),
+      el('p', 'notice', sample ? 'นี่คือเบอร์ตัวอย่างที่ลงท้าย 56 ใส่เบอร์ของคุณด้านบนเพื่อดูผลจริงครับ' : 'แต่ละตำแหน่งบอกคนละเรื่อง ผมอ่านคู่เลขตามตำแหน่งที่อยู่ ยังไม่ได้เทียบกับดวงของคุณครับ'),
       rough(p),
       el('div', 'summary', ...Object.keys(n).map(k => el('p', k, word[k] + ' ', el('b', '', String(n[k]))))),
-      cta(sample ? '' : p), el('h3', 'example-title', 'ท้ายเบอร์ ส่งผลแรงที่สุด'), duo, list, sample ? cta('') : nextSteps(p));
+      balance(p), cta(sample ? '' : p), el('h3', 'example-title', 'ท้ายเบอร์ ส่งผลแรงที่สุด'), duo, list, sample ? cta('') : nextSteps(p));
     const end = dismiss('ซ่อนผล'); end.className = 'end'; box.append(end);
     return box;
   }
