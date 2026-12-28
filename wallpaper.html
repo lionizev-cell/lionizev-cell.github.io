@@ -498,6 +498,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="pay-card card">
       <h2>สแกนคิวอาร์เพื่อโอนเงิน</h2>
       <div class="placeholder" role="img" aria-label="คิวอาร์พร้อมเพย์ 99 บาท"><div id="qrSlot"></div><span>กำลังโหลด</span></div>
+      <button type="button" class="btn secondary" data-qrsave="#qrSlot svg" data-amt="99">บันทึกรูปคิวอาร์</button>
       <div class="or"><span>หรือ</span></div>
       <div class="account">
         <div><p class="muted" id="bankName">เลขบัญชี</p><div id="accountNumber"></div><p class="muted" id="bankOwner"></p></div>
@@ -733,7 +734,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const full = await draw('lock', true), c = document.createElement('canvas'); c.width = 324; c.height = 702; c.getContext('2d').drawImage(full, 0, 0, 324, 702);
     byId('proofImg').src = c.toDataURL('image/jpeg', .82);
     byId('element').textContent = 'ธาตุ' + D.el; byId('colour').textContent = D.colour; byId('swatch').style.background = D.hex;
-    byId('sceneNote').textContent = 'ภาพ' + D.scene + ' ลัคนาราศี' + D.lag;
+    byId('sceneNote').textContent = 'ภาพ' + (art ? D.scene.replace('และปลาทอง', '') : D.scene) + ' ลัคนาราศี' + D.lag;
     const q = byId('qrSlot'); q.innerHTML = E(`qrSvg(ppPayload(${PRICE}),188)`);
     const a = E('({b:PAY.bank,a:PAY.acc,n:PAY.name})'); byId('bankName').textContent = a.b; byId('accountNumber').innerHTML = '<b></b>'; byId('accountNumber').firstChild.textContent = a.a; byId('bankOwner').textContent = a.n;
     byId('copyAccount').disabled = false; copyNo = a.a.replace(/\D/g, '');
@@ -807,6 +808,39 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   window.addEventListener('beforeunload', ev => { if (busy && slip) { ev.preventDefault(); ev.returnValue = ''; } });
 })();
 
+</script>
+<style>.plkqr{position:fixed;inset:0;z-index:2147483646;background:#000c;display:grid;place-items:center;padding:14px;overflow:auto}.plkqr>div{background:#fffaf0;color:#27201a;border-radius:16px;padding:16px;max-width:380px;text-align:center;font:16px/1.55 system-ui,sans-serif}.plkqr p{margin:0 0 10px;color:#27201a}.plkqr img{width:min(260px,68vw);height:auto;border:1px solid #d8c8a8;border-radius:8px;-webkit-touch-callout:default;user-select:auto}.plkqr button{width:100%;min-height:46px;margin-top:6px;border:0;border-radius:10px;background:#c4570f;color:#fff;font:700 16px system-ui,sans-serif;cursor:pointer}</style>
+<script>
+/* บันทึกรูปคิวอาร์: ลูกค้าใช้มือถือเครื่องเดียวสแกนจอตัวเองไม่ได้ */
+(function(){
+  var UA=navigator.userAgent||"",IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),
+    INAPP=/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|MicroMessenger|TikTok|musical_ly|Bytedance/i.test(UA)||(/Android/i.test(UA)&&/; wv\)/.test(UA));
+  var HOW="เปิดแอปธนาคาร กดสแกน แล้วเลือกรูปนี้จากเครื่อง โอนเสร็จกลับมาแนบสลิปที่หน้านี้";
+  function load(src){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=no;i.src=src})}
+  async function draw(el,amt){
+    var im=el;if(el.tagName.toLowerCase()==="svg"){var c0=el.cloneNode(true);c0.setAttribute("xmlns","http://www.w3.org/2000/svg");c0.setAttribute("width","760");c0.setAttribute("height","760");im=await load("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(c0)))}
+    var c=document.createElement("canvas"),x=c.getContext("2d");c.width=900;c.height=1100;x.fillStyle="#fff";x.fillRect(0,0,900,1100);x.imageSmoothingEnabled=false;x.drawImage(im,70,50,760,760);
+    x.fillStyle="#1b1510";x.textAlign="center";x.font="700 64px sans-serif";x.fillText("ยอด "+amt+" บาท",450,910);x.font="500 40px sans-serif";x.fillText("พร้อมเพย์ ธนวัตน์ จิระเมธาทรัพย์",450,980);x.font="400 32px sans-serif";x.fillText("ความลับพลังตัวเลข",450,1040);
+    return c}
+  function show(url){
+    var d=document.createElement("div");d.className="plkqr";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","รูปคิวอาร์สำหรับบันทึก");
+    d.innerHTML='<div><p><b>แตะค้างที่รูป แล้วเลือกบันทึกรูป</b><br>ถ้าไม่มีให้เลือก แคปหน้าจอนี้แทนได้</p><img alt="คิวอาร์พร้อมเพย์"><p>'+HOW+'</p><button type="button">ปิด</button></div>';
+    d.querySelector("img").src=url;var from=document.activeElement,close=function(){d.remove();document.removeEventListener("keydown",esc);if(from&&from.focus)from.focus()},esc=function(e){if(e.key==="Escape")close()};
+    d.addEventListener("click",function(e){if(e.target===d||e.target.tagName==="BUTTON")close()});document.addEventListener("keydown",esc);document.body.appendChild(d);d.querySelector("button").focus()}
+  document.addEventListener("click",async function(e){
+    var b=e.target.closest&&e.target.closest("[data-qrsave]");if(!b)return;e.preventDefault();
+    var box=b.closest(".paybox,.buyqr,.paywall,.pay-card,.unlock-box")||b.parentNode,el=box.querySelector(b.getAttribute("data-qrsave"));if(!el)return;
+    var amt=b.getAttribute("data-amt"),st=b.nextElementSibling;if(!st||!st.classList.contains("plkqrst")){st=document.createElement("p");st.className="note plkqrst";st.setAttribute("aria-live","polite");b.after(st)}
+    try{if(typeof cntHit==="function")cntHit("f-qrsave")}catch(_){}
+    try{var c=await draw(el,amt),url=c.toDataURL("image/png"),nm="qr-"+String(amt).replace(/\D/g,"")+".png";
+      if(INAPP){show(url);return}
+      if(IOS){var bin=atob(url.split(",")[1]),u=new Uint8Array(bin.length);for(var i=0;i<u.length;i++)u[i]=bin.charCodeAt(i);var f=new File([u],nm,{type:"image/png"});
+        if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});st.textContent="ถ้าเลือกบันทึกรูปแล้ว "+HOW}catch(er){if(er.name!=="AbortError")show(url)}return}show(url);return}
+      var a=document.createElement("a");a.href=url;a.download=nm;document.body.appendChild(a);a.click();a.remove();st.textContent="บันทึกรูปแล้ว "+HOW;
+    }catch(er){st.textContent="บันทึกไม่สำเร็จ แคปหน้าจอคิวอาร์นี้แทนได้ครับ"}});
+  var t=0;function hideBar(){t=0;var g=document.getElementById("plkGaChoice");if(!g)return;var on=[].some.call(document.querySelectorAll(".paybox,.buyqr,.slipup"),function(q){var r=q.getBoundingClientRect();return r.height&&r.top<innerHeight&&r.bottom>0});g.style.visibility=on?"hidden":""}
+  addEventListener("scroll",function(){if(!t)t=requestAnimationFrame(hideBar)},{passive:true});
+})();
 </script>
 </body>
 </html>

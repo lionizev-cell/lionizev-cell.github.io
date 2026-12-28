@@ -3,7 +3,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="plk-base" content="fee00206d1e0c707f2435a5da38e2386b4817f8f">
+<meta name="plk-base" content="19216355dff51cfdb82b501880420310e8bb12b5">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="canonical" href="https://www.palangtuaylek.com/duang.html">
 <meta name="description" content="ผูกดวงราศีจักรฟรี ดูลัคนา ดาว 9 ดวง ดวงแต่ละด้าน ไพ่ยิปซี และสมพงษ์คู่ จากเพจความลับพลังตัวเลข">
@@ -2054,7 +2054,7 @@ function hSlipB64(file){return new Promise(function(ok,no){var fr=new FileReader
 function hThunder(dataUrl,key){var raw=String(dataUrl).replace(/^data:image\/\w+;base64,/,'');
   return PLKPAY.slip(String(key),raw,{site:'duang'}).then(function(j){return j&&j.ok?{ok:true,code:j.code}:{ok:false,msg:(j&&j.msg)||'ตรวจสลิปไม่ผ่าน',code:j&&j.paid?j.code:''}})}
 function payBox(id,price,title,items){
-  var q=PAY.promptpay?'<div id="ppqr'+id+'" class="qr" aria-label="คิวอาร์พร้อมเพย์"></div><p class="note">สแกนจ่ายด้วยแอปธนาคาร ยอด '+price+' บาท ขึ้นอัตโนมัติ</p>':'';
+  var q=PAY.promptpay?'<div id="ppqr'+id+'" class="qr" aria-label="คิวอาร์พร้อมเพย์"></div><p class="note">สแกนจ่ายด้วยแอปธนาคาร ยอด '+price+' บาท ขึ้นอัตโนมัติ</p><button type="button" class="ghost" data-qrsave=".qr canvas,.qr img" data-amt="'+price+'">บันทึกรูปคิวอาร์</button>':'';
   var bk=PAY.bankNo?'<p>หรือโอนเข้า '+esc(PAY.bankName)+' เลขที่ <strong>'+esc(PAY.bankNo)+'</strong> ชื่อบัญชี '+esc(PAY.accountName)+'</p>':'';
   var r='<section class="paywall"><h2 id="paywall'+id+'">'+title+' '+price+' บาท</h2>'+items;
   r+='<h3>1. สแกนจ่าย '+price+' บาท</h3>'+q+bk;
@@ -2594,7 +2594,7 @@ function renderPaid(c,A,QQ,paidX){
   return r;
 }
 function paywall(key){
-  var q=PAY.promptpay?'<br><div id="ppqr" class="qr" aria-label="คิวอาร์พร้อมเพย์"></div><p class="note">สแกนจ่ายด้วยแอปธนาคาร ยอด '+PAY.price+' บาท</p>':'';
+  var q=PAY.promptpay?'<br><div id="ppqr" class="qr" aria-label="คิวอาร์พร้อมเพย์"></div><p class="note">สแกนจ่ายด้วยแอปธนาคาร ยอด '+PAY.price+' บาท</p><button type="button" class="ghost" data-qrsave=".qr canvas,.qr img" data-amt="'+PAY.price+'">บันทึกรูปคิวอาร์</button>':'';
   var bk=PAY.bankNo?'<p>หรือโอนเข้า '+esc(PAY.bankName)+' เลขที่ <strong>'+esc(PAY.bankNo)+'</strong> ชื่อบัญชี '+esc(PAY.accountName)+'</p>':'';
   
   var r='';
@@ -3037,4 +3037,37 @@ document.addEventListener("input",function(e){var t=e.target;if(!t||!t.matches||
 var d=String(t.value).replace(/[๐-๙]/g,function(c){return "๐๑๒๓๔๕๖๗๘๙".indexOf(c)}).replace(/\D/g,"");if(/^66\d{9}$/.test(d))d="0"+d.slice(2);if(d.length>10&&d[0]==="0")d=d.slice(0,10);if(d!==t.value)t.value=d;});</script>
 <script>/* นับการเข้าเว็บทุกครั้งที่เปิดหน้า (ไม่นับเครื่องเจ้าของ) */(function(){try{if(!/github\.io$|palangtuaylek\.com$/.test(location.hostname))return;try{var o=JSON.parse(localStorage.getItem("plk_rc")||"{}");if(Object.keys(o).some(function(p){return p.indexOf("o|")===0})&&localStorage.getItem("plk_ownoff")!=="1")return;}catch(e){}var d=new Date(),day=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);["visit","visit-"+day].forEach(function(k){fetch("https://abacus.jasoncameron.dev/hit/palangtuaylek-lionizev/"+k,{mode:"cors"}).catch(function(){})});}catch(e){}})();</script>
 <script>(function(){var b=document.getElementById("pkm"),n=document.getElementById("pkn");function s(o){n.hidden=!o;b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"ปิดเมนู":"เปิดเมนู")}b.onclick=function(){s(n.hidden)};document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!n.hidden){s(false);b.focus()}});try{if(sessionStorage.getItem("plk_app")==="1")document.documentElement.classList.add("plk-app")}catch(e){}var f=document.getElementById("pkf");if(f)f.onsubmit=function(e){e.preventDefault();var i=f.querySelector("input"),r=f.querySelector(".err"),p=i.value.replace(/[๐-๙]/g,function(c){return c.charCodeAt(0)-3664}).replace(/\D/g,"");if(p.length===11&&p.indexOf("66")===0)p="0"+p.slice(2);if(!/^0\d{9}$/.test(p)){r.textContent="ใส่เบอร์ 10 หลัก ขึ้นต้นด้วย 0 ตอนนี้มี "+p.length+" หลัก";r.hidden=false;i.focus();return}try{sessionStorage.setItem("plkPh",p)}catch(x){}location.href=f.getAttribute("action")}})();</script>
+<style>.plkqr{position:fixed;inset:0;z-index:2147483646;background:#000c;display:grid;place-items:center;padding:14px;overflow:auto}.plkqr>div{background:#fffaf0;color:#27201a;border-radius:16px;padding:16px;max-width:380px;text-align:center;font:16px/1.55 system-ui,sans-serif}.plkqr p{margin:0 0 10px;color:#27201a}.plkqr img{width:min(260px,68vw);height:auto;border:1px solid #d8c8a8;border-radius:8px;-webkit-touch-callout:default;user-select:auto}.plkqr button{width:100%;min-height:46px;margin-top:6px;border:0;border-radius:10px;background:#c4570f;color:#fff;font:700 16px system-ui,sans-serif;cursor:pointer}</style>
+<script>
+/* บันทึกรูปคิวอาร์: ลูกค้าใช้มือถือเครื่องเดียวสแกนจอตัวเองไม่ได้ */
+(function(){
+  var UA=navigator.userAgent||"",IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),
+    INAPP=/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|MicroMessenger|TikTok|musical_ly|Bytedance/i.test(UA)||(/Android/i.test(UA)&&/; wv\)/.test(UA));
+  var HOW="เปิดแอปธนาคาร กดสแกน แล้วเลือกรูปนี้จากเครื่อง โอนเสร็จกลับมาแนบสลิปที่หน้านี้";
+  function load(src){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=no;i.src=src})}
+  async function draw(el,amt){
+    var im=el;if(el.tagName.toLowerCase()==="svg"){var c0=el.cloneNode(true);c0.setAttribute("xmlns","http://www.w3.org/2000/svg");c0.setAttribute("width","760");c0.setAttribute("height","760");im=await load("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(c0)))}
+    var c=document.createElement("canvas"),x=c.getContext("2d");c.width=900;c.height=1100;x.fillStyle="#fff";x.fillRect(0,0,900,1100);x.imageSmoothingEnabled=false;x.drawImage(im,70,50,760,760);
+    x.fillStyle="#1b1510";x.textAlign="center";x.font="700 64px sans-serif";x.fillText("ยอด "+amt+" บาท",450,910);x.font="500 40px sans-serif";x.fillText("พร้อมเพย์ ธนวัตน์ จิระเมธาทรัพย์",450,980);x.font="400 32px sans-serif";x.fillText("ความลับพลังตัวเลข",450,1040);
+    return c}
+  function show(url){
+    var d=document.createElement("div");d.className="plkqr";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","รูปคิวอาร์สำหรับบันทึก");
+    d.innerHTML='<div><p><b>แตะค้างที่รูป แล้วเลือกบันทึกรูป</b><br>ถ้าไม่มีให้เลือก แคปหน้าจอนี้แทนได้</p><img alt="คิวอาร์พร้อมเพย์"><p>'+HOW+'</p><button type="button">ปิด</button></div>';
+    d.querySelector("img").src=url;var from=document.activeElement,close=function(){d.remove();document.removeEventListener("keydown",esc);if(from&&from.focus)from.focus()},esc=function(e){if(e.key==="Escape")close()};
+    d.addEventListener("click",function(e){if(e.target===d||e.target.tagName==="BUTTON")close()});document.addEventListener("keydown",esc);document.body.appendChild(d);d.querySelector("button").focus()}
+  document.addEventListener("click",async function(e){
+    var b=e.target.closest&&e.target.closest("[data-qrsave]");if(!b)return;e.preventDefault();
+    var box=b.closest(".paybox,.buyqr,.paywall,.pay-card,.unlock-box")||b.parentNode,el=box.querySelector(b.getAttribute("data-qrsave"));if(!el)return;
+    var amt=b.getAttribute("data-amt"),st=b.nextElementSibling;if(!st||!st.classList.contains("plkqrst")){st=document.createElement("p");st.className="note plkqrst";st.setAttribute("aria-live","polite");b.after(st)}
+    try{if(typeof cntHit==="function")cntHit("f-qrsave")}catch(_){}
+    try{var c=await draw(el,amt),url=c.toDataURL("image/png"),nm="qr-"+String(amt).replace(/\D/g,"")+".png";
+      if(INAPP){show(url);return}
+      if(IOS){var bin=atob(url.split(",")[1]),u=new Uint8Array(bin.length);for(var i=0;i<u.length;i++)u[i]=bin.charCodeAt(i);var f=new File([u],nm,{type:"image/png"});
+        if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});st.textContent="ถ้าเลือกบันทึกรูปแล้ว "+HOW}catch(er){if(er.name!=="AbortError")show(url)}return}show(url);return}
+      var a=document.createElement("a");a.href=url;a.download=nm;document.body.appendChild(a);a.click();a.remove();st.textContent="บันทึกรูปแล้ว "+HOW;
+    }catch(er){st.textContent="บันทึกไม่สำเร็จ แคปหน้าจอคิวอาร์นี้แทนได้ครับ"}});
+  var t=0;function hideBar(){t=0;var g=document.getElementById("plkGaChoice");if(!g)return;var on=[].some.call(document.querySelectorAll(".paybox,.buyqr,.slipup"),function(q){var r=q.getBoundingClientRect();return r.height&&r.top<innerHeight&&r.bottom>0});g.style.visibility=on?"hidden":""}
+  addEventListener("scroll",function(){if(!t)t=requestAnimationFrame(hideBar)},{passive:true});
+})();
+</script>
 </body>
