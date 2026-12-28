@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>if(location.protocol==="http:"&&/(^|\.)palangtuaylek\.com$/.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash)</script>
+<script>/* เปิดต่อจากแอป Facebook/ไลน์: รับข้อมูลแล้วลบออกจากลิงก์ทันที */(function(){try{var m=location.search.match(/[?&]o=([\w-]+)/);if(!m||location.protocol==="http:")return;window.__open=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")))));history.replaceState(null,"",location.pathname)}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0907">
 <meta name="robots" content="noindex,follow">
@@ -593,7 +594,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <dialog id="saveDialog" aria-labelledby="saveTitle">
   <div class="save-head"><h2 id="saveTitle">บันทึกภาพ</h2><button id="closeDialog" class="text-control" type="button">ปิด</button></div>
   <img id="largePreview" alt="ภาพสำหรับบันทึก" width="1080" height="2340">
-  <p>แตะภาพค้างไว้แล้วเลือกบันทึกภาพ<br>หรือกดปุ่มดาวน์โหลดด้านล่างครับ</p>
+  <p id="saveHow">แตะภาพค้างไว้แล้วเลือกบันทึกภาพ<br>หรือกดปุ่มดาวน์โหลดด้านล่างครับ</p>
+  <button id="openOut" class="btn main" type="button" hidden>เปิดใน Chrome เพื่อบันทึกภาพ</button>
+  <button id="copyOut" class="text-control" type="button" hidden>คัดลอกลิงก์ไปเปิดเอง</button>
+  <p id="outNote" class="muted" role="status" hidden></p>
   <a id="manualSave" class="btn main" download><svg aria-hidden="true" class="icon"><use href="#icon-save"></use></svg> ดาวน์โหลดภาพ</a>
 </dialog>
 <script>
@@ -780,13 +784,43 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   const manual = byId('manualSave'), large = byId('largePreview');
   const inApp = () => { try { return W.inAppBrowser(); } catch (_) { return false; } };
-  const openDialog = () => { if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', ''); };
-  byId('closeDialog').addEventListener('click', () => { if (dialog.close) dialog.close(); else dialog.removeAttribute('open'); });
-  for (const b of all('[data-save]')) b.addEventListener('click', () => {
+  const UA = navigator.userAgent, IOS = /iPhone|iPad|iPod/i.test(UA), LINEAPP = /Line\//i.test(UA);
+  // ลิงก์เปิดภาพเดิมในเบราว์เซอร์จริง เพราะแอป Facebook และไลน์บันทึกรูปไม่ได้
+  const token = () => btoa(unescape(encodeURIComponent(JSON.stringify({ ...person, c: code })))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const outUrl = () => 'https://' + location.host + location.pathname + '?o=' + token();
+  const openDialog = () => {
+    const app = inApp();
+    byId('saveHow').innerHTML = !app ? 'แตะภาพค้างไว้แล้วเลือกบันทึกภาพ<br>หรือกดปุ่มดาวน์โหลดด้านล่างครับ' : IOS ? 'แตะภาพค้างไว้แล้วเลือกบันทึกภาพ<br>ถ้าไม่มีให้เลือก กดคัดลอกลิงก์ไปเปิดใน Safari ครับ' : 'แอปนี้บันทึกรูปไม่ได้ กดปุ่มด้านล่าง<br>ผมจะเปิดภาพเดิมใน Chrome ให้ ไม่ต้องโอนใหม่ครับ';
+    manual.hidden = app; byId('openOut').hidden = !app || IOS; byId('copyOut').hidden = !app; byId('outNote').hidden = true;
+    if (app) { try { history.replaceState(null, '', location.pathname + '?o=' + token() + '#done'); } catch (_) {} }
+    if (dialog.showModal) { if (!dialog.open) dialog.showModal(); } else dialog.setAttribute('open', '');
+  };
+  const cleanUrl = () => { if (/[?&]o=/.test(location.search)) { try { history.replaceState(null, '', location.pathname + '#done'); } catch (_) {} } };
+  dialog.addEventListener('close', cleanUrl);
+  byId('closeDialog').addEventListener('click', () => { if (dialog.close) dialog.close(); else { dialog.removeAttribute('open'); cleanUrl(); } });
+  const tell = t => { const n = byId('outNote'); n.textContent = t; n.hidden = false; };
+  byId('openOut').addEventListener('click', () => {
+    const u = outUrl();
+    if (LINEAPP) location.href = u + '&openExternalBrowser=1';
+    else location.href = 'intent://' + u.slice(8) + '#Intent;scheme=https;package=com.android.chrome;action=android.intent.action.VIEW;end';
+    setTimeout(() => { if (!document.hidden) tell('ถ้า Chrome ไม่เปิด กด 3 จุดมุมขวาบน แล้วเลือกเปิดในเบราว์เซอร์ ภาพเดิมจะเปิดให้เอง'); }, 1800);
+  });
+  byId('copyOut').addEventListener('click', async () => {
+    const u = outUrl(); let ok = false;
+    try { await navigator.clipboard.writeText(u); ok = true; } catch (_) { const t = document.createElement('textarea'); t.value = u; dialog.append(t); t.select(); try { ok = document.execCommand('copy'); } catch (e) {} t.remove(); }
+    tell(ok ? 'คัดลอกแล้ว วางในช่องที่อยู่ของ Chrome หรือ Safari ลิงก์นี้มีวันเกิดของคุณ ไม่ควรส่งให้คนอื่นครับ' : 'คัดลอกไม่ได้ กด 3 จุดมุมขวาบน แล้วเลือกเปิดในเบราว์เซอร์แทนครับ');
+  });
+  const fileOf = (url, name) => { const b = atob(url.split(',')[1]), u = new Uint8Array(b.length); for (let i = 0; i < u.length; i++) u[i] = b.charCodeAt(i); return new File([u], name, { type: 'image/jpeg' }); };
+  let blobUrl = '';
+  for (const b of all('[data-save]')) b.addEventListener('click', async () => {
     const k = b.dataset.save, t = k === 'lock' ? 'หน้าจอล็อก' : 'หน้าโฮม'; if (!imgs[k]) return;
-    manual.href = large.src = imgs[k]; manual.download = 'wallpaper-' + k + '.jpg'; byId('saveTitle').textContent = 'ภาพ' + t; large.alt = 'ภาพ' + t;
+    const name = 'wallpaper-' + k + '.jpg', file = fileOf(imgs[k], name);
+    if (blobUrl) URL.revokeObjectURL(blobUrl); blobUrl = URL.createObjectURL(file);
+    large.src = imgs[k]; manual.href = blobUrl; manual.download = name; byId('saveTitle').textContent = 'ภาพ' + t; large.alt = 'ภาพ' + t;
     const f = document.createElement('button'); f.type = 'button'; f.className = 'text-control'; f.textContent = 'ถ้าบันทึกไม่ได้ แตะเพื่อเปิดภาพ' + t; f.onclick = openDialog; note.replaceChildren(f); note.hidden = false;
-    if (/iPhone|iPad|iPod/i.test(navigator.userAgent) || inApp() || !('download' in manual)) openDialog(); else manual.click();
+    if (inApp()) return openDialog();
+    if (IOS) { if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch (e) { if (e.name !== 'AbortError') openDialog(); } return; } return openDialog(); }
+    manual.click();
   });
   function guide(a) { byId('iosTab').setAttribute('aria-pressed', String(!a)); byId('androidTab').setAttribute('aria-pressed', String(a)); byId('ios').hidden = a; byId('android').hidden = !a; }
   byId('iosTab').onclick = () => guide(false); byId('androidTab').onclick = () => guide(true); guide(/Android/i.test(navigator.userAgent));
@@ -811,6 +845,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   });
   window.addEventListener('popstate', () => show(location.hash.slice(1), false));
   show(location.hash.slice(1), false, true);
+  // เปิดต่อจากแอปอื่น: เติมข้อมูลและรหัสให้ แล้วเปิดภาพเดิมเลย
+  if (window.__open) {
+    const q = window.__open; window.__open = null;
+    nickname.value = q.n || ''; byId('gender').value = q.s || ''; byId('job').value = q.j || ''; day.value = q.d || ''; month.value = q.m || ''; year.value = q.y || ''; birthTime.value = q.t || ''; unknown.checked = !!q.u; province.value = q.p || ''; timeField();
+    codeMode = true; byId('codeBox').hidden = false; byId('revisitCode').value = q.c || ''; show('form'); byId('formGo').scrollIntoView({ block: 'center' }); setTimeout(() => byId('formGo').click(), 50);
+  }
   window.addEventListener('beforeunload', ev => { if (busy && slip) { ev.preventDefault(); ev.returnValue = ''; } });
 })();
 
