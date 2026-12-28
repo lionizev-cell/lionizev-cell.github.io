@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<script>if(location.protocol==="http:"&&/(^|\.)palangtuaylek\.com$/.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>บันทึกรูปคิวอาร์ | ความลับพลังตัวเลข</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0907">
+<link rel="icon" href="logo.jpg">
+<style>[hidden]{display:none!important}body{margin:0;background:#0b0907;color:#f3ece4;font:18px/1.6 system-ui,sans-serif;text-align:center}main{max-width:420px;margin:0 auto;padding:24px 18px 40px}h1{font-size:25px;line-height:1.5;margin:0 0 14px}img{width:min(300px,78vw);height:auto;border-radius:14px;background:#fff}button,.l{display:block;width:100%;box-sizing:border-box;min-height:54px;margin:16px 0 0;border:0;border-radius:12px;background:#e0701f;color:#0b0907;font:700 19px/1.4 system-ui,sans-serif;padding:13px;cursor:pointer}ol{text-align:left;padding-left:24px;margin:20px 0 0;color:#d6cabd}li{margin:8px 0}#st{color:#6fd39f;min-height:1.6em;margin:10px 0 0}</style>
+</head>
+<body><main>
+<h1 id="h">รูปคิวอาร์สำหรับโอน</h1>
+<img id="im" alt="คิวอาร์พร้อมเพย์ ธนวัตน์ จิระเมธาทรัพย์">
+<button type="button" id="go">บันทึกรูปลงเครื่อง</button>
+<p id="st" role="status"></p>
+<ol><li>เปิดแอปธนาคาร กดสแกน แล้วเลือกรูปนี้จากเครื่อง</li><li>โอนเสร็จ กลับไปที่หน้าเดิมในแอปที่เปิดไว้ แล้วแนบสลิป</li></ol>
+</main>
+<script>
+const PP_ID="0997891585";
+function ppCRC(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let k=0;k<8;k++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF;}return c.toString(16).toUpperCase().padStart(4,"0");}
+function ppPayload(amount){
+  const f=(id,v)=>id+String(v.length).padStart(2,"0")+v;
+  const acc="0066"+PP_ID.replace(/^0/,"");
+  let s=f("00","01")+f("01",amount?"12":"11")+f("53","764")+(amount?f("54",Number(amount).toFixed(2)):"")+f("58","TH")+f("29",f("00","A000000677010111")+f("01",acc));
+  s+="6304"; return s+ppCRC(s);
+}
+// ตัวสร้างคิวอาร์แบบไบต์ ระดับแก้ผิด M (เวอร์ชัน 1 ถึง 10)
+const QRV={1:[16,1,10],2:[28,1,16],3:[44,1,26],4:[64,2,18],5:[86,2,24],6:[108,4,16],7:[124,4,18],8:[154,2,22,2],9:[182,3,22,2],10:[216,4,26,1]};
+// [ข้อมูลไบต์รวม, จำนวนบล็อกกลุ่ม1, ECC ต่อบล็อก, จำนวนบล็อกกลุ่ม2 (ถ้ามี)]
+const QR_BLK={1:[[1,16]],2:[[1,28]],3:[[1,44]],4:[[2,32]],5:[[2,43]],6:[[4,27]],7:[[4,31]],8:[[2,38],[2,39]],9:[[3,36],[2,37]],10:[[4,43],[1,44]]};
+const QR_ECC={1:10,2:16,3:26,4:18,5:24,6:16,7:18,8:22,9:22,10:26};
+const QR_ALN={1:[],2:[6,18],3:[6,22],4:[6,26],5:[6,30],6:[6,34],7:[6,22,38],8:[6,24,42],9:[6,26,46],10:[6,28,50]};
+function qrGF(){const e=new Array(512),l=new Array(256);let x=1;for(let i=0;i<255;i++){e[i]=x;l[x]=i;x<<=1;if(x&256)x^=0x11D;}for(let i=255;i<512;i++)e[i]=e[i-255];return {e,l};}
+const QGF=qrGF();
+function qrMul(a,b){return a&&b?QGF.e[QGF.l[a]+QGF.l[b]]:0;}
+function qrRS(data,n){let g=[1];for(let i=0;i<n;i++){const ng=new Array(g.length+1).fill(0);for(let j=0;j<g.length;j++){ng[j]^=g[j];ng[j+1]^=qrMul(g[j],QGF.e[i]);}g=ng;}
+  const r=new Array(n).fill(0);for(const d of data){const f=d^r[0];r.shift();r.push(0);for(let j=0;j<n;j++)r[j]^=qrMul(g[j+1],f);}return r;}
+function qrMake(text){
+  const bytes=[...new TextEncoder().encode(text)];
+  let v=1;for(;v<=10;v++){const cap=QR_BLK[v].reduce((a,[n,k])=>a+n*k,0);if(bytes.length+3<=cap)break;}
+  if(v>10) return null;
+  const cap=QR_BLK[v].reduce((a,[n,k])=>a+n*k,0);
+  const bits=[];const put=(val,len)=>{for(let i=len-1;i>=0;i--)bits.push((val>>i)&1);};
+  put(4,4);put(bytes.length,v<10?8:16);bytes.forEach(b=>put(b,8));
+  for(let i=0;i<4&&bits.length<cap*8;i++)bits.push(0);while(bits.length%8)bits.push(0);
+  const cw=[];for(let i=0;i<bits.length;i+=8)cw.push(parseInt(bits.slice(i,i+8).join(""),2));
+  for(let p=0;cw.length<cap;p++)cw.push(p%2?0x11:0xEC);
+  const blocks=[];let o=0;QR_BLK[v].forEach(([n,k])=>{for(let i=0;i<n;i++){const d=cw.slice(o,o+k);o+=k;blocks.push({d,e:qrRS(d,QR_ECC[v])});}});
+  const out=[];const mx=Math.max(...blocks.map(b=>b.d.length));
+  for(let i=0;i<mx;i++)blocks.forEach(b=>{if(i<b.d.length)out.push(b.d[i]);});
+  for(let i=0;i<QR_ECC[v];i++)blocks.forEach(b=>out.push(b.e[i]));
+  const N=17+4*v, M=[...Array(N)].map(()=>new Array(N).fill(null));
+  const fin=(r,c)=>{for(let i=-1;i<=7;i++)for(let j=-1;j<=7;j++){const y=r+i,x=c+j;if(y<0||x<0||y>=N||x>=N)continue;M[y][x]=(i>=0&&i<=6&&(j===0||j===6))||(j>=0&&j<=6&&(i===0||i===6))||(i>=2&&i<=4&&j>=2&&j<=4);}};
+  fin(0,0);fin(0,N-7);fin(N-7,0);
+  for(let i=8;i<N-8;i++){M[6][i]=i%2===0;M[i][6]=i%2===0;}
+  const A=QR_ALN[v],AL=A.length-1;A.forEach((r,ai)=>A.forEach((c,aj)=>{if((ai===0&&aj===0)||(ai===0&&aj===AL)||(ai===AL&&aj===0))return;for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)M[r+i][c+j]=Math.max(Math.abs(i),Math.abs(j))!==1;}));
+  M[N-8][8]=true;
+  const res=[...Array(N)].map((_,r)=>M[r].map(x=>x!==null));
+  for(let i=0;i<9;i++){res[8][i]=true;res[i][8]=true;}for(let i=0;i<8;i++){res[8][N-1-i]=true;res[N-1-i][8]=true;}
+  if(v>=7){for(let i=0;i<6;i++)for(let j=0;j<3;j++){res[i][N-11+j]=true;res[N-11+j][i]=true;}}
+  const dbits=[];out.forEach(b=>{for(let i=7;i>=0;i--)dbits.push((b>>i)&1);});
+  const D=[...Array(N)].map(()=>new Array(N).fill(0));let k=0;
+  for(let c=N-1;c>0;c-=2){if(c===6)c--;for(let t=0;t<N;t++){const up=((c+1)&2)===0;const r=up?N-1-t:t;for(let j=0;j<2;j++){const x=c-j;if(res[r][x])continue;D[r][x]=k<dbits.length?dbits[k]:0;k++;}}}
+  const MASK=[(r,c)=>(r+c)%2===0,(r,c)=>r%2===0,(r,c)=>c%3===0,(r,c)=>(r+c)%3===0,(r,c)=>(Math.floor(r/2)+Math.floor(c/3))%2===0,(r,c)=>(r*c)%2+(r*c)%3===0,(r,c)=>((r*c)%2+(r*c)%3)%2===0,(r,c)=>((r+c)%2+(r*c)%3)%2===0];
+  const fmtBits=m=>{const d=(0<<3)|m;let x=d<<10;for(let i=14;i>=10;i--)if((x>>i)&1)x^=0x537<<(i-10);return ((d<<10)|x)^0x5412;}; // ระดับ M = 00
+  const verBits=()=>{let x=v<<12;for(let i=17;i>=12;i--)if((x>>i)&1)x^=0x1F25<<(i-12);return (v<<12)|x;};
+  const build=m=>{const G=[...Array(N)].map((_,r)=>[...Array(N)].map((_,c)=>M[r][c]!==null?!!M[r][c]:(!res[r][c]&&(D[r][c]^(MASK[m](r,c)?1:0))===1)));
+    const f=fmtBits(m);
+    for(let i=0;i<15;i++){const b=((f>>i)&1)===1;
+      if(i<6)G[i][8]=b;else if(i===6)G[7][8]=b;else if(i===7)G[8][8]=b;else if(i===8)G[8][7]=b;else G[8][14-i]=b;
+      if(i<8)G[8][N-1-i]=b;else G[N-15+i][8]=b;}
+    G[N-8][8]=true;
+    if(v>=7){const vb=verBits();for(let i=0;i<18;i++){const b=((vb>>i)&1)===1;G[Math.floor(i/3)][N-11+i%3]=b;G[N-11+i%3][Math.floor(i/3)]=b;}}
+    return G;};
+  const pen=G=>{let p=0;for(let r=0;r<N;r++){let run=1;for(let c=1;c<N;c++){if(G[r][c]===G[r][c-1]){run++;if(run===5)p+=3;else if(run>5)p++;}else run=1;}}
+    for(let c=0;c<N;c++){let run=1;for(let r=1;r<N;r++){if(G[r][c]===G[r-1][c]){run++;if(run===5)p+=3;else if(run>5)p++;}else run=1;}}
+    for(let r=0;r<N-1;r++)for(let c=0;c<N-1;c++){const x=G[r][c];if(x===G[r][c+1]&&x===G[r+1][c]&&x===G[r+1][c+1])p+=3;}
+    let dk=0;G.forEach(row=>row.forEach(x=>{if(x)dk++;}));p+=Math.floor(Math.abs(dk*20-N*N*10)/(N*N))*10;return p;};
+  let best=null,bp=1e9;for(let m=0;m<8;m++){const G=build(m),p=pen(G);if(p<bp){bp=p;best=G;}}
+  return best;
+}
+function qrSvg(text,px){
+  const G=qrMake(text); if(!G) return "";
+  const N=G.length, q=4, S=N+q*2; let d="";
+  G.forEach((row,r)=>row.forEach((x,c)=>{if(x)d+=`M${c+q} ${r+q}h1v1h-1z`;}));
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${S}" width="${px}" height="${px}" shape-rendering="crispEdges" role="img" aria-label="คิวอาร์พร้อมเพย์"><rect width="${S}" height="${S}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+}
+
+
+(async function(){
+  const $=i=>document.getElementById(i),amt=Number((location.search.match(/[?&]a=(\d{1,6})(?:&|$)/)||[])[1]||0);
+  if(!(amt>=1&&amt<=200000)){$("h").textContent="ลิงก์นี้ไม่มียอดเงิน กลับไปกดบันทึกรูปคิวอาร์ที่หน้าเดิมอีกครั้งครับ";$("im").hidden=$("go").hidden=true;return}
+  const T=amt.toLocaleString("en-US"),im=new Image();$("h").textContent="คิวอาร์ ยอด "+T+" บาท";
+  im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(qrSvg(ppPayload(amt),760));await im.decode();
+  const c=document.createElement("canvas"),x=c.getContext("2d");c.width=900;c.height=1100;x.fillStyle="#fff";x.fillRect(0,0,900,1100);x.imageSmoothingEnabled=false;x.drawImage(im,70,50,760,760);
+  x.fillStyle="#1b1510";x.textAlign="center";x.font="700 64px sans-serif";x.fillText("ยอด "+T+" บาท",450,910);x.font="500 40px sans-serif";x.fillText("พร้อมเพย์ ธนวัตน์ จิระเมธาทรัพย์",450,980);x.font="400 32px sans-serif";x.fillText("ความลับพลังตัวเลข",450,1040);
+  $("im").src=c.toDataURL("image/png");const b=await new Promise(r=>c.toBlob(r,"image/png")),u=URL.createObjectURL(b),n="qr-"+amt+".png";
+  $("go").onclick=async()=>{const f=new File([b],n,{type:"image/png"});
+    if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}
+    const a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();$("st").textContent="บันทึกแล้ว อยู่ในคลังรูปหรือโฟลเดอร์ดาวน์โหลด"};
+})();
+</script></body></html>

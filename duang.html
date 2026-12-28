@@ -3,7 +3,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="plk-base" content="19216355dff51cfdb82b501880420310e8bb12b5">
+<meta name="plk-base" content="7b2697fb3cbd9e9d3abf9514320fa24fa1f688c0">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="canonical" href="https://www.palangtuaylek.com/duang.html">
 <meta name="description" content="ผูกดวงราศีจักรฟรี ดูลัคนา ดาว 9 ดวง ดวงแต่ละด้าน ไพ่ยิปซี และสมพงษ์คู่ จากเพจความลับพลังตัวเลข">
@@ -3050,18 +3050,22 @@ var d=String(t.value).replace(/[๐-๙]/g,function(c){return "๐๑๒๓๔�
     var c=document.createElement("canvas"),x=c.getContext("2d");c.width=900;c.height=1100;x.fillStyle="#fff";x.fillRect(0,0,900,1100);x.imageSmoothingEnabled=false;x.drawImage(im,70,50,760,760);
     x.fillStyle="#1b1510";x.textAlign="center";x.font="700 64px sans-serif";x.fillText("ยอด "+amt+" บาท",450,910);x.font="500 40px sans-serif";x.fillText("พร้อมเพย์ ธนวัตน์ จิระเมธาทรัพย์",450,980);x.font="400 32px sans-serif";x.fillText("ความลับพลังตัวเลข",450,1040);
     return c}
-  function show(url){
+  function show(url,amt){
     var d=document.createElement("div");d.className="plkqr";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","รูปคิวอาร์สำหรับบันทึก");
-    d.innerHTML='<div><p><b>แตะค้างที่รูป แล้วเลือกบันทึกรูป</b><br>ถ้าไม่มีให้เลือก แคปหน้าจอนี้แทนได้</p><img alt="คิวอาร์พร้อมเพย์"><p>'+HOW+'</p><button type="button">ปิด</button></div>';
+    var AND=INAPP&&/Android/i.test(UA),n=String(amt||"").replace(/\D/g,"");
+    d.innerHTML='<div><p>'+(AND?'<b>แคปหน้าจอนี้ไว้ได้เลย</b><br>หรือกดปุ่มด้านล่างเพื่อบันทึกเป็นไฟล์รูป':'<b>แตะค้างที่รูป แล้วเลือกบันทึกรูป</b><br>ถ้าไม่มีให้เลือก แคปหน้าจอนี้แทนได้')+'</p><img alt="คิวอาร์พร้อมเพย์"><p>'+HOW+'</p>'+(AND&&n?'<button type="button" class="plkout">เปิดใน Chrome เพื่อบันทึกรูป</button><p class="plkon" role="status" style="margin:8px 0 0"></p>':'')+'<button type="button" class="plkx">ปิด</button></div>';
+    var ou=d.querySelector(".plkout");if(ou){d.querySelector(".plkx").style.cssText="background:#eadfca;color:#27201a";ou.onclick=function(){var p="www.palangtuaylek.com/qr.html?a="+n;
+      location.href=/Line\//i.test(UA)?"https://"+p+"&openExternalBrowser=1":"intent://"+p+"#Intent;scheme=https;package=com.android.chrome;action=android.intent.action.VIEW;end";
+      setTimeout(function(){if(!document.hidden)d.querySelector(".plkon").textContent="ถ้า Chrome ไม่เปิด แคปหน้าจอนี้แทนได้ครับ"},1800)}}
     d.querySelector("img").src=url;var from=document.activeElement,close=function(){d.remove();document.removeEventListener("keydown",esc);if(from&&from.focus)from.focus()},esc=function(e){if(e.key==="Escape")close()};
-    d.addEventListener("click",function(e){if(e.target===d||e.target.tagName==="BUTTON")close()});document.addEventListener("keydown",esc);document.body.appendChild(d);d.querySelector("button").focus()}
+    d.addEventListener("click",function(e){if(e.target===d||e.target.className==="plkx")close()});document.addEventListener("keydown",esc);document.body.appendChild(d);(ou||d.querySelector("button")).focus()}
   document.addEventListener("click",async function(e){
     var b=e.target.closest&&e.target.closest("[data-qrsave]");if(!b)return;e.preventDefault();
     var box=b.closest(".paybox,.buyqr,.paywall,.pay-card,.unlock-box")||b.parentNode,el=box.querySelector(b.getAttribute("data-qrsave"));if(!el)return;
     var amt=b.getAttribute("data-amt"),st=b.nextElementSibling;if(!st||!st.classList.contains("plkqrst")){st=document.createElement("p");st.className="note plkqrst";st.setAttribute("aria-live","polite");b.after(st)}
     try{if(typeof cntHit==="function")cntHit("f-qrsave")}catch(_){}
     try{var c=await draw(el,amt),url=c.toDataURL("image/png"),nm="qr-"+String(amt).replace(/\D/g,"")+".png";
-      if(INAPP){show(url);return}
+      if(INAPP){show(url,amt);return}
       if(IOS){var bin=atob(url.split(",")[1]),u=new Uint8Array(bin.length);for(var i=0;i<u.length;i++)u[i]=bin.charCodeAt(i);var f=new File([u],nm,{type:"image/png"});
         if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});st.textContent="ถ้าเลือกบันทึกรูปแล้ว "+HOW}catch(er){if(er.name!=="AbortError")show(url)}return}show(url);return}
       var a=document.createElement("a");a.href=url;a.download=nm;document.body.appendChild(a);a.click();a.remove();st.textContent="บันทึกรูปแล้ว "+HOW;
