@@ -612,11 +612,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   function engine() {
     if (wait) return wait;
     return wait = new Promise((ok, no) => {
-      const f = byId('engine'); f.src = 'palangtuaylek.html?engine=1'; let n = 0;
+      const f = byId('engine'); const t0 = Date.now(); let again = false; f.src = 'palangtuaylek.html?engine=1';
       const t = setInterval(() => {
-        n++;
         try { const w = f.contentWindow; if (w.eval("typeof wpData==='function'&&typeof qrSvg==='function'&&typeof PROV!=='undefined'&&typeof CONFIG!=='undefined'&&typeof PAY!=='undefined'")) { clearInterval(t); W = w; ok(); return; } } catch (_) {}
-        if (n > 400) { clearInterval(t); wait = null; no(new Error('engine')); }
+        const ms = Date.now() - t0;
+        if (ms > 12000 && !again && !(f.contentDocument && f.contentDocument.readyState === 'loading' && f.contentDocument.body)) { again = true; f.src = 'palangtuaylek.html?engine=1&r=' + t0; }
+        if (ms > 40000) { clearInterval(t); wait = null; no(new Error('engine')); }
       }, 120);
     });
   }
@@ -666,7 +667,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (!p.p) return feedback(province, 'เลือกจังหวัดที่เกิดครับ');
     const typed = byId('revisitCode').value.trim().toLowerCase();
     if (codeMode && (!/^\d{8}-[0-9a-z]{3}$/.test(typed) || typed.slice(9) !== bind(p))) return feedback(byId('revisitCode'), 'รหัสไม่ตรงกับวันเวลาเกิดหรือจังหวัดนี้ ตรวจอีกครั้ง หรือทักไลน์มาได้ครับ');
-    const go = byId('formGo'), label = go.innerHTML; busy = true; go.disabled = true; go.textContent = 'กำลังดูดวงของคุณ...';
+    const go = byId('formGo'), label = go.innerHTML; busy = true; go.disabled = true; go.textContent = 'กำลังดูดวงของคุณ...'; const slow = setTimeout(() => { if (go.textContent === 'กำลังดูดวงของคุณ...') go.textContent = 'เน็ตช้านิดหนึ่ง รอสักครู่ครับ...'; }, 6000);
     try {
       await engine();
       store(FORM, p); person = p; imgs = {}; code = '';
@@ -681,20 +682,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const paid = load(PAID);
       const saved = codeMode ? typed : paid && paid.k === keyOf(p) ? paid.c : '';
       if (saved) {
-        const j = await api({ action: 'wpinfo', ticket: saved.slice(0, 8) });
+        go.textContent = 'กำลังเปิดภาพที่คุณซื้อไว้...';
+        let j = null; const ask = () => api({ action: 'wpinfo', ticket: saved.slice(0, 8) }, 12000).catch(() => null);
+        j = await ask(); if (!j) j = await ask();
+        if (!j) return feedback(go, 'เปิดภาพที่ซื้อไว้ไม่ทัน กดอีกครั้งได้เลยครับ ไม่ต้องโอนใหม่');
         if (j && j.ok && j.left >= 0) { code = saved; store(PAID, { k: keyOf(p), c: saved }); await finish(); return; }
         if (codeMode) return feedback(byId('revisitCode'), 'ไม่พบรหัสนี้ ตรวจอีกครั้ง หรือทักไลน์มาได้ครับ');
       }
       await preview(); show('preview');
     } catch (e) { feedback(byId('formGo'), 'เปิดข้อมูลไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วกดอีกครั้ง หรือทักไลน์มาได้ครับ'); }
-    finally { busy = false; go.disabled = false; go.innerHTML = label; }
+    finally { clearTimeout(slow); busy = false; go.disabled = false; go.innerHTML = label; }
   });
   byId('haveCode').addEventListener('click', () => { codeMode = true; byId('codeBox').hidden = false; show('form'); });
 
-  const picture = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-  const fonts = () => document.fonts ? Promise.all(['700 80px ThaiTitle', '400 80px Thai', '700 80px Price', '700 80px Ui', '400 80px Ui'].map(f => document.fonts.load(f, 'กขค ABC 123'))).catch(() => {}) : Promise.resolve();
-  async function api(o) {
-    const c = new AbortController(), t = setTimeout(() => c.abort(), 60000);
+  const limit = (p, ms) => new Promise((ok, no) => { const t = setTimeout(() => no(new Error('timeout')), ms); p.then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); no(e); }); });
+  const picture = src => limit(new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }), 15000);
+  const fonts = () => document.fonts ? limit(Promise.all(['700 80px ThaiTitle', '400 80px Thai', '700 80px Price', '700 80px Ui', '400 80px Ui'].map(f => document.fonts.load(f, 'กขค ABC 123'))), 4000).catch(() => {}) : Promise.resolve();
+  async function api(o, ms = 60000) {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
     try { const r = await fetch(E('CONFIG.slipApi'), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o), signal: c.signal }); return await r.json(); } finally { clearTimeout(t); }
   }
 
