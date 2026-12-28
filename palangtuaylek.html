@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://www.palangtuaylek.com/palangtuaylek.html">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b0907">
-<meta name="plk-base" content="774d52855cd76536403ba9566ddd75bff8173b25">
+<meta name="plk-base" content="1a70f939b1b22f7aefec4382fb6d4966f55928de">
 <script>/* ลิงก์ลงเบอร์ฝากขายในแชตไลน์: เก็บข้อมูลไว้ในแท็บนี้แล้วเปิดหน้าแอดมิน ตัดเบอร์ออกจากลิงก์ก่อนตัววัดผลทำงาน */(function(){function g(){try{var m=location.hash.match(/^#fak-(0\d{9}-\d{1,7}-[0-4])$/);if(!m)return false;sessionStorage.setItem("plk_fak",m[1]);history.replaceState(null,"",location.pathname+"#admin");return true}catch(e){return false}}g();window.addEventListener("hashchange",function(){if(g())location.reload()})})();</script>
 <script>
 /* ===== PLKPAY ระบบปลดล็อกแบบตรวจที่หลังบ้าน (ใช้ร่วมกันทุกหน้า: palangtuaylek ebook duang) =====
@@ -363,12 +363,21 @@ a.ghost{font:inherit;color:var(--accent);border:1px solid var(--accent);border-r
 .cmpc .plain{padding-left:16px;margin:4px 0;font-size:13px}
 .cmpgo{width:100%;font:inherit;font-size:13px;font-weight:600;background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:10px;padding:8px;cursor:pointer}
 @media (max-width:360px){.cmpg{grid-template-columns:1fr}}
+.admwrap #admin,.admpane,.admpane>div,.admf,.admres,.admpane .libd[open]{display:grid;gap:12px}.admwrap [hidden]{display:none!important}.admpane h3{margin:10px 0 0;font-size:17px}.admpane p{margin:0}.admpane>*,.admpane>div>*{min-width:0}.admpane textarea{width:100%}.admpane .ghost{justify-self:start;min-height:44px}
+.admtabs{position:sticky;top:0;z-index:5;display:flex;background:var(--card,var(--bg));border-bottom:1px solid var(--line)}.admtabs button{flex:1 1 auto;min-height:48px;padding:0 4px;font:inherit;font-size:15px;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}.admtabs button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--accent)}.admtabs .dirty:after{content:"";display:inline-block;width:8px;height:8px;margin-left:5px;border-radius:50%;background:var(--accent)}
+.admlink{display:block;text-align:center;text-decoration:none}.admres{padding:14px;border:1px solid var(--accent);border-radius:12px}.admres .admcode{line-height:1.2}
+.admsave{position:sticky;top:49px;z-index:4;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:var(--bg);border:1px solid var(--accent);border-radius:12px}
+.admchip{display:flex;flex-wrap:wrap;gap:6px}.admchip button{font:inherit;font-size:14px;min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}.admchip button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:700}
+.admrow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;min-height:52px;padding:0;font:inherit;text-align:left;color:var(--ink);background:none;border:0;cursor:pointer}.admrow small{color:var(--muted);font-size:13px}.admrow i{font-style:normal;font-size:13px;text-align:right;color:var(--muted)}.admrow span{text-align:right}.admrow i.rsv{color:var(--accent)}
+.admkpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}.admkpi div{display:grid;gap:2px;padding:12px;border:1px solid var(--line);border-radius:12px}.admkpi span,.admkpi small{color:var(--muted);font-size:13px}.admkpi b{font-size:22px;line-height:1.25;overflow-wrap:anywhere}
+.admres,.admpane,.admpane>div,.admf,.admpane .libd[open],.admkpi div{grid-template-columns:minmax(0,1fr)}.admpane p:empty,.admpane div:empty{display:none}.admres .admcode{overflow-wrap:anywhere}.admwrap .codebox input{flex:1 1 180px;max-width:none}.admwrap .admlist li.sold{opacity:1}.admlist li.sold .admrow{opacity:.55}
+body:has(#adminpage:not([hidden])) footer{display:none}
 .admadd{display:grid;gap:8px;grid-template-columns:1fr 1fr}.admadd label:nth-child(3),.admadd label:nth-child(4),.admadd button,.admadd .err{grid-column:1/-1}
-.admlist{list-style:none;padding:0;margin:0;display:grid;gap:6px;max-height:420px;overflow:auto}
+.admlist{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .admlist li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
 .admlist li>div:first-child{display:grid;min-width:0;flex:1 1 100%}.admlist b{font-family:var(--f-mono)}.admlist .note{font-size:13px}
 .admlist li.sold{opacity:.55}.admbt{display:flex;flex-wrap:wrap;gap:6px}
-.admbt button{font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.admbt button{font:inherit;font-size:14px;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .admbt button[data-del]{color:var(--bad);border-color:var(--bad-bg)}
 .admtb{width:100%;border-collapse:collapse;font-size:14px}
 .cwtb{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0}.cwtb th,.cwtb td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}.cwtb th{color:var(--muted);font-weight:600}.admtb th,.admtb td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.admtb td:not(:first-child),.admtb th:not(:first-child){text-align:right;font-family:var(--f-mono)}
@@ -5103,71 +5112,91 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList&&
 function normDigits(s){return String(s||"").replace(/[๐-๙]/g,c=>String("๐๑๒๓๔๕๖๗๘๙".indexOf(c))).replace(/\D/g,"");}
 function adminRender(){
   const el=$("adminpage"); if(el.dataset.built) return;
+  const TABS=[["code","ออกรหัส"],["stock","สต็อก"],["stats","สถิติ"],["upd","อัปเว็บ"],["set","ตั้งค่า"]];
   el.innerHTML=`<div><a href="#" class="libback">กลับไปหน้าหลัก</a></div>
-  <section class="card"><h2 id="hadm">ออกรหัสปลดล็อก 399</h2>
-   <p class="note">หน้านี้สำหรับแอดมินเท่านั้น ใส่รหัสแอดมินก่อน</p>
+  <section class="card admwrap"><h2 id="hadm">หลังบ้าน</h2>
    <div id="admlock" class="codebox"><input id="admpin" type="password" inputmode="numeric" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" maxlength="12" placeholder="รหัสแอดมิน 8 หลัก" aria-label="รหัสแอดมิน"><button type="button" class="primary" id="admgo">เข้า</button></div>
    <p class="err" id="admerr" hidden>รหัสไม่ถูกต้อง ลองพิมพ์ใหม่ทีละตัว ถ้ามือถือเติมรหัสอื่นให้เอง ให้ลบออกก่อน</p>
    <div id="admin" hidden>
-    <section class="card" id="admstock" style="margin:0 0 14px;padding:14px;display:grid;gap:10px"></section>
-    <section class="card" id="admupd" style="margin:0 0 14px;padding:14px;display:grid;gap:10px"></section>
-    <section class="card" id="admstats" style="margin:0 0 14px;padding:14px;display:grid;gap:8px"></section>
-    <div class="card" style="margin:0 0 14px;padding:14px"><p class="para" id="ownst"></p><button type="button" class="ghost" id="owntog"></button></div>
-    <label for="admph">เบอร์ที่ลูกค้าวิเคราะห์ (10 หลัก)<input id="admph" inputmode="numeric" maxlength="12" placeholder="0812345678"></label>
-    <div id="admout" aria-live="polite"></div>
-    <label for="admeb" style="margin-top:12px;display:block">รหัสอีบุ๊ก ใส่เบอร์มือถือของผู้ซื้อ (10 หลัก)<input id="admeb" inputmode="numeric" maxlength="12" placeholder="0812345678"></label>
-    <div id="admebout" aria-live="polite"></div>
-    <label for="admbd" style="margin-top:12px;display:block">รหัสวิเคราะห์ชื่อ ใส่วันเกิดลูกค้า วว ดด ปปปป (พ.ศ.) 8 หลัก<input id="admbd" inputmode="numeric" maxlength="10" placeholder="12052533"></label>
-    <div id="admbout" aria-live="polite"></div>
-    <label for="admrk" style="margin-top:12px;display:block">รหัสหาฤกษ์ ใส่วันเกิดลูกค้า วว ดด ปปปป (พ.ศ.) 8 หลัก<input id="admrk" inputmode="numeric" maxlength="10" placeholder="12052533"></label>
-    <div id="admrkout" aria-live="polite"></div>
-    <label for="admnum" style="margin-top:12px;display:block">รหัสวิเคราะห์ตัวเลขแบบละเอียด (บ้าน ร้าน ทะเบียน บัญชี) ใส่วันเกิดลูกค้า วว ดด ปปปป (พ.ศ.) 8 หลัก<input id="admnum" inputmode="numeric" maxlength="10" placeholder="12052533"></label>
-    <div id="admnumout" aria-live="polite"></div>
-    <label for="admbun" style="margin-top:12px;display:block">รหัสแพ็กรวม 999 (ปลดล็อกทุกบริการ) ใส่วันเกิดลูกค้า วว ดด ปปปป (พ.ศ.) 8 หลัก<input id="admbun" inputmode="numeric" maxlength="10" placeholder="12052533"></label>
-    <div id="admbunout" aria-live="polite"></div>
-    <label for="admlv1" style="margin-top:12px;display:block">รหัสดวงคู่ ใส่วันเกิดทั้งสองคน วว ดด ปปปป (พ.ศ.)<input id="admlv1" inputmode="numeric" maxlength="10" placeholder="คนที่ 1 เช่น 12052533"></label>
-    <input id="admlv2" inputmode="numeric" maxlength="10" placeholder="คนที่ 2 เช่น 03081995" aria-label="วันเกิดคนที่ 2" style="margin-top:6px">
-    <div id="admlvout" aria-live="polite"></div>
-   </div>
-   <div class="card" style="margin:14px 0 0;padding:14px"><h3 class="sub" style="margin:0">วอลเปเปอร์ 99 บาท</h3><p class="note">ลูกค้าโอนทางไลน์ กดปุ่มนี้เพื่อออกรหัสวอลเปเปอร์ 8 หลัก (สร้างภาพได้ 3 ภาพ)</p>
-    <button type="button" class="primary" id="admwp">ออกรหัสวอลเปเปอร์</button><div id="admwpout" aria-live="polite"></div></div>
-   <div class="card" style="margin:14px 0 0;padding:14px"><h3 class="sub" style="margin:0">รหัสมงคล 99 บาท</h3><p class="note">ใส่วันเกิดลูกค้า วว ดด ปปปป (พ.ศ.) เช่น 15032535</p>
-    <input id="admpc" inputmode="numeric" maxlength="10" placeholder="15032535" aria-label="วันเกิดลูกค้า รหัสมงคล">
-    <div id="admpcout" aria-live="polite"></div></div></section>`;
+    <div class="admtabs" role="tablist" aria-label="เมนูหลังบ้าน">${TABS.map(([k,t])=>`<button type="button" role="tab" id="admt-${k}" data-admt="${k}" aria-controls="admp-${k}" aria-selected="false">${t}</button>`).join("")}</div>
+    <div class="admpane" id="admp-code" role="tabpanel" aria-labelledby="admt-code" hidden></div>
+    <div class="admpane" id="admp-stock" role="tabpanel" aria-labelledby="admt-stock" hidden><div id="admstock"></div></div>
+    <div class="admpane" id="admp-stats" role="tabpanel" aria-labelledby="admt-stats" hidden><div id="admstats"></div></div>
+    <div class="admpane" id="admp-upd" role="tabpanel" aria-labelledby="admt-upd" hidden><div id="admupd"></div></div>
+    <div class="admpane" id="admp-set" role="tabpanel" aria-labelledby="admt-set" hidden>
+     <h3>โหมดเจ้าของ</h3><p class="para" id="ownst"></p><button type="button" class="ghost" id="owntog"></button>
+     <div id="admgh"></div><div id="admtwa"></div></div>
+   </div></section>`;
   el.dataset.built=1;
-  $("admgo").onclick=()=>{const pin=normDigits($("admpin").value),b=$("admgo");if(!pin||b.disabled)return;b.disabled=true;$("admerr").hidden=true;
-    PLKPAY.pin(pin).catch(()=>({ok:false,msg:"เชื่อมต่อหลังบ้านไม่ได้"})).then(j=>{b.disabled=false;if(j&&j.ok){window._ADMPIN=pin;$("admlock").hidden=true;$("admerr").hidden=true;$("admin").hidden=false;setOwner(true);ownUI();admStockUI();admUpdUI();admStatsUI();}
-      else{$("admerr").textContent=(j&&j.msg)||"รหัสไม่ถูกต้อง";$("admerr").hidden=false;}});};
-  const _admC={};const admCode=async k=>{if(_admC[k])return _admC[k];try{const j=await PLKPAY.adm(k);if(j&&j.ok&&j.codes&&j.codes[k])return (_admC[k]=j.codes[k]);}catch(e){}return "";};
-  const ownUI=()=>{const o=isOwner();$("ownst").innerHTML=o?"<b>โหมดเจ้าของเปิดอยู่ในเครื่องนี้</b> วิเคราะห์เบอร์ไหนก็เห็นผลวิเคราะห์เจาะลึกทันที ไม่ต้องแนบสลิป":"โหมดเจ้าของปิดอยู่ เครื่องนี้จะเห็นหน้าเว็บเหมือนลูกค้า";$("owntog").textContent=o?"ปิดโหมดเจ้าของ (ดูแบบลูกค้า)":"เปิดโหมดเจ้าของในเครื่องนี้";};
+  let stLoaded=false;
+  const show=k=>{TABS.forEach(([t])=>{const on=t===k;$("admt-"+t).setAttribute("aria-selected",on);$("admp-"+t).hidden=!on;});try{sessionStorage.setItem("plk_admt",k);}catch(e){}
+    if(k==="stats"&&!stLoaded){stLoaded=true;admStatsUI();}};
+  window.admShow=show;
+  el.querySelectorAll("[data-admt]").forEach(b=>b.onclick=()=>show(b.dataset.admt));
+  const ownUI=()=>{const o=isOwner();$("ownst").innerHTML=o?"<b>เปิดอยู่ในเครื่องนี้</b> วิเคราะห์เบอร์ไหนก็เห็นผลเจาะลึกทันที และไม่ถูกนับในสถิติ":"ปิดอยู่ เครื่องนี้เห็นหน้าเว็บเหมือนลูกค้า";$("owntog").textContent=o?"ปิดโหมดเจ้าของ (ดูแบบลูกค้า)":"เปิดโหมดเจ้าของในเครื่องนี้";};
   $("owntog").onclick=()=>{setOwner(!isOwner());ownUI();};
+  $("admgo").onclick=()=>{const pin=normDigits($("admpin").value),b=$("admgo");if(!pin||b.disabled)return;b.disabled=true;$("admerr").hidden=true;
+    PLKPAY.pin(pin).catch(()=>({ok:false,msg:"เชื่อมต่อหลังบ้านไม่ได้"})).then(j=>{b.disabled=false;if(j&&j.ok){window._ADMPIN=pin;$("admlock").hidden=true;$("admerr").hidden=true;$("admin").hidden=false;setOwner(true);ownUI();admCodeUI();admSetUI();admStockUI();admUpdUI();
+        let t="code",fk=null;try{t=sessionStorage.getItem("plk_admt")||t;fk=fakParse(sessionStorage.getItem("plk_fak"));}catch(e){} show(fk?"stock":TABS.some(x=>x[0]===t)?t:"code");}
+      else{$("admerr").textContent=(j&&j.msg)||"รหัสไม่ถูกต้อง";$("admerr").hidden=false;}});};
   $("admpin").onkeydown=e=>{if(e.key==="Enter")$("admgo").click();};
-  $("admeb").oninput=async()=>{const v=normDigits($("admeb").value);if(!/^0\d{9}$/.test(v)){$("admebout").innerHTML="";return;}
-    const c=await admCode("3"+v);if(!c||normDigits($("admeb").value)!==v)return;const _x=0, msg="ได้รับยอดโอนค่าอีบุ๊กเรียบร้อยครับ เปิดหน้า www.palangtuaylek.com/ebook.html ใส่เบอร์ "+v+" และรหัส "+c+" ในช่องมีรหัสแล้ว แล้วกดเปิดอ่านได้เลยครับ";
-    $("admebout").innerHTML=`<p class="admcode">${c}</p><p class="para">${msg}</p><button type="button" class="primary" id="admebcopy">คัดลอกข้อความส่งลูกค้า</button> <span class="note" id="admebok" hidden>คัดลอกแล้ว</span>`;
-    $("admebcopy").onclick=()=>{const done=()=>{$("admebok").hidden=false;};try{navigator.clipboard.writeText(msg).then(done,()=>fallback(msg,done));}catch(e){fallback(msg,done);}};};
-  $("admbd").oninput=async()=>{const v=normDigits($("admbd").value);if(v.length!==8){$("admbout").innerHTML="";return;}
-    const c=await admCode("7"+v);if(!c||normDigits($("admbd").value)!==v)return;const _x=0, msg="ได้รับยอดโอนเรียบร้อยครับ รหัสปลดล็อกวิเคราะห์ชื่อแบบละเอียด วันเกิด "+v.slice(0,2)+"/"+v.slice(2,4)+"/"+v.slice(4)+" คือ "+c+" ใส่ในช่องรหัสใต้ปุ่มชำระเงินได้เลยครับ";
-    $("admbout").innerHTML=`<p class="admcode">${c}</p><p class="para">${msg}</p><button type="button" class="primary" id="admbcopy">คัดลอกข้อความส่งลูกค้า</button> <span class="note" id="admbok" hidden>คัดลอกแล้ว</span>`;
-    $("admbcopy").onclick=()=>{const done=()=>{$("admbok").hidden=false;};try{navigator.clipboard.writeText(msg).then(done,()=>fallback(msg,done));}catch(e){fallback(msg,done);}};};
-  const admMsg=(out,c,msg)=>{$(out).innerHTML=`<p class="admcode">${c}</p><p class="para">${msg}</p><button type="button" class="primary">คัดลอกข้อความส่งลูกค้า</button> <span class="note" hidden>คัดลอกแล้ว</span>`;const bt=$(out).querySelector("button"),ok=$(out).querySelector("span");bt.onclick=()=>{const done=()=>{ok.hidden=false;};try{navigator.clipboard.writeText(msg).then(done,()=>fallback(msg,done));}catch(e){fallback(msg,done);}};};
-  $("admrk").oninput=async()=>{const v=normDigits($("admrk").value);if(v.length!==8){$("admrkout").innerHTML="";return;}
-    const c=await admCode("6"+v);if(!c||normDigits($("admrk").value)!==v)return;const _x=0;admMsg("admrkout",c,"ได้รับยอดโอนเรียบร้อยครับ รหัสปลดล็อกฤกษ์มงคล วันเกิด "+v.slice(0,2)+"/"+v.slice(2,4)+"/"+v.slice(4)+" คือ "+c+" ใส่ในช่องรหัสใต้ปุ่มชำระเงินได้เลยครับ ใช้หาฤกษ์งานอื่นหรือเดือนอื่นได้ด้วยรหัสเดิม");};
-  $("admnum").oninput=async()=>{const v=normDigits($("admnum").value);if(v.length!==8){$("admnumout").innerHTML="";return;}
-    const c=await admCode("9"+v);if(!c||normDigits($("admnum").value)!==v)return;const _x=0;admMsg("admnumout",c,"ได้รับยอดโอนเรียบร้อยครับ รหัสปลดล็อกวิเคราะห์ตัวเลขแบบละเอียด วันเกิด "+v.slice(0,2)+"/"+v.slice(2,4)+"/"+v.slice(4)+" คือ "+c+" ใส่ในช่องรหัสใต้ปุ่มชำระเงินได้เลยครับ ใช้เปิดผลละเอียดของบ้านเลขที่ เลขที่ร้าน ทะเบียนรถ และเลขบัญชีได้ทุกเลข");};
-  $("admbun").oninput=async()=>{const v=normDigits($("admbun").value);if(v.length!==8){$("admbunout").innerHTML="";return;}
-    const c=await admCode("1"+v);if(!c||normDigits($("admbun").value)!==v)return;const _x=0;admMsg("admbunout",c,"ได้รับยอดโอนเรียบร้อยครับ รหัสแพ็กรวม วันเกิด "+v.slice(0,2)+"/"+v.slice(2,4)+"/"+v.slice(4)+" คือ "+c+" ใส่ในช่องรหัสปลดล็อกของบริการไหนก็ได้ เปิดได้ทุกบริการของวันเกิดนี้ รวมถึงดวงชะตาฉบับละเอียดในหน้าดูดวงครับ");};
-  if($("admwp"))$("admwp").onclick=async()=>{$("admwpout").innerHTML='<p class="note">กำลังออกรหัส...</p>';try{const j=await wpApi({action:"wpadmin",pin:window._ADMPIN||""});if(j.ok)admMsg("admwpout",j.ticket,"ได้รับยอดโอนเรียบร้อยครับ รหัสวอลเปเปอร์ของคุณคือ "+j.ticket+" เปิดเว็บ www.palangtuaylek.com/palangtuaylek.html?m=wall กรอกวันเกิดแล้วกดดูวอลเปเปอร์ ใส่รหัสในช่องมีรหัสวอลเปเปอร์แล้ว สร้างภาพได้ 3 ภาพครับ");else $("admwpout").innerHTML='<p class="err">'+(j.msg||"ออกรหัสไม่ได้")+'</p>';}catch(e){$("admwpout").innerHTML='<p class="err">เชื่อมต่อระบบหลังบ้านไม่ได้</p>';}};
-  if($("admpc"))$("admpc").oninput=async()=>{const v=normDigits($("admpc").value);if(v.length!==8){$("admpcout").innerHTML="";return;}
-    const c=await admCode("5"+v);if(!c||normDigits($("admpc").value)!==v)return;const _x=0;admMsg("admpcout",c,"ได้รับยอดโอนเรียบร้อยครับ รหัสปลดล็อกรหัสมงคล วันเกิด "+v.slice(0,2)+"/"+v.slice(2,4)+"/"+v.slice(4)+" คือ "+c+" ใส่ในช่องรหัสใต้ปุ่มชำระเงินได้เลยครับ");};
-  const lvA=async()=>{const a=normDigits($("admlv1").value),b=normDigits($("admlv2").value);if(a.length!==8||b.length!==8){$("admlvout").innerHTML="";return;}
-    const s=[a,b].sort(),c=await admCode("4"+s[0]+s[1]);if(!c)return;admMsg("admlvout",c,"ได้รับยอดโอนเรียบร้อยครับ รหัสปลดล็อกดวงคู่ คือ "+c+" ใส่ในช่องรหัสใต้ปุ่มชำระเงินได้เลยครับ");};
-  $("admlv1").oninput=lvA;$("admlv2").oninput=lvA;
-  $("admph").oninput=async()=>{const v=$("admph").value.replace(/\D/g,"");
-    if(v.length!==10){$("admout").innerHTML="";return;}
-    const c=await admCode(v);if(!c||$("admph").value.replace(/\D/g,"")!==v)return;const msg="ได้รับยอดโอนเรียบร้อยครับ รหัสปลดล็อกผลวิเคราะห์เจาะลึกของเบอร์ "+v+" คือ "+c+" ใส่ในช่องรหัสใต้ปุ่มชำระเงินได้เลยครับ ใส่วันเกิดและเวลาเกิดของคุณให้ตรงก่อนใส่รหัส รบกวนเก็บรหัสนี้ไว้ ใช้เปิดผลเบอร์นี้อีกครั้งได้ แม้เปลี่ยนมือถือครับ";
-    $("admout").innerHTML=`<p class="admcode">${c}</p><p class="para">${msg}</p><button type="button" class="primary" id="admcopy">คัดลอกข้อความส่งลูกค้า</button> <span class="note" id="admok" hidden>คัดลอกแล้ว</span>`;
-    $("admcopy").onclick=()=>{const done=()=>{$("admok").hidden=false;};try{navigator.clipboard.writeText(msg).then(done,()=>fallback(msg,done));}catch(e){fallback(msg,done);}};};
+}
+// ออกรหัสให้ลูกค้าทุกบริการในช่องเดียว: เลือกบริการ ใส่ข้อมูล ได้รหัสพร้อมข้อความส่งลูกค้า (รหัสมาจากหลังบ้านเท่านั้น)
+const _ddmy=v=>v.slice(0,2)+"/"+v.slice(2,4)+"/"+v.slice(4), _bdMsg=(t,tail)=>(v,c)=>"ได้รับยอดโอนเรียบร้อยครับ รหัสปลดล็อก"+t+" วันเกิด "+_ddmy(v)+" คือ "+c+" "+tail;
+const ADM_K={
+ phone:{t:"วิเคราะห์เบอร์ 399",f:"ph",l:"เบอร์ที่ลูกค้าวิเคราะห์",k:v=>v,m:(v,c)=>"ได้รับยอดโอนเรียบร้อยครับ รหัสปลดล็อกผลวิเคราะห์เจาะลึกของเบอร์ "+v+" คือ "+c+" ใส่ในช่องรหัสใต้ปุ่มชำระเงินได้เลยครับ ใส่วันเกิดและเวลาเกิดของคุณให้ตรงก่อนใส่รหัส รบกวนเก็บรหัสนี้ไว้ ใช้เปิดผลเบอร์นี้อีกครั้งได้ แม้เปลี่ยนมือถือครับ"},
+ name:{t:"วิเคราะห์ชื่อ 399",f:"bd",k:v=>"7"+v,m:_bdMsg("วิเคราะห์ชื่อแบบละเอียด","ใส่ในช่องรหัสใต้ปุ่มชำระเงินได้เลยครับ")},
+ baby:{t:"ตั้งชื่อลูก 399",f:"bd",l:"วันเกิดของลูก",k:v=>"7"+v,m:_bdMsg("รายชื่อมงคลสำหรับลูก","ใส่ในช่องรหัสใต้ปุ่มชำระเงินได้เลยครับ")},
+ num:{t:"บ้าน ร้าน ทะเบียน บัญชี 399",f:"bd",k:v=>"9"+v,m:_bdMsg("วิเคราะห์ตัวเลขแบบละเอียด","ใส่ในช่องรหัสใต้ปุ่มชำระเงินได้เลยครับ ใช้เปิดผลละเอียดของบ้านเลขที่ เลขที่ร้าน ทะเบียนรถ และเลขบัญชีได้ทุกเลข")},
+ rk:{t:"หาฤกษ์ 399",f:"bd",k:v=>"6"+v,m:_bdMsg("ฤกษ์มงคล","ใส่ในช่องรหัสใต้ปุ่มชำระเงินได้เลยครับ ใช้หาฤกษ์งานอื่นหรือเดือนอื่นได้ด้วยรหัสเดิม")},
+ love:{t:"ดวงคู่ 399",f:"bd2",k:(a,b)=>{const s=[a,b].sort();return "4"+s[0]+s[1];},m:(v,c)=>"ได้รับยอดโอนเรียบร้อยครับ รหัสปลดล็อกดวงคู่ คือ "+c+" ใส่ในช่องรหัสใต้ปุ่มชำระเงินได้เลยครับ"},
+ ebook:{t:"อีบุ๊ก 399",f:"ph",l:"เบอร์มือถือของผู้ซื้อ",k:v=>"3"+v,m:(v,c)=>"ได้รับยอดโอนค่าอีบุ๊กเรียบร้อยครับ เปิดหน้า www.palangtuaylek.com/ebook.html ใส่เบอร์ "+v+" และรหัส "+c+" ในช่องมีรหัสแล้ว แล้วกดเปิดอ่านได้เลยครับ"},
+ bun:{t:"แพ็กรวม 999 (ทุกบริการ)",f:"bd",k:v=>"1"+v,m:(v,c)=>"ได้รับยอดโอนเรียบร้อยครับ รหัสแพ็กรวม วันเกิด "+_ddmy(v)+" คือ "+c+" ใส่ในช่องรหัสปลดล็อกของบริการไหนก็ได้ เปิดได้ทุกบริการของวันเกิดนี้ รวมถึงดวงชะตาฉบับละเอียดในหน้าดูดวงครับ"},
+ pin:{t:"รหัสมงคล 99",f:"bd",k:v=>"5"+v,m:_bdMsg("รหัสมงคล","ใส่ในช่องรหัสใต้ปุ่มชำระเงินได้เลยครับ")},
+ wall:{t:"วอลเปเปอร์ 99",f:"",m:(v,c)=>"ได้รับยอดโอนเรียบร้อยครับ รหัสวอลเปเปอร์ของคุณคือ "+c+" เปิดเว็บ www.palangtuaylek.com/palangtuaylek.html?m=wall กรอกวันเกิดแล้วกดดูวอลเปเปอร์ ใส่รหัสในช่องมีรหัสวอลเปเปอร์แล้ว สร้างภาพได้ 3 ภาพครับ"},
+ horo:{t:"ดูดวง 399 และดวงปี 2570 299",f:"link"}};
+function admCodeUI(){
+  const B=$("admp-code"), C={}; if(!B) return;
+  B.innerHTML=`<label for="admk">บริการที่ลูกค้าซื้อ<select id="admk">${Object.keys(ADM_K).map(k=>`<option value="${k}">${ADM_K[k].t}</option>`).join("")}</select></label>
+   <div id="admf" class="admf"></div><div id="admout" aria-live="polite"></div>`;
+  let turn=0;
+  const O=h=>{$("admout").innerHTML=h;}, er=t=>O(`<p class="err">${esc(t)}</p>`);
+  // วันเกิด 8 หลัก รับ พ.ศ. หรือ ค.ศ. แล้วแปลงเป็น พ.ศ. ให้ ตรวจว่ามีวันนั้นจริง
+  const bd=s=>{const v=normDigits(s);if(v.length!==8)return null;const d=+v.slice(0,2),m=+v.slice(2,4);let y=+v.slice(4);if(y<2400)y+=543;const x=new Date(y-543,m-1,d);if(y<2440||x>new Date()||x.getMonth()!==m-1||x.getDate()!==d)return {bad:1};return {v:v.slice(0,4)+y,t:d+" "+TH_MON[m-1]+" "+y};};
+  const TH_MON=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+  const res=(c,msg)=>{O(`<div class="admres"><p class="admcode">${esc(String(c))}</p><p class="para">${esc(msg)}</p><button type="button" class="primary" id="admcp">คัดลอกข้อความส่งลูกค้า</button></div>`);
+    $("admcp").onclick=()=>{const done=()=>{$("admcp").textContent="คัดลอกแล้ว";setTimeout(()=>{if($("admcp"))$("admcp").textContent="คัดลอกข้อความส่งลูกค้า";},1800);};try{navigator.clipboard.writeText(msg).then(done,()=>fallback(msg,done));}catch(e){fallback(msg,done);}};};
+  const go=async(K,key,v)=>{const me=++turn;O('<p class="note">กำลังออกรหัส...</p>');let c=C[key],why="";
+    if(!c){try{const j=await PLKPAY.adm(key);c=j&&j.ok&&j.codes&&j.codes[key];if(c)C[key]=c;else why=(j&&j.msg)||"";}catch(e){why="เชื่อมต่อหลังบ้านไม่ได้ ลองใหม่อีกครั้ง";}}
+    if(me!==turn)return; c?res(c,K.m(v,c)):er(why||"ออกรหัสไม่ได้ ลองใหม่อีกครั้ง");};
+  const field=()=>{const K=ADM_K[$("admk").value],F=$("admf");turn++;O("");
+    const bi=(id,l)=>`<label for="${id}">${l}<input id="${id}" inputmode="numeric" maxlength="10" placeholder="วว ดด ปปปป เช่น 12052533"></label><p class="note" id="${id}n"></p>`;
+    if(K.f==="ph"){F.innerHTML=`<label for="adm1">${K.l} (10 หลัก)<input id="adm1" inputmode="numeric" maxlength="12" placeholder="0812345678"></label>`;
+      $("adm1").oninput=()=>{const v=normDigits($("adm1").value);turn++;O("");if(v.length===10)/^0/.test(v)?go(K,K.k(v),v):er("เบอร์ต้องขึ้นต้นด้วย 0");};}
+    else if(K.f==="bd"||K.f==="bd2"){const two=K.f==="bd2";F.innerHTML=bi("adm1",two?"วันเกิดคนที่ 1":K.l||"วันเกิดลูกค้า")+(two?bi("adm2","วันเกิดคนที่ 2"):"");
+      const f=()=>{turn++;O("");const L=(two?["adm1","adm2"]:["adm1"]).map(id=>{const r=bd($(id).value);$(id+"n").textContent=!r?"":r.bad?"วันเกิดไม่ถูกต้อง ตรวจอีกครั้ง":r.t;$(id+"n").className=r&&r.bad?"err":"note";return r;});
+        if(L.every(r=>r&&!r.bad))go(K,K.k(...L.map(r=>r.v)),L[0].v);};
+      $("adm1").oninput=f;if(two)$("adm2").oninput=f;}
+    else if(K.f==="link")F.innerHTML=`<p class="para" style="margin:0">เปิดหน้าดูดวง ใส่วันเกิดลูกค้า แล้วรหัสพร้อมข้อความส่งลูกค้าจะขึ้นในกล่องโหมดแอดมินของแต่ละฉบับ</p><a class="primary admlink" href="duang.html">เปิดหน้าดูดวง</a>`;
+    else {F.innerHTML=`<button type="button" class="primary" id="admwp">ออกรหัสใหม่ (สร้างภาพได้ 3 ภาพ)</button>`;
+      $("admwp").onclick=async()=>{const b=$("admwp"),me=++turn;b.disabled=true;O('<p class="note">กำลังออกรหัส...</p>');let j=null;try{j=await wpApi({action:"wpadmin",pin:window._ADMPIN||""});}catch(e){}b.disabled=false;if(me!==turn)return;
+        j&&j.ok?res(j.ticket,K.m("",j.ticket)):er(j?j.msg||"ออกรหัสไม่ได้":"เชื่อมต่อหลังบ้านไม่ได้");};}};
+  $("admk").onchange=field; field();
+}
+// ตั้งค่ารหัส GitHub: ใช้ร่วมกันทั้งสต็อกและอัปเว็บ จึงอยู่ที่เดียว
+function admSetUI(){
+  const B=$("admgh"); if(!B) return;
+  B.innerHTML=`<h3>รหัส GitHub</h3><p class="note" style="margin:0" id="admghs">${ghTok()?"ใส่ไว้แล้วในเครื่องนี้ ใช้ได้ทั้งบันทึกสต็อกและอัปเว็บ":"ยังไม่ได้ใส่ในเครื่องนี้ ต้องใส่ก่อนจึงบันทึกสต็อกและอัปเว็บได้"}</p>
+    <div class="codebox"><input id="astok" type="password" placeholder="github_pat_..." aria-label="รหัส GitHub" value="${ghTok()?"••••••••":""}"><button type="button" class="primary" id="astoksave">บันทึกรหัส</button></div><p class="para" id="astokst" aria-live="polite" style="margin:0"></p>
+    <details class="libd"><summary>วิธีสร้างรหัส (ทำครั้งเดียว)</summary><ol class="plain"><li>เข้า github.com ไปที่ Settings แล้วเลือก Developer settings ต่อด้วย Personal access tokens และ Fine-grained tokens กด Generate new token</li><li>ตั้งชื่ออะไรก็ได้ วันหมดอายุเลือกนานที่สุด ช่อง Repository access เลือก Only select repositories แล้วเลือก ${GH.repo}</li><li>ใน Permissions เลือก Contents เป็น Read and write แล้วกด Generate token</li><li>คัดลอกรหัสที่ขึ้นต้นด้วย github_pat มาวางในช่องด้านบน</li></ol></details>`;
+  const st=t=>{$("astokst").textContent=t;};
+  $("astok").addEventListener("focus",()=>{if($("astok").value.startsWith("•"))$("astok").value="";});
+  $("astoksave").onclick=async()=>{const v=$("astok").value.replace(/•/g,"").replace(/\s+/g,"");if(!v){st("วางรหัส GitHub ในช่องก่อน แล้วค่อยกดบันทึก");return;}
+    if(!/^(github_pat_|ghp_)/.test(v)){st("รหัสไม่ถูกรูปแบบ ต้องขึ้นต้นด้วย github_pat_");return;}
+    try{localStorage.setItem("plk_ghtok",v);}catch(e){}$("astok").value="••••••••";st("กำลังตรวจรหัส...");
+    try{const r=await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}`,{headers:{"Authorization":"Bearer "+v,"Accept":"application/vnd.github+json"},cache:"no-store"});
+      if(r.status===401) st("รหัสไม่ถูกต้องหรือหมดอายุ ลองสร้างรหัสใหม่"); else if(!r.ok) st("รหัสนี้มองไม่เห็นเว็บ ตอนสร้างรหัสต้องเลือก lionizev-cell.github.io"); else {const j=await r.json(); st(j.permissions&&j.permissions.push===false?"รหัสใช้ได้ แต่ยังไม่มีสิทธิ์แก้ไฟล์ ตอนสร้างรหัสต้องเลือก Contents เป็น Read and write":"บันทึกรหัสแล้ว ใช้งานได้");}}
+    catch(e){st("บันทึกรหัสแล้ว แต่ตรวจไม่ได้ตอนนี้");}};
 }
 // ย่อรูปสลิปก่อนส่ง ให้อัปโหลดเร็วแต่ QR ยังอ่านได้
 function slipToBase64(file){return new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=no;fr.onload=()=>{const im=new Image();im.onerror=()=>ok(fr.result);im.onload=()=>{
@@ -6899,10 +6928,10 @@ async function ghSave(json){
   const p=await fetch(url,{method:"PUT",headers:{...h,"Content-Type":"application/json"},body:JSON.stringify(body)});
   if(!p.ok){let m="";try{m=(await p.json()).message;}catch(e){} throw new Error(p.status===403||p.status===404?"รหัส GitHub ไม่มีสิทธิ์แก้ไฟล์ในเว็บนี้":"บันทึกไม่สำเร็จ ("+p.status+" "+m+")");}
 }
-let ADMQ="";
+let ADMQ="", ADMO={f:"",n:30,open:"",add:false}; // ตัวกรอง จำนวนที่แสดง เบอร์ที่เปิดอยู่
 // ราคาที่ผู้ฝากอยากได้ จำไว้ในเครื่องเจ้าของเท่านั้น ไม่บันทึกขึ้นเว็บ
 function csWant(){try{return JSON.parse(localStorage.getItem("plk_want")||"{}")||{};}catch(e){return {};}}
-async function ghStock(){const tok=ghTok(); if(!tok) throw new Error("ยังไม่ได้ใส่รหัส GitHub ในเครื่องนี้ ใส่ที่หัวข้อตั้งค่ารหัส GitHub ด้านล่าง");
+async function ghStock(){const tok=ghTok(); if(!tok) throw new Error("ยังไม่ได้ใส่รหัส GitHub ในเครื่องนี้ ใส่ที่แท็บตั้งค่า");
   const g=await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`,{headers:{"Authorization":"Bearer "+tok,"Accept":"application/vnd.github.raw+json"},cache:"no-store"});
   if(!g.ok) throw new Error(g.status===401?"รหัส GitHub ไม่ถูกต้องหรือหมดอายุ":"โหลดสต็อกล่าสุดไม่สำเร็จ ("+g.status+")");
   const d=await g.json(); if(!Array.isArray(d)||!d.length) throw new Error("อ่านสต็อกล่าสุดไม่ได้"); return d;}
@@ -6919,7 +6948,7 @@ function fakUI(k){const B=$("fakbox"); if(!B) return; const n=v=>v.toLocaleStrin
   const inf=()=>{const g=pr()-k.w;$("fkinfo").innerHTML=g>0?`ขายได้ คุณได้ <b>${n(g)} บาท</b>${pr()<mn?` ต่ำกว่าขั้นต่ำที่ตั้งไว้ ${n(mn-k.w)} บาท`:""}`:"ราคาขายต้องสูงกว่าราคาที่ผู้ฝากอยากได้";$("fkgo").disabled=g<=0;};
   $("fkpr").oninput=inf; inf(); $("fkno").onclick=()=>{clr();B.innerHTML="";};
   $("fkgo").onclick=async()=>{const b=$("fkgo"),st=t=>{$("fkst").textContent=t;},p=pr();
-    if(stockToJson(ADMS)!==stockToJson(ownStock())) return st("มีรายการสต็อกที่แก้ค้างไว้ กดบันทึกขึ้นเว็บด้านล่างก่อน แล้วค่อยลงเบอร์นี้");
+    if(stockToJson(ADMS)!==stockToJson(admNorm(ownStock()))) return st("มีรายการสต็อกที่แก้ค้างไว้ กดบันทึกขึ้นเว็บก่อน แล้วค่อยลงเบอร์นี้");
     if(p<mn&&!confirm("ราคานี้คุณได้ "+n(p-k.w)+" บาท ต่ำกว่าขั้นต่ำ จะลงขายไหม")) return;
     const net=other?($("fknet").value.trim()||"ระบบเติมเงิน"):k.net; b.disabled=true; st("กำลังลงขาย...");
     try{const L=admNorm(await ghStock()), at=L.findIndex(r=>r[0]===k.ph);
@@ -6936,62 +6965,64 @@ function admStockUI(){
   if(!ADMS) ADMS=ownStock().map(r=>[String(r[0]).replace(/\D/g,""),+r[1]||0,r[2]||"",r[3]||"",+r[4]||0,+r[5]||0]);
   const fmt=p=>p.slice(0,3)+"-"+p.slice(3,6)+"-"+p.slice(6);
   const WT=csWant();
-  box.innerHTML=`<div id="fakbox"></div><h2>จัดการสต็อกเบอร์</h2>
-   <p class="note" style="margin:0">เพิ่ม ลบ หรือติดป้ายขายแล้ว แล้วกดบันทึกขึ้นเว็บ ลูกค้าจะเห็นสต็อกใหม่ภายในประมาณ 1 นาที ตอนนี้มี ${ADMS.length} เบอร์ เบอร์ที่ลูกค้าลงเองไม่อยู่ในรายการนี้ <a href="${CONFIG.club}/" target="_blank" rel="noopener" class="flink">จัดการที่แท็บเจ้าของในคลับ</a></p>
-   <div class="admadd"><label>เบอร์<input id="asph" inputmode="numeric" maxlength="12" placeholder="0812345678"></label><label>ราคา<input id="aspr" inputmode="numeric" maxlength="7" placeholder="2990"></label>
+  const cnt={ok:0,rsv:0,sold:0};ADMS.forEach(r=>cnt[stockState(r)]++);
+  const dirty=stockToJson(ADMS)!==stockToJson(admNorm(ownStock())), LB={ok:"ว่าง",rsv:"จองแล้ว",sold:"ขายแล้ว"};
+  box.innerHTML=`<div id="fakbox"></div>
+   <div class="admsave" ${dirty?"":"hidden"}><b>มีการแก้ที่ยังไม่ขึ้นเว็บ</b><button type="button" class="primary" id="assave">บันทึกขึ้นเว็บ</button></div>
+   <p class="para" id="asst" aria-live="polite" style="margin:0"></p>
+   <details class="libd" id="asaddbox"${ADMO.add?" open":""}><summary>เพิ่มเบอร์</summary><div class="admadd"><label>เบอร์<input id="asph" inputmode="numeric" maxlength="12" placeholder="0812345678"></label><label>ราคา<input id="aspr" inputmode="numeric" maxlength="7" placeholder="2990"></label>
     <label>เครือข่าย<select id="asnet"><option>AIS ระบบเติมเงิน</option><option>True ระบบเติมเงิน</option><option>Dtac ระบบเติมเงิน</option><option>my NT ระบบเติมเงิน</option></select></label>
-    <label>หมายเหตุ (ไม่ใส่ก็ได้)<input id="asnote" maxlength="60"></label><button type="button" class="primary" id="asadd">เพิ่มเบอร์</button><p class="err" id="aserr" hidden></p></div>
-   <details class="libd"><summary>นำเข้าเบอร์ฝากขายจากลูกค้า</summary><p class="note">ปกติกดลิงก์ในข้อความของลูกค้าได้เลย ถ้าลิงก์ไม่เปิดหน้านี้ ให้คัดลอกข้อความทั้งข้อความมาวางที่นี่</p><textarea id="csin" rows="4" style="width:100%"></textarea><button type="button" class="ghost" id="csimp">นำเข้า</button><p class="para" id="csinfo"></p></details>
-   <div class="admsrch" style="display:grid;gap:6px;margin-top:6px"><label for="asq">ค้นหาเบอร์ในสต็อก<input id="asq" inputmode="numeric" placeholder="พิมพ์บางส่วนของเบอร์ เช่น 9195 หรือ 0619199195" value="${esc(ADMQ)}"></label><div class="btns"><button type="button" class="ghost" id="asqclr">ล้างคำค้น</button></div><p class="note" id="asqn" style="margin:0"></p></div>
-   <details class="libd"><summary>ลบหลายเบอร์พร้อมกัน (เบอร์ที่ขายออกแล้ว)</summary><p class="note">วางเบอร์ที่ต้องการลบ กี่เบอร์ก็ได้ คั่นด้วยการขึ้นบรรทัดใหม่หรือเว้นวรรค</p><textarea id="asbulk" rows="4" style="width:100%" placeholder="0619199195&#10;0964194651"></textarea><div class="btns"><button type="button" class="ghost" id="asbulkgo">ลบเบอร์เหล่านี้</button></div></details>
-   <ul class="admlist">${ADMS.map((r,i)=>`<li data-aph="${r[0]}" class="${r[4]===1?"sold":""}"><div><b>${fmt(r[0])}</b><span class="note">${(+r[1]).toLocaleString("th-TH")} บาท ${esc(r[2])}${r[3]?" "+esc(r[3]):""} <b>${({ok:"ว่าง",rsv:"จองแล้ว",sold:"ขายแล้ว"})[stockState(r)]}</b>${WT[r[0]]&&isCons(r[3])?`<br>ผู้ฝากได้ ${WT[r[0]].toLocaleString("th-TH")} คุณได้ ${(r[1]-WT[r[0]]).toLocaleString("th-TH")} บาท`:""}</span></div><div class="admbt"><button type="button" data-pr="${i}">แก้ราคา</button><button type="button" data-lnk="${r[0]}">ลิงก์</button><button type="button" data-sold="${i}">${({ok:"ติดจอง",rsv:"ขายแล้ว",sold:"ปล่อยว่าง"})[stockState(r)]}</button><button type="button" data-del="${i}">ลบ</button></div></li>`).join("")}</ul>
-   <div class="btns"><button type="button" class="primary" id="assave">บันทึกขึ้นเว็บ</button><button type="button" class="ghost" id="asdl">ดาวน์โหลดไฟล์ stock.json</button></div>
-   <p class="para" id="asst" aria-live="polite"></p>
-   <details class="libd"><summary>ตั้งค่ารหัส GitHub (ทำครั้งเดียว)</summary>
-    <ol class="plain"><li>เข้า github.com ไปที่ Settings แล้วเลือก Developer settings ต่อด้วย Personal access tokens และ Fine-grained tokens กด Generate new token</li><li>ตั้งชื่ออะไรก็ได้ วันหมดอายุเลือกนานที่สุด ช่อง Repository access เลือก Only select repositories แล้วเลือก ${GH.repo}</li><li>ใน Permissions เลือก Contents เป็น Read and write แล้วกด Generate token</li><li>คัดลอกรหัสที่ขึ้นต้นด้วย github_pat มาวางในช่องด้านล่าง</li></ol>
-    <div class="codebox"><input id="astok" type="password" placeholder="github_pat_..." value="${ghTok()?"••••••••":""}"><button type="button" class="primary" id="astoksave">บันทึกรหัส</button></div>
-    <p class="note">รหัสเก็บไว้ในเครื่องนี้เครื่องเดียว ถ้าไม่อยากตั้งค่า ให้กดดาวน์โหลดไฟล์ stock.json แล้วอัปโหลดขึ้น GitHub แทนแบบเดียวกับไฟล์เว็บ</p></details>`;
+    <label>หมายเหตุ (ไม่ใส่ก็ได้)<input id="asnote" maxlength="60"></label><button type="button" class="primary" id="asadd">เพิ่มเบอร์</button><p class="err" id="aserr" hidden></p></div></details>
+   <label for="asq">ค้นหาเบอร์<input id="asq" inputmode="numeric" placeholder="พิมพ์บางส่วนของเบอร์ เช่น 9195" value="${esc(ADMQ)}"></label>
+   <div class="admchip">${[["","ทั้งหมด",ADMS.length],["ok","ว่าง",cnt.ok],["rsv","จองแล้ว",cnt.rsv],["sold","ขายแล้ว",cnt.sold]].map(([k,t,n])=>`<button type="button" data-asf="${k}" aria-pressed="${ADMO.f===k}">${t} ${n.toLocaleString("th-TH")}</button>`).join("")}</div>
+   <ul class="admlist" id="aslist"></ul><button type="button" class="ghost" id="asmore" hidden></button><p class="note" id="asqn" style="margin:0"></p>
+   <details class="libd"><summary>งานอื่นของสต็อก</summary>
+    <h3>ลบหลายเบอร์พร้อมกัน</h3><textarea id="asbulk" rows="3" aria-label="เบอร์ที่ต้องการลบ" placeholder="วางเบอร์ที่ต้องการลบ กี่เบอร์ก็ได้"></textarea><button type="button" class="ghost" id="asbulkgo">ลบเบอร์เหล่านี้</button>
+    <h3>นำเข้าเบอร์ฝากขาย</h3><p class="note">ใช้เมื่อกดลิงก์ในข้อความของลูกค้าแล้วหน้านี้ไม่เปิด ให้วางข้อความทั้งข้อความ</p><textarea id="csin" rows="3" aria-label="ข้อความฝากขายจากลูกค้า"></textarea><button type="button" class="ghost" id="csimp">นำเข้า</button><p class="para" id="csinfo"></p>
+    <h3>เบอร์ที่ลูกค้าลงเอง</h3><a href="${CONFIG.club}/" target="_blank" rel="noopener" class="flink">เปิดแท็บเจ้าของในคลับ</a>
+    <h3>สำรองไฟล์สต็อก</h3><button type="button" class="ghost" id="asdl">ดาวน์โหลด stock.json</button></details>`;
+  {const t=$("admt-stock");if(t)t.classList.toggle("dirty",dirty);}
   const st=t=>{$("asst").textContent=t;};
   {let k=null;try{k=fakParse(sessionStorage.getItem("plk_fak"));}catch(e){} if(k) fakUI(k);}
-  const flt=()=>{const q=($("asq").value||"").replace(/\D/g,"");ADMQ=q;let n=0;box.querySelectorAll("li[data-aph]").forEach(li=>{const ok=!q||li.dataset.aph.includes(q);li.hidden=!ok;if(ok)n++;});$("asqn").textContent=q?(n?"เจอ "+n+" เบอร์":"ไม่เจอเบอร์ที่มีเลขนี้"):"";};
-  $("asq").oninput=flt; $("asqclr").onclick=()=>{$("asq").value="";flt();$("asq").focus();}; flt();
+  // แสดงทีละ 30 เบอร์ กดที่เบอร์เพื่อเปิดปุ่มจัดการ
+  const row=(r,i)=>{const z=stockState(r),op=ADMO.open===r[0];return `<li class="${z}"><button type="button" class="admrow" data-aso="${r[0]}" aria-expanded="${op}"><b>${fmt(r[0])}</b><span>${r[1]?(+r[1]).toLocaleString("th-TH")+" บาท":"สอบถามราคา"}</span><small>${esc(r[2].replace(/\s*ระบบ/," "))}${r[3]?" "+esc(r[3]):""}</small><i class="${z}">${LB[z]}</i></button>${op?`<div class="admbt">${WT[r[0]]&&isCons(r[3])?`<p class="note">ผู้ฝากได้ ${WT[r[0]].toLocaleString("th-TH")} คุณได้ ${(r[1]-WT[r[0]]).toLocaleString("th-TH")} บาท</p>`:""}${["ok","rsv","sold"].filter(x=>x!==z).map(x=>`<button type="button" data-set="${x}" data-i="${i}">${{ok:"ตั้งเป็นว่าง",rsv:"ติดจอง",sold:"ขายแล้ว"}[x]}</button>`).join("")}<button type="button" data-pr="${i}">แก้ราคา</button><button type="button" data-lnk="${r[0]}">คัดลอกลิงก์ซื้อ</button><button type="button" data-del="${i}">ลบ</button></div>`:""}</li>`;};
+  const flt=()=>{const q=($("asq").value||"").replace(/\D/g,"");ADMQ=q;const L=[];ADMS.forEach((r,i)=>{if((!q||r[0].includes(q))&&(!ADMO.f||stockState(r)===ADMO.f))L.push([r,i]);});
+    $("aslist").innerHTML=L.slice(0,ADMO.n).map(([r,i])=>row(r,i)).join("");const m=L.length-ADMO.n;$("asmore").hidden=m<=0;$("asmore").textContent="ดูเพิ่ม (เหลืออีก "+m.toLocaleString("th-TH")+" เบอร์)";$("asqn").textContent=L.length?"":"ไม่เจอเบอร์ที่ค้นหา";};
+  $("asq").oninput=()=>{ADMO.n=30;flt();}; $("asmore").onclick=()=>{ADMO.n+=30;flt();};
+  box.querySelectorAll("[data-asf]").forEach(b=>b.onclick=()=>{ADMO.f=b.dataset.asf;ADMO.n=30;box.querySelectorAll("[data-asf]").forEach(x=>x.setAttribute("aria-pressed",x===b));flt();});
+  $("asaddbox").ontoggle=()=>{ADMO.add=$("asaddbox").open;}; flt();
+  $("aslist").onclick=e=>{const b=e.target.closest("button");if(!b)return;const D=b.dataset;
+    if(D.aso){ADMO.open=ADMO.open===D.aso?"":D.aso;flt();return;}
+    if(D.pr!==undefined){const r=ADMS[+D.pr],v=prompt("ราคาใหม่ของ "+fmt(r[0])+" (บาท) ใส่ 0 = สอบถามราคา",r[1]||"");if(v==null)return;r[1]=+String(v).replace(/\D/g,"")||0;admStockUI();$("asst").textContent="แก้ราคาแล้ว";return;}
+    if(D.lnk){const t="https://www.palangtuaylek.com/index-1.html#buy-"+D.lnk,done=()=>{b.textContent="คัดลอกแล้ว";};try{navigator.clipboard.writeText(t).then(done,()=>fallback(t,done));}catch(x){fallback(t,done);}return;}
+    if(D.del!==undefined){const i=+D.del;if(!confirm("ลบเบอร์ "+fmt(ADMS[i][0])+" ออกจากสต็อก?"))return;ADMS.splice(i,1);admStockUI();$("asst").textContent="ลบแล้ว";return;}
+    if(D.set){const r=ADMS[+D.i];b.disabled=true;(async()=>{if(D.set==="rsv")r[4]=2;else if(D.set==="sold")r[4]=1;else{r[4]=0;const v=await cntGet(rsvKey(r[0]));r[5]=Math.max(+r[5]||0,v||0,RSV[r[0]]&&RSV[r[0]]<1000?RSV[r[0]]:0);}
+      admStockUI();$("asst").textContent=fmt(r[0])+" เปลี่ยนเป็น"+LB[stockState(r)]+"แล้ว";})();}};
   $("asbulkgo").onclick=()=>{const raw=[];$("asbulk").value.split(/[\n,;]+/).forEach(l=>{const d=l.replace(/\D/g,"");if(d.length===10||(d.length===11&&d.startsWith("66")))raw.push(d);else (l.replace(/[-.]/g,"").match(/\d{9,11}/g)||[]).forEach(x=>raw.push(x));});
     const want=[...new Set(raw.map(x=>{let v=x.replace(/\D/g,"");if(v.length===11&&v.startsWith("66"))v="0"+v.slice(2);return v;}).filter(v=>/^0\d{9}$/.test(v)))];
     if(!want.length){st("ไม่พบเบอร์ 10 หลักในช่องที่วาง");return;}
     const hit=want.filter(v=>ADMS.some(r=>r[0]===v)), miss=want.filter(v=>!hit.includes(v));
     if(!hit.length){st("ไม่มีเบอร์เหล่านี้ในสต็อก");return;}
     if(!confirm("ลบ "+hit.length+" เบอร์ออกจากสต็อก?\n"+hit.map(fmt).join("\n")))return;
-    ADMS=ADMS.filter(r=>!hit.includes(r[0])); admStockUI(); st("ลบแล้ว "+hit.length+" เบอร์"+(miss.length?" ไม่เจอในสต็อก "+miss.length+" เบอร์ ("+miss.map(fmt).join(" ")+")":"")+" อย่าลืมกดบันทึกขึ้นเว็บ");};
-  box.querySelectorAll("button[data-pr]").forEach(b=>b.onclick=()=>{const r=ADMS[+b.dataset.pr];const v=prompt("ราคาใหม่ของ "+fmt(r[0])+" (บาท) ใส่ 0 = สอบถามราคา",r[1]||"");if(v==null)return;const n=+String(v).replace(/\D/g,"");r[1]=n||0;admStockUI();st("แก้ราคาแล้ว อย่าลืมกดบันทึกขึ้นเว็บ");});
+    ADMS=ADMS.filter(r=>!hit.includes(r[0])); admStockUI(); st("ลบแล้ว "+hit.length+" เบอร์"+(miss.length?" ไม่เจอในสต็อก "+miss.length+" เบอร์ ("+miss.map(fmt).join(" ")+")":"")+" ");};
   $("asadd").onclick=()=>{let p=$("asph").value.replace(/\D/g,"");if(p.length===11&&p.startsWith("66"))p="0"+p.slice(2);const pr=+$("aspr").value.replace(/\D/g,"");
     const er=t=>{$("aserr").textContent=t;$("aserr").hidden=false;};
     if(!/^0\d{9}$/.test(p)) return er("ใส่เบอร์ 10 หลัก ขึ้นต้นด้วย 0"); if(!pr) return er("ใส่ราคา"); if(ADMS.some(r=>r[0]===p)) return er("เบอร์นี้มีในสต็อกแล้ว");
-    ADMS.unshift([p,pr,$("asnet").value,$("asnote").value.trim(),0]); admStockUI(); st("เพิ่มแล้ว อย่าลืมกดบันทึกขึ้นเว็บ");};
-  box.querySelectorAll("[data-lnk]").forEach(b=>b.onclick=()=>{const p=b.dataset.lnk,t="https://www.palangtuaylek.com/index-1.html#buy-"+p;const done=()=>{st("คัดลอกลิงก์ซื้อเบอร์ "+b.dataset.lnk+" แล้ว เอาไปแปะในโพสต์ได้เลย");};try{navigator.clipboard.writeText(t).then(done,()=>fallback(t,done));}catch(e){fallback(t,done);}});
-  box.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const i=+b.dataset.del;if(!confirm("ลบเบอร์ "+ADMS[i][0]+" ออกจากสต็อก?"))return;ADMS.splice(i,1);admStockUI();st("ลบแล้ว อย่าลืมกดบันทึกขึ้นเว็บ");});
-  box.querySelectorAll("[data-sold]").forEach(b=>b.onclick=async()=>{const i=+b.dataset.sold, r=ADMS[i], s=stockState(r);
-    if(s==="ok") r[4]=2; else if(s==="rsv") r[4]=1; else {r[4]=0; const v=await cntGet(rsvKey(r[0])); r[5]=Math.max(+r[5]||0,v||0,RSV[r[0]]&&RSV[r[0]]<1000?RSV[r[0]]:0);}
-    admStockUI();st("เปลี่ยนแล้ว อย่าลืมกดบันทึกขึ้นเว็บ");});
+    ADMS.unshift([p,pr,$("asnet").value,$("asnote").value.trim(),0,0]); ADMO.open="";ADMO.f="";ADMO.n=30;ADMQ="";admStockUI(); $("asst").textContent="เพิ่ม "+fmt(p)+" แล้ว";};
   $("csimp").onclick=()=>{const k=fakParse($("csin").value);if(k){try{sessionStorage.setItem("plk_fak",[k.ph,k.w,CS_NET.indexOf(k.net)].join("-"));}catch(e){}fakUI(k);$("fakbox").scrollIntoView({behavior:"smooth",block:"start"});return;}
     const o=consignParse($("csin").value);if(!o||!/^0\d{9}$/.test(o.ph)){$("csinfo").textContent="อ่านข้อความไม่ได้ ต้องมีลิงก์สำหรับแอดมินที่อยู่ท้ายข้อความ";return;}
     $("asph").value=o.ph;$("aspr").value=o.pr;if([...$("asnet").options].some(x=>x.text===o.net))$("asnet").value=o.net;$("asnote").value="ฝากขาย";
-    $("csinfo").innerHTML="ผู้ฝาก <b>"+esc(o.nm)+"</b> ติดต่อ <b>"+esc(o.ct)+"</b> ราคาที่ขอ "+(+o.pr).toLocaleString("th-TH")+" บาท"+(o.note?" รายละเอียด "+esc(o.note):"")+" ข้อมูลผู้ฝากไม่ถูกบันทึกขึ้นเว็บ ควรจดไว้ในแชตไลน์";
+    $("asaddbox").open=true;$("csinfo").innerHTML="ผู้ฝาก <b>"+esc(o.nm)+"</b> ติดต่อ <b>"+esc(o.ct)+"</b> ราคาที่ขอ "+(+o.pr).toLocaleString("th-TH")+" บาท"+(o.note?" รายละเอียด "+esc(o.note):"")+" ข้อมูลผู้ฝากไม่ถูกบันทึกขึ้นเว็บ ควรจดไว้ในแชตไลน์";
     $("asph").scrollIntoView({behavior:"smooth",block:"center"});};
   $("asdl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([stockToJson(ADMS)],{type:"application/json"}));a.download="stock.json";document.body.appendChild(a);a.click();a.remove();st("ดาวน์โหลดแล้ว เอาไฟล์ stock.json ไปอัปโหลดขึ้น GitHub ที่เดียวกับไฟล์เว็บ");};
   $("assave").onclick=async()=>{const b=$("assave");b.disabled=true;st("กำลังบันทึก...");
-    try{await ghSave(stockToJson(ADMS));STOCK.splice(0,STOCK.length,...ADMS.map(r=>r.slice()));sellLoad();st("บันทึกขึ้นเว็บแล้ว ลูกค้าจะเห็นสต็อกใหม่ภายในประมาณ 1 นาที");}
-    catch(e){st(e.message+" ใช้ปุ่มดาวน์โหลดไฟล์แทนได้");} b.disabled=false;};
-  $("astok").addEventListener("focus",()=>{if($("astok").value.startsWith("•"))$("astok").value="";});
-  $("astoksave").onclick=async()=>{const v=$("astok").value.replace(/•/g,"").replace(/\s+/g,"");if(!v){st("วางรหัส GitHub ในช่องก่อน แล้วค่อยกดบันทึก");return;}
-    if(!/^(github_pat_|ghp_)/.test(v)){st("รหัสไม่ถูกรูปแบบ ต้องขึ้นต้นด้วย github_pat_");return;}
-    try{localStorage.setItem("plk_ghtok",v);}catch(e){}$("astok").value="••••••••";st("กำลังตรวจรหัส...");
-    try{const r=await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}`,{headers:{"Authorization":"Bearer "+v,"Accept":"application/vnd.github+json"},cache:"no-store"});
-      if(r.status===401) st("รหัสไม่ถูกต้องหรือหมดอายุ ลองสร้างรหัสใหม่"); else if(!r.ok) st("รหัสนี้มองไม่เห็นเว็บ ตอนสร้างรหัสต้องเลือก lionizev-cell.github.io"); else {const j=await r.json(); st(j.permissions&&j.permissions.push===false?"รหัสใช้ได้ แต่ยังไม่มีสิทธิ์แก้ไฟล์ ตอนสร้างรหัสต้องเลือก Contents เป็น Read and write":"บันทึกรหัสแล้ว ใช้งานได้");}}
-    catch(e){st("บันทึกรหัสแล้ว แต่ตรวจไม่ได้ตอนนี้");}};
+    try{await ghSave(stockToJson(ADMS));STOCK.splice(0,STOCK.length,...ADMS.map(r=>r.slice()));sellLoad();admStockUI();$("asst").textContent="บันทึกขึ้นเว็บแล้ว ลูกค้าจะเห็นสต็อกใหม่ภายในประมาณ 1 นาที";return;}
+    catch(e){st(e.message);} b.disabled=false;};
+
 }
 
 // ===== อัปเดตไฟล์เว็บจากมือถือ ตั้งชื่อไฟล์ให้ถูกเอง =====
-async function ghList(){const tok=ghTok(); if(!tok) throw new Error("ยังไม่ได้ใส่รหัส GitHub (ตั้งค่าในหัวข้อจัดการสต็อกด้านบน)");
+async function ghList(){const tok=ghTok(); if(!tok) throw new Error("ยังไม่ได้ใส่รหัส GitHub ใส่ที่แท็บตั้งค่า");
   const r=await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/`,{headers:{"Authorization":"Bearer "+tok,"Accept":"application/vnd.github+json"},cache:"no-store"});
   if(r.status===401) throw new Error("รหัส GitHub ไม่ถูกต้องหรือหมดอายุ"); if(!r.ok) throw new Error("อ่านรายการไฟล์ไม่ได้ ("+r.status+")"); return r.json();}
 async function ghPutB64(path,b64,msg,sha){const tok=ghTok(), url=`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${encodeURIComponent(path)}`, h={"Authorization":"Bearer "+tok,"Accept":"application/vnd.github+json","Content-Type":"application/json"};
@@ -7074,15 +7105,14 @@ async function ebEncPage(plain,st){
 let UPD=[];
 function admUpdUI(){
   const box=$("admupd"); if(!box) return;
-  box.innerHTML=`<h2>อัปเดตไฟล์เว็บ</h2>
-   <p class="note" style="margin:0">ดาวน์โหลดไฟล์ที่ผมส่งให้ แล้วเลือกที่นี่ ชื่อไฟล์ในมือถือจะเพี้ยนแค่ไหนก็ได้ ระบบดูจากเนื้อไฟล์แล้วตั้งชื่อที่ถูกให้เอง ใช้รหัส GitHub ตัวเดียวกับการบันทึกสต็อก</p>
+  box.innerHTML=`<label for="updf">เลือกไฟล์ที่ได้รับ (เลือกหลายไฟล์พร้อมกันได้ ชื่อไฟล์เพี้ยนไม่เป็นไร)</label>
    <input type="file" id="updf" multiple accept=".html,.htm,.txt,.xml,.json,.png,text/html">
    <div id="updlist"></div>
    <div id="updguard"></div>
    <button type="button" class="primary" id="updgo" hidden>อัปโหลดขึ้นเว็บ</button>
    <p class="para" id="updst" aria-live="polite"></p>
-   <details class="libd"><summary>ลบไฟล์ที่ชื่อเพี้ยนหรือเวอร์ชันเก่า</summary><div id="updold"><button type="button" class="ghost" id="updscan">ดูรายการไฟล์ในเว็บ</button></div></details>`;
-  box.insertAdjacentHTML("beforeend",`<details class="libd" id="twabox"><summary>ตั้งค่าแอป Play Store (ลายนิ้วมือ SHA-256)</summary>
+   <details class="libd"><summary>ลบไฟล์เก่าในเว็บ</summary><div id="updold"><button type="button" class="ghost" id="updscan">ดูรายการไฟล์ในเว็บ</button></div></details>`;
+  $("admtwa").innerHTML=(`<details class="libd" id="twabox"><summary>ตั้งค่าแอป Play Store</summary>
    <p class="note">วางลายนิ้วมือ SHA-256 บรรทัดละค่า ใส่ทั้งค่าจากไฟล์ที่ PWABuilder ให้มา และค่า App signing key จาก Play Console (หัวข้อ App integrity) ใส่แล้วแอปจะเปิดเต็มจอ ไม่มีแถบลิงก์ด้านบน</p>
    <label>ชื่อแพ็กเกจ<input id="twapkg" value="com.palangtuaylek.app"></label>
    <label>ลายนิ้วมือ SHA-256<textarea id="twasha" rows="3" placeholder="AA:BB:CC:..."></textarea></label>
@@ -7290,16 +7320,19 @@ const CNT_GATE={ts:[],pause:0};
 /* abacus ให้ดึงได้ 30 ครั้งต่อ 10 วินาที ต่อเครื่อง จึงคุมจังหวะไม่ให้เกิน จะได้ไม่โดนบล็อก */
 async function cntSlot(){for(;;){const n=Date.now();if(n<CNT_GATE.pause){await new Promise(r=>setTimeout(r,CNT_GATE.pause-n));continue;}CNT_GATE.ts=CNT_GATE.ts.filter(t=>n-t<10600);if(CNT_GATE.ts.length<27){CNT_GATE.ts.push(n);return;}await new Promise(r=>setTimeout(r,10600-(n-CNT_GATE.ts[0])+30));}}
 async function cntGet(k,tries){for(let t=0;t<(tries||3);t++){try{await cntSlot();const ac=typeof AbortController!=="undefined"?new AbortController():null, to=ac?setTimeout(()=>ac.abort(),15000):0;const r=await fetch(`${CNT.base}/get/${CNT.ns}/${k}`,{cache:"no-store",signal:ac?ac.signal:undefined});clearTimeout(to);if(r.status===404)return 0;if(r.ok){const j=await r.json();return +j.value||0;}if(r.status===429){CNT_GATE.pause=Date.now()+3500;continue;}if(r.status>=500){await new Promise(s=>setTimeout(s,1200*(t+1)));continue;}return null;}catch(e){await new Promise(s=>setTimeout(s,800*(t+1)));}}return null;}
-async function admStatsUI(){
+const ST_MAIN=["visit","src-ad","src-page","src-cm","src-line","home-quick","an-phone","an-name","an-plate","an-house","an-idcard","an-biz","an-cmp","line","line-data","slip-ok","buy","an-phone-u","f-checkout-view-u","slip-ok-u","pay-phone","pay-name","pay-rk","pay-love","pay-num","pay-bundle","pay-horo","pay-y2570","pay-baby","pay-pin","pay-wall","pay-ebook"];
+let ST_RUN=0;
+async function admStatsUI(all){
+  const run=++ST_RUN;
   const box=$("admstats"); if(!box) return;
   const d=new Date(), day=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
   let C={};try{C=JSON.parse(localStorage.getItem("plk_stats_v1")||"{}")||{};}catch(e){C={};}
   const cv=C.v||{}, cday=C.day===day;
   const ago=C.t?(()=>{const m=Math.round((Date.now()-C.t)/60000);return m<1?"เมื่อสักครู่":m<60?m+" นาทีก่อน":m<1440?Math.round(m/60)+" ชั่วโมงก่อน":Math.round(m/1440)+" วันก่อน";})():"";
-  box.innerHTML=`<h2>สถิติการใช้เว็บ</h2><p class="note" style="margin:0">นับเฉพาะเว็บจริง ไม่นับเครื่องที่เปิดโหมดเจ้าของ ตัวเลขสีจางคือค่าที่จำไว้จากครั้งก่อน${ago?" ("+ago+")":""} กำลังอัปเดตเป็นค่าล่าสุด</p><p class="para" id="admstp">กำลังโหลด...</p><div id="admstout"></div>`;
+  box.innerHTML=`<p class="note" id="admstp" style="margin:0" aria-live="polite">กำลังโหลด...</p><div id="admstout"></div>`;
   const vals=CNT_KEYS.map(()=>[null,null]);
   const PRI=["visit","src-ad","src-page","src-cm","src-line","an-phone","line","line-data","stk-interest","stk-match","stk-all","slip-ok","buy"];
-  const order=CNT_KEYS.map((x,i)=>i).sort((a,b)=>{const pa=PRI.indexOf(CNT_KEYS[a][0]),pb=PRI.indexOf(CNT_KEYS[b][0]);return (pa<0?99+(/^pay-/.test(CNT_KEYS[a][0])?-50:0):pa)-(pb<0?99+(/^pay-/.test(CNT_KEYS[b][0])?-50:0):pb)||a-b;});
+  const order=CNT_KEYS.map((x,i)=>i).filter(i=>all||ST_MAIN.includes(CNT_KEYS[i][0])).sort((a,b)=>{const pa=PRI.indexOf(CNT_KEYS[a][0]),pb=PRI.indexOf(CNT_KEYS[b][0]);return (pa<0?99+(/^pay-/.test(CNT_KEYS[a][0])?-50:0):pa)-(pb<0?99+(/^pay-/.test(CNT_KEYS[b][0])?-50:0):pb)||a-b;});
   const cell=(i,c)=>{if(vals[i][c]!==null)return {v:vals[i][c],old:false};const k=CNT_KEYS[i][0],o=cv[k];if(o&&(c===1||cday)&&o[c]!=null)return {v:o[c],old:true};return {v:null,old:true};};
   const draw=()=>{const out=$("admstout");if(!out)return;
     const V=k=>{const i=CNT_KEYS.findIndex(x=>x[0]===k);return i<0?[0,0]:[0,1].map(c=>+cell(i,c).v||0);};
@@ -7308,35 +7341,40 @@ async function admStatsUI(){
     const pc=(x,y)=>{if(!y)return "-";const p=x/y*100;return (p>=10?p.toFixed(0):p>=1?p.toFixed(1):p.toFixed(2))+"%";};const L=[V("line"),V("line-data")].reduce((a,b)=>[a[0]+b[0],a[1]+b[1]],[0,0]),S=V("slip-ok"),B=V("buy");
     const P=[["pay-phone",399,"วิเคราะห์เบอร์ 399"],["pay-name",399,"วิเคราะห์ชื่อ 399"],["pay-rk",399,"ฤกษ์ 399"],["pay-love",399,"ดวงคู่ 399"],["pay-num",399,"ตัวเลขละเอียด 399"],["pay-bundle",999,"แพ็กรวม 999"],["pay-horo",399,"ดูดวงละเอียด 399"],["pay-y2570",299,"ดวงปี 2570 299"],["pay-baby",399,"ตั้งชื่อลูก 399"],["pay-pin",99,"รหัสมงคล 99"],["pay-wall",99,"วอลเปเปอร์ 99"],["pay-ebook",399,"อีบุ๊ก 399"]].map(([k,pr,l])=>{const v=V(k);return {l,pr,a:v[0],b:v[1]};});
     const t0=P.reduce((x,p)=>x+p.a*p.pr,0),t1=P.reduce((x,p)=>x+p.b*p.pr,0),f=n=>n.toLocaleString("th-TH");
-    out.innerHTML=`<table class="admtb"><thead><tr><th>รายการ</th><th>วันนี้</th><th>ทั้งหมด</th></tr></thead><tbody>${CNT_KEYS.map((x,i)=>`<tr><td>${CNT_KEYS[i][1]}</td>${td(cell(i,0))}${td(cell(i,1))}</tr>`).join("")}</tbody></table>
-     <h2 style="margin-top:14px">อัตราการทักและซื้อ</h2><p class="note" style="margin:0">เทียบกับจำนวนครั้งที่ลูกค้ากดวิเคราะห์ทั้งหมด</p><table class="admtb"><thead><tr><th>รายการ</th><th>วันนี้</th><th>ทั้งหมด</th></tr></thead><tbody>
-      <tr><td>วิเคราะห์ทุกแบบรวม</td><td>${an[0]}</td><td>${an[1]}</td></tr>
-      <tr><td>ทักไลน์ ต่อการวิเคราะห์</td><td>${pc(L[0],an[0])}</td><td>${pc(L[1],an[1])}</td></tr>
-      <tr><td>ปลดล็อกด้วยสลิป ต่อการวิเคราะห์</td><td>${pc(S[0],an[0])}</td><td>${pc(S[1],an[1])}</td></tr>
-      <tr><td>ซื้อเบอร์ ต่อการวิเคราะห์</td><td>${pc(B[0],an[0])}</td><td>${pc(B[1],an[1])}</td></tr></tbody></table>
-     <h2 style="margin-top:14px">ยอดขายจากสลิปที่ผ่าน</h2><p class="note" style="margin:0">นับเฉพาะสลิปที่ระบบตรวจผ่าน ไม่รวมรหัสที่แอดมินส่งทางไลน์ รวมเว็บดูดวงแล้ว</p><table class="admtb"><thead><tr><th>สินค้า</th><th>วันนี้</th><th>ทั้งหมด</th></tr></thead><tbody>${P.map(p=>`<tr><td>${p.l}</td><td>${p.a} ครั้ง</td><td>${p.b} ครั้ง</td></tr>`).join("")}<tr><td><b>รายได้โดยประมาณ</b></td><td><b>${f(t0)} บาท</b></td><td><b>${f(t1)} บาท</b></td></tr></tbody></table>`;};
+    const VI=V("visit"),n0=k=>f(V(k)[0]),card=(t,v,w)=>`<div><span>${t}</span><b>${v}</b><small>ทั้งหมด ${w}</small></div>`;
+    const tb=(h,L)=>`<table class="admtb"><thead><tr><th>${h}</th><th>วันนี้</th><th>ทั้งหมด</th></tr></thead><tbody>${L.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join("")}</tbody></table>`;
+    const kr=(k,t)=>{const v=V(k);return [t,f(v[0]),f(v[1])];}, sold=P.filter(p=>p.b), none=P.filter(p=>!p.b);
+    const A=V("an-phone-u"),K=V("f-checkout-view-u"),Z=V("slip-ok-u");
+    const grp=k=>/^ab[ab]-/.test(k)?"การทดลองแบบ A กับ B":/^(f-|b-)/.test(k)?"ขั้นตอนก่อนซื้อ":/^ask-|^ai-ask/.test(k)?"คำถามจากลูกค้า":/^pdf-|^share|^invite|^src-invite/.test(k)?"บันทึกและแชร์":/^an-|^horo|^daily|^wall-gen/.test(k)?"การใช้บริการ":"อื่น ๆ";
+    const G={};if(all)CNT_KEYS.forEach((x,i)=>{if(ST_MAIN.includes(x[0]))return;(G[grp(x[0])]=G[grp(x[0])]||[]).push([x[1],cell(i,0).v??"-",cell(i,1).v??"-"]);});
+    out.innerHTML=`<div class="admkpi">${card("คนเข้าเว็บวันนี้",f(VI[0]),f(VI[1]))}${card("วิเคราะห์วันนี้",f(an[0]),f(an[1]))}${card("ทักไลน์วันนี้",f(L[0]),f(L[1]))}${card("ยอดสลิปผ่านวันนี้",f(t0)+" บาท",f(t1)+" บาท")}</div>
+     <h3>ขายได้จากสลิปบนเว็บ</h3>${sold.length?tb("สินค้า",sold.map(p=>[p.l,f(p.a),f(p.b)])):""}<p class="note">${none.length?"ยังไม่มียอด: "+none.map(p=>p.l).join(", ")+"<br>":""}ไม่รวมรหัสที่คุณส่งเองทางไลน์ เบอร์ที่ซื้อผ่านเว็บ ${f(B[1])} ครั้ง</p>
+     <h3>จากวิเคราะห์ไปถึงจ่าย</h3>${tb("คนไม่ซ้ำต่อวัน",[["วิเคราะห์เบอร์สำเร็จ",f(A[0]),f(A[1])],["เห็นช่องโอนเงิน",f(K[0])+" ("+pc(K[0],A[0])+")",f(K[1])+" ("+pc(K[1],A[1])+")"],["จ่ายสำเร็จ",f(Z[0])+" ("+pc(Z[0],A[0])+")",f(Z[1])+" ("+pc(Z[1],A[1])+")"]])}
+     <h3>ลูกค้ามาจากไหน</h3>${tb("ช่องทาง",[kr("src-ad","โฆษณา"),kr("src-page","ลิงก์บนเพจ"),kr("src-cm","ลิงก์ตอบคอมเมนต์"),kr("src-line","ลิงก์ในไลน์"),kr("home-quick","เช็กเบอร์ที่หน้าแรก")])}
+     ${all?`<h3>ตัวเลขละเอียด</h3>`+Object.entries(G).map(([g,x])=>`<details class="libd"><summary>${g} (${x.length})</summary>${tb("รายการ",x)}</details>`).join(""):`<button type="button" class="ghost" id="admstall">โหลดตัวเลขละเอียดทุกรายการ</button>`}`;
+    if($("admstall"))$("admstall").onclick=()=>admStatsUI(true);};
   const save=()=>{try{const v={...cv};CNT_KEYS.forEach(([k],i)=>{const o=(v[k]||[null,null]).slice();if(!cday)o[0]=null;if(vals[i][0]!==null)o[0]=vals[i][0];if(vals[i][1]!==null)o[1]=vals[i][1];v[k]=o;});localStorage.setItem("plk_stats_v1",JSON.stringify({day,t:Date.now(),v}));}catch(e){}};
   draw();
   /* ดึงยอดรวมก่อน แล้วคิดยอดวันนี้จากค่าที่จำไว้ ดึงยอดวันนี้เพิ่มเฉพาะรายการที่มีคนกดใหม่ */
   const q=order.map(i=>[i,1]),dq=[];let total=q.length,done=0,dirty=false;const pr=$("admstp");
   const tick=()=>{done++;if(pr)pr.textContent="กำลังอัปเดต... "+done+" จาก "+total;dirty=true;};
-  const iv=setInterval(()=>{if(dirty){dirty=false;draw();}},500);
+  const iv=setInterval(()=>{if(run!==ST_RUN){clearInterval(iv);return;}if(dirty){dirty=false;const op=[...box.querySelectorAll("details")].map(x=>x.open);draw();box.querySelectorAll("details").forEach((x,i)=>{x.open=!!op[i];});}},700);
   const afterTot=i=>{const k=CNT_KEYS[i][0],o=cv[k],t=vals[i][1];if(t===null)return;
     if(t===0){vals[i][0]=0;return;}
     if(o&&o[1]!=null){const diff=t-o[1];if(diff===0){vals[i][0]=cday?(o[0]!=null?o[0]:null):0;if(vals[i][0]!==null)return;}
       else if(cday&&o[0]!=null&&diff>0){vals[i][0]=o[0]+diff;return;}}
     dq.push([i,0]);total++;};
-  const work=async()=>{for(;;){const j=dq.shift()||q.shift();if(!j){if(q.length||dq.length)continue;return;}const [i,c]=j,k=CNT_KEYS[i][0];
+  const work=async()=>{for(;;){if(run!==ST_RUN)return;const j=dq.shift()||q.shift();if(!j){if(q.length||dq.length)continue;return;}const [i,c]=j,k=CNT_KEYS[i][0];
     vals[i][c]=await cntGet(c?k:k+"-"+day,4);tick();if(c===1)afterTot(i);}};
-  await Promise.all(Array.from({length:8},work));
-  {const miss=[];vals.forEach((v,i)=>{if(v[1]===null)miss.push([i,1]);else if(v[0]===null)miss.push([i,0]);});
+  await Promise.all(Array.from({length:8},work)); if(run!==ST_RUN) return;
+  {const miss=[];vals.forEach((v,i)=>{if(!order.includes(i))return;if(v[1]===null)miss.push([i,1]);else if(v[0]===null)miss.push([i,0]);});
    if(miss.length){if(pr)pr.textContent="ดึงซ้ำตัวเลขที่ยังไม่ได้ "+miss.length+" รายการ...";for(const [i,c] of miss){const k=CNT_KEYS[i][0];vals[i][c]=await cntGet(c?k:k+"-"+day,3);if(c===1&&vals[i][1]!==null&&vals[i][0]===null){vals[i][0]=await cntGet(k+"-"+day,3);}dirty=true;}}}
-  clearInterval(iv);
+  clearInterval(iv); if(run!==ST_RUN) return;
   if(vals.every(v=>v[0]===null&&v[1]===null)){if(pr)pr.textContent="ดึงสถิติไม่ได้ในตอนนี้ (ใช้ได้บนเว็บ GitHub เท่านั้น)"+(C.t?" ตัวเลขด้านล่างเป็นค่าที่จำไว้จากครั้งก่อน":"");return;}
   save(); draw();
-  const miss=vals.flat().filter(v=>v===null).length;
-  if(pr)pr.innerHTML=miss?`มี ${miss} ช่องที่ดึงไม่ทัน แสดงค่าจากครั้งก่อนแทน (สีจาง) <button type="button" class="ghost" id="admstre">ดึงใหม่</button>`:"อัปเดตครบแล้ว";
-  {const rb=$("admstre");if(rb)rb.onclick=()=>admStatsUI();}
+  const miss=order.flatMap(i=>vals[i]).filter(v=>v===null).length;
+  if(pr)pr.innerHTML=miss?`มี ${miss} ช่องที่ดึงไม่ทัน แสดงค่าจากครั้งก่อนแทน (สีจาง) <button type="button" class="ghost" id="admstre">ดึงใหม่</button>`:`อัปเดตล่าสุด ${new Date().toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"})} น. ไม่นับเครื่องที่เปิดโหมดเจ้าของ <button type="button" class="ghost" id="admstre">ดึงใหม่</button>`;
+  {const rb=$("admstre");if(rb)rb.onclick=()=>admStatsUI(all);}
 }
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="https://lin.ee/"],a[href^="https://line.me/R/oaMessage/"]');if(a)cntHit("line");},true);
 
