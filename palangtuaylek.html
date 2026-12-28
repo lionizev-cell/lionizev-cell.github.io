@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://www.palangtuaylek.com/palangtuaylek.html">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b0907">
-<meta name="plk-base" content="1a70f939b1b22f7aefec4382fb6d4966f55928de">
+<meta name="plk-base" content="b6f155d354ab521f1fb9a542db1dd13b062ee682">
 <script>/* ลิงก์ลงเบอร์ฝากขายในแชตไลน์: เก็บข้อมูลไว้ในแท็บนี้แล้วเปิดหน้าแอดมิน ตัดเบอร์ออกจากลิงก์ก่อนตัววัดผลทำงาน */(function(){function g(){try{var m=location.hash.match(/^#fak-(0\d{9}-\d{1,7}-[0-4])$/);if(!m)return false;sessionStorage.setItem("plk_fak",m[1]);history.replaceState(null,"",location.pathname+"#admin");return true}catch(e){return false}}g();window.addEventListener("hashchange",function(){if(g())location.reload()})})();</script>
 <script>
 /* ===== PLKPAY ระบบปลดล็อกแบบตรวจที่หลังบ้าน (ใช้ร่วมกันทุกหน้า: palangtuaylek ebook duang) =====
@@ -659,6 +659,8 @@ footer{border-top:1px solid var(--line);font-size:16px;padding-top:20px}footer .
 #result .plk-next a:hover,#result .plk-follow a:hover{text-decoration:underline}
 #result .plk-next a:focus-visible,#result .plk-follow a:focus-visible{outline:3px solid #f4bd77;outline-offset:3px}
 #result .plk-next small,#result .plk-follow small{grid-column:1/-1;text-align:center;font-size:14px;line-height:1.55;color:inherit}
+#result.sk .paygo{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin:16px 0 4px}#result.sk .paygo[hidden]{display:none}#result.sk .paygo .primary{grid-column:1/-1;min-height:56px;font-size:18px}#result.sk .ctaln{display:grid;grid-template-columns:1fr;margin:0}#result.sk #payhave,#result.sk .paygo a.plk-preview{display:flex;align-items:center;justify-content:center;grid-column:auto;font:inherit;font-size:16px;font-weight:400;padding:4px;min-height:46px;background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer}
+#result.sk section.cta{display:grid;gap:12px}#result.sk section.cta>*{margin:0!important}#result.sk section.cta .btns{gap:10px}#result.sk .skextra section.card{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0}#result.sk .skextra .skmore{margin:0}#result.sk section.cta .ctaln a.skline:nth-child(n){display:flex;align-items:center;justify-content:center;flex:1 1 100%;min-height:50px;background:#11251c;color:#bce8c5;border:1px solid #447658;border-radius:10px;font-size:17px;font-weight:700;text-decoration:none}
 @media print{.plk-next,.plk-phone-help,.plk-deep-intro{display:none!important}}
 #plkDeepIntro{background:var(--surface);border:1px solid var(--line);padding:14px 16px;border-radius:12px;margin:0 0 12px;min-width:0;line-height:1.55}
 #plkDeepIntro strong{font-size:19px;color:var(--accent)}
@@ -724,7 +726,7 @@ html.kid:root{--bg:#fff8f1;--surface:#ffffff;--ink:#48343e;--muted:#745f6a;--lin
       <label for="lname" data-show="name baby" hidden><span id="lnhint">นามสกุล (ไม่ใส่ก็ได้)</span><input id="lname" autocomplete="family-name" maxlength="40"></label>
     </div>
     <label for="job" data-show="phone name plate house idcard cmp bank shop pin wall card logo spack">อาชีพ<input id="job" placeholder="พิมพ์อาชีพ เช่น ขายของออนไลน์" maxlength="80"></label>
-    <div class="jobpick" data-show="phone name plate house idcard cmp bank shop pin wall card logo spack"><span class="note">พิมพ์เองในช่องนี้ หรือแตะเลือกกลุ่มอาชีพด้านล่าง</span><div id="jobchips" class="jobchips"></div><p class="note" id="jobhint" aria-live="polite"></p></div>
+    <div class="jobpick" data-show="phone name plate house idcard cmp bank shop pin wall card logo spack"><div id="jobchips" class="jobchips"></div><p class="note" id="jobhint" aria-live="polite"></p></div>
     <h2 class="skrule" data-show="phone cmp plate house shop bank idcard"><svg class="ski " viewBox="0 0 24 24" aria-hidden="true"><use href="#k-calendar"/></svg>วันเวลาและจังหวัดเกิด</h2>
     <div class="row skd">
       <label for="dd"><span id="t_dd">วันเกิด</span><select id="dd"></select></label>
@@ -5209,7 +5211,7 @@ function slipToBase64(file){return new Promise((ok,no)=>{const fr=new FileReader
     if(![...R.querySelectorAll('[id$="deep"]')].some(e=>!e.hidden))return;
     R.querySelectorAll("section.pay:not(.paiddone)").forEach(s=>{
       const st=[...s.querySelectorAll('[id$="slipst"]')].map(e=>e.textContent.trim()).filter(t=>/ผ่าน/.test(t)).join(" ");
-      s.classList.add("paiddone");R.querySelectorAll(".midcta,.fixnote,.plk-next").forEach(e=>e.remove());
+      s.classList.add("paiddone");R.querySelectorAll(".midcta,.fixnote,.plk-next:not(.ctaln)").forEach(e=>e.remove());
       const m=document.createElement("div");m.className="paidmsg";
       m.innerHTML='<h2 style="margin:0 0 6px">ปลดล็อกแล้ว</h2><p class="para" style="margin:0">ผลวิเคราะห์ของคุณอยู่ด้านล่าง ไม่ต้องจ่ายหรือแนบสลิปอีกครับ</p>'+(st?'<p class="note" style="margin:6px 0 0;color:var(--good)"></p>':'');
       if(st)m.lastChild.textContent=st;
@@ -5476,7 +5478,7 @@ function bFaqHtml(){
   return `<div class="bfaq"><h3 class="sub">คำถามที่พบบ่อย</h3>${Q.map(q=>`<details class="libd"><summary>${q[0]}</summary><p class="para">${q[1]}</p></details>`).join("")}</div>`;
 }
 function bGo(kind){const sec=document.querySelector("#result section.pay:not(.paiddone)");if(!sec)return;
-  const el=kind==="sample"?(sec.querySelector(".smp")||sec):(sec.querySelector("#plkCheck")||sec.querySelector(".bsteps")||sec.querySelector(".paybox")||sec);
+  if(kind!=="sample")payOpen();const X=$("payinfo2");if(X&&kind==="sample")X.open=true;const el=kind==="sample"?(sec.querySelector(".smp")||sec):(sec.querySelector("#plkCheck")||sec.querySelector(".bsteps")||sec.querySelector(".paybox")||sec);
   el.scrollIntoView({behavior:"instant",block:"start"});}
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-bgo]");if(!a)return;e.preventDefault();
   const k=a.dataset.bgo, inTop=!!a.closest(".bdeep");cntHit(k==="sample"?"b-sample-click":inTop?"f-top-cta":"b-price-click");if(k==="pay")cntHit("b-buy-click");bGo(k);});
@@ -7226,7 +7228,7 @@ function payBar(){
     bar.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:none;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--accent);box-shadow:0 6px 24px rgba(0,0,0,.55);max-width:656px;margin:0 auto";
     bar.innerHTML='<span style="font-size:14px;line-height:1.4;min-width:0"><span class="pb1"></span><br><b class="pb2"></b></span><button type="button" class="primary" style="padding:9px 14px;font-size:15px;white-space:nowrap;flex:none"></button>';
     document.body.appendChild(bar);
-    bar.querySelector("button").addEventListener("click",()=>{cntHit("f-paybar");cntHit("f-sticky-click");const p=document.querySelector("#result section.pay:not(.paiddone)");if(p)(p.querySelector("#plkCheck")||(isB()&&(p.querySelector(".bsteps")||p.querySelector(".paybox")))||p).scrollIntoView({behavior:"smooth",block:"start"});bar.style.display="none";});
+    bar.querySelector("button").addEventListener("click",()=>{cntHit("f-paybar");cntHit("f-sticky-click");payOpen();const p=document.querySelector("#result section.pay:not(.paiddone)");if(p)(p.querySelector("#plkCheck")||(isB()&&(p.querySelector(".bsteps")||p.querySelector(".paybox")))||p).scrollIntoView({behavior:"smooth",block:"start"});bar.style.display="none";});
     let raf=0;const upd=()=>{raf=0;const R=$("result"),p=document.querySelector("#result section.pay:not(.paiddone)");
       if(!R||!p||!R.offsetParent||R.querySelector(".sample")){bar.style.display="none";document.body.style.paddingBottom="";return;}
       const rt=R.getBoundingClientRect().top,pt=p.getBoundingClientRect().top;
@@ -7234,7 +7236,7 @@ function payBar(){
       const hl=MODE==="phone"?R.querySelector(".easy .hl"):null;
       const show=off&&(hl?hl.getBoundingClientRect().bottom<0:rt<-Math.min(700,Math.max(120,(pt-rt)*.3)));
       if(show){bar.querySelector("button").dataset.plkAction=MODE==="phone"?"buy":"";const h=((p.querySelector("h2")||{}).textContent||"").trim(),pr=(h.match(/([\d,]+)\s*บาท/)||[])[1];
-        if(MODE==="phone"){bar.querySelector(".pb1").textContent="เบอร์นี้แก้ได้";bar.querySelector(".pb2").textContent="ดูวิธีแก้ + คู่เลขแนะนำ";bar.querySelector("button").textContent=(pr||PAY.amount)+" บาท";}else{
+        if(MODE==="phone"){{const vs=parseInt((R.querySelector(".score")||{}).textContent,10)||0,vb=!!R.querySelector(".verdict .pill.b"),ok=vs>=800&&!vb;bar.querySelector(".pb1").textContent=ok?"เบอร์นี้เข้ากับดวงคุณดี":vb||vs<600?"เบอร์นี้แก้ได้":"เบอร์นี้ปรับให้ดีขึ้นได้";bar.querySelector(".pb2").textContent=ok?"ดูว่าหนุนคุณตรงไหน + คู่เลขแนะนำ":"ดูวิธีแก้ + คู่เลขแนะนำ";}bar.querySelector("button").textContent=(pr||PAY.amount)+" บาท";}else{
         bar.querySelector(".pb1").textContent=PB_SUBJ[MODE]||"ดูแบบละเอียดเฉพาะดวงคุณ";
         bar.querySelector(".pb2").textContent=h.replace(/\s*[\d,]+\s*บาท\s*$/,"")||"อ่านแบบละเอียด";
         bar.querySelector("button").textContent=pr?"ดู "+pr+" บาท":"ดูเลย";}}
@@ -7260,7 +7262,8 @@ function tidyResult(){try{
 }catch(e){}}
 // ปุ่มลัดในหน้าผล ถ้าปลายทางพับอยู่ ให้เปิดก่อน
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-j],[data-j2]");if(!a)return;const t=$(a.dataset.j||a.dataset.j2);const d=t&&t.closest("details.fold");if(d)d.open=true;},true);
-function goPay(){const p=document.querySelector("#result section.pay:not(.paiddone)");if(p)(p.querySelector("#plkCheck")||p).scrollIntoView({behavior:"smooth",block:"start"});}
+function payOpen(){const w=$("payopen"),b=$("paybuy");if(w&&w.hidden){w.hidden=false;if(b)b.setAttribute("aria-expanded","true");const g=b&&b.closest(".paygo");if(g)g.hidden=true;}}
+function goPay(){const p=document.querySelector("#result section.pay:not(.paiddone)");payOpen();if(p)(p.querySelector("#plkCheck")||p).scrollIntoView({behavior:"smooth",block:"start"});}
 // หน้าผลฟรี: ย่อส่วนรายละเอียดไว้ให้กดเปิด เนื้อหาอยู่ครบ
 function shortResult(){try{
   const R=$("result");if(!R)return;
@@ -9782,9 +9785,9 @@ function stockRecHtml(inp,r){
   return `<section class="card" id="stockrec" aria-labelledby="hsr"><h2 id="hsr">เบอร์ในสต็อกที่เข้ากับดวง${who}</h2>
    ${res.length?`<p class="note" style="margin:0 0 10px">ผมเทียบทุกเบอร์ที่ลงขายกับพื้นดวง อาชีพ เพศ และวัยของคุณ แล้วคัดเบอร์ที่เข้ากันที่สุดมาให้</p>
    <ul class="stk">${res.map(o=>`<li><div class="stn"><b class="exn">${phFull(o.ph)}</b><span class="stp">${o.price?o.price.toLocaleString("th-TH")+" บาท":"สอบถามราคา"}</span></div>
-     <div class="note">${o.net?esc(netLbl(o.net))+" · ":""}คะแนนกับดวงคุณ <span class="pill ${o.x.s1000>=750?"g":"m"}">${o.x.s1000} / 1000</span></div>${stkTermsHtml(o.note,o.price,o.net)}
-     <p style="margin:2px 0 0">${o.why.join(" ")||"ไม่มีคู่เสียในตำแหน่งสำคัญ"}</p>
-     <details class="libd stkd"><summary>ดูความหมายเบอร์</summary>${recMeaning(o.x)}</details>
+     <div class="note">${o.net?esc(netLbl(o.net))+" · ":""}คะแนนกับดวงคุณ <span class="pill ${o.x.s1000>=750?"g":"m"}">${o.x.s1000} / 1000</span></div>${stkTermsHtml(o.note,o.price,o.net,true)}
+     <p style="margin:2px 0 0">${o.why.slice(0,1).join(" ")||"ไม่มีคู่เสียในตำแหน่งสำคัญ"}</p>
+     <details class="libd stkd"><summary>ดูเหตุผล ความหมาย และเงื่อนไขซิม</summary>${o.why.length>1?`<p style="margin:0">${o.why.slice(1).join(" ")}</p>`:""}${stkTermsHtml(o.note,o.price,o.net)}${recMeaning(o.x)}</details>
      <div class="stkact"><a class="stkbuy" href="${CONFIG.chatUrl}" target="_blank" rel="noopener" data-stkint="${o.ph}" data-stksc="${o.x.s1000}" data-stkpr="${o.price||""}" data-cur="${inp.phone||""}" data-cursc="${r.s1000||""}">สนใจเบอร์นี้</a><button type="button" class="stklink" data-ph="${o.ph}">ดูผลเบอร์นี้กับดวงคุณ</button></div></li>`).join("")}</ul>
    <p class="note" style="margin:8px 0 0">ซื้อเบอร์ในสต็อก แถมวิเคราะห์เบอร์ใหม่กับดวงแบบละเอียด (ปกติ 399 บาท) ฟรี ผมส่งผลให้ทางไลน์หลังโอน</p>
    <p class="note"><a href="#stock" class="flink" data-stkall="1">ดูเบอร์ทั้งหมดที่เข้ากับดวงคุณ เลือกตามเรื่องที่อยากเสริม</a></p>`
@@ -9904,7 +9907,7 @@ const JOB_CHIP=[["ค้าขาย ขายออนไลน์","ค้า�
 function jobHint(){const el=$("job"),h=$("jobhint"),box=$("jobchips"); if(!el||!h) return; const v=el.value.trim(), ks=matchJobs(v);
   if(box){box.querySelectorAll("button[data-k]").forEach(b=>b.setAttribute("aria-pressed",String(ks.includes(+b.dataset.k))));if(box.querySelector(".jx[aria-pressed=true]")&&!box.classList.contains("all")){const m=box.querySelector(".jmore");if(m)m.click();}}
   const unk=jobPieces(v).filter(x=>!jobSpans(x).length);
-  h.textContent=!v?"ถ้าไม่มีอาชีพของคุณในปุ่ม พิมพ์เองในช่องด้านบนได้เลย ทำหลายงานก็เลือกหรือพิมพ์ได้หลายอาชีพ":ks.length>1?"อ่านเป็น "+ks.length+" อาชีพ: "+ks.map(k=>JOBS[k][0]).join(" และ ")+(unk.length?" (ยังไม่รู้จัก: "+unk.join(", ")+")":""):ks.length?"อ่านเป็นกลุ่ม "+JOBS[ks[0]][0]+(unk.length?" (ยังไม่รู้จัก: "+unk.join(", ")+")":"")+" แตะเพิ่มได้ถ้าทำหลายงาน":"ยังไม่รู้จักอาชีพนี้ ใช้วิเคราะห์ได้ตามปกติ แต่ถ้าแตะเลือกกลุ่มที่ใกล้ที่สุดเพิ่ม ผลเรื่องงานจะแม่นขึ้น";}
+  h.textContent=!v?"พิมพ์เองหรือแตะเลือกก็ได้ ทำหลายงานใส่ได้หลายอาชีพ":ks.length>1?"อ่านเป็น "+ks.length+" อาชีพ: "+ks.map(k=>JOBS[k][0]).join(" และ ")+(unk.length?" (ยังไม่รู้จัก: "+unk.join(", ")+")":""):ks.length?"อ่านเป็นกลุ่ม "+JOBS[ks[0]][0]+(unk.length?" (ยังไม่รู้จัก: "+unk.join(", ")+")":"")+" แตะเพิ่มได้ถ้าทำหลายงาน":"ยังไม่รู้จักอาชีพนี้ ใช้วิเคราะห์ได้ตามปกติ แต่ถ้าแตะเลือกกลุ่มที่ใกล้ที่สุดเพิ่ม ผลเรื่องงานจะแม่นขึ้น";}
 function jobChipsInit(){const box=$("jobchips"); if(!box||box.dataset.w) return; box.dataset.w=1;
   box.innerHTML=JOB_CHIP.map(([lab,kw],i)=>`<button type="button" data-k="${matchJob(kw)}" data-kw="${kw}" aria-pressed="false"${i>=6?' class="jx"':""}>${lab}</button>`).join("")+`<button type="button" class="jmore" aria-expanded="false">ดูอาชีพทั้งหมด</button>`;
   box.onclick=e=>{const b=e.target.closest("button"); if(!b) return; if(b.classList.contains("jmore")){const on=box.classList.toggle("all");b.setAttribute("aria-expanded",String(on));b.textContent=on?"ย่ออาชีพ":"ดูอาชีพทั้งหมด";return;} const el=$("job"), k=+b.dataset.k;
@@ -10658,7 +10661,7 @@ function loveRender(A,B,cta){
 opt($("rkact"),Object.keys(RKA).map(k=>[k,RKA[k].n]));
 (()=>{const n=new Date(),a=[["","30 วันข้างหน้า"]];for(let i=0;i<6;i++){const d=new Date(n.getFullYear(),n.getMonth()+i,1);a.push([String(d.getFullYear())+pad(d.getMonth()+1),MONTHS[d.getMonth()]+" "+(d.getFullYear()+543)]);}opt($("rkmon"),a);})();
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("button.tgl[data-tgl]");if(t){const box=document.querySelector("#result ."+t.dataset.tgl+",#result #"+t.dataset.tgl);if(!box)return;const on=box.classList.toggle("open");if(!t.dataset.off)t.dataset.off=t.textContent;t.textContent=on?t.dataset.on:t.dataset.off;if(!on)box.scrollIntoView({block:"nearest"});return;}
-  const j=e.target.closest&&e.target.closest(".rjump a[data-j]");if(j){e.preventDefault();if(j.dataset.j==="hpay"&&$("plkCheck")){goPay();return;}const el=$(j.dataset.j);if(el)(el.closest("section")||el).scrollIntoView({behavior:"smooth",block:"start"});}});
+  const j=e.target.closest&&e.target.closest(".rjump a[data-j]");if(j){e.preventDefault();if(j.dataset.j==="hpay"&&$("plkCheck")&&!$("payopen")){goPay();return;}const el=$(j.dataset.j);if(el)(el.closest("section")||el).scrollIntoView({behavior:"smooth",block:"start"});}});
 // ยอดเข้าชมเว็บ (ตัวเลขจริงจากระบบนับเดียวกับหน้าแอดมิน) โชว์เฉพาะบนเว็บจริง ดึงไม่ได้ก็ซ่อน
 (async function(){try{const el=$("vcount");if(!el||!/github\.io$|palangtuaylek\.com$/.test(location.hostname))return;const c=await cntGet("visit");if(c===null)return;const v=(+c||0)+(+CONFIG.visitBase||0);if(!v)return;
   el.innerHTML=`<span class="vdot"></span><span>ยอดเข้าชมเว็บทั้งหมด</span><b>${(+v).toLocaleString("th-TH")}</b><span>ครั้ง</span>`;el.hidden=false;}catch(e){}})();
@@ -11646,6 +11649,38 @@ function clubPinHtml(inp,ch){
  const ICO={"นิสัยและตัวตน":"user","การงาน":"work","การเงิน":"money","ความรักและชีวิตคู่":"love","โชคและอุปสรรค":"star"};
  const fz=p=>{if(!p||p.classList.contains("skverd")||!/^\s*ฟันธง\s/.test(p.textContent))return false;const n=p.firstChild;if(!n||n.nodeType!==3)return false;n.nodeValue=n.nodeValue.replace(/^\s*ฟันธง\s*/," ");const b=document.createElement("b");b.textContent="ฟันธง";p.prepend(b);p.classList.add("skverd");return true;};
  function extras(){const R=$("result"),M=R&&R.querySelector(".skmore");if(!M)return;["plkShareBox","clubSave"].forEach(i=>{const e=$(i);if(e&&R.contains(e)&&e.parentElement!==M)M.append(e);});}
+ /* ลดความรกของหน้าผล: คะแนน > รายเรื่อง > คู่เลขแต่ละตำแหน่ง > ตัวอย่าง > ข้อเสนอเดียว ย้ายและพับของเดิมเท่านั้น */
+ function lean(){
+  const R=$("result"),S=R.querySelector(".skfirst");if(!S||R.dataset.lean==="off")return;
+  const sec=id=>{const e=$(id);return e&&R.contains(e)?e.closest("section"):null;};
+  const fold=(x,t)=>{const h=x&&x.querySelector(":scope>h2");if(!h)return;const d=document.createElement("details"),m=document.createElement("summary");d.className="fold";if(t)h.textContent=t;m.append(h);d.append(m,...x.childNodes);x.append(d);};
+  const pay=R.querySelector("section.pay:not(.paiddone)"),pairs=sec("hfp"),bal=[...R.querySelectorAll(":scope>section")].find(x=>/^สมดุลของเบอร์/.test((x.querySelector("h2")||{}).textContent||"")),score=sec("hk1"),pyr=R.querySelector("section.pyrtz"),more=S.querySelector(".skmore"),stock=$("stockrec");
+  // 1 เรียงเนื้อหาฟรีให้จบก่อน แล้วค่อยเสนอ 399
+  if(pairs)S.after(pairs);if(bal)(pairs||S).after(bal);
+  if(more){const G=document.createElement("section"),D=document.createElement("details");G.className="card skextra";D.className="fold";D.innerHTML="<summary><h2>ที่มาของคะแนน บันทึกและแชร์ผล</h2></summary>";
+   [...S.querySelectorAll(".easy>p.note,.easy>details")].filter(x=>/^เปอร์เซ็นต์บอกว่า|พลังของเลขแต่ละตัว/.test(x.textContent.trim())).forEach(x=>D.append(x));
+   if(score)D.append(score);D.append(more);if(pyr)D.append(pyr);G.append(D);(bal||pairs||S).after(G);}
+  // 2 คำชวนซื้อเหลือปุ่มเดียวกับแถบลอย กดแล้วค่อยเปิดช่องโอนเงินและแนบสลิป
+  R.querySelectorAll(".midcta,.plk-next").forEach(e=>e.remove());
+  R.querySelectorAll(".dprev a[data-j2=hpay]").forEach(e=>{const b=e.closest(".btns");(b||e).remove();});
+  const ck=$("plkCheck");
+  if(pay&&ck&&pay.contains(ck)&&ck.parentElement===pay){
+   const W=document.createElement("div");W.id="payopen";W.hidden=true;const L=[];for(let n=ck;n;n=n.nextSibling)L.push(n);
+   const T=pay.querySelector(".payteaser ul"),U=pay.querySelector(":scope>ul.plain");if(T&&U){[...U.children].forEach(x=>{if(!x.classList.contains("pdup"))T.append(x);});U.remove();}
+   const X=document.createElement("details");X.className="libd";X.id="payinfo2";X.innerHTML="<summary>เงื่อนไข รีวิว และตัวอย่างรายงาน</summary>";
+   const eb=[...pay.querySelectorAll(":scope>p.note")],mv=[pay.querySelector(".cpbadge"),pay.querySelector(".payrev"),...eb,pay.querySelector(".smp")].filter(Boolean);X.append(...mv);
+   const B=document.createElement("div");B.className="paygo plk-next";B.innerHTML='<button type="button" class="primary" id="paybuy" data-plk-action="buy" aria-expanded="false" aria-controls="payopen">ซื้อรายงาน '+PAY.amount+' บาท</button><a href="#hpay" class="plk-preview" data-plk-preview>ดูตัวอย่างรายงาน</a><button type="button" id="payhave">มีรหัสปลดล็อกแล้ว</button>';
+   pay.append(B,X,W);W.append(...L);
+   $("paybuy").onclick=()=>{cntHit("b-buy-click");goPay();};
+   $("payhave").onclick=()=>{payOpen();const c=$("ucode"),d=c&&c.closest("details");if(d)d.open=true;if(c){c.scrollIntoView({block:"center"});c.focus({preventScroll:true});}};
+  }
+  // 3 ปุ่ม LINE เหลือชุดเดียวท้ายหน้า
+  const cta=R.querySelector("section.cta");if(cta){[...cta.querySelectorAll(":scope>.btns")].forEach(x=>{if(/แอดไลน์อย่างเดียว/.test(x.textContent))x.remove();});const pk=[...cta.querySelectorAll(":scope>details.libd")].find(d=>/แพ็กเกจและราคา/.test(d.textContent)),pn=pk&&pk.nextElementSibling;if(pn&&pn.matches("p.note")&&/การวางเบอร์/.test(pn.textContent))pk.append(pn);cta.querySelectorAll(':scope>.btns>a').forEach(a=>{a.classList.add("skline");a.parentElement.classList.add("plk-next","ctaln");});}
+  // 4 คำถามเพิ่มเติมพับไว้ เบอร์แนะนำเหลือชุดเดียว
+  fold(R.querySelector("section.askbox"));
+  if(stock)R.querySelectorAll('a[data-j2="hsr"]').forEach(a=>{const x=a.closest("section");if(x&&x!==stock&&x.parentElement===R)x.remove();});
+  R.querySelectorAll(":scope>section").forEach(x=>{if(x!==S&&!x.textContent.trim())x.remove();});
+ }
  function skin(isSample){
   const R=$("result"),h=R&&R.querySelector("#h1r");R.classList.toggle("sk",!!h);if(!h||document.body.classList.contains("pr"))return;
   const S=h.closest("section"),num=S.querySelector(":scope>.num"),ver=S.querySelector(":scope>.verdict"),sum=S.querySelector(":scope>.sumline"),easy=S.querySelector(":scope>.easy");if(!num||!ver||!easy)return;
@@ -11680,7 +11715,7 @@ function clubPinHtml(inp,ch){
    const rf=c.nextElementSibling,k=rf?rf.textContent.indexOf("ถ้าเปิดผลไม่ได้"):-1;if(k>0&&!rf.children.length){const x=rf.textContent;rf.textContent=x.slice(0,k);const s=document.createElement("span");s.className="skrefund";s.textContent=x.slice(k);rf.append(s);}}
   const pb=R.querySelector("section.pay .paybox");
   if(pb&&!isSample){const a=document.createElement("h3");a.className="skstep";a.innerHTML="<b>1</b>";a.append("โอนเงิน "+PAY.amount+" บาท");pb.before(a);const s=[...R.querySelectorAll("section.pay h3.sub")].find(x=>/แนบสลิปตรงนี้/.test(x.textContent));if(s){s.classList.add("skstep");s.insertAdjacentHTML("afterbegin","<b>2</b>");}}
-  extras();seeUp();
+  extras();seeUp();if(!isSample){try{lean();}catch(e){}extras();}
   if(nav){const A=[...nav.querySelectorAll("a[data-j]")],g=a=>{const e=$(a.dataset.j);return e&&(e.closest("section")||e);};let w=0;
    const up=()=>{w=0;if(!nav.isConnected){removeEventListener("scroll",on);return;}let c=A[0];A.forEach(a=>{const s=g(a);if(s&&s.getBoundingClientRect().top<140)c=a;});A.forEach(a=>a===c?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"));},on=()=>{if(!w)w=requestAnimationFrame(up);};
    addEventListener("scroll",on,{passive:true});up();}
