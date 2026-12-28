@@ -5,7 +5,7 @@
 <script>if(location.protocol==="http:"&&/(^|\.)palangtuaylek\.com$/.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0907">
-<meta name="plk-base" content="2b9fdd8206838a6c09771717d43a9adbac5001c6">
+<meta name="plk-base" content="b0a4474be2bd20ca8dd5769d72f34aa431c13477">
 <title>เช็คเบอร์มงคล วิเคราะห์เบอร์มือถือ ตามวันเกิด | ความลับพลังตัวเลข</title>
 <meta name="description" content="ทำนายเบอร์มือถือ วิเคราะห์เบอร์ เช็คเบอร์มงคล เทียบกับพื้นดวงจริงของคุณ ดูการงาน การเงิน ความรัก ตามวันเกิด อาชีพ และวัย โดย ความลับพลังตัวเลข">
 <meta name="keywords" content="วิเคราะห์เบอร์มือถือ,ดูเบอร์มงคล,เบอร์มงคล,เบอร์ถูกโฉลก,ผลรวมเบอร์,วิเคราะห์เบอร์ฟรี,เลขศาสตร์,ทะเบียนรถมงคล,บ้านเลขที่มงคล,ความลับพลังตัวเลข">
@@ -644,11 +644,12 @@ aside#plkGaChoice button{background:#2a2018!important;color:#f3e9dc!important;bo
     return box;
   }
   const KEY = {'98': 'GF', '89': 'FG', '87': 'FE', '78': 'EF', '67': 'DE', '76': 'ED', '56': 'CD', '65': 'DC', '54': 'CB', '45': 'BC', '34': 'AB', '43': 'BA', '93': 'GA', '32': 'A2', '21': '21'}, GK = {good: 'g', fair: 'm', warn: 'b'};
+  const GAW = {g: 'คู่ดี', m: 'คู่กลาง', b: 'คู่ควรระวัง'}; // ตำแหน่งคู่ครองใช้เกรดตามบทความคู่ครอง เหมือนหน้าวิเคราะห์
   function build(p, d, sample) {
     const at = (a, b, t, v) => (d.r && posRead(d.r, KEY['' + a + b], t, GK[kind(v[0])])) || v[2];
     const n = {good: 0, fair: 0, warn: 0}, box = document.createDocumentFragment(), duo = el('div', 'duo'), list = el('ul', 'pairs');
     const tr = d.p[p[8] + p[9]][3], tailCare = !!tr && !/^วางท้ายได้ดี/.test(tr); // กฎวางท้าย ใช้เกรดเดียวกับหน้าวิเคราะห์
-    const read = (a, b) => { const t = p[a] + p[b]; let v = d.p[t]; if (a + b === 17 && a > 7 && tailCare && kind(v[0]) !== 'warn') v = ['คู่กลางค่อนระวัง', ...v.slice(1)]; n[kind(v[0])]++; return [t, v]; };
+    const read = (a, b) => { const t = p[a] + p[b]; let v = d.p[t]; if (a + b === 17 && a > 7 && tailCare && kind(v[0]) !== 'warn') v = ['คู่กลางค่อนระวัง', ...v.slice(1)]; if (a === 9 && b === 3 && d.g && d.g[t]) v = [GAW[d.g[t]], ...v.slice(1)]; n[kind(v[0])]++; return [t, v]; };
     for (const [where, a, b, way, ic] of TAIL) {
       const [t, v] = read(a, b), k = kind(v[0]);
       duo.append(el('div', '', el('div', 'reading', el('strong', '', t), el('span', '', icon(ic), way)), el('b', '', where), el('div', 'pair-label', el('span', '', v[1]), el('span', 'grade ' + k, /กลางค่อนระวัง/.test(v[0]) && tailCare ? 'กลางค่อนระวัง' : word[k])), el('p', '', at(a, b, t, v)), ...(a === 8 && tr ? [el('p', '', 'เรื่องการวางท้ายเบอร์ ' + tr)] : [])));
