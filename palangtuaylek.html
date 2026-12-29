@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://www.palangtuaylek.com/palangtuaylek.html">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b0907">
-<meta name="plk-base" content="38e3cc028343430873ac6caa57942d917c858465">
+<meta name="plk-base" content="554734e5851bd8add4b98bb27780a605622c6eb5">
 <script>/* ลิงก์ลงเบอร์ฝากขายในแชตไลน์: เก็บข้อมูลไว้ในแท็บนี้แล้วเปิดหน้าแอดมิน ตัดเบอร์ออกจากลิงก์ก่อนตัววัดผลทำงาน */(function(){function g(){try{var m=location.hash.match(/^#fak-(0\d{9}-\d{1,7}-[0-4])$/);if(!m)return false;sessionStorage.setItem("plk_fak",m[1]);history.replaceState(null,"",location.pathname+"#admin");return true}catch(e){return false}}g();window.addEventListener("hashchange",function(){if(g())location.reload()})})();</script>
 <script>
 /* ===== PLKPAY ระบบปลดล็อกแบบตรวจที่หลังบ้าน (ใช้ร่วมกันทุกหน้า: palangtuaylek ebook duang) =====
@@ -3435,7 +3435,7 @@ function pairCard(p,r,inp){
   const PG=posGrade(p,r,inp), g=PG.g, wl=p.w0>=8?"ส่งผลแรงมาก":p.w0>=5?"ส่งผลปานกลาง":"ส่งผลน้อย";
   const where="หลักที่ "+(p.i[0]+1)+" กับ "+(p.i[1]+1);
   let body=p.info[1]+" "+p.info[2]+" อยู่ตำแหน่งนี้แปลว่า"+CTX[p.k][g];
-  const pt=r.stg?"":posRead(PPOS,p.k,p.s,g), dm=pt?null:deepMean(p,"");
+  const pt=r.stg?"":posRead(PPOS,p.k,p.s,g), dm=pt?null:deepMean(p,g,r.stg);
   if(p.k==="AB"){const rv=p.s[1]+p.s[0],ri=pairInfo(+rv);body=rv===p.s?"ทั้งทรัพย์และปัญหาเข้ามาในรูปแบบของ "+p.s+" "+p.info[1]+" "+p.info[2]:"ทรัพย์เข้ามาในรูปแบบของ "+p.s+" "+p.info[1]+" "+p.info[2]+" ส่วนปัญหาเข้ามาในรูปแบบของ "+rv+" "+ri[1]+" "+ri[2];}
   if(pt){body=p.info[1]+" "+pt;if(p.k==="AB"&&p.s[0]!==p.s[1]){const q=r.pos.find(z=>z.k==="BA");if(q)body+=" ส่วนด้านปัญหาให้อ่านกลับเป็น "+q.s+" "+posRead(PPOS,"BA",q.s,posGrade(q,r,inp).g);}}
   const ctx=pairContext(p,r,inp).map(([k,t])=>`<div class="ctx"><b>${k}</b><span>${t}</span></div>`).join("");
@@ -3664,7 +3664,7 @@ function behGroups(inp,r){
   // พลังความคิด 5 7 9 16 61
   if(K.think>=5||(K.think>=4&&(tc.length||K.drv===0))){let sc=-0.25;const t=["7 ตัวหลังมีพลังความคิด (เลข 5 7 9 และคู่ 16 61) รวม "+K.think+" จุด ความคิดหนักเกินไป"],why=[];
     if(tc.length){sc-=0.15;why.push("พื้นดวงเป็นคนคิดเยอะอยู่แล้ว ("+tc[0]+")");}
-    if(gfThink){sc-=0.1;why.push("ตำแหน่งตัวตนและความคิดเป็น "+String(gf).padStart(2,"0")+" ยิ่งเก็บเรื่องไว้ในใจ");}
+    if(gfThink){sc-=0.1;why.push("ตำแหน่งตัวตนและความคิดเป็น "+n[9]+n[8]+" ยิ่งเก็บเรื่องไว้ในใจ");}
     if(K.heart===0){sc-=0.05;why.push("ไม่มีเลข 2 หรือ 6 มาช่วยให้ใจเบา");}
     if(gks.includes("wisdom")){sc*=0.6;why.push("งานของคุณใช้ความคิดเป็นหลัก จึงหนักน้อยกว่าคนทั่วไป");}
     out.push({k:"think",sc:+sc.toFixed(2),ttl:"ความคิดหนักเกินไป",beh:"เครียดง่าย ไม่ค่อยร่าเริง คิดวนเรื่องเดิม",h:"สุขภาพจิตเสียได้ง่าย นอนไม่หลับ ปวดหัวจากความเครียด",t:t.concat(why).join(" "),why});}
@@ -4801,7 +4801,7 @@ function behHtml(inp,r){
   const ex=EB.filter(x=>x.sc<0&&x.beh);
   if(NF&&NF.c>2) ex.push({ttl:"เลข 9 ซ้ำ "+NF.c+" ตัว",beh:DIGIT_CORE[9].over,h:DIGIT_CORE[9].hl,why:[]});
   const exH=ex.length?`<ul class="plain">${ex.map(x=>`<li><p class="para"><b>${x.ttl}</b> พฤติกรรมที่ออกมาคือ${x.beh} ถ้าเป็นแบบนี้ซ้ำนาน ๆ ${x.h}${x.why&&x.why.length?`<br><span class="note">${x.why.join(" ")}</span>`:""}</p></li>`).join("")}</ul>`
-    :`<p class="para">เบอร์นี้ไม่มีพลังด้านไหนเกินจนสุดโต่ง พฤติกรรมจึงไม่ไปสุดทางจนกระทบสุขภาพ</p>`;
+    :`<p class="para">เบอร์นี้ไม่มีพลังด้านไหนมากจนกลายเป็นพฤติกรรมสุดโต่ง</p>`;
   // สิ่งที่ขาด
   const lk=[]; need.filter(d=>d>0&&K.c[d]===0&&r.ds.cls[d]!=="b"&&!(DRIVE_D.includes(d)&&has("drv"))).slice(0,2).forEach(d=>lk.push("งาน"+jt+"ใช้"+DIGIT_CORE[d].nm+" แต่ 7 ตัวหลังไม่มีเลข "+d+" พลังนี้จึงไม่ได้มาจากตัวเลขโดยตรง ถ้าคู่อื่นในเบอร์ไม่ได้ช่วยแทน มักจะ"+DIGIT_CORE[d].lack));
   if(K.heart===0) lk.push("ไม่มีเลข 2 หรือเลข 6 เลย ชีวิตเน้นงานจนแห้ง ความสุขเล็ก ๆ ในแต่ละวันหายไป");
@@ -5330,7 +5330,7 @@ function pairMoreHtml(inp,r,p,g){
   if(pos) o.push(`<p><b>ในตำแหน่ง${esc(p.n)}</b> ${esc(pos)}</p>`);
   if(!d) o.push(`<p><b>ความหมายของคู่ ${p.s}</b> ${esc(p.info[2])}</p>`);
   if(d) o.push(`${pos?"":`<p class="note">ด้านล่างคือความหมายกว้าง ๆ ของคู่ ${p.s} ทุกเรื่อง ไม่เฉพาะตำแหน่ง${esc(p.n)}</p>`}<p><b>ภาพรวม</b> ${esc(d[0])}</p><p><b>การงานและการเงิน</b> ${esc(d[1])}</p><p><b>ความรัก</b> ${esc(d[2])}</p><p><b>ข้อควรระวัง</b> ${esc(d[3])}</p>`);
-  const why=[]; if(base!==g) why.push("ตามตำราคู่นี้เป็นคู่"+GT[base]+" แต่เมื่อคิดรวมกับดวงและเพศของคุณ จึงให้ผล"+GT[g]);
+  const why=[]; if(base!==g) why.push("ตามตำราคู่นี้เป็นคู่"+GT[base]+" แต่เมื่อดูตำแหน่งที่อยู่และข้อมูลของคุณแล้ว จึงให้ผล"+GT[g]);
   if(p.info[3]) why.push(p.info[3]);
   o.push(`<p><b>เทียบกับดวงคุณ</b> ${esc(digitFitTxt(p.s,r))}${why.length?" "+esc(why.join(" ")):""}</p>`);
   return `<details class="libd pmore"><summary>อ่านเพิ่มเติม</summary>${o.join("")}</details>`;
@@ -5359,9 +5359,19 @@ function triMoreHtml(inp,r,t,sx){
 function balanceHtml(inp,r){try{
   if(r.stg||!r.n||r.n.length<10) return "";
   const EB=energyBalance(inp,r).filter(x=>x.sc<0&&x.beh), NB=numBalance(inp.phone), has=k=>EB.some(x=>x.k===k), L=[];
+  const senior=r.AG&&r.AG.k==="senior";
   const od=k=>({calm:0,drv:1,rep:2})[k]===undefined?3:({calm:0,drv:1,rep:2})[k];EB.sort((a,b)=>od(a.k)-od(b.k)).forEach(x=>{if(L.length<3)L.push([x.ttl,x.beh,(x.why||[]).slice(0,3).join(" ").replace(/^และ/,"")]);});
-  NB.list.forEach(x=>{if(L.length<3&&!(x[0]==="นิ่งเกินไป"&&has("calm"))&&!(x[0]==="แรงเกินไป"&&has("drv"))&&!(/^เลข \d ซ้ำ/.test(x[0]))) L.push([x[0],x[1],r.AG&&(r.AG.k==="work"||r.AG.k==="mid")&&NB.still?"วัยสร้างตัวต้องมีแรงลงมือ พลังนิ่งแบบนี้จึงเสียโอกาสได้":r.AG&&r.AG.k==="senior"&&NB.still?"วัยนี้นิ่งได้ ไม่เสียหาย":""]);});
-  if(!L.length) return `<section class="card"><h2>สมดุลของเบอร์</h2><p class="para">พลังใน 7 ตัวหลังไม่หนักไปด้านเดียว ไม่มีด้านไหนมากจนเสียสมดุล</p></section>`;
+  NB.list.forEach(([title,body])=>{
+    if(L.length>=3||/^เลข \d ซ้ำ/.test(title)) return;
+    if(title==="นิ่งเกินไป"&&(has("calm")||senior)) return;
+    if(title==="แรงเกินไป"&&has("drv")) return;
+    if(senior&&title==="ขาดแรงผลัก") return;
+    const work=r.AG&&(r.AG.k==="work"||r.AG.k==="mid");
+    L.push([title,body,work&&NB.still?"วัยทำงานต้องมีแรงลงมือ พลังนิ่งแบบนี้จึงเสียโอกาสได้":""]);
+  });
+  if(senior&&L.length<3&&NB.list.some(x=>x[0]==="นิ่งเกินไป")&&!has("calm"))
+    L.push(["ความนิ่งกับช่วงวัย","วัยนี้นิ่งได้ ไม่เสียหาย",""]);
+  if(!L.length) return `<section class="card"><h2>สมดุลของเบอร์</h2><p class="para">เทียบกับวัย อาชีพ และพื้นดวงของคุณแล้ว ไม่มีด้านไหนมากจนเสียสมดุล</p></section>`;
   return `<section class="card"><h2>สมดุลของเบอร์</h2><p class="note" style="margin:0 0 8px">คู่ดีก็มีมากเกินไปได้ ผมดูจาก 7 ตัวหลัง เทียบกับวัย อาชีพ และพื้นดวงของคุณ</p><ul class="plain">${L.map(x=>`<li><b>${esc(x[0])}</b> ${esc(x[1])}${x[2]?`<br><span class="note">${esc(x[2])}</span>`:""}</li>`).join("")}</ul></section>`;
 }catch(e){return "";}}
 function freePairsHtml(inp,r){
@@ -9871,8 +9881,8 @@ function posRead(T,k,s,g){
 function numBalance(ph){
   const s=[...String(ph)].slice(3).map(Number),c=d=>s.filter(x=>x===d).length,drv=s.filter(d=>[1,3,7,8].includes(d)).length,o=[];
   const c45=c(4)+c(5),c56=c(5)+c(6),soft=s.filter(d=>[2,4,5,6].includes(d)).length;
-  if(c56>=4&&drv<=1) o.push(["นิ่งเกินไป","มีเลข 5 กับ 6 รวม "+c56+" ตัว แต่"+(drv?"มีเลขขยัน 1 3 7 8 แค่ "+drv+" ตัว":"ไม่มีเลขขยัน 1 3 7 8 เลย")+" คู่ 56 65 เป็นคู่ดี แต่พอมีเกือบทั้งเบอร์จะทำให้ช้า รักสบาย ผัดงาน"]);
-  if(c45>=5||(c45>=4&&c(4)>=1&&c(5)>=3)) o.push(["คิดเยอะเกินไป","มีเลข 4 กับ 5 รวม "+c45+" ตัว คู่ 45 54 ให้ปัญญา แต่พอมีเกือบทั้งเบอร์จะคิดนาน พิจารณานาน จนพลาดจังหวะ"]);
+  if(c56>=4&&drv<=1) o.push(["นิ่งเกินไป","มีเลข 5 กับ 6 รวม "+c56+" ตัว แต่"+(drv?"มีเลขขยัน 1 3 7 8 แค่ "+drv+" ตัว":"ไม่มีเลขขยัน 1 3 7 8 เลย")+(/56|65/.test(s.join(""))?" คู่ 56 65 เป็นคู่ดี แต่เมื่อเลขกลุ่มนี้มีมากจะทำให้ช้า รักสบาย ผัดงาน":" เมื่อเลขกลุ่มนี้มีมากจะทำให้ช้า รักสบาย ผัดงาน")]);
+  if(c45>=5||(c45>=4&&c(4)>=1&&c(5)>=3)) o.push(["คิดเยอะเกินไป","มีเลข 4 กับ 5 รวม "+c45+" ตัว"+(/45|54/.test(s.join(""))?" คู่ 45 54 ให้ปัญญา แต่เมื่อเลขกลุ่มนี้มีมากจะคิดนาน พิจารณานาน จนพลาดจังหวะ":" เมื่อเลขกลุ่มนี้มีมากจะคิดนาน พิจารณานาน จนพลาดจังหวะ")]);
   if(!o.length&&soft>=5&&drv===0) o.push(["ขาดแรงผลัก","7 ตัวหลังเป็นเลขศุภเคราะห์ 2 4 5 6 เกือบทั้งหมด ไม่มีเลขขยัน 1 3 7 8 เลย ชีวิตราบรื่นแต่เฉยได้ง่าย"]);
   if(drv>=5) o.push(["แรงเกินไป","มีเลขขยัน 1 3 7 8 ถึง "+drv+" ตัว ลุยเก่งแต่เหนื่อย ใจร้อน พักไม่เป็น"]);
   const OV={0:"เรื่องฉับพลันเข้ามาบ่อย แผนไม่นิ่ง",1:"ศักดิ์ศรีสูง ไม่ยอมใคร",2:"ใจอ่อน อารมณ์ขึ้นลง",3:"ใจร้อน ปะทะง่าย",4:"พูดเยอะ คิดหลายเรื่องพร้อมกัน",5:"คิดเยอะ ตัดสินใจช้า",6:"รักสบาย ใช้เงินตามใจ",7:"เครียด แบกภาระ",8:"อยากได้เร็ว เสี่ยงเกินตัว",9:"เชื่อความรู้สึกมากกว่าเหตุผล"};
@@ -9883,10 +9893,10 @@ const PPOS={"00":["คิดไม่เหมือนใคร คาดเด
 // ป้ายเกรดของตำแหน่งปัญหาและอุปสรรค ใช้คำว่ารับมือได้ แทนคำว่าดี
 function posLab(p,lab){if(p.k!=="BC"&&p.k!=="BA")return lab;return /ควรระวัง|ไม่/.test(lab)?lab:/^ดี/.test(lab)?"รับมือได้":/ค่อนดี/.test(lab)?"พอรับมือได้":"ต้องคอยดูแล";}
 const ASPECT_LD={DE:1,AB:1,BC:3,BA:3,GA:2,A2:0,"21":0};
-function deepMean(p,g){
+function deepMean(p,g,stage){
   const lab=POS_ASPECT[p.k]; if(!lab) return null;
-  {const t=g&&posRead(PPOS,p.k,p.s,g);if(t) return [lab,t];}
-  if(ASPECT_T[p.k]){const ds=[...new Set(p.s.split("").map(Number))];const e=ds.map(x=>EN2[x]).join(" และ");return [lab,ASPECT_T[p.k][p.info[0]].replace("{e}",e)];}
+  {const t=!stage&&g&&posRead(PPOS,p.k,p.s,g);if(t) return [lab,t];}
+  if(ASPECT_T[p.k]){const ds=[...new Set(p.s.split("").map(Number))];const e=ds.map(x=>EN2[x]).join(" และ");return [lab,ASPECT_T[p.k][g||p.info[0]].replace("{e}",e)];}
   const d=LD[p.s]; if(!d) return null; return [lab,d[ASPECT_LD[p.k]]];
 }
 function jobFitV(k,jt){const t=jobFit(k,jt);return t.includes("ไม่ค่อยเหมาะ")?-1:t?1:0;}
