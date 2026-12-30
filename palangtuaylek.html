@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://www.palangtuaylek.com/palangtuaylek.html">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b0907">
-<meta name="plk-base" content="fa7a6c84856f120148cf88c5d03681ab7747a86a">
+<meta name="plk-base" content="a8e464e415614543d649a91e49ba6e6df9d15213">
 <script>/* ลิงก์ลงเบอร์ฝากขายในแชตไลน์: เก็บข้อมูลไว้ในแท็บนี้แล้วเปิดหน้าแอดมิน ตัดเบอร์ออกจากลิงก์ก่อนตัววัดผลทำงาน */(function(){function g(){try{var m=location.hash.match(/^#fak-(0\d{9}-\d{1,7}-[0-4])$/);if(!m)return false;sessionStorage.setItem("plk_fak",m[1]);history.replaceState(null,"",location.pathname+"#admin");return true}catch(e){return false}}g();window.addEventListener("hashchange",function(){if(g())location.reload()})})();</script>
 <script>
 /* ===== PLKPAY ระบบปลดล็อกแบบตรวจที่หลังบ้าน (ใช้ร่วมกันทุกหน้า: palangtuaylek ebook duang) =====
@@ -4541,7 +4541,7 @@ function pinHtml(inp,r,PL){
   if(!L.length) return "";
   const pr=c=>[0,1,2,3,4].map(i=>c.slice(i,i+2));
   const nm=v=>pairInfoG(+v,inp.sex)[1];
-  return `<section class="card" aria-labelledby="hpin"><h2 id="hpin">รหัส 6 หลักเสริมดวง <span class="pill g">แถมฟรี</span></h2>
+  return `<section class="card" aria-labelledby="hpin"><h2 id="hpin">รหัสมงคล 6 หลักเสริมดวง <span class="pill g">แถมฟรี</span></h2>
    <p class="note" style="margin:0 0 10px">${young?"ใช้เป็นรหัสล็อกหน้าจอมือถือหรือรหัสแอป เป็นตัวเลขที่ต้องกดทุกวัน ผมเลือกให้ทุกคู่ในรหัสเป็นคู่ดีที่ถูกกับดวงและวัยของคุณ":"ใช้เป็นรหัสล็อกหน้าจอมือถือ รหัส ATM หรือรหัสแอปธนาคาร เป็นตัวเลขที่ต้องกดทุกวัน ผมเลือกให้ทุกคู่ในรหัสเป็นคู่ดีที่ถูกกับดวงและงานของคุณ"} ${L[0]&&L[0].ok?"เปิดด้วยคู่ดึงเงินและโอกาส ปิดด้วยคู่ที่ช่วยเก็บเงินและคุมสติ":""}</p>
    <p class="note" style="margin:0 0 10px">เพื่อความปลอดภัย ใช้รหัสล็อกหน้าจอกับรหัส ATM คนละรหัส ไม่บอกรหัสกับใคร และไม่จดไว้คู่กับบัตร</p>
    <ul class="pairs">${L.map((x,i)=>{const P=pr(x.code);return `<li style="display:block"><div><b class="exn" style="font-size:1.3em;letter-spacing:.12em">${x.code}</b>${i===0?' <span class="pill g">แนะนำที่สุด</span>':""}</div>
@@ -5146,7 +5146,7 @@ function phoneUnlocked(inp){
   if(PLKPAY.phone(inp.phone,chartKey(inp))) return true;
   return legacyPhoneUnlocked(inp);}
 function phoneCodeNote(inp){const c=unlockCode(inp.phone); if(isOwner()||!c) return "";
-  return `<p class="note codekeep" style="margin:6px 0 0">รหัสของคุณคือ <b style="letter-spacing:2px;font-size:18px">${c}</b> แคปหน้าจอเก็บไว้ ถ้าเปลี่ยนมือถือ ใส่วันเกิดเดิม แล้วใส่รหัสนี้ในช่องรหัสปลดล็อก จะเปิดผลได้ทุกเบอร์ที่ตรวจไว้</p>`;}
+  return `<p class="note codekeep" style="margin:6px 0 0">รหัสของคุณคือ <b style="letter-spacing:2px;font-size:18px">${c}</b> แคปหน้าจอเก็บไว้ ถ้าเปลี่ยนมือถือ ใส่วันเกิดเดิม แล้วใส่รหัสนี้ในช่องรหัสปลดล็อก จะเปิดผลได้ทุกเบอร์ที่ตรวจไว้ รหัสนี้คนละรหัสกับรหัสมงคล 6 หลักที่แถมในรายงาน</p>`;}
 function chartPassNote(inp){if(isOwner()) return ""; const bun=bundleHas(), p=chartPass(inp); if(!p&&!bun) return "";
   const left=bun?99:Math.max(0,CP_N-p.ph.length), d=p?new Date(p.t+CP_DAYS*864e5):null;
   const head=bun?"แพ็กรวม ตรวจเบอร์อื่นของวันเกิดนี้ได้ทุกเบอร์":left?`ตรวจเบอร์อื่นของดวงนี้ได้อีก ${left} เบอร์ ไม่ต้องจ่ายเพิ่ม`:`ดวงนี้ตรวจครบ ${CP_N} เบอร์แล้ว`;
@@ -5352,13 +5352,6 @@ function payTeaserFill(){
 }
 function payTeaserWatch(){clearInterval(window._PAYW);let n=0;window._PAYW=setInterval(()=>{n++;const li=$("payex");if(!li||li.dataset.done||n>300){if(!li||li.dataset.done||n>300)clearInterval(window._PAYW);return;}
   const rc=li.getBoundingClientRect();if(rc.height&&rc.top<innerHeight+300&&rc.bottom>-300){clearInterval(window._PAYW);payTeaserFill();}},600);}
-function payReviewHtml(){
-  try{if(typeof REVIEWS==="undefined") return "";
-    const pick=["ความเชื่อมั่น","งานบริการ ลูกค้าดีขึ้น"].map(t=>REVIEWS.find(x=>x.tag===t)).filter(Boolean);
-    if(!pick.length) return "";
-    return `<div class="payrev"><p class="note" style="margin:0 0 4px">ข้อความจริงจากลูกค้าที่เปลี่ยนเบอร์กับผม</p>${pick.map(x=>`<p class="rvb" style="margin:4px 0">${shortTxt(x.msg[x.tag==="ความเชื่อมั่น"?0:0],140)}</p>`).join("")}</div>`;
-  }catch(e){return "";}
-}
 // กล่องสั้นใต้คะแนน ชวนดูผลเจาะลึก คนส่วนใหญ่ไม่เลื่อนลงไปถึงกล่อง 399
 function topDeepCtaHtml(inp,r){
   try{let ng=0,nb=0;if(r&&r.ds&&r.ds.cls){const c=r.ds.cls;for(let d=0;d<10;d++){if(c[d]==="g")ng++;else if(c[d]==="b")nb++;}}
@@ -5381,12 +5374,11 @@ function payHtml(inp,r){
       <li class="pdup">คู่เลขที่แนะนำให้มีในเบอร์ และควรวางตรงไหน</li>
       <li class="pdup">ตัวอย่างการจัดวางเลข 5 เบอร์ ที่เข้ากับดวงและอาชีพของคุณ</li>
       <li><b>แถมฟรี</b> ฤกษ์เปิดเบอร์ เฉพาะพื้นดวงของคุณ เรียงจากฤกษ์ที่ดีที่สุด พร้อมวิธีเปิดเบอร์และวันที่ควรเลี่ยง</li>
-      <li><b>แถมฟรี</b> รหัส 6 หลักสำหรับล็อกหน้าจอและ ATM เลือกคู่เลขให้เข้ากับดวงและอาชีพของคุณ</li>
+      <li><b>แถมฟรี</b> รหัสมงคล 6 หลักสำหรับล็อกหน้าจอและ ATM เลือกคู่เลขให้เข้ากับดวงและอาชีพของคุณ</li>
     </ul>
-    ${payReviewHtml()}
-    <p class="note" style="margin:6px 0 0"><a href="#review" class="flink">ดูรีวิวจากลูกค้าที่เปลี่ยนเบอร์กับผมแล้ว</a></p>
+    <p class="note" style="margin:6px 0 0"><a href="#review" class="flink">อ่านรีวิวบริการร้อยเรียงเบอร์และเปลี่ยนเบอร์</a> เป็นคนละบริการกับรายงานนี้</p>
     ${sampleHtml("phone")}
-    ${inp?'<div id="plkCheck" tabindex="-1"></div>':""}
+    ${inp?'<div id="plkCheck" tabindex="-1"></div><button type="button" class="ghost" id="payedit">แก้ไขข้อมูลก่อนชำระเงิน</button>'+payGetHtml():""}
     ${isB()?`<div class="bsteps"><h3 class="sub">ชำระเงิน 3 ขั้น</h3><ol class="bst"><li>ตรวจยอด <b>${PAY.amount} บาท</b> รายงานเจาะลึก ${CP_N} เบอร์ ใน ${CP_DAYS} วัน</li><li>สแกนคิวอาร์ หรือคัดลอกเลขบัญชีไปโอน</li><li>แนบสลิปด้านล่าง กดตรวจสลิป ผลเปิดให้ทันที</li></ol></div>`:""}
     <div class="paybox">
       <img id="payqr" src="${PAY.qr}" alt="คิวอาร์พร้อมเพย์" width="200" height="200">
@@ -5561,7 +5553,7 @@ function bOfferHtml(inp){
    ["คู่เลขที่ควรมี และตำแหน่งที่ควรวาง","ไม่มี","มี"],
    ["ตัวอย่างการจัดวางเลข 5 เบอร์ ตามดวงและอาชีพ","ไม่มี","มี"],
    ["คำอ่านพีระมิดทีละชั้น","เห็นภาพ","มี"],
-   ["ฤกษ์เปิดเบอร์ และรหัส 6 หลักสำหรับหน้าจอและ ATM","ไม่มี","แถมฟรี"],
+   ["ฤกษ์เปิดเบอร์ และรหัสมงคล 6 หลักสำหรับหน้าจอและ ATM","ไม่มี","แถมฟรี"],
    ["จำนวนเบอร์","ทีละเบอร์",CP_N+" เบอร์ ใน "+CP_DAYS+" วัน"]];
   return `<div class="boffer">
    <p class="bhl">เบอร์ที่ดีสำหรับคนอื่น อาจไม่ใช่เบอร์ที่เหมาะกับคุณ</p>
@@ -5574,11 +5566,11 @@ function bOfferHtml(inp){
    <div class="bcmpw"><table class="bcmp"><thead><tr><th>สิ่งที่ได้</th><th>ฟรี</th><th>${PAY.amount} บาท</th></tr></thead><tbody>${T.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td><b>${x[2]}</b></td></tr>`).join("")}</tbody></table></div></div>`;
 }
 function bFaqHtml(){
-  const Q=[["รายงาน "+PAY.amount+" บาท ได้รับอะไรบ้าง","คำอ่านทุกตำแหน่งของเบอร์คู่กับพื้นดวงเต็ม คุณภาพเลข 0 ถึง 9 ในดวงคุณ คู่เลขที่ควรมีและตำแหน่งที่ควรวาง ตัวอย่างการจัดวางเลข 5 เบอร์ตามดวงและอาชีพ คำอ่านพีระมิดทีละชั้น แถมฤกษ์เปิดเบอร์และรหัส 6 หลักสำหรับหน้าจอและ ATM"],
+  const Q=[["รายงาน "+PAY.amount+" บาท ได้รับอะไรบ้าง","คำอ่านทุกตำแหน่งของเบอร์คู่กับพื้นดวงเต็ม คุณภาพเลข 0 ถึง 9 ในดวงคุณ คู่เลขที่ควรมีและตำแหน่งที่ควรวาง ตัวอย่างการจัดวางเลข 5 เบอร์ตามดวงและอาชีพ คำอ่านพีระมิดทีละชั้น แถมฤกษ์เปิดเบอร์และรหัสมงคล 6 หลักสำหรับหน้าจอและ ATM"],
    ["ตรวจได้กี่เบอร์",CP_N+" เบอร์ ภายใน "+CP_DAYS+" วัน สำหรับพื้นดวงเดียว จ่ายแล้วเปิดเบอร์นี้ได้ทันที เบอร์อื่นให้ใส่วันเกิดเดิมในเครื่องเดิมแล้วกดวิเคราะห์ ผลเจาะลึกเปิดให้เอง เปิดเบอร์เดิมซ้ำไม่นับสิทธิ์เพิ่ม"],
    ["ใช้กับคนอื่นได้ไหม","สิทธิ์ผูกกับวันเกิด เวลาเกิด และเพศที่ใช้ตอนซื้อ ถ้าเป็นคนอื่นคือคนละพื้นดวง ต้องซื้อแยก"],
    ["ไม่ทราบเวลาเกิดทำอย่างไร","ติ๊กช่องไม่ทราบเวลาเกิดในฟอร์มได้ ผลยังอ่านได้ ส่วนที่ขึ้นกับเวลาเกิดจะเป็นแนวทาง ถ้ารู้เวลาเกิดภายหลัง ต้องนับเป็นอีกพื้นดวง"],
-   ["กลับมาอ่านผลหรือเปลี่ยนมือถือทำอย่างไร","หลังเปิดผล ให้เก็บรหัส 6 หลักไว้ กลับมาใส่วันเกิดเดิม เบอร์เดิม แล้วใส่รหัสในช่องรหัสปลดล็อก เปิดได้แม้เปลี่ยนมือถือ"],
+   ["กลับมาอ่านผลหรือเปลี่ยนมือถือทำอย่างไร","หลังเปิดผล ให้เก็บรหัสปลดล็อก 6 หลักไว้ กลับมาใส่วันเกิดเดิม เบอร์เดิม แล้วใส่รหัสในช่องรหัสปลดล็อก เปิดได้แม้เปลี่ยนมือถือ"],
    ["จ่ายแล้วเปิดผลไม่ได้ทำอย่างไร","ทักไลน์ส่งสลิปมาได้เลย ผมแก้ให้ ถ้าแก้ไม่ได้คืนเงินเต็มจำนวน"],
    ["รวมค่าเบอร์ไหม","ไม่รวม ค่ารายงานแยกจากค่าเบอร์ ค่าซิม และค่าร้อยเรียง"],
    ["ต่างจากร้อยเรียง 2,999 บาทอย่างไร","รายงาน "+PAY.amount+" บาท คุณอ่านเองบนเว็บ ได้คู่เลขที่ควรมีและตัวอย่างการจัดวาง ส่วน 2,999 บาท ผมร้อยเรียงเลขให้เฉพาะตัวตามดวง งาน และช่วงวัยของคุณ ปรึกษาและเช็กเบอร์กับผมได้ไม่จำกัดภายใน 30 วัน ถ้าครบแล้วยังหาเบอร์ไม่ได้ เอา 2,999 มาหักซื้อเบอร์กับผมได้ ถ้าอยากให้ผมจัดหาเบอร์พร้อมใช้เฉพาะบุคคล 5,999 บาทขึ้นไป ฟรีค่าร้อยเรียงและส่งซิมฟรี"]];
@@ -5639,6 +5631,22 @@ function phoneNextSteps(){
       <small>สองปุ่มสีเขียวจะเปิด LINE ให้กดส่งเอง โดยไม่แนบเบอร์หรือวันเกิด</small>
     </div>`;
 }
+// กลับไปที่ฟอร์ม ข้อมูลที่กรอกไว้ยังอยู่ครบ
+function formShow(el){for(let e=el;e;e=e.parentElement)if(e.tagName==="DETAILS")e.open=true;el.scrollIntoView({block:"center"});}
+function tryMine(){const k=["phone","sex","dd","mm","yy","hh","mi","prov"].find(i=>{const e=$(i);return e&&!e.value&&e.offsetParent!==null&&!(/^(hh|mi)$/.test(i)&&$("notime").checked);}),e=k?$(k):$("gobtn");formShow(e);e.focus({preventScroll:true});}
+function payEdit(){const n=$("plkChange");if(n){n.textContent="ข้อมูลเดิมยังอยู่ครบ แก้ช่องที่ต้องการ แล้วกดวิเคราะห์อีกครั้งก่อนชำระเงิน";n.hidden=false;}cntHit("pay-edit");for(const i of ["job","prov"])for(let e=$(i);e;e=e.parentElement)if(e.tagName==="DETAILS")e.open=true;(n||$("f")).scrollIntoView({block:"start"});}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-trymine],#payedit");if(!t)return;e.preventDefault();t.id==="payedit"?payEdit():tryMine();});
+// สรุปสิทธิ์จริงก่อนโอน และวิธีกลับมาเปิดผล
+function payGetHtml(){return `<div class="payget"><h3 class="sub">สิ่งที่คุณจะได้รับ</h3><ul class="plain">
+   <li>ชำระครั้งเดียว ${PAY.amount} บาท</li>
+   <li>ตรวจได้ ${CP_N} เบอร์ ภายใน ${CP_DAYS} วัน สำหรับ 1 พื้นดวง</li>
+   <li>เปิดผลเมื่อเว็บตรวจสลิปผ่าน</li>
+   <li>มีรหัสปลดล็อก 6 หลัก ไว้กลับมาเปิดผลอีกครั้ง</li>
+   <li>เปิดผลไม่ได้ ทักผมทาง <a href="${CONFIG.chatUrl}" target="_blank" rel="noopener" class="flink">LINE @367xgtjh</a> พร้อมสลิป</li></ul>
+   <details class="libd"><summary>กลับมาเปิดผลทีหลังทำอย่างไร</summary>
+   <p class="para"><b>มือถือเครื่องเดิม</b> เปิดเว็บด้วยเบราว์เซอร์เดิม ใส่เบอร์และวันเกิดเดิม แล้วกดวิเคราะห์ ผลที่ซื้อไว้จะเปิดให้</p>
+   <p class="para"><b>เปลี่ยนมือถือ หรือล้างข้อมูลเบราว์เซอร์</b> ใส่เบอร์ วันเกิด เวลาเกิด และเพศให้ตรงกับตอนซื้อ กดวิเคราะห์ แล้วกดปุ่มมีรหัสปลดล็อกแล้ว ใส่รหัสที่เก็บไว้ หรือเปิดจากลิงก์เปิดผลอีกครั้งที่คัดลอกได้หลังเปิดผล</p>
+   <p class="para">รหัสปลดล็อกกับรหัสมงคล 6 หลักที่แถมในรายงานเป็นคนละรหัส รหัสมงคลใช้ตั้งล็อกหน้าจอหรือ ATM ใช้เปิดผลไม่ได้</p></details></div>`;}
 function render(inp,r,isSample){
   finalScore(inp,r);
   r.band=bandOfLevel(r);
@@ -5675,9 +5683,9 @@ function render(inp,r,isSample){
     <p class="note">ถ้าเปิด LINE ไม่ได้ ให้เพิ่มเพื่อนด้วยไอดี @367xgtjh ครับ</p>
   </section>`;
   $("result").innerHTML=`
-  ${isSample?'<span class="sample">ตัวอย่างผลวิเคราะห์ ลองใส่ข้อมูลของคุณด้านบน</span>':""}
+  ${isSample?'<div class="smphead noprint"><span class="sample">ตัวอย่าง</span><p>ข้อมูลสมมติสำหรับแสดงตัวอย่าง กรุณากรอกข้อมูลเพื่อดูผลของคุณ</p><button type="button" class="primary" data-trymine>วิเคราะห์เบอร์ของฉัน</button></div>':""}
   <section class="card" aria-labelledby="h1r">
-    <h2 id="h1r">ผลเบอร์ของ${who}</h2>
+    <h2 id="h1r">${isSample?"ตัวอย่างผลวิเคราะห์":"ผลเบอร์ของ"+who}</h2>
     ${isSample?"":`<nav class="rjump" aria-label="ไปยังส่วนของผล"><a href="#" data-j="h1r">สรุป</a><a href="#" data-j="hfp">คู่เลข</a><a href="#" data-j="hpay" data-plk-action="buy">เจาะลึก 399</a><a href="#" data-j="hsr">เบอร์แนะนำ</a></nav>`}
     <div class="num" aria-label="เบอร์ ${inp.phone}">${numHtml}</div>
     <div class="verdict"><div class="score">${r.s1000} <small>/ 1000</small></div><div><span class="pill ${r.band[0]}">${r.band[1]}</span></div></div>
@@ -5756,7 +5764,7 @@ function render(inp,r,isSample){
   const sr=$("stockrec"); if(sr) sr.addEventListener("click",e=>{const b=e.target.closest("button[data-ph]");if(!b)return;
     $("phone").value=b.dataset.ph;const i2=readForm();if(i2.error)return;render(i2,analyze(i2),false);$("result").scrollIntoView({behavior:"smooth",block:"start"});});
   if(isSample){
-    $("plkTryPhone").onclick=()=>{$("phone").focus();$("phone").scrollIntoView({block:"center"});};
+    $("plkTryPhone").onclick=tryMine;
   }else{
     const t=`ส่งข้อมูลจากเว็บความลับพลังตัวเลขครับ/ค่ะ\nชื่อ: ${(inp.fname+" "+inp.lname).trim()||"-"}\nชื่อเล่น: ${inp.nick||"-"}\nเพศ: ${inp.sex==="f"?"หญิง":"ชาย"}\nอาชีพ: ${inp.jobText||"-"}\nเกิด: ${inp.d} ${MONTHS[inp.m-1]} ${inp.y+543} เวลา ${inp.notime?"ไม่ทราบ":pad(inp.h)+"."+pad(inp.mi)}\nจังหวัดเกิด: ${inp.provName}\nเบอร์: ${inp.phone}\nคะแนนเบอร์: ${r.s1000}/1000 ${r.band[1]}\nลัคนา${SIGNS[lag]}${inp.lagOv>=0?" (เลือกเอง)":""}${(()=>{try{const A=AREAS.map(a=>areaPara(a,r,inp));const g=A.filter(x=>x.g==="g").map(x=>x.name),b=A.filter(x=>x.g==="b").map(x=>x.name);return (g.length?"\nเด่น: "+g.join(" "):"")+(b.length?"\nอยากให้ช่วยดู: "+b.join(" "):"");}catch(e){return "";}})()}`;
     const draft=$("plkReviewText"),copy=$("copy"),open=$("plkOpenLine"),status=$("plkCopyStatus");
@@ -8286,17 +8294,23 @@ const REVIEWS=[
   reply:"แจ๋วเลยครับ แบ่งเงินไปทำบุญสัก 5 ถึง 10 เปอร์เซ็นต์ครับ พื้นดวงมีส่วน ตัวเลขก็ส่งผลด้วยครับ"},
  {img:["r12"],tag:"ความเชื่อมั่น",who:"ลูกค้าที่แนะนำเพจให้เพื่อน",msg:["เคยวางมาหลายท่านค่ะ ได้ตามต้องการบ้างไม่ได้บ้าง แต่ตอนนี้เชื่อท่านนี้ที่สุด วิเคราะห์ลึกซึ้ง ไม่แบ่งเขียวแดง เน้นใช้งานตามเป้าหมาย","ลองอ่านบทความของท่านดูค่ะ ละเอียดยิบทุกเลข","(เพื่อนถามว่าค่าเบอร์อยู่ในเกณฑ์แบบไหน) ถูกจนตกใจ"]}
 ];
+// หมวดของรีวิว ยึดจากข้อความในแชตเท่านั้น (รหัสคือชื่อภาพใบแรกของรีวิว) ใบที่ไม่อยู่ในรายการนี้คือลูกค้าที่เปลี่ยนเบอร์กับผม
+const RV_OF={r17:"arr",r1:"self",r2:"self",r11:"self",r12:"self"};
+const RV_CAT=[["r399","รายงานวิเคราะห์เจาะลึก 399 บาท",""],["arr","บริการร้อยเรียงเบอร์","ผมวางแนวเลขให้ แล้วลูกค้าไปหาเบอร์เอง"],["num","บริการจัดหาและเปลี่ยนเบอร์","ลูกค้าที่เปลี่ยนมาใช้เบอร์ใหม่กับผม"],["self","ลูกค้าและผู้ติดตามเพจ","เลือกเบอร์เองตามความหมายจากเพจ หรือในแชตไม่ได้บอกว่าใช้บริการไหน"]];
+const RV_NOTE="ประสบการณ์ของแต่ละบุคคลอาจแตกต่างกัน การวิเคราะห์ตัวเลขเป็นศาสตร์ความเชื่อ ใช้ประกอบการตัดสินใจ";
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-rvgo]");if(b){const x=$("rv-"+b.dataset.rvgo);if(x)x.scrollIntoView({behavior:"smooth",block:"start"});}});
 function reviewRender(){
   const el=$("reviewpage"); if(el.dataset.built) return;
   if(!RVIMG){el.innerHTML='<p class="para">กำลังโหลดรีวิว...</p>';fetch("rvimg.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>{RVIMG=j;}).catch(()=>{RVIMG={};}).finally(()=>reviewRender());return;}
   el.innerHTML=`<div><a href="#" class="libback">กลับไปวิเคราะห์เบอร์</a></div>
-  <section class="card"><h2 id="hrev">รีวิวจากลูกค้าที่เปลี่ยนเบอร์</h2>
-   <div class="prose"><p>ข้อความจริงจากแชตของลูกค้าที่มาเปลี่ยนเบอร์และใช้ความหมายตัวเลขจากเพจ ผมปิดชื่อ รูป และเบอร์เต็มของลูกค้าไว้ทั้งหมดเพื่อความเป็นส่วนตัว</p></div></section>
-  ${REVIEWS.map(r=>`<section class="card rv"><div class="rvh"><span class="rvtag">${r.tag}</span>${r.time?`<span class="rvtime">${r.time}</span>`:""}</div>
+  <section class="card"><h2 id="hrev">รีวิวจากลูกค้า แยกตามบริการ</h2>
+   <div class="prose"><p>ข้อความจริงจากแชต ผมปิดชื่อ รูป และเบอร์เต็มของลูกค้าไว้ทั้งหมดเพื่อความเป็นส่วนตัว</p><p class="note">${RV_NOTE}</p></div>
+   <div class="rvchips">${RV_CAT.map(c=>`<button type="button" class="ghost${/r399|arr/.test(c[0])?" plk-hide":""}" data-rvgo="${c[0]}">${c[0]==="r399"?"รายงาน 399 บาท":c[1]+" "+REVIEWS.filter(r=>(RV_OF[r.img[0]]||"num")===c[0]).length}</button>`).join("")}</div></section>
+  ${RV_CAT.map(c=>c[0]==="r399"?`<section class="card rvcat plk-hide" id="rv-r399"><h2>${c[1]}</h2><div class="prose"><p>ตอนนี้ยังไม่มีรีวิวของรายงานนี้ลงไว้ ดูหน้าตารายงานจริงจากตัวอย่างข้อมูลสมมติด้านล่างแทนได้</p></div>${sampleHtml("phone")}</section>`:`<section class="card rvcat${c[0]==="arr"?" plk-hide":""}" id="rv-${c[0]}"><h2>${c[1]}</h2><p class="note" style="margin:0">${c[2]}</p></section>`+REVIEWS.filter(r=>(RV_OF[r.img[0]]||"num")===c[0]).map(r=>`<section class="card rv${c[0]==="arr"?" plk-hide":""}"><div class="rvh"><span class="rvtag">${r.tag}</span>${r.time?`<span class="rvtime">${r.time}</span>`:""}</div>
    <p class="rvwho">${r.who}</p>
    <div class="rvmsgs">${r.msg.map(m=>`<p class="rvb">${m}</p>`).join("")}</div>
    ${r.img&&r.img.some(k=>RVIMG[k])?`<div class="rvshots">${r.img.filter(k=>RVIMG[k]).map(k=>`<button type="button" class="rvshot" aria-label="ดูภาพแชตจริงแบบเต็ม"><img src="${RVIMG[k]}" alt="ภาพแชตจริงของลูกค้า ปิดชื่อและเบอร์แล้ว" loading="lazy"></button>`).join("")}<p class="note" style="margin:0">ภาพแชตจริง ปิดชื่อและเบอร์ลูกค้าแล้ว แตะเพื่อดูเต็ม</p></div>`:""}
-   ${r.reply?`<div class="rvr"><span class="rvrl">คำตอบจากผม</span><p>${r.reply}</p></div>`:""}</section>`).join("")}
+   ${r.reply?`<div class="rvr"><span class="rvrl">คำตอบจากผม</span><p>${r.reply}</p></div>`:""}</section>`).join("")).join("")}
   <section class="card"><div class="prose"><p><b>หมายเหตุ</b> ผลของแต่ละคนไม่เหมือนกัน ขึ้นกับพื้นดวง ช่วงเวลาของชีวิต และการลงมือทำของเจ้าของเบอร์ เบอร์ที่ดีช่วยหนุนจังหวะและโอกาส แต่ไม่ได้ทำแทนเรา</p></div>
    <div class="btns" style="margin-top:10px"><a data-plk-action="existing" href="${oaUrl("ปรึกษาเบอร์เดิม")}" target="_blank" rel="noopener noreferrer">แอดไลน์ปรึกษาเบอร์</a> <a href="#stock">ดูสต็อกเบอร์</a></div></section>
   <div><a href="#" class="libback">กลับไปวิเคราะห์เบอร์</a></div>`;
@@ -8708,7 +8722,7 @@ function policyRender(){
     <li>การลงทะเบียนซิม รับซิม หรือย้ายค่าย ผมแนะนำทุกขั้นตอน ติดตรงไหนทักถามได้ตลอด</li>
    </ol></section>
   <section class="card plk-hide"><h2>วิเคราะห์เจาะลึก 399 บาท</h2>
-   <p class="para">โอนแล้วอัปสลิป ผลเจาะลึกเปิดให้ทันที ถ้าเปิดผลไม่ได้ ทักไลน์มาพร้อมสลิป ผมแก้ให้ ถ้าแก้ไม่ได้ คืนเงินเต็มจำนวน</p></section>
+   <p class="para">1 พื้นดวง ตรวจได้ 5 เบอร์ ภายใน 30 วัน โอนแล้วอัปสลิป ผลเจาะลึกเปิดให้ทันที พร้อมรหัสปลดล็อก 6 หลัก เก็บไว้ใช้เปิดผลอีกครั้งเมื่อเปลี่ยนมือถือ ถ้าเปิดผลไม่ได้ ทักไลน์มาพร้อมสลิป ผมแก้ให้ ถ้าแก้ไม่ได้ คืนเงินเต็มจำนวน</p></section>
   <section class="card"><h2>ติดต่อผม</h2>
    <p class="para">ตอบไลน์ทุกวัน 9.00 ถึง 21.00 น.</p>
    <div class="btns"><a href="${CONFIG.chatUrl}" target="_blank" rel="noopener">แอดไลน์ ความลับพลังตัวเลข</a></div></section>
@@ -8876,7 +8890,7 @@ function aboutRender(){
     <li class="plk-hide"><span class="an">นามบัตรมงคลตามพื้นดวง</span><a href="#" class="pricebtn" data-go="card">299 บาท</a><span class="at">ผมออกแบบนามบัตรเฉพาะคุณ ใช้สีมงคลตามดวงของคุณ ส่งไฟล์ให้ทาง LINE</span></li>
     <li class="plk-hide"><span class="an">โลโก้มงคลตามพื้นดวง</span><a href="#" class="pricebtn" data-go="logo">999 บาท</a><span class="at">ผมออกแบบโลโก้ร้านหรือบริษัทให้ ใช้สีมงคลและสัญลักษณ์ตามธาตุในดวงเจ้าของกิจการ ส่งไฟล์ให้ทาง LINE</span></li>
     <li class="plk-hide"><span class="an">แพ็กเปิดร้านมงคล</span><a href="#" class="pricebtn" data-go="spack">1,499 บาท</a><span class="at">โลโก้มงคล นามบัตรมงคล วิเคราะห์ชื่อร้าน และฤกษ์เปิดร้าน ครบในชุดเดียว ถ้าซื้อแยก 2,096 บาท</span></li>
-    <li class="plk-hide"><span class="an">วิเคราะห์เจาะลึก</span><a href="palangtuaylek.html#deep399" class="pricebtn" data-plk-action="start">399 บาท</a><span class="at">ดวงพื้นฐาน พลังเลข 0 ถึง 9 ด้านชีวิต 12 เรื่อง พรสวรรค์และอาชีพที่เหมาะ อ่านเบอร์ทุกตำแหน่ง พีระมิด ผลรวมกำลังดาว ชื่อนามสกุล คู่เลขที่แนะนำ ตัวอย่างการจัดวางเลข 5 เบอร์ และแถมรหัส 6 หลักล็อกหน้าจอและ ATM เสริมดวง</span></li>
+    <li class="plk-hide"><span class="an">วิเคราะห์เจาะลึก</span><a href="palangtuaylek.html#deep399" class="pricebtn" data-plk-action="start">399 บาท</a><span class="at">ดวงพื้นฐาน พลังเลข 0 ถึง 9 ด้านชีวิต 12 เรื่อง พรสวรรค์และอาชีพที่เหมาะ อ่านเบอร์ทุกตำแหน่ง พีระมิด ผลรวมกำลังดาว ชื่อนามสกุล คู่เลขที่แนะนำ ตัวอย่างการจัดวางเลข 5 เบอร์ และแถมรหัสมงคล 6 หลักล็อกหน้าจอและ ATM เสริมดวง</span></li>
     <li class="plk-hide"><span class="an">ร้อยเรียงเบอร์ตามดวง</span><a data-plk-action="plan" href="${oaUrl("สนใจวางเลข 2999")}" target="_blank" rel="noopener noreferrer" class="pricebtn">2,999 บาท</a><span class="at">ผมร้อยเรียงเลขให้เข้ากับดวงและงานของคุณ ไม่รวมค่าเบอร์ คุณไปหาเบอร์ตามที่ผมวางให้เอง ปรึกษาและเช็กเบอร์ที่คุณจะใช้เองได้ไม่จำกัดภายใน 30 วัน หาเบอร์ไม่ได้ใน 30 วัน เอา 2,999 มาหักซื้อเบอร์กับผมได้ ค่าร้อยเรียงเป็นค่าวางเลขที่ทำให้แล้ว ไม่คืนเงิน</span></li>
     <li class="plk-hide"><span class="an">จัดหาเบอร์พร้อมใช้เฉพาะบุคคล</span><a data-plk-action="source" href="${oaUrl("สนใจเบอร์ 5999")}" target="_blank" rel="noopener noreferrer" class="pricebtn">5,999 บาทขึ้นไป</a><span class="at">ได้เบอร์ที่ร้อยเรียงตามดวงพร้อมใช้ ฟรีค่าร้อยเรียง ราคาเบอร์อิงตลาด ส่งซิมให้ฟรี</span></li>
     <li class="plk-only"><span class="an">ซิมเบอร์มือถือในสต็อก</span><a href="#stock" class="pricebtn">ดูเบอร์</a><span class="at">ซิมจริงจากค่ายมือถือ ดูราคาและเงื่อนไขของแต่ละเบอร์ได้ในหน้าสต็อก</span></li>
@@ -10829,7 +10843,7 @@ function deepPreviewHtml(inp,r,NM){
     pick.querySelectorAll("h3.sub").forEach(h=>{if(!/คู่เลข|ชุดเลข/.test(h.textContent))return;const pp=h.nextElementSibling;if(pp&&pp.querySelector(".chw")){pp.querySelectorAll(".chw").forEach(b=>{b.textContent="●●";b.classList.add("tz");});const nt=pp.nextElementSibling;if(nt&&nt.classList.contains("note"))nt.textContent="คู่เลขแนะนำและตำแหน่งที่ควรวาง อยู่ในฉบับเต็ม";}});
     const inner=pick.innerHTML.replace(/<h2[^>]*>.*?<\/h2>/,"");
     const title=(pick.querySelector("h2")||{}).textContent||"";
-    const rest=["ดวงของคุณแบบเข้าใจง่าย","พลังของเลข 0 ถึง 9 ในดวงคุณ","ด้านต่าง ๆ ในชีวิต 12 เรื่องตามดวง","พรสวรรค์และอาชีพที่ทำแล้วรุ่ง","อ่านเบอร์ "+inp.phone.replace(/^(\d{3})(\d{3})(\d{4})$/,"$1-$2-$3")+" ทีละตำแหน่ง","ชุดเลข 3 ตัวและภาพรวมทั้งเบอร์","คู่เลขที่แนะนำ และตัวอย่างเบอร์ 5 เบอร์","รหัส 6 หลักเสริมดวง และฤกษ์เปิดเบอร์"];
+    const rest=["ดวงของคุณแบบเข้าใจง่าย","พลังของเลข 0 ถึง 9 ในดวงคุณ","ด้านต่าง ๆ ในชีวิต 12 เรื่องตามดวง","พรสวรรค์และอาชีพที่ทำแล้วรุ่ง","อ่านเบอร์ "+inp.phone.replace(/^(\d{3})(\d{3})(\d{4})$/,"$1-$2-$3")+" ทีละตำแหน่ง","ชุดเลข 3 ตัวและภาพรวมทั้งเบอร์","คู่เลขที่แนะนำ และตัวอย่างเบอร์ 5 เบอร์","รหัสมงคล 6 หลักเสริมดวง และฤกษ์เปิดเบอร์"];
     return `<section class="card dprev" aria-labelledby="hdprev"><h2 id="hdprev">ตัวอย่างผลเจาะลึกของคุณ</h2>
       <p class="note" style="margin:0 0 10px">ผมเปิดให้อ่าน 1 หัวข้อ คำนวณจากดวงและเบอร์ของคุณจริง ไม่ใช่ตัวอย่างสมมติ</p>
       <div class="dpin"><h3 class="sub">${esc(title)}</h3>${inner}</div>
@@ -11679,7 +11693,14 @@ var d=String(t.value).replace(/[๐-๙]/g,function(c){return "๐๑๒๓๔�
 #result :is(.bdeep,.bprice) .bsub{background:#113f36;color:#fff;border:1px solid #cdbe9c}
 #result .bbtn a{min-height:46px;white-space:normal;overflow-wrap:anywhere}
 #result .bsteps,#result .smp{scroll-margin-top:64px}
-#plkCheck,#plkChange{background:#f4edd8;color:#3b3013;padding:12px;border-radius:12px;margin:10px 0;line-height:1.6}
+#plkCheck,#plkChange{background:#f4edd8;color:#3b3013;padding:12px;border-radius:12px;margin:10px 0;line-height:1.6}#plkChange{scroll-margin-top:70px}
+#plkCheck dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:6px 0 8px}#plkCheck dt{color:#6b5a2c}#plkCheck dd{margin:0;font-weight:600;overflow-wrap:anywhere;min-width:0}#plkCheck span{font-size:14px;display:block}
+#payedit{width:100%;min-height:48px;margin:0 0 14px}
+.payget{border:1px solid #c5a05a;border-radius:12px;padding:12px 14px;margin:0 0 16px;background:var(--surface,#16120f)}.payget h3{margin:0 0 6px}.payget ul{margin:0}#result .payget li{margin:0;padding-top:4px;padding-bottom:4px}.payget details{margin:8px 0 0}
+.smphead{border:1px dashed var(--accent);border-radius:12px;padding:12px 14px;margin:4px 0 12px;display:grid;gap:8px;justify-items:start}.smphead p{margin:0}.smphead .primary{width:100%;min-height:48px}
+.smptag{display:inline-block;background:var(--accent);color:#1a1007;font-weight:700;font-size:14px;line-height:1.5;border-radius:6px;padding:2px 10px}.skpanel>.smptag{justify-self:center;margin:0 auto 6px;display:table}.skdial>.smptag{position:absolute;left:50%;bottom:0;transform:translateX(-50%);white-space:nowrap;font-size:13px;padding:1px 8px}
+#result.sk .paygo #payhave{border:1px solid var(--accent);border-radius:10px;text-decoration:none;font-weight:600;grid-column:1/-1;min-height:48px}#result.sk .paygo a.plk-preview{grid-column:1/-1}
+.rvcat{scroll-margin-top:70px}.rvchips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.rvchips button{min-height:44px;font-size:15px}
 </style>
 <script>
 /* ผูกผลกับข้อมูลที่กรอก: แก้ข้อมูลหลังวิเคราะห์ ผลและช่องโอนเดิมจะหายไป ต้องกดวิเคราะห์ใหม่ก่อนจ่าย กันจ่ายผิดดวง */
@@ -11711,7 +11732,9 @@ const plkStage=(()=>{
  },true);
  function completed(){last=state();note.hidden=true;observer&&observer.disconnect();emit('analysis_complete');
    const check=get('plkCheck');
-   if(check){const sx=get('sex').selectedOptions[0];check.textContent='ตรวจข้อมูลก่อนโอน: เบอร์ลงท้าย '+get('phone').value.replace(/\D/g,'').slice(-4)+' เกิด '+get('dd').value+' '+(get('mm').selectedOptions[0]||{}).textContent+' '+get('yy').value+' '+(get('notime').checked?'ไม่ทราบเวลาเกิด':'เวลา '+[get('hh'),get('mi')].map(n=>String(n.value).padStart(2,'0')).join('.')+' น.')+' เพศ'+(sx?sx.textContent:'')+' สิทธิ์ใช้กับพื้นดวงนี้เท่านั้น ค่ารายงานแยกจากค่าเบอร์ ค่าซิม และค่าร้อยเรียง';}
+   if(check){const opt=k=>(get(k).selectedOptions[0]||{}).textContent||'',p=get('phone').value.replace(/\D/g,''),L=[['เบอร์',p.slice(0,3)+'-'+p.slice(3,6)+'-'+p.slice(6)],['เกิด',get('dd').value+' '+opt('mm')+' '+get('yy').value+' '+(get('notime').checked?'ไม่ทราบเวลาเกิด':'เวลา '+[get('hh'),get('mi')].map(n=>String(n.value).padStart(2,'0')).join('.')+' น.')],['เพศ',opt('sex')],['จังหวัดเกิด',opt('prov')],['อาชีพ',get('job').value.trim()||'ไม่ได้ใส่']];
+    const h=document.createElement('b');h.textContent='ตรวจข้อมูลก่อนโอน';const dl=document.createElement('dl');for(const [a,b] of L){const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=b;dl.append(t,d);}
+    const f=document.createElement('span');f.textContent='สิทธิ์ใช้กับพื้นดวงนี้เท่านั้น ค่ารายงานแยกจากค่าเบอร์ ค่าซิม และค่าร้อยเรียง';check.replaceChildren(h,dl,f);}
    if(!window.IntersectionObserver)return;
    observer=new IntersectionObserver(es=>{for(const x of es)if(valid()&&x.isIntersecting&&x.intersectionRatio>=.5){emit(x.target.dataset.stageEvent);observer.unobserve(x.target)}},{threshold:.5});
    for(const [sel,name] of [['.bdeep','summary_view'],['.pay .smp','sample_view'],['.pay .paybox','checkout_view']]){const el=r.querySelector(sel);if(el){el.dataset.stageEvent=name;observer.observe(el)}}}
@@ -11838,8 +11861,8 @@ function clubPinHtml(inp,ch){
   if(pay&&ck&&pay.contains(ck)&&ck.parentElement===pay){
    const W=document.createElement("div");W.id="payopen";W.hidden=true;const L=[];for(let n=ck;n;n=n.nextSibling)L.push(n);
    const T=pay.querySelector(".payteaser ul"),U=pay.querySelector(":scope>ul.plain");if(T&&U){[...U.children].forEach(x=>{if(!x.classList.contains("pdup"))T.append(x);});U.remove();}
-   const X=document.createElement("details");X.className="libd";X.id="payinfo2";X.innerHTML="<summary>เงื่อนไข รีวิว และตัวอย่างรายงาน</summary>";
-   const eb=[...pay.querySelectorAll(":scope>p.note")],mv=[pay.querySelector(".cpbadge"),pay.querySelector(".payrev"),...eb,pay.querySelector(".smp")].filter(Boolean);X.append(...mv);
+   const X=document.createElement("details");X.className="libd";X.id="payinfo2";X.innerHTML="<summary>เงื่อนไขและตัวอย่างรายงาน</summary>";
+   const eb=[...pay.querySelectorAll(":scope>p.note")],mv=[pay.querySelector(".cpbadge"),...eb,pay.querySelector(".smp")].filter(Boolean);X.append(...mv);
    const B=document.createElement("div");B.className="paygo plk-next";B.innerHTML='<button type="button" class="primary" id="paybuy" data-plk-action="buy" aria-expanded="false" aria-controls="payopen">ซื้อรายงาน '+PAY.amount+' บาท</button><a href="#hpay" class="plk-preview" data-plk-preview>ดูตัวอย่างรายงาน</a><button type="button" id="payhave">มีรหัสปลดล็อกแล้ว</button>';
    pay.append(B,X,W);W.append(...L);
    $("paybuy").onclick=()=>{cntHit("b-buy-click");goPay();};
@@ -11861,6 +11884,7 @@ function clubPinHtml(inp,ch){
   const sc=ver.querySelector(".score"),v=Math.max(0,Math.min(1000,parseInt(sc.textContent,10)||0)),D=document.createElement("div");D.className="skdial";
   D.innerHTML='<svg viewBox="0 0 144 126" aria-hidden="true"><path d="M22 114A65 65 0 1 1 122 114" pathLength="100" stroke="#3b2d21" stroke-width="6"/>'+(v?'<path d="M22 114A65 65 0 1 1 122 114" pathLength="100" stroke="currentColor" stroke-width="6" stroke-dasharray="'+v/10+' 100"/>':"")+'<path d="M31 106A54 54 0 1 1 113 106" pathLength="100" stroke="#937357" stroke-dasharray=".2 3.8" stroke-width="2.2"/></svg>';
   sc.before(D);D.append(sc);
+  if(isSample){P.insertAdjacentHTML("afterbegin",'<span class="smptag">เบอร์ตัวอย่าง</span>');D.insertAdjacentHTML("beforeend",'<span class="smptag">คะแนนตัวอย่าง</span>');}
   const st=easy.querySelector("ol.story"),more=document.createElement("div");more.className="skmore";
   if(st){
    const li=[...st.children],last=li[li.length-1];
