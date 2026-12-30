@@ -6,7 +6,7 @@
 <script>if(location.protocol==="http:"&&/(^|\.)palangtuaylek\.com$/.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0907">
-<meta name="plk-base" content="0aaea1b035bced0292ceddaea98ba0ace60d58dc">
+<meta name="plk-base" content="6e661b1700e90584146cfb187785079d555bd455">
 <title>เช็คเบอร์มงคล วิเคราะห์เบอร์มือถือ ตามวันเกิด | ความลับพลังตัวเลข</title>
 <meta name="description" content="ทำนายเบอร์มือถือ วิเคราะห์เบอร์ เช็คเบอร์มงคล เทียบกับพื้นดวงจริงของคุณ ดูการงาน การเงิน ความรัก ตามวันเกิด อาชีพ และวัย โดย ความลับพลังตัวเลข">
 <meta name="keywords" content="วิเคราะห์เบอร์มือถือ,ดูเบอร์มงคล,เบอร์มงคล,เบอร์ถูกโฉลก,ผลรวมเบอร์,วิเคราะห์เบอร์ฟรี,เลขศาสตร์,ทะเบียนรถมงคล,บ้านเลขที่มงคล,ความลับพลังตัวเลข">
@@ -352,6 +352,48 @@ if(!Element.prototype.replaceChildren){
 }
 </script>
 <style>.tiers{list-style:none;counter-reset:t;padding:0;margin:22px 0 0;border-top:1px solid var(--edge)}.tiers li{counter-increment:t;position:relative;padding:10px 0 10px 34px;border-bottom:1px solid var(--edge)}.tiers li:before{content:counter(t);position:absolute;left:4px;top:9px;color:var(--orange);font:700 1.25rem/1.4 var(--numbers)}.tiers b,.tiers span{display:block}.tiers i{font-style:normal;color:var(--good)}.tiers span{color:var(--body);line-height:1.5}</style>
+<style>
+#occupation{margin:4px 0 9px}
+#occupation label span,.work-tools>span{font-size:.9rem;color:var(--body)}
+#occupation .input-shell{margin:7px 0 0}
+#occupation .input-shell svg{display:block;width:21px;height:21px;flex:none}
+#workInput{min-width:0;flex:1;height:50px;outline:0;font-size:1.06rem}
+#workInput::placeholder{color:#bdaea0;opacity:1}
+#workClear{justify-content:center;min-width:36px;font-size:24px}
+.work-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:5px}
+#workToggle,.work-panel button.work-edit,#qko .work-panel .work-edit{font-weight:700;color:#ffc17a;gap:4px}
+#workToggle svg{width:18px;height:18px}
+#workToggle[aria-expanded=true] svg{transform:rotate(180deg)}
+#workChoices{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 10px}
+#workChoices button,.work-tabs button{padding:7px 11px;min-height:44px;font-size:.97rem;background:#211a14;border:1px solid #6d5540;border-radius:12px;justify-content:center;line-height:1.45}
+#workChoices button[aria-pressed=true],#qko .work-tabs button[aria-pressed=true]{background:#ffd092;color:#241509;border-color:#ffd092}
+#workChoices button[aria-pressed=true]::before{content:'✓'}
+#workAlert:not(:empty){color:var(--warn);margin-bottom:10px}
+.work-panel{padding:14px clamp(12px,4vw,20px) 10px;background:linear-gradient(145deg,#241b12,#15110d 76%);border:1px solid #735335;border-radius:15px;margin:0 0 17px;text-align:left}
+.work-panel .work-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 10px}
+.work-panel .work-head h3{font-size:1.19rem;line-height:1.5;color:#ffcf94;margin:0}
+.work-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 13px}
+#qko .work-tabs button{color:#f7dbb1}
+.work-group{font-size:1.14rem;line-height:1.5;margin:5px 0 2px;color:var(--ink)}
+.work-panel p{color:var(--body);line-height:1.57}
+.work-panel .work-warning{color:#ffd08e;margin:6px 0}
+.work-panel .work-item{display:grid;grid-template-columns:46px 1fr;gap:10px;align-items:start;padding:13px 0;border-top:1px solid #503d2b}
+.work-panel .work-pair{display:grid;place-items:center;height:46px;font:700 1.54rem/1 var(--numbers);border:1px solid #76532e;color:#ffcf94;background:#100e0a;border-radius:12px}
+.work-item .work-key{display:flex;align-items:baseline;justify-content:space-between;gap:2px 6px;flex-wrap:wrap}
+.work-panel .work-tag{font-size:.97rem}
+.work-panel .work-item p{font-size:.96rem;margin-top:2px}
+.work-panel .work-needs{margin-bottom:13px}
+.work-panel .work-limits{font-size:.92rem;border-top:1px solid #503d2b;padding:10px 0 3px}
+#qko .work-panel button:focus-visible,#occupation button:focus-visible{outline:3px solid #ffcf94}
+@media(max-width:359px){.work-tools>span{font-size:.81rem}#workToggle{font-size:.88rem}#workToggle svg{width:13px}#occupation .input-shell svg{display:none}}
+#workChoices,.work-tabs{gap:0}
+#workChoices button,.work-tabs button{margin:0 6px 6px 0}
+.work-tabs:empty{display:none}
+#workInput{padding-left:4px}
+#occupation label span{margin-left:6px}
+#occupation label{justify-content:space-between;width:100%}
+#workChoices button:focus-visible{outline-offset:1px}
+</style>
 </head>
 <body id="home">
 <svg class="assets" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
@@ -393,7 +435,7 @@ if(!Element.prototype.replaceChildren){
   <section class="start" id="check" aria-labelledby="title">
     <p class="intro-tag">อ่านครบ 15 ตำแหน่ง</p>
     <h1 id="title">เช็กเบอร์มือถือฟรี <span>อ่านได้ทั้งไปและกลับ</span></h1>
-    <p class="lead">กรอกเบอร์เพื่อดูคู่เลขและผลรวม แล้วเลือกเทียบกับวันเกิดของคุณได้ฟรี</p>
+    <p class="lead">กรอกเบอร์เพื่อดูคู่เลขและผลรวม เพิ่มอาชีพเพื่อดูว่าเบอร์นี้เข้ากับงานของคุณอย่างไร</p>
     <form id="qk" autocomplete="off" novalidate>
       <label for="qkn"><b>ใส่เบอร์ของคุณ</b> <span>ใช้เลขไทยหรือ +66 ได้</span></label>
       <div class="input-shell">
@@ -401,9 +443,23 @@ if(!Element.prototype.replaceChildren){
         <input id="qkn" type="tel" inputmode="numeric" dir="ltr" placeholder="0XX XXX XXXX"
                enterkeyhint="go" autocomplete="off" spellcheck="false" aria-describedby="digits qke" required>
         <span id="digits">0/10</span>
-        <button id="erase" type="button" aria-label="ล้างเบอร์และผลที่แสดง" hidden>×</button>
+        <button id="erase" type="button" aria-label="ล้างเบอร์ อาชีพ และผลที่แสดง" hidden>×</button>
       </div>
       <p id="qke" role="alert" aria-live="assertive"></p>
+      <div id="occupation">
+        <label for="workInput"><b>อาชีพของคุณ</b><span>เว้นว่างได้</span></label>
+        <div class="input-shell">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12c6 3 14 3 20 0M12 12v4"/></svg>
+          <input id="workInput" type="text" placeholder="เช่น ขายออนไลน์ ครู" maxlength="80" autocomplete="off" enterkeyhint="go" aria-describedby="workHint" spellcheck="false">
+          <button id="workClear" aria-label="ล้างอาชีพ" type="button" hidden>×</button>
+        </div>
+        <div class="work-tools">
+          <span id="workHint">คั่นแต่ละงานด้วยช่องว่าง</span>
+          <button type="button" id="workToggle" aria-expanded="false" aria-controls="workChoices">เลือกอาชีพ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        </div>
+        <div id="workChoices" role="group" aria-label="เลือกได้หลายอาชีพ" hidden></div>
+        <p id="workAlert" role="alert"></p>
+      </div>
       <button class="cta" type="submit" aria-controls="qko">อ่านผลฟรี <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
       <p class="free"><svg class="check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> คำนวณในมือถือของคุณ รู้ผลทันที</p>
       <div id="qkHelp" role="status" hidden>โหลดคำอ่านไม่สำเร็จ ลองกดอ่านผลอีกครั้ง หรือ
@@ -625,14 +681,19 @@ if(!Element.prototype.replaceChildren){
   }
   const submit=form.querySelector('[type="submit"]'),help=byId('qkHelp'),erase=byId('erase');
   const normalize=s=>s.replace(/[๐-๙]/g,c=>String(c.charCodeAt(0)-3664)).replace(/\D/g,'').replace(/^66(\d{9})$/,'0$1');
-  function handoff(phone){
-    try {sessionStorage.removeItem('plkPh');if(/^0\d{9}$/.test(phone))sessionStorage.setItem('plkPh', phone);}catch(_){}
+  function handoff(phone,withJob=false){
+    try {
+      sessionStorage.removeItem('plkPh');sessionStorage.removeItem('plkWorkOnce');
+      if(!/^0\d{9}$/.test(phone))return;
+      sessionStorage.setItem('plkPh',phone);
+      if(withJob && work.value.trim())sessionStorage.setItem('plkWorkOnce',JSON.stringify({phone,job:work.value.trim(),until:Date.now()+120000}));
+    }catch(_){}
   }
-  for(const key of ['directOld','directBirth','qkAlt'])byId(key).addEventListener('click',()=>handoff(normalize(input.value)));
-  function go(phone){handoff(phone);location.href='palangtuaylek.html';}
+  for(const key of ['directOld','directBirth','qkAlt'])byId(key).addEventListener('click',()=>handoff(normalize(input.value),key!=='directOld'));
+  function go(phone){handoff(phone,true);location.href='palangtuaylek.html';}
   function busy(on){
     result.setAttribute('aria-busy',String(on));submit.disabled=on;see.disabled=on;
-    submit.firstChild.textContent=on?'กำลังอ่านเบอร์… ':'อ่านผลฟรี ';
+    submit.firstChild.textContent=on?'กำลังอ่านเบอร์… ':byId('workInput').value.trim()?'เทียบเบอร์กับอาชีพฟรี ':'อ่านผลฟรี ';
   }
   function syncPhone(){
     const phone=normalize(input.value),valid=/^0\d{9}$/.test(phone);
@@ -641,8 +702,88 @@ if(!Element.prototype.replaceChildren){
     byId('digits').classList.toggle('done',valid);
     help.hidden=true;busy(false);
   }
-  erase.addEventListener('click',()=>{input.value='';handoff('');input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();});
+  erase.addEventListener('click',()=>{input.value='';work.value='';refreshJobs();expandJobs(false);warning.textContent='';handoff('');input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();});
   window.addEventListener('pageshow',syncPhone);syncPhone();
+  const work=byId('workInput'), choices=byId('workChoices'), more=byId('workToggle'), resetJob=byId('workClear'), warning=byId('workAlert');
+  const occupations=[["ค้าขาย ขายออนไลน์","ค้าขาย"],["ราชการ","ข้าราชการ"],["พนักงานบริษัท","พนักงานบริษัท"],["เจ้าของกิจการ","เจ้าของกิจการ"],["บริการ ความงาม","งานบริการ"],["การเงิน บัญชี","การเงิน"],["ช่าง ไอที","ช่าง"],["แพทย์ พยาบาล","แพทย์"],["ครู ที่ปรึกษา","ครู"],["ฟรีแลนซ์","ฟรีแลนซ์"],["เกษตร รับจ้าง","เกษตร"],["ขนส่ง ขับรถ","ขนส่ง"],["นักเรียน","นักเรียน"],["แม่บ้าน","แม่บ้าน"],["อาหาร เครื่องดื่ม","ร้านอาหาร"],["นายหน้าอสังหา","นายหน้าอสังหา"],["ปล่อยเงินกู้ หมุนเงิน","ปล่อยเงินกู้"]];
+  const words=()=>work.value.trim().split(/[\s,\/、]+/).filter(Boolean);
+  function expandJobs(on) {
+    choices.hidden=!on;
+    more.setAttribute('aria-expanded',String(on));
+    more.firstChild.textContent=on?'ซ่อนตัวเลือก ':'เลือกอาชีพ ';
+  }
+  function refreshJobs(){
+    resetJob.hidden=!work.value;
+    const selected=words();
+    for(const b of choices.children)b.setAttribute('aria-pressed',String(selected.includes(b.dataset.word)));
+  }
+  function actionButton(label,cls,fn){
+    const button=el('button',cls,label);button.type='button';button.onclick=fn;return button;
+  }
+  for(const [label,key] of occupations){
+    const b=actionButton(label,'',()=>{
+      const list=words();
+      const next=(list.includes(key)?list.filter(v=>v!==key):list.concat(key)).join(' ');
+      if(next.length>work.maxLength){warning.textContent='กรุณาลดจำนวนอาชีพก่อนเพิ่มอีกงาน';return;}
+      work.value=next;work.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+    b.dataset.word=key;choices.append(b);
+  }
+  more.onclick=()=>expandJobs(choices.hidden);
+  resetJob.onclick=()=>{work.value='';work.dispatchEvent(new Event('input',{bubbles:true}));work.focus();};
+  work.oninput=()=>{
+    warning.textContent='';refreshJobs();syncPhone();clear();
+    if(work.value.trim())getEngine().catch(()=>{});
+  };
+  work.addEventListener('focus',()=>getEngine().catch(()=>{}),{once:true});
+  window.addEventListener('pageshow',refreshJobs);refreshJobs();
+  function editWork(pick){
+    expandJobs(pick);work.focus({preventScroll:true});
+    byId('occupation').scrollIntoView({block:'center'});
+  }
+  function workPanel(phone){
+    const text=work.value.trim();
+    if(!text)return document.createDocumentFragment();
+    const panel=el('div','work-panel'),out=el('div','',el('p','','กำลังเทียบคู่เลขกับอาชีพ…'));
+    out.setAttribute('role','status');out.setAttribute('aria-atomic','true');
+    panel.append(el('div','work-head',el('h3','','เบอร์นี้กับงานของคุณ'),actionButton('แก้อาชีพ','work-edit',()=>editWork(false))));
+    const options=el('div','work-tabs');
+    panel.append(options,out);
+    function run(){
+      out.replaceChildren(el('p','','กำลังเทียบคู่เลขกับอาชีพ…'));
+      getEngine().then(w=>{
+        if(!panel.isConnected)return;
+        const {groups,unknown}=w.plkWorkPreview(phone,text);
+        const draw=i=>{
+          out.replaceChildren();
+          Array.from(options.children).forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
+          if(unknown.length||!groups.length){
+            const msg=groups.length?'ยังจับกลุ่มคำว่า “'+unknown.join(' ')+'” ไม่ได้ จึงแสดงเฉพาะงานที่รู้จัก':'ยังไม่พบกลุ่มอาชีพนี้ ลองเลือกงานที่ใกล้เคียง หรืออ่านผลเบอร์ด้านล่างได้เลย';
+            out.append(el('p','work-warning',msg),actionButton('เลือกจากกลุ่มอาชีพ','work-edit',()=>editWork(true)));
+          }
+          const group=groups[i];if(!group)return;
+          out.append(el('h4','work-group',group.label),el('p','work-needs','งานกลุ่มนี้เน้น'+group.need));
+          for(const row of group.rows){
+            const color=row.tag==='ตรงกลุ่ม'?'good':row.tag==='ขัดกับงาน'?'warn':'fair';
+            const why=row.why && !['พลังของคู่นี้','ตามความหมายคู่เลข'].includes(row.why)?' · '+row.why:'';
+            out.append(el('div','work-item',el('b','work-pair',row.pair),
+              el('div','',el('div','work-key',el('b','',row.name),el('strong','work-tag '+color,row.tag)),el('p','',row.title+why))));
+          }
+          out.append(el('p','work-limits','เทียบเฉพาะคู่เลขกับอาชีพ'+(groups.length>1?'ทีละงาน':'')+' ยังไม่รวมวันเกิดหรือเพศ ผลตามความเชื่อ ใช้ประกอบการพิจารณาเท่านั้น'));
+        };
+        if(groups.length>1){
+          options.setAttribute('role','group');options.setAttribute('aria-label','สลับอาชีพ');
+          groups.forEach((group,i)=>options.append(actionButton(group.label.split(' /')[0],'',()=>draw(i))));
+        }
+        draw(0);
+      }).catch(()=>{
+        if(!panel.isConnected)return;
+        options.replaceChildren();
+        out.replaceChildren(el('p','work-warning','ยังโหลดสูตรอาชีพไม่ได้ อ่านผลเบอร์ด้านล่างได้ตามปกติ'),actionButton('ลองเทียบอาชีพอีกครั้ง','work-edit',run));
+      });
+    }
+    run();return panel;
+  }
   function shortcuts(list){
     const container=el('div','go-direct');
     const groups=list.querySelectorAll('.grp');
@@ -665,7 +806,7 @@ if(!Element.prototype.replaceChildren){
       <small>สองปุ่มสีเขียวจะเปิด LINE ให้กดส่งเอง โดยไม่แนบเบอร์หรือวันเกิด</small>`;
     // Use the same per-tab handoff as the free chart. Keep the phone out of URLs.
     nav.querySelectorAll('a[href^="palangtuaylek.html#"]').forEach(link => link.addEventListener('click', () => {
-      try { sessionStorage.setItem('plkPh', phone); } catch (_) {}
+      handoff(phone);
     }));
     return nav;
   }
@@ -689,7 +830,7 @@ if(!Element.prototype.replaceChildren){
   function getEngine() {
     if (engine) return engine;
     return engine = new Promise((ok, no) => {
-      const f = document.createElement('iframe'), t0 = Date.now(); f.hidden = true; f.title = ''; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.src = 'palangtuaylek.html?engine=1'; document.body.append(f);
+      const f = document.createElement('iframe'), t0 = Date.now(); f.hidden = true; f.title = ''; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.src = 'palangtuaylek.html?engine=1&work=1'; document.body.append(f);
       const t = setInterval(() => {
         try { if (typeof f.contentWindow.roughScore==='function' && f.contentDocument.readyState!=='loading') { clearInterval(t); return ok(f.contentWindow); } } catch (_) {}
         if (Date.now() - t0 > 30000) { clearInterval(t); f.remove(); engine = null; no(new Error('engine')); }
@@ -702,7 +843,7 @@ if(!Element.prototype.replaceChildren){
     getEngine().then(w => w.roughScore(p)).then(r => {
       if (!r) throw 0;
       num.textContent = r.avg.toLocaleString('en-US'); bar.style.width = r.avg / 10 + '%';
-      note.textContent = 'คะแนนเฉลี่ยจากข้อมูลจำลอง ยังไม่ได้ใช้วันเกิดและอาชีพของคุณ' + (r.hi - r.lo >= 30 ? ' ส่วนใหญ่ได้ประมาณ ' + r.lo + ' ถึง ' + r.hi + ' คะแนน' : '');
+      note.textContent = 'คะแนนเฉลี่ยจากข้อมูลจำลอง คะแนนนี้ไม่ได้ใช้วันเกิดหรืออาชีพของคุณ' + (r.hi - r.lo >= 30 ? ' ส่วนใหญ่ได้ประมาณ ' + r.lo + ' ถึง ' + r.hi + ' คะแนน' : '');
     }).catch(() => box.remove());
     return box;
   }
@@ -768,6 +909,7 @@ if(!Element.prototype.replaceChildren){
     const h = el('h2', '', sample ? 'ตัวอย่างผล 15 ตำแหน่ง' : 'ผลครบ 15 ตำแหน่ง'); h.tabIndex = -1;
     box.append(el('div', 'result-title', h, dismiss('ซ่อนผล')),
       el('p', 'notice', sample ? 'นี่คือเบอร์ตัวอย่างที่ลงท้าย 56 ใส่เบอร์ของคุณด้านบนเพื่อดูผลจริงครับ' : 'แต่ละตำแหน่งบอกคนละเรื่อง ผมอ่านคู่เลขตามตำแหน่งที่อยู่ ยังไม่ได้เทียบกับดวงของคุณครับ'),
+      sample?document.createDocumentFragment():workPanel(p),
       rough(p, sample),
       el('div', 'summary', ...Object.keys(n).map(k => el('p', k, word[k] + ' ', el('b', '', String(n[k]))))),
       shortcuts(list), balance(p), cta(sample ? '' : p), el('h3', 'example-title', 'ท้ายเบอร์ ส่งผลแรงที่สุด'), duo, list, sample ? cta('') : nextSteps(p));
@@ -805,6 +947,7 @@ if(!Element.prototype.replaceChildren){
     if(!/^[+๐-๙0-9() .\s-]+$/.test(input.value.trim()) && input.value.trim())return problem('กรุณาใส่เฉพาะเบอร์โทรศัพท์');
     if(p.length!==10)return problem((p.length>10?'ตัวเลขเกิน กรุณาตรวจเบอร์':'กรอกเบอร์ให้ครบ 10 หลัก')+' ตอนนี้มี '+p.length+' หลัก');
     if(!p.startsWith('0'))return problem('เบอร์ต้องขึ้นต้นด้วย 0 หรือ +66');
+    expandJobs(false);warning.textContent='';
     open(p, form.querySelector('[type="submit"]'));
   });
 })();

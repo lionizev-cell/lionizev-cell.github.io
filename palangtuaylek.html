@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://www.palangtuaylek.com/palangtuaylek.html">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b0907">
-<meta name="plk-base" content="a8e464e415614543d649a91e49ba6e6df9d15213">
+<meta name="plk-base" content="1a9c4607a75707d85e7b973526b128e5d5460a77">
 <script>/* ลิงก์ลงเบอร์ฝากขายในแชตไลน์: เก็บข้อมูลไว้ในแท็บนี้แล้วเปิดหน้าแอดมิน ตัดเบอร์ออกจากลิงก์ก่อนตัววัดผลทำงาน */(function(){function g(){try{var m=location.hash.match(/^#fak-(0\d{9}-\d{1,7}-[0-4])$/);if(!m)return false;sessionStorage.setItem("plk_fak",m[1]);history.replaceState(null,"",location.pathname+"#admin");return true}catch(e){return false}}g();window.addEventListener("hashchange",function(){if(g())location.reload()})})();</script>
 <script>
 /* ===== PLKPAY ระบบปลดล็อกแบบตรวจที่หลังบ้าน (ใช้ร่วมกันทุกหน้า: palangtuaylek ebook duang) =====
@@ -10143,7 +10143,7 @@ function phPrefill(q){try{const ph=(q.get("ph")||"").replace(/\D/g,"");if(!/^0\d
   if(!$("fromLink")&&$("f"))$("f").prepend(hint);
   setTimeout(()=>{$("f").scrollIntoView({block:"start"});const s=$("sex");if(s)s.focus({preventScroll:true});},60);
 }catch(e){}}
-setTimeout(urlPrefill,20);
+if(!/[?&]engine=1\b/.test(location.search))setTimeout(urlPrefill,20);
 // LINE can open the offer or the existing fictional sample, never a checkout for a sample.
 (function(){
   if(document.documentElement.classList.contains("plk-app"))return;
@@ -12068,6 +12068,57 @@ function clubPinHtml(inp,ch){
   new MutationObserver(refresh).observe($('gobtn'),{childList:true});
   if(!app && location.hash==='#return-report')back.open=true;
   update();setTimeout(update,150);
+})();
+</script>
+<script>
+// Reuse the existing job and position functions, without calling the paid-report flow.
+(() => {
+  const query = new URLSearchParams(location.search);
+  if (query.get('engine') !== '1') {
+    // One-time handoff only for a deliberate jump from the free form in this tab.
+    if (window !== top || location.hash || location.search) return;
+    try {
+      const key='plkWorkOnce', raw=sessionStorage.getItem(key);
+      if(!raw)return;
+      sessionStorage.removeItem(key);
+      const data=JSON.parse(raw);
+      if (!/^0\d{9}$/.test(data.phone) || typeof data.job!=='string' || data.job.length>80 ||
+          !/^[ก-๙a-zA-Z0-9 .,\/&()-]+$/.test(data.job) || !(data.until>Date.now() && data.until<=Date.now()+120000)) return;
+      const fill=()=>{
+        const field=document.getElementById('job'), tel=document.getElementById('phone');
+        if(!field || field.value || !tel || tel.value.replace(/\D/g,'')!==data.phone || !document.getElementById('fromLink'))return;
+        field.value=data.job;
+        field.dispatchEvent(new Event('input',{bubbles:true}));
+        document.getElementById('fromLink').textContent='ใส่เบอร์และอาชีพให้แล้ว ตรวจข้อมูล เลือกเพศ และกรอกวันเกิดเพื่อวิเคราะห์ต่อ';
+      };
+      setTimeout(fill,90);
+    }catch(_){}
+    return;
+  }
+  if (query.get('work')!=='1' || window===top) return;
+  window.plkWorkPreview = (phone, text) => {
+    if(!/^0\d{9}$/.test(phone) || typeof text!=='string' || text.length>80) throw Error('invalid input');
+    const jobs=matchJobs(text);
+    const unknown=jobPieces(text).filter(word=>!jobSpans(word).length);
+    const prior=_PCTX;
+    try {
+      // No birth time, age or gender is inferred. Evaluate each occupation independently.
+      const groups=jobs.map(job=>{
+        const jobText=jobPieceFor(text,job) || JOBS[job][0].split(' /')[0];
+        const inp={phone,job,jobs:[job],jobText};
+        _PCTX={job,jobs:inp.jobs,cls:Array(10).fill('m'),age:null,ph:phone,hot:'',jt:jobText,night:isNight(inp)};
+        const rows=['AB','DE','FE'].map(key=>{
+          const pos=POS.find(x=>x.k===key), pair=pos.i.map(i=>phone[i]).join(''), v=Number(pair);
+          const fit=jobPairV(inp,job,v,null,jobText);
+          const banned=key==='AB' && abBanJobs(inp,v).length>0;
+          return {key,pair,name:pos.n,title:pairInfo(v)[1],
+                  tag:banned?'ขัดกับงาน':fit.tag,why:banned?AB_BAN_WHY:fit.why};
+        });
+        return {label:JOBS[job][0],need:JGRP[JOB_GRP[job][0]].need,rows};
+      });
+      return {groups,unknown};
+    } finally { _PCTX=prior; }
+  };
 })();
 </script>
 </body></html>
