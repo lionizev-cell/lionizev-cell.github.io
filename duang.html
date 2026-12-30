@@ -282,7 +282,7 @@ var PLKPAY=(function(){
     legacy:function(key){return Date.now()<GRACE&&legacyList().indexOf(key)>=0},
     grace:function(){return Date.now()<GRACE},
     call:call,
-    slip:function(key,b64,x){x=x||{};return call({action:"p2slip",key:key,base64:b64,chart:x.chart||"",site:x.site||"num"}).then(absorb)},
+    slip:function(key,b64,x){x=x||{};return call(Object.assign({action:"p2slip",key:key,base64:b64,chart:x.chart||"",site:x.site||"num"}, window.plkPost && window.plkPost.meta ? window.plkPost.meta(x.site||"num") : {})).then(absorb)},
     check:function(key,code,x){x=x||{};return call({action:"p2code",key:key,code:String(code||"").replace(/\D/g,""),chart:x.chart||"",alt:x.alt||[]}).then(absorb)},
     pin:function(pin){return call({action:"p2pin",pin:String(pin||"").replace(/\D/g,"")}).then(absorb)},
     adm:function(keys){var t=ownTok();if(!t)return Promise.resolve({ok:false,msg:"ต้องเข้าหน้าแอดมินด้วยรหัสแอดมินก่อน"});
@@ -2035,7 +2035,7 @@ function pdfSave(key){
 }
 function paidLineH(){return '<div class="card paidline" style="margin-top:14px;padding:16px"><h3 style="margin:0 0 6px">ปรึกษาผมเพิ่มได้ 1 คำถาม ฟรี</h3><p style="margin:0 0 10px">สำหรับลูกค้าที่ปลดล็อกแล้ว อ่านดวงแล้วสงสัยตรงไหน หรืออยากถามเรื่องที่กำลังตัดสินใจ แอดไลน์แล้วพิมพ์คำถามมาได้เลย ผมตอบเองครับ</p><button type="button" class="btn" id="paidline">แอดไลน์ ถามผมได้เลย</button></div>'}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#paidline');if(!b)return;var g=function(i){var x=document.getElementById(i);return x?x.value:''},sl=document.getElementById('prov');
- var t='ปลดล็อกดูดวงฉบับละเอียดแล้วครับ/ค่ะ (เกิด '+g('date')+(g('time')?' เวลา '+g('time'):'')+(sl&&sl.selectedIndex>=0?' จ.'+sl.options[sl.selectedIndex].text.trim():'')+') ขอปรึกษาเพิ่ม 1 คำถาม: ';
+ var t='ปลดล็อกดูดวงฉบับละเอียดแล้วครับ/ค่ะ (เกิด '+g('date')+(g('time')?' เวลา '+g('time'):'')+(sl&&sl.selectedIndex>=0?' จ.'+sl.options[sl.selectedIndex].text.trim():'')+') ขอปรึกษาเพิ่ม 1 คำถาม: ' + (window.plkPost && window.plkPost.note || "");
  var go='https://line.me/R/oaMessage/'+encodeURIComponent(HCFG.lineOA)+'/?'+encodeURIComponent(t);
  var open=function(){var w=window.open(go,'_blank');if(!w)location.href=go};
  try{navigator.clipboard.writeText(t).then(open,open)}catch(_){open()}});
@@ -2082,7 +2082,7 @@ function bindPay(id,price,key,lineMsg,onOK){
     PLKPAY.check(String(key),v,{alt:bk?[bk]:[]}).catch(function(){return {ok:false,msg:'เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่ หรือทักไลน์มาได้เลยครับ'}}).then(function(j){bt.disabled=false;
       if(j&&j.ok){onOK();return}er.textContent=(j&&j.msg)||'รหัสไม่ถูกต้อง ตรวจสอบอีกครั้ง หรือทักไลน์มาได้เลยครับ';er.hidden=false})});
   g('ucode').addEventListener('keydown',function(e){if(e.key==='Enter')g('ugo').click()});
-  g('sline').addEventListener('click',function(){var t=lineMsg,go2=HCFG.lineOA?'https://line.me/R/oaMessage/'+encodeURIComponent(HCFG.lineOA)+'/?'+encodeURIComponent(t):PAY.line;
+  g('sline').addEventListener('click',function(){var t=lineMsg + (window.plkPost && window.plkPost.note || ""),go2=HCFG.lineOA?'https://line.me/R/oaMessage/'+encodeURIComponent(HCFG.lineOA)+'/?'+encodeURIComponent(t):PAY.line;
     var done=function(){g('slineok').hidden=false;setTimeout(function(){location.href=go2},700)};
     try{navigator.clipboard.writeText(t).then(done,done)}catch(e){done()}})}
 function ownerBox(key,what){if(!isOwnerH())return '';setTimeout(ownerFill,60);var c='<span data-okey="'+esc(key)+'" data-owhat="'+esc(what)+'">กำลังออกรหัส...</span>',msg='';
@@ -3074,4 +3074,5 @@ var d=String(t.value).replace(/[๐-๙]/g,function(c){return "๐๑๒๓๔�
   addEventListener("scroll",function(){if(!t)t=requestAnimationFrame(hideBar)},{passive:true});
 })();
 </script>
+<script defer src="/plk-campaign.js?v=20261230-3"></script>
 </body>

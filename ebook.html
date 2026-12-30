@@ -533,7 +533,7 @@ var PLKPAY=(function(){
     legacy:function(key){return Date.now()<GRACE&&legacyList().indexOf(key)>=0},
     grace:function(){return Date.now()<GRACE},
     call:call,
-    slip:function(key,b64,x){x=x||{};return call({action:"p2slip",key:key,base64:b64,chart:x.chart||"",site:x.site||"num"}).then(absorb)},
+    slip:function(key,b64,x){x=x||{};return call(Object.assign({action:"p2slip",key:key,base64:b64,chart:x.chart||"",site:x.site||"num"}, window.plkPost && window.plkPost.meta ? window.plkPost.meta(x.site||"num") : {})).then(absorb)},
     check:function(key,code,x){x=x||{};return call({action:"p2code",key:key,code:String(code||"").replace(/\D/g,""),chart:x.chart||"",alt:x.alt||[]}).then(absorb)},
     pin:function(pin){return call({action:"p2pin",pin:String(pin||"").replace(/\D/g,"")}).then(absorb)},
     adm:function(keys){var t=ownTok();if(!t)return Promise.resolve({ok:false,msg:"ต้องเข้าหน้าแอดมินด้วยรหัสแอดมินก่อน"});
@@ -604,7 +604,7 @@ function payBox(){const slip=!!(CONFIG.slipApi||CONFIG.thunderKey);
    b.disabled=true;$("eberr").hidden=true;
    PLKPAY.check(c.length===6?ebKey(p):"30000000000",c).catch(()=>({ok:false,msg:"เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่ครับ"})).then(j=>{b.disabled=false;
      if(j.ok){if(!j.owner)save(p);open(true);}else{$("eberr").textContent=ebErr(j);$("eberr").hidden=false;}});};
- $("ebline").onclick=()=>{const t="โอนค่าอีบุ๊ก 399 บาทแล้วครับ/ค่ะ เบอร์ผู้ซื้อ "+(ph()||"(ใส่เบอร์)")+" (แนบสลิป)";const done=()=>{$("eblineok").hidden=false;setTimeout(()=>{location.href=CONFIG.chatUrl;},700);};try{navigator.clipboard.writeText(t).then(done,()=>fallback(t,done));}catch(e){fallback(t,done);}};
+ $("ebline").onclick=()=>{const t="โอนค่าอีบุ๊ก 399 บาทแล้วครับ/ค่ะ เบอร์ผู้ซื้อ "+(ph()||"(ใส่เบอร์)")+" (แนบสลิป)" + (window.plkPost && window.plkPost.note || "");const done=()=>{$("eblineok").hidden=false;setTimeout(()=>{location.href=CONFIG.chatUrl;},700);};try{navigator.clipboard.writeText(t).then(done,()=>fallback(t,done));}catch(e){fallback(t,done);}};
 }
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('.ebtoc a[data-lk="1"]');if(a&&!$("ebmore").dataset.done){e.preventDefault();const p=$("ebpay");if(p)p.scrollIntoView({behavior:"smooth",block:"start"});}});
 function inApp(){const u=navigator.userAgent||"";return /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|KAKAOTALK|MicroMessenger|TikTok|musical_ly|Bytedance/i.test(u)||(/Android/i.test(u)&&/; wv\)/.test(u));}
@@ -679,4 +679,5 @@ var d=String(t.value).replace(/[๐-๙]/g,function(c){return "๐๑๒๓๔�
 })();
 </script>
 <script>(function(){function o(h){var e;try{e=h&&document.getElementById(decodeURIComponent(h))}catch(x){}if(!e)return;for(var d=e;d;d=d.parentElement)if(d.tagName==="DETAILS")d.open=true;var q=e.querySelector(":scope>details");if(q)q.open=true;setTimeout(function(){e.scrollIntoView()},40)}addEventListener("hashchange",function(){o(location.hash.slice(1))});document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute("href").length>1)o(a.getAttribute("href").slice(1))});o(location.hash.slice(1))})();</script>
+<script defer src="/plk-campaign.js?v=20261230-3"></script>
 </body></html>

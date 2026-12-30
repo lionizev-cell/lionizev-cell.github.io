@@ -766,7 +766,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (!slip || busy || !D) return; busy = true; checkSlip.disabled = true; show('check');
     try {
       const b64 = await W.slipToBase64(slip);
-      const j = await api({ action: 'wpslip', base64: b64.replace(/^data:image\/\w+;base64,/, ''), site: 'num' });
+      const j = await api(Object.assign({ action: 'wpslip', base64: b64.replace(/^data:image\/\w+;base64,/, ''), site: 'num' }, window.plkPost && window.plkPost.meta ? window.plkPost.meta() : {}));
       if (j && j.ok && /^\d{8}$/.test(String(j.ticket))) {
         code = j.ticket + '-' + bind(person); store(PAID, { k: keyOf(person), c: code });
         try { E('cntHit("slip-ok");cntHit("pay-wall")'); } catch (_) {}
@@ -891,5 +891,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   addEventListener("scroll",function(){if(!t)t=requestAnimationFrame(hideBar)},{passive:true});
 })();
 </script>
+<script defer src="/plk-campaign.js?v=20261230-3"></script>
 </body>
 </html>

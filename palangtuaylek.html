@@ -61,7 +61,7 @@ var PLKPAY=(function(){
     legacy:function(key){return Date.now()<GRACE&&legacyList().indexOf(key)>=0},
     grace:function(){return Date.now()<GRACE},
     call:call,
-    slip:function(key,b64,x){x=x||{};return call({action:"p2slip",key:key,base64:b64,chart:x.chart||"",site:x.site||"num"}).then(absorb)},
+    slip:function(key,b64,x){x=x||{};return call(Object.assign({action:"p2slip",key:key,base64:b64,chart:x.chart||"",site:x.site||"num"}, window.plkPost && window.plkPost.meta ? window.plkPost.meta(x.site||"num") : {})).then(absorb)},
     check:function(key,code,x){x=x||{};return call({action:"p2code",key:key,code:String(code||"").replace(/\D/g,""),chart:x.chart||"",alt:x.alt||[]}).then(absorb)},
     pin:function(pin){return call({action:"p2pin",pin:String(pin||"").replace(/\D/g,"")}).then(absorb)},
     adm:function(keys){var t=ownTok();if(!t)return Promise.resolve({ok:false,msg:"ต้องเข้าหน้าแอดมินด้วยรหัสแอดมินก่อน"});
@@ -5696,7 +5696,7 @@ function render(inp,r,isSample){
       }catch(err){st.style.color="var(--bad)";st.textContent="ตอนนี้ตรวจสลิปไม่ได้ ส่งสลิปทางไลน์ได้เลยครับ";btn.disabled=false;}
     };
   }
-  $("sendslip").onclick=()=>{const t="โอนค่าวิเคราะห์เจาะลึก "+PAY.amount+" บาทแล้วครับ/ค่ะ ขอรหัสปลดล็อกของเบอร์ "+inp.phone+" (แนบสลิป)";
+  $("sendslip").onclick=()=>{const t="โอนค่าวิเคราะห์เจาะลึก "+PAY.amount+" บาทแล้วครับ/ค่ะ ขอรหัสปลดล็อกของเบอร์ "+inp.phone+" (แนบสลิป)" + (window.plkPost && window.plkPost.note || "");
     const done=()=>{$("slipok").hidden=false;setTimeout(()=>{location.href=CONFIG.chatUrl;},700);};
     try{navigator.clipboard.writeText(t).then(done,()=>fallback(t,done));}catch(e){fallback(t,done);}};
   if(!isSample&&phoneUnlocked(inp)) openDeep(false);
@@ -5718,7 +5718,7 @@ function render(inp,r,isSample){
   }else{
     const t=`ส่งข้อมูลจากเว็บความลับพลังตัวเลขครับ/ค่ะ\nชื่อ: ${(inp.fname+" "+inp.lname).trim()||"-"}\nชื่อเล่น: ${inp.nick||"-"}\nเพศ: ${inp.sex==="f"?"หญิง":"ชาย"}\nอาชีพ: ${inp.jobText||"-"}\nเกิด: ${inp.d} ${MONTHS[inp.m-1]} ${inp.y+543} เวลา ${inp.notime?"ไม่ทราบ":pad(inp.h)+"."+pad(inp.mi)}\nจังหวัดเกิด: ${inp.provName}\nเบอร์: ${inp.phone}\nคะแนนเบอร์: ${r.s1000}/1000 ${r.band[1]}\nลัคนา${SIGNS[lag]}${inp.lagOv>=0?" (เลือกเอง)":""}${(()=>{try{const A=AREAS.map(a=>areaPara(a,r,inp));const g=A.filter(x=>x.g==="g").map(x=>x.name),b=A.filter(x=>x.g==="b").map(x=>x.name);return (g.length?"\nเด่น: "+g.join(" "):"")+(b.length?"\nอยากให้ช่วยดู: "+b.join(" "):"");}catch(e){return "";}})()}`;
     const draft=$("plkReviewText"),copy=$("copy"),open=$("plkOpenLine"),status=$("plkCopyStatus");
-    draft.value=t;
+    draft.value=t + (window.plkPost && window.plkPost.note || "");
     draft.oninput=()=>{open.hidden=true;status.textContent="";};
     copy.onclick=async()=>{
       const msg=draft.value.trim();
@@ -6749,7 +6749,7 @@ function bindNamePay(inp,key,open){
         else{slipFail(st,j,"nucode");btn.disabled=!!j.code;}
       }catch(err){st.style.color="var(--bad)";st.textContent="ตอนนี้ตรวจสลิปไม่ได้ ส่งสลิปทางไลน์ได้เลยครับ";btn.disabled=false;}};
   }
-  $("nsendslip").onclick=()=>{const t="โอนค่าวิเคราะห์ชื่อแบบละเอียด "+PAY.amount+" บาทแล้วครับ/ค่ะ ขอรหัสปลดล็อก วันเกิด "+pad(inp.d)+"/"+pad(inp.m)+"/"+(inp.y<2400?inp.y+543:inp.y)+" (แนบสลิป)";
+  $("nsendslip").onclick=()=>{const t="โอนค่าวิเคราะห์ชื่อแบบละเอียด "+PAY.amount+" บาทแล้วครับ/ค่ะ ขอรหัสปลดล็อก วันเกิด "+pad(inp.d)+"/"+pad(inp.m)+"/"+(inp.y<2400?inp.y+543:inp.y)+" (แนบสลิป)" + (window.plkPost && window.plkPost.note || "");
     const done=()=>{$("nslipok").hidden=false;setTimeout(()=>{location.href=CONFIG.chatUrl;},700);};
     try{navigator.clipboard.writeText(t).then(done,()=>fallback(t,done));}catch(e){fallback(t,done);}};
 }
@@ -6841,7 +6841,7 @@ function paidLineHtml(kind){
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-paidline]");if(!b)return;const k=b.dataset.paidline;
   if(k==="phone"){cntHit("line-paid");return;}
   const i=readFormLoose(), bd=pad(i.d)+"/"+pad(i.m)+"/"+(i.y+543);
-  const t=k==="rk"?`ปลดล็อกฤกษ์มงคลแล้วครับ/ค่ะ (${(RKA[$("rkact").value]||{n:""}).n} วันเกิด ${bd}) ขอปรึกษาเพิ่ม 1 คำถาม: `:k==="love"?`ปลดล็อกดวงคู่แล้วครับ/ค่ะ (วันเกิดคนที่ 1 ${bd} คนที่ 2 ${pad(+$("dd2").value)}/${pad(+$("mm2").value)}/${$("yy2").value}) ขอปรึกษาเพิ่ม 1 คำถาม: `:k==="name"?`ปลดล็อกวิเคราะห์ชื่อแบบละเอียดแล้วครับ/ค่ะ (ชื่อ ${($("fname").value+" "+$("lname").value).trim()||"-"} วันเกิด ${bd}) ขอปรึกษาเพิ่ม 1 คำถาม: `:`ปลดล็อกวิเคราะห์เบอร์แบบเจาะลึกแล้วครับ/ค่ะ (เบอร์ ${i.phone} วันเกิด ${bd}) ขอปรึกษาเพิ่ม 1 คำถาม: `;
+  const t=(k==="rk"?`ปลดล็อกฤกษ์มงคลแล้วครับ/ค่ะ (${(RKA[$("rkact").value]||{n:""}).n} วันเกิด ${bd}) ขอปรึกษาเพิ่ม 1 คำถาม: `:k==="love"?`ปลดล็อกดวงคู่แล้วครับ/ค่ะ (วันเกิดคนที่ 1 ${bd} คนที่ 2 ${pad(+$("dd2").value)}/${pad(+$("mm2").value)}/${$("yy2").value}) ขอปรึกษาเพิ่ม 1 คำถาม: `:k==="name"?`ปลดล็อกวิเคราะห์ชื่อแบบละเอียดแล้วครับ/ค่ะ (ชื่อ ${($("fname").value+" "+$("lname").value).trim()||"-"} วันเกิด ${bd}) ขอปรึกษาเพิ่ม 1 คำถาม: `:`ปลดล็อกวิเคราะห์เบอร์แบบเจาะลึกแล้วครับ/ค่ะ (เบอร์ ${i.phone} วันเกิด ${bd}) ขอปรึกษาเพิ่ม 1 คำถาม: `) + (window.plkPost && window.plkPost.note || "");
   cntHit("line-paid");
   const go=CONFIG.lineOA?"https://line.me/R/oaMessage/"+encodeURIComponent(CONFIG.lineOA)+"/?"+encodeURIComponent(t):CONFIG.chatUrl;
   const open=()=>{const w=window.open(go,"_blank");if(w){try{w.opener=null;}catch(_){}}else location.href=go;};
@@ -7680,7 +7680,7 @@ function buyWire(box){
     if(!r.ok){st.style.color="var(--bad)";st.textContent=r.msg;go.disabled=false;return;}
     rsvMark(ph); cntHit("buy");
     const fmt=ph.slice(0,3)+"-"+ph.slice(3,6)+"-"+ph.slice(6);
-    const msg=`ซื้อเบอร์จากเว็บ ชำระแล้ว\nเบอร์: ${fmt}\nยอดโอน: ${r.amt.toLocaleString("th-TH")} บาท${r.ref?"\nเลขอ้างอิงสลิป: "+r.ref:""}\n\n${pick?"ทรูรายเดือน รับซิมที่ศูนย์ทรู\nชื่อผู้ลงทะเบียน":"ข้อมูลจัดส่ง\nชื่อผู้รับ"}: ${q("nm").value.trim()}\nเบอร์โทร: ${normDigits(q("ct").value)}${pick?"":"\nที่อยู่: "+q("ad").value.trim().replace(/\s*\n\s*/g," ")}${q("ln").value.trim()?"\nไลน์: "+q("ln").value.trim():""}`;
+    const msg=`ซื้อเบอร์จากเว็บ ชำระแล้ว\nเบอร์: ${fmt}\nยอดโอน: ${r.amt.toLocaleString("th-TH")} บาท${r.ref?"\nเลขอ้างอิงสลิป: "+r.ref:""}\n\n${pick?"ทรูรายเดือน รับซิมที่ศูนย์ทรู\nชื่อผู้ลงทะเบียน":"ข้อมูลจัดส่ง\nชื่อผู้รับ"}: ${q("nm").value.trim()}\nเบอร์โทร: ${normDigits(q("ct").value)}${pick?"":"\nที่อยู่: "+q("ad").value.trim().replace(/\s*\n\s*/g," ")}${q("ln").value.trim()?"\nไลน์: "+q("ln").value.trim():""}` + (window.plkPost && window.plkPost.note || "");
     box.innerHTML=`<h3 class="sub">จองเบอร์ ${fmt} เรียบร้อยแล้ว</h3><p class="unlocked">ตรวจสลิปผ่าน เบอร์นี้ขึ้นสถานะจองให้คุณแล้ว ขอบคุณครับ</p>
      <p class="para"><b>ขั้นสุดท้าย สำคัญมาก</b> กดปุ่มด้านล่าง${pick?"เพื่อส่งข้อมูลการซื้อให้ผมทางไลน์ ผมจะแนะนำขั้นตอนลงทะเบียนออนไลน์และรับซิมที่ศูนย์ทรู":"เพื่อส่งข้อมูลการซื้อและที่อยู่จัดส่งให้ผมทางไลน์ ผมจะจัดส่งซิมตามที่อยู่นี้"}</p>
      <pre class="cspre">${esc(msg)}</pre>
@@ -9903,7 +9903,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
   if(cs)L.push("ช่วยเช็กกับเจ้าของให้หน่อยว่าเบอร์ยังอยู่ไหม");if(a.dataset.stksc)L.push("เว็บเทียบกับดวงแล้วได้ "+a.dataset.stksc+" คะแนน");
   if(a.dataset.stksc)try{const i=readFormLoose();if(i.d&&i.m&&i.y)L.push("เกิด "+pad(i.d)+"/"+pad(i.m)+"/"+(i.y+543)+($("notime")&&$("notime").checked?" ไม่ทราบเวลาเกิด":" เวลา "+pad(+$("hh").value)+":"+pad(+$("mi").value)));const j=($("job").value||"").trim();if(j)L.push("อาชีพ "+j);}catch(x){}
   if(a.dataset.cur)L.push("เบอร์ที่ใช้อยู่ "+fmt(a.dataset.cur)+(a.dataset.cursc?" ได้ "+a.dataset.cursc+" คะแนน":""));
-  if(window.plkPost&&plkPost.code)L.push("โพสต์ "+plkPost.code);
+  if(window.plkPost && window.plkPost.suffix) L.push(window.plkPost.suffix.trim());
   const m=L.join("\n");try{cntHit("stk-interest");}catch(x){}
   if(cs){a.href=oaUrl(m);try{if(!isOwner()&&!noTrack())navigator.sendBeacon(CONFIG.club+"/hit",String(a.dataset.stkint).replace(/\D/g,""));}catch(x){}return;}
   const go=()=>{const w=window.open(CONFIG.chatUrl,"_blank");if(w){try{w.opener=null;}catch(x){}}else location.href=CONFIG.chatUrl;};
@@ -10171,7 +10171,7 @@ function bindPayKit(P,key,open,lineMsg){
         else{slipFail(st,j,P+"ucode");btn.disabled=!!j.code;}
       }catch(err){st.style.color="var(--bad)";st.textContent="ตอนนี้ตรวจสลิปไม่ได้ ส่งสลิปทางไลน์ได้เลยครับ";btn.disabled=false;}};
   }
-  $(P+"sendslip").onclick=()=>{const t=lineMsg;const done=()=>{$(P+"slipok").hidden=false;setTimeout(()=>{location.href=CONFIG.chatUrl;},700);};
+  $(P+"sendslip").onclick=()=>{const t=lineMsg + (window.plkPost && window.plkPost.note || "");const done=()=>{$(P+"slipok").hidden=false;setTimeout(()=>{location.href=CONFIG.chatUrl;},700);};
     try{navigator.clipboard.writeText(t).then(done,()=>fallback(t,done));}catch(e){fallback(t,done);}};
 }
 const PK={
@@ -10415,7 +10415,7 @@ function renderCard(inp,ch,ds,who){
     const m=["โอนค่านามบัตรมงคล "+CARD_PRICE+" บาทแล้ว ส่งสลิปและข้อมูลครับ/ค่ะ",
       "เกิดวัน"+C.day+" "+pad(inp.d)+"/"+pad(inp.m)+"/"+(inp.y<2400?inp.y+543:inp.y)+(inp.notime?"":" เวลา "+pad(inp.h)+":"+pad(inp.mi)),
       "สีหลัก "+TK_COL[C.main][0]+" สีรอง "+TK_COL[C.sub][0]+" ไม่ใช้สี"+TK_COL[C.kali][0]+"เป็นสีหลัก",
-      (inp.jobText?"อาชีพ "+inp.jobText:""),"ชื่อบนนามบัตร "+v("cnm"),(v("cpos")?"ตำแหน่ง "+v("cpos"):""),(v("cbiz")?"ร้าน บริษัท "+v("cbiz"):""),"เบอร์โทร "+v("ctel"),(v("cetc")?"อื่น ๆ "+v("cetc"):"")].filter(Boolean).join("\n");
+      (inp.jobText?"อาชีพ "+inp.jobText:""),"ชื่อบนนามบัตร "+v("cnm"),(v("cpos")?"ตำแหน่ง "+v("cpos"):""),(v("cbiz")?"ร้าน บริษัท "+v("cbiz"):""),"เบอร์โทร "+v("ctel"),(v("cetc")?"อื่น ๆ "+v("cetc"):"")].filter(Boolean).join("\n") + (window.plkPost && window.plkPost.note || "");
     const done=()=>{$("cst").style.color="var(--good)";$("cst").textContent="คัดลอกข้อความแล้ว กำลังเปิด LINE วางข้อความ แนบสลิป แล้วกดส่งได้เลยครับ";cntHit("card-line");setTimeout(()=>{location.href=CONFIG.chatUrl;},900);};
     try{navigator.clipboard.writeText(m).then(done,()=>fallback(m,done));}catch(e){fallback(m,done);}};
 }
@@ -10454,7 +10454,7 @@ function renderLogo(inp,ch,ds,who){
     const m=["โอนค่าโลโก้มงคล "+LOGO_PRICE+" บาทแล้ว ส่งสลิปและข้อมูลครับ/ค่ะ",
       "เจ้าของเกิดวัน"+C.day+" "+pad(inp.d)+"/"+pad(inp.m)+"/"+(inp.y<2400?inp.y+543:inp.y)+(inp.notime?" ไม่ทราบเวลาเกิด":" เวลา "+pad(inp.h)+":"+pad(inp.mi)),
       "ลัคนาราศี"+SIGNS[lag]+" ธาตุ"+el+" สัญลักษณ์ "+E[0],"สีหลัก "+TK_COL[C.main][0]+" สีรอง "+TK_COL[C.sub][0]+" ไม่ใช้สี"+TK_COL[C.kali][0]+"เป็นสีหลัก",
-      "ชื่อบนโลโก้ "+v("lnm"),(v("lsub")?"คำใต้โลโก้ "+v("lsub"):""),(v("lbiz")?"กิจการ "+v("lbiz"):(inp.jobText?"อาชีพ "+inp.jobText:"")),(v("letc")?"สไตล์ที่อยากได้ "+v("letc"):"")].filter(Boolean).join("\n");
+      "ชื่อบนโลโก้ "+v("lnm"),(v("lsub")?"คำใต้โลโก้ "+v("lsub"):""),(v("lbiz")?"กิจการ "+v("lbiz"):(inp.jobText?"อาชีพ "+inp.jobText:"")),(v("letc")?"สไตล์ที่อยากได้ "+v("letc"):"")].filter(Boolean).join("\n") + (window.plkPost && window.plkPost.note || "");
     const done=()=>{$("lst").style.color="var(--good)";$("lst").textContent="คัดลอกข้อความแล้ว กำลังเปิด LINE วางข้อความ แนบสลิป แล้วกดส่งได้เลยครับ";cntHit("logo-line");setTimeout(()=>{location.href=CONFIG.chatUrl;},900);};
     try{navigator.clipboard.writeText(m).then(done,()=>fallback(m,done));}catch(e){fallback(m,done);}};
 }
@@ -10496,7 +10496,7 @@ function renderSpack(inp,ch,ds,who){
     const m=["โอนค่าแพ็กเปิดร้านมงคล "+SPACK_PRICE.toLocaleString()+" บาทแล้ว ส่งสลิปและข้อมูลครับ/ค่ะ",
       "เจ้าของเกิดวัน"+C.day+" "+pad(inp.d)+"/"+pad(inp.m)+"/"+(inp.y<2400?inp.y+543:inp.y)+(inp.notime?" ไม่ทราบเวลาเกิด":" เวลา "+pad(inp.h)+":"+pad(inp.mi)+" น.")+(provTxt?" จังหวัด"+provTxt:""),
       "ลัคนาราศี"+SIGNS[lag]+" ธาตุ"+el+" สัญลักษณ์ "+E[0],"สีหลัก "+TK_COL[C.main][0]+" สีรอง "+TK_COL[C.sub][0]+" ไม่ใช้สี"+TK_COL[C.kali][0]+"เป็นสีหลัก",
-      "ชื่อร้าน "+v("snm"),(v("sbiz")?"กิจการ "+v("sbiz"):(inp.jobText?"อาชีพ "+inp.jobText:"")),(v("swhen")?"อยากเปิดร้านช่วง "+v("swhen"):""),(v("scard")?"บนนามบัตร "+v("scard"):""),(v("setc")?"อื่น ๆ "+v("setc"):"")].filter(Boolean).join("\n");
+      "ชื่อร้าน "+v("snm"),(v("sbiz")?"กิจการ "+v("sbiz"):(inp.jobText?"อาชีพ "+inp.jobText:"")),(v("swhen")?"อยากเปิดร้านช่วง "+v("swhen"):""),(v("scard")?"บนนามบัตร "+v("scard"):""),(v("setc")?"อื่น ๆ "+v("setc"):"")].filter(Boolean).join("\n") + (window.plkPost && window.plkPost.note || "");
     const done=()=>{$("sst").style.color="var(--good)";$("sst").textContent="คัดลอกข้อความแล้ว กำลังเปิด LINE วางข้อความ แนบสลิป แล้วกดส่งได้เลยครับ";cntHit("spack-line");setTimeout(()=>{location.href=CONFIG.chatUrl;},900);};
     try{navigator.clipboard.writeText(m).then(done,()=>fallback(m,done));}catch(e){fallback(m,done);}};
 }
@@ -10575,14 +10575,14 @@ function renderWall(inp,ch,ds,who){
   const showLine=t=>{wpTicket(t);$("wpay").hidden=true;$("wgen").hidden=false;
     $("wginfo").innerHTML=`ชำระเงินเรียบร้อยแล้ว รหัสวอลเปเปอร์ของคุณคือ <b>${t}</b> กดปุ่มด้านล่าง ข้อความรายละเอียดดวงของคุณจะถูกคัดลอกให้ แล้วไปวางในแชท LINE ผมจะทำภาพเฉพาะคุณ ทั้งแบบล็อกหน้าจอและหน้าโฮม ส่งให้ทาง LINE ครับ`;
     const b=$("wgo");b.textContent="กดรับภาพที่ LINE";b.hidden=false;b.disabled=false;
-    b.onclick=()=>{const m=wpLineMsg(t);const done=()=>{$("wgst").style.color="var(--good)";$("wgst").textContent="คัดลอกข้อความแล้ว กำลังเปิด LINE วางข้อความในแชทแล้วกดส่งได้เลยครับ";cntHit("wall-line");setTimeout(()=>{location.href=CONFIG.chatUrl;},900);};
+    b.onclick=()=>{const m=wpLineMsg(t) + (window.plkPost && window.plkPost.note || "");const done=()=>{$("wgst").style.color="var(--good)";$("wgst").textContent="คัดลอกข้อความแล้ว กำลังเปิด LINE วางข้อความในแชทแล้วกดส่งได้เลยครับ";cntHit("wall-line");setTimeout(()=>{location.href=CONFIG.chatUrl;},900);};
       try{navigator.clipboard.writeText(m).then(done,()=>fallback(m,done));}catch(e){fallback(m,done);}};};
   const showGen=(t,left)=>{if(WP_LINE)return showLine(t);wpTicket(t);$("wpay").hidden=true;$("wgen").hidden=false;$("wginfo").innerHTML=WP_AI?`รหัสวอลเปเปอร์ของคุณคือ <b>${t}</b> เก็บไว้ใช้สร้างภาพต่อในเครื่องอื่นได้ เหลือสิทธิ์สร้างภาพ <b id="wleft">${left}</b> ภาพ`:`รหัสวอลเปเปอร์ของคุณคือ <b>${t}</b> เก็บไว้เปิดดูอีกครั้งในเครื่องอื่นได้`;$("wgo").disabled=WP_AI&&left<=0;if(!WP_AI)$("wgo").click();};
-  const wFallback=()=>{$("wfb").hidden=false;$("wfbgo").onclick=()=>{const m=wpLineMsg("");const done=()=>{$("wfbst").style.color="var(--good)";$("wfbst").textContent="คัดลอกข้อความแล้ว กำลังเปิด LINE วางข้อความ แนบสลิป แล้วกดส่งได้เลยครับ";cntHit("wall-line");setTimeout(()=>{location.href=CONFIG.chatUrl;},900);};try{navigator.clipboard.writeText(m).then(done,()=>fallback(m,done));}catch(e){fallback(m,done);}};};
+  const wFallback=()=>{$("wfb").hidden=false;$("wfbgo").onclick=()=>{const m=wpLineMsg("") + (window.plkPost && window.plkPost.note || "");const done=()=>{$("wfbst").style.color="var(--good)";$("wfbst").textContent="คัดลอกข้อความแล้ว กำลังเปิด LINE วางข้อความ แนบสลิป แล้วกดส่งได้เลยครับ";cntHit("wall-line");setTimeout(()=>{location.href=CONFIG.chatUrl;},900);};try{navigator.clipboard.writeText(m).then(done,()=>fallback(m,done));}catch(e){fallback(m,done);}};};
   wFallback();
   if($("wslipfile"))$("wslipfile").onchange=()=>{const f=$("wslipfile").files[0];$("wslipname").textContent=f?f.name:"แตะเพื่อเลือกรูปสลิป";$("wslipgo").disabled=!f;$("wslipst").textContent="";};
   if($("wslipgo"))$("wslipgo").onclick=async()=>{const f=$("wslipfile").files[0];if(!f)return;const st=$("wslipst"),b=$("wslipgo");b.disabled=true;st.style.color="";st.textContent="กำลังตรวจสลิป รอสักครู่...";
-    try{const b64=await slipToBase64(f);const j=await wpApi({action:"wpslip",base64:b64.replace(/^data:image\/\w+;base64,/,""),site:"num"});
+    try{const b64=await slipToBase64(f);const j=await wpApi(Object.assign({action:"wpslip",base64:b64.replace(/^data:image\/\w+;base64,/,""),site:"num"}, window.plkPost && window.plkPost.meta ? window.plkPost.meta() : {}));
       if(j.ok){cntHit("slip-ok");cntHit("pay-wall");st.style.color="var(--good)";st.textContent="ตรวจสลิปผ่านแล้ว ขอบคุณครับ";showGen(j.ticket,j.left);if(WP_AI&&!WP_LINE)$("wgo").click();}
       else{st.style.color="var(--bad)";st.textContent=(j.msg||"ตรวจสลิปไม่ผ่าน")+" ถ้าโอนแล้วจริง กดปุ่มด้านล่าง แล้วส่งสลิปทางไลน์ได้เลยครับ";b.disabled=false;wFallback();}}
     catch(e){st.style.color="var(--bad)";st.textContent="ตอนนี้ตรวจสลิปไม่ได้ กดปุ่มด้านล่าง แล้วส่งสลิปทางไลน์ได้เลยครับ";b.disabled=false;wFallback();}};
@@ -10801,7 +10801,7 @@ function askLineHtml(kind){return ""; return `<div class="askline"><p class="par
 document.addEventListener("click",e=>{const g=e.target.closest&&e.target.closest("a.dgo[data-j2]");if(g){e.preventDefault();if(g.dataset.j2==="hpay"&&$("plkCheck")){goPay();return;}const el=$(g.dataset.j2);if(el)(el.closest("section")||el).scrollIntoView({behavior:"smooth",block:"start"});return;}
   const b=e.target.closest&&e.target.closest("[data-askline]");if(!b)return;const k=b.dataset.askline;const i=readFormLoose(),bd=pad(i.d)+"/"+pad(i.m)+"/"+(i.y+543);
   const L={phone:"วิเคราะห์เบอร์แบบเจาะลึก (เบอร์ "+i.phone+")",name:"วิเคราะห์ชื่อแบบละเอียด (ชื่อ "+(($("fname").value+" "+$("lname").value).trim()||"-")+")",rk:"ฤกษ์มงคลเฉพาะดวง",love:"ดวงคู่แบบละเอียด",num:"วิเคราะห์"+((NUMK[MODE]||{}).n||"ตัวเลข")+"แบบละเอียด",baby:"รายชื่อมงคลสำหรับลูก ฉบับเต็ม"}[k]||"บริการแบบละเอียด";
-  const t="สนใจ"+L+" "+PAY.amount+" บาท ขอถามก่อนครับ/ค่ะ (วันเกิด "+bd+"): ";cntHit("ask-"+k);
+  const t="สนใจ"+L+" "+PAY.amount+" บาท ขอถามก่อนครับ/ค่ะ (วันเกิด "+bd+"): " + (window.plkPost && window.plkPost.note || "");cntHit("ask-"+k);
   const go=CONFIG.lineOA?"https://line.me/R/oaMessage/"+encodeURIComponent(CONFIG.lineOA)+"/?"+encodeURIComponent(t):CONFIG.chatUrl;
   const open=()=>{const w=window.open(go,"_blank");if(w){try{w.opener=null;}catch(_){}}else location.href=go;};
   try{navigator.clipboard.writeText(t).then(open,()=>fallback(t,open));}catch(_){fallback(t,open);}});
@@ -11468,7 +11468,7 @@ function askBoxHtml(inp,r){_ASK={inp,r};
    <div style="margin-top:12px"><label for="askin" class="note">มีคำถามอื่น พิมพ์ส่งให้ผมทางไลน์ได้ ผมตอบเอง</label>
    <div class="askrow"><input id="askin" maxlength="300" autocomplete="off" placeholder="เช่น เบอร์นี้เหมาะกับงานขายไหม"><button type="button" class="primary" id="askgo" style="white-space:nowrap">ส่งทางไลน์</button></div></div></section>`;}
 function askLine(){const el=$("askin");const q=(el&&el.value||"").trim();if(!_ASK)return;if(!q){el&&el.focus();return;}
-  const {inp,r}=_ASK, t="ถามเรื่องเบอร์ "+inp.phone+"\nเกิด "+inp.d+" "+MONTHS[inp.m-1]+" "+(inp.y+543)+(inp.notime?"":" เวลา "+pad(inp.h)+":"+pad(inp.mi))+"\nเพศ "+(inp.sex==="f"?"หญิง":"ชาย")+(inp.jobText?" อาชีพ "+inp.jobText:"")+"\nคำถาม: "+q;
+  const {inp,r}=_ASK, t="ถามเรื่องเบอร์ "+inp.phone+"\nเกิด "+inp.d+" "+MONTHS[inp.m-1]+" "+(inp.y+543)+(inp.notime?"":" เวลา "+pad(inp.h)+":"+pad(inp.mi))+"\nเพศ "+(inp.sex==="f"?"หญิง":"ชาย")+(inp.jobText?" อาชีพ "+inp.jobText:"")+"\nคำถาม: "+q + (window.plkPost && window.plkPost.note || "");
   try{cntHit("ask-line");}catch(e){}
   const go=CONFIG.lineOA?"https://line.me/R/oaMessage/"+encodeURIComponent(CONFIG.lineOA)+"/?"+encodeURIComponent(t):CONFIG.chatUrl;
   const done=()=>{askShow(q,"คัดลอกคำถามแล้ว กำลังเปิดไลน์ ถ้าแชทไม่มีข้อความ ให้กดค้างในช่องพิมพ์แล้วเลือกวาง ผมตอบให้เองครับ","");setTimeout(()=>{const w=window.open(go,"_blank");if(w){try{w.opener=null;}catch(e){}}else location.href=go;},500);};
@@ -11895,10 +11895,5 @@ function clubPinHtml(inp,ch){
  new MutationObserver(()=>{if(!w)w=setTimeout(run,50);}).observe(R,{childList:true,subtree:true});
 })();
 </script>
-<script>/* ลิงก์โพสต์: จำรหัสโพสต์ที่พาเข้ามา 7 วัน นับ เปิด เช็ก กดไลน์ ซื้อ แบบไม่ส่งข้อมูลที่กรอก และเติมรหัสโพสต์ในคำทักไลน์ */(function(){try{var C="https://young-mud-5850.lionizev.workers.dev/t",K="plk_post",c="",m=/[?&]post=([a-z0-9]{3,12})(?:&|$)/.exec(location.search),n=Date.now();
-if(m){c=m[1];try{localStorage.setItem(K,c+"|"+n)}catch(e){}}else{try{var v=(localStorage.getItem(K)||"").split("|");if(/^[a-z0-9]{3,12}$/.test(v[0])&&n-v[1]<6048e5)c=v[0]}catch(e){}}
-function off(){try{return !/(^|\.)palangtuaylek\.com$/.test(location.hostname)||localStorage.getItem("plk_notrack")==="1"||localStorage.getItem("plk_ownoff")!=="1"&&Object.keys(JSON.parse(localStorage.getItem("plk_rc")||"{}")).some(function(k){return k.indexOf("o|")===0})}catch(e){return true}}
-function hit(s){if(c&&!off())try{navigator.sendBeacon(C,c+"|"+s)}catch(e){}}window.plkPost={code:c,hit:hit};if(!c)return;if(m)hit("open");
-document.addEventListener("plk-stage",function(e){if(e.detail==="analysis_complete")hit("check")});
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="https://lin.ee/"],a[href^="https://line.me/R/oaMessage/"]');if(!a)return;hit("line");var t="โพสต์ "+c,h=a.getAttribute("href"),p=/lek-(\d\d)\.html/.exec(location.pathname);if(h.indexOf(encodeURIComponent(t))>=0||a.hasAttribute("data-stkint"))return;a.href=h.indexOf("https://lin.ee/")===0?"https://line.me/R/oaMessage/%40367xgtjh/?"+encodeURIComponent((p?"สอบถามเรื่องเลข "+p[1]:"สอบถามเรื่องเบอร์")+" ("+t+")"):h+encodeURIComponent(" ("+t+")")},true)}catch(e){}})();</script>
+<script defer src="/plk-campaign.js?v=20261230-3"></script>
 </body></html>
