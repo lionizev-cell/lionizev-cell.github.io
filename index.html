@@ -298,6 +298,59 @@ aside#plkGaChoice button{background:#2a2018!important;color:#f3e9dc!important;bo
 #qko .plk-next small{grid-column:1/-1;text-align:center;font-size:14px;line-height:1.55;color:inherit}
 @media print{.plk-next,.plk-deep-intro{display:none!important}}
 .reading strong{font-size:clamp(1.9rem,9vw,2.3rem)}.rough{background:var(--surface,#16120f);border:1px solid var(--line,#493324);border-radius:14px;padding:14px 16px 15px;margin:14px 0}.rough-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px}.rough-num{white-space:nowrap;color:var(--body)}.rough-num strong{font:700 2.1rem/1.2 var(--numbers);color:var(--orange);font-variant-numeric:tabular-nums}.rough-bar{height:7px;border-radius:9px;background:#3a2a1f;margin:8px 0 10px;overflow:hidden}.rough-bar i{display:block;height:100%;width:0;background:var(--orange);border-radius:9px;transition:width .5s}.rough p{margin:0;color:var(--body)}@media(prefers-reduced-motion:reduce){.rough-bar i{transition:none}}.bal p{margin-top:7px}.bal strong{color:var(--ink)}.bal .bal-note{font-size:.95em;opacity:.85}</style>
+<style>
+/* PLK • Guided reading */
+#check{min-width:0}
+#check .intro-tag{display:flex;align-items:center;gap:9px;color:#edbc84;font-weight:600;font-size:.95rem;margin:0 0 10px}
+#check .intro-tag::before{content:"";width:28px;height:1px;background:currentColor}
+#check h1 span{color:#f6bf80}
+#check .lead{line-height:1.65;color:#d5c8ba;margin:10px 0 18px}
+#qk{background:linear-gradient(135deg,#241b14,#16120f 68%);border-color:#57402c;border-radius:18px}
+#qk .cta{background:#ffc17a;border-color:#ffc17a;color:#241509;min-height:54px;border-radius:11px}
+#qk .cta:disabled{opacity:.75;cursor:progress}
+#qk .input-shell{gap:6px}
+#qkn{min-width:0;flex:1;letter-spacing:.045em}
+#digits{font-size:14px;font-variant-numeric:tabular-nums}
+#digits.done{color:#87deb2}
+#qk #erase{min-width:36px;min-height:44px;justify-content:center;font-size:24px;color:#ebceac}
+#qk .free{font-size:14px;text-align:center;line-height:1.5}
+#check .go-direct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+#check .go-direct a,#check .go-direct button{justify-content:center;background:#18140f;color:#f1d2ad;border:1px solid #55412d;border-radius:11px;text-align:center;font-size:1rem;line-height:1.5;padding:10px 6px;min-height:48px}
+#check .go-direct a:focus-visible,#check .go-direct a:hover,#check .go-direct button:hover{border-color:#ffc17a}
+#qko .go-direct{margin:0 0 16px}
+#qko .grp:focus{outline:2px solid #f1bd78;outline-offset:3px}
+#qko .grp,#qko .example-title{scroll-margin-top:26px}
+#qk #qkHelp{color:#ffe9cb;padding:8px 0}
+#qkHelp a{color:#ffc17a;text-decoration:underline}
+@media(max-width:375px){#qk .phone{display:none}#qkn{font-size:17px}#check .go-direct a{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+@supports not (padding-inline:1px){
+ .wrap{padding-left:var(--gutter);padding-right:var(--gutter)}
+ .mast{padding-top:15px;padding-bottom:15px}
+ .input-shell{padding-left:9px;padding-right:9px}
+ .example{margin-top:24px;margin-bottom:12px}
+ #qk .phone,.reading strong,.brand img{margin-right:8px}
+ #digits{margin-left:6px}
+ .free svg{margin-right:5px}
+ #qk .cta svg{margin-left:8px}
+ #services,.tools,#faq{margin-top:24px}
+}
+#check .go-direct button{min-width:0;white-space:normal}
+#check .intro-tag::before{margin-right:7px}
+#qkn{font-variant-numeric:tabular-nums}
+#check label[for=qkn] span{font-size:.94rem}
+#check .summary b{margin-left:.23em}
+@media(max-width:420px){#check label[for=qkn] span{display:block;width:100%;margin-top:3px}}
+</style>
+<script>
+if(!Element.prototype.replaceChildren){
+  Object.defineProperty(Element.prototype,'replaceChildren',{
+    configurable:true,writable:true,value:function(...nodes){
+      this.textContent=''; this.append(...nodes);
+    }
+  });
+}
+</script>
 </head>
 <body id="home">
 <svg class="assets" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
@@ -337,21 +390,30 @@ aside#plkGaChoice button{background:#2a2018!important;color:#f3e9dc!important;bo
 
 <main class="wrap">
   <section class="start" id="check" aria-labelledby="title">
-    <h1 id="title">วิเคราะห์เบอร์มือถือ <span>เทียบกับพื้นดวงของคุณเอง</span></h1>
-    <p class="lead">เบอร์เดียวกัน <span>คนสองคนใช้แล้วได้ผลไม่เหมือนกัน</span></p>
+    <p class="intro-tag">อ่านครบ 15 ตำแหน่ง</p>
+    <h1 id="title">เช็กเบอร์มือถือฟรี <span>อ่านได้ทั้งไปและกลับ</span></h1>
+    <p class="lead">กรอกเบอร์เพื่อดูคู่เลขและผลรวม แล้วเลือกเทียบกับวันเกิดของคุณได้ฟรี</p>
     <form id="qk" autocomplete="off" novalidate>
-      <label for="qkn"><b>ใส่เบอร์ของคุณ</b> <span>ดูความหมายครบทุกคู่ได้ทันที</span></label>
+      <label for="qkn"><b>ใส่เบอร์ของคุณ</b> <span>ใช้เลขไทยหรือ +66 ได้</span></label>
       <div class="input-shell">
         <svg class="phone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>
         <input id="qkn" type="tel" inputmode="numeric" dir="ltr" placeholder="0XX XXX XXXX"
                enterkeyhint="go" autocomplete="off" spellcheck="false" aria-describedby="digits qke" required>
-        <span id="digits">10 หลัก</span>
+        <span id="digits">0/10</span>
+        <button id="erase" type="button" aria-label="ล้างเบอร์และผลที่แสดง" hidden>×</button>
       </div>
-      <p id="qke" role="alert"></p>
-      <button class="cta" type="submit" aria-controls="qko">ดูผล <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
-      <p class="free"><svg class="check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> ฟรี รู้ผลทันที</p>
+      <p id="qke" role="alert" aria-live="assertive"></p>
+      <button class="cta" type="submit" aria-controls="qko">อ่านผลฟรี <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+      <p class="free"><svg class="check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> คำนวณในเครื่อง ไม่ต้องสมัครสมาชิก</p>
+      <div id="qkHelp" role="status" hidden>โหลดคำอ่านไม่สำเร็จ ลองกดอ่านผลอีกครั้ง หรือ
+        <a href="palangtuaylek.html" id="qkAlt">ไปหน้าวิเคราะห์โดยใช้เบอร์นี้</a>
+      </div>
     </form>
 
+    <div class="go-direct" aria-label="ทางลัด">
+      <a href="palangtuaylek.html" id="directBirth">เทียบวันเกิดฟรี</a>
+      <a href="palangtuaylek.html#return-report" id="directOld">เปิดรายงานเดิม</a>
+    </div>
     <div id="qko" role="region" aria-label="ผลการอ่านเบอร์" hidden></div>
     <div id="example" class="example">
       <h2 class="example-title">ตัวอย่างเบอร์ลงท้าย 56</h2>
@@ -530,7 +592,16 @@ aside#plkGaChoice button{background:#2a2018!important;color:#f3e9dc!important;bo
   let opener, data = null, turn = 0;
 
   // คำอ่านทุกคู่มาจาก quick.json ชุดเดียวกับหน้าคู่เลขของเว็บ คำนวณในเครื่อง ไม่ส่งเบอร์ออกไปไหน
-  const load = () => data ? Promise.resolve(data) : fetch('quick.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => (data = d));
+  let loading;
+  function load(){
+    if(data)return Promise.resolve(data);
+    if(loading)return loading;
+    const c=new AbortController(), t=setTimeout(()=>c.abort(),10000);
+    loading=fetch('quick.json',{signal:c.signal}).then(r=>{if(!r.ok)throw Error();return r.json();})
+      .then(d=>{if(!d||!d.p||!d.s||Object.keys(d.p).length<100)throw Error();return data=d;})
+      .finally(()=>{clearTimeout(t);loading=null;});
+    return loading;
+  }
   input.addEventListener('focus', () => load().catch(() => {}), {once: true});
   const SAMPLE = '0813489256';
   const TAIL = [['ค่าใช้จ่าย การใช้ชีวิต', 8, 9, 'อ่านไป', '#i-arrow'], ['ตัวตน นิสัย', 9, 8, 'อ่านกลับ', '#i-back']];
@@ -546,7 +617,36 @@ aside#plkGaChoice button{background:#2a2018!important;color:#f3e9dc!important;bo
     const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), u = document.createElementNS(ns, 'use');
     s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); u.setAttribute('href', id); s.append(u); return s;
   }
-  function go(phone) { try { if (phone) sessionStorage.setItem('plkPh', phone); } catch (_) {} location.href = 'palangtuaylek.html'; }
+  const submit=form.querySelector('[type="submit"]'),help=byId('qkHelp'),erase=byId('erase');
+  const normalize=s=>s.replace(/[๐-๙]/g,c=>String(c.charCodeAt(0)-3664)).replace(/\D/g,'').replace(/^66(\d{9})$/,'0$1');
+  function handoff(phone){
+    try {sessionStorage.removeItem('plkPh');if(/^0\d{9}$/.test(phone))sessionStorage.setItem('plkPh', phone);}catch(_){}
+  }
+  for(const key of ['directOld','directBirth','qkAlt'])byId(key).addEventListener('click',()=>handoff(normalize(input.value)));
+  function go(phone){handoff(phone);location.href='palangtuaylek.html';}
+  function busy(on){
+    result.setAttribute('aria-busy',String(on));submit.disabled=on;see.disabled=on;
+    submit.firstChild.textContent=on?'กำลังอ่านเบอร์… ':'อ่านผลฟรี ';
+  }
+  function syncPhone(){
+    const phone=normalize(input.value),valid=/^0\d{9}$/.test(phone);
+    erase.hidden=!input.value;
+    byId('digits').textContent=phone.length+'/10';
+    byId('digits').classList.toggle('done',valid);
+    help.hidden=true;busy(false);
+  }
+  erase.addEventListener('click',()=>{input.value='';handoff('');input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();});
+  window.addEventListener('pageshow',syncPhone);syncPhone();
+  function shortcuts(list){
+    const container=el('div','go-direct');
+    const groups=list.querySelectorAll('.grp');
+    ['งานและรายได้','โชคลาภและทรัพย์สิน','คู่ครองและทางเข้าเงิน','ผลรวมทั้งเบอร์'].forEach((name,i)=>{
+      const btn=el('button','',name);btn.type='button';
+      btn.onclick=()=>{const group=groups[i];if(!group)return;group.tabIndex=-1;group.focus({preventScroll:true});group.scrollIntoView({block:'start'});};
+      container.append(btn);
+    });
+    return container;
+  }
   function cta(phone) { const b = el('button', 'cta', phone ? 'เทียบเบอร์นี้กับดวงของคุณ ฟรี' : 'เทียบเบอร์ของคุณกับดวง ฟรี', icon('#i-arrow')); b.type = 'button'; b.onclick = () => go(phone); return b; }
   function nextSteps(phone) {
     const nav = el('div', 'plk-next');
@@ -585,18 +685,18 @@ aside#plkGaChoice button{background:#2a2018!important;color:#f3e9dc!important;bo
     return engine = new Promise((ok, no) => {
       const f = document.createElement('iframe'), t0 = Date.now(); f.hidden = true; f.title = ''; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.src = 'palangtuaylek.html?engine=1'; document.body.append(f);
       const t = setInterval(() => {
-        try { if (f.contentWindow.eval("typeof roughScore==='function'&&typeof PROV!=='undefined'&&document.readyState!=='loading'")) { clearInterval(t); return ok(f.contentWindow); } } catch (_) {}
+        try { if (typeof f.contentWindow.roughScore==='function' && f.contentDocument.readyState!=='loading') { clearInterval(t); return ok(f.contentWindow); } } catch (_) {}
         if (Date.now() - t0 > 30000) { clearInterval(t); f.remove(); engine = null; no(new Error('engine')); }
       }, 100);
     });
   }
   function rough(p) {
-    const num = el('strong', '', '…'), bar = el('i', ''), note = el('p', '', 'กำลังคิดคะแนน'), box = el('div', 'rough', el('div', 'rough-top', el('b', '', 'คะแนนคร่าว ๆ ของเบอร์นี้'), el('span', 'rough-num', num, ' / 1,000')), el('div', 'rough-bar', bar), note);
+    const num = el('strong', '', '…'), bar = el('i', ''), note = el('p', '', 'กำลังคิดคะแนน'), box = el('div', 'rough', el('div', 'rough-top', el('b', '', 'คะแนนเบื้องต้น'), el('span', 'rough-num', num, ' / 1,000')), el('div', 'rough-bar', bar), note);
     box.setAttribute('role', 'status');
-    getEngine().then(w => w.eval('roughScore')(p)).then(r => {
+    getEngine().then(w => w.roughScore(p)).then(r => {
       if (!r) throw 0;
       num.textContent = r.avg.toLocaleString('en-US'); bar.style.width = r.avg / 10 + '%';
-      note.textContent = 'ยังไม่ได้เทียบพื้นดวง อาชีพ และอายุของคุณ' + (r.hi - r.lo >= 30 ? ' พอเทียบแล้ว ส่วนใหญ่จะอยู่ราว ' + r.lo + ' ถึง ' + r.hi + ' คะแนน' : '');
+      note.textContent = 'คะแนนเฉลี่ยจากข้อมูลจำลอง ยังไม่ได้ใช้วันเกิดและอาชีพของคุณ' + (r.hi - r.lo >= 30 ? ' ส่วนใหญ่ได้ประมาณ ' + r.lo + ' ถึง ' + r.hi + ' คะแนน' : '');
     }).catch(() => box.remove());
     return box;
   }
@@ -664,7 +764,7 @@ aside#plkGaChoice button{background:#2a2018!important;color:#f3e9dc!important;bo
       el('p', 'notice', sample ? 'นี่คือเบอร์ตัวอย่างที่ลงท้าย 56 ใส่เบอร์ของคุณด้านบนเพื่อดูผลจริงครับ' : 'แต่ละตำแหน่งบอกคนละเรื่อง ผมอ่านคู่เลขตามตำแหน่งที่อยู่ ยังไม่ได้เทียบกับดวงของคุณครับ'),
       rough(p),
       el('div', 'summary', ...Object.keys(n).map(k => el('p', k, word[k] + ' ', el('b', '', String(n[k]))))),
-      balance(p), cta(sample ? '' : p), el('h3', 'example-title', 'ท้ายเบอร์ ส่งผลแรงที่สุด'), duo, list, sample ? cta('') : nextSteps(p));
+      shortcuts(list), balance(p), cta(sample ? '' : p), el('h3', 'example-title', 'ท้ายเบอร์ ส่งผลแรงที่สุด'), duo, list, sample ? cta('') : nextSteps(p));
     const end = dismiss('ซ่อนผล'); end.className = 'end'; box.append(end);
     return box;
   }
@@ -677,15 +777,17 @@ aside#plkGaChoice button{background:#2a2018!important;color:#f3e9dc!important;bo
   function clear() { turn++; result.hidden = true; result.replaceChildren(); example.hidden = false; form.classList.remove('showing'); }
   function open(phone, trigger) {
     const mine = ++turn, sample = !phone; opener = trigger; problem('');
+    help.hidden=true;busy(true);
     load().then(d => {
       if (mine !== turn) return;
       result.replaceChildren(build(phone || SAMPLE, d, sample));
       form.classList.toggle('showing', !sample); example.hidden = true; result.hidden = false;
       result.querySelector('h2').focus({preventScroll: true}); result.scrollIntoView({block: 'start'});
       if (!sample) count();
-    }).catch(() => go(phone));
+    }).catch(() => {if(mine!==turn)return;data=null;help.hidden=false;byId('qkAlt').textContent=phone?'ไปหน้าวิเคราะห์โดยใช้เบอร์นี้':'ไปหน้าวิเคราะห์';})
+      .finally(()=>{if(mine===turn)busy(false);});
   }
-  input.addEventListener('input', () => { if (input.value.replace(/\D/g, '').length > 3) getEngine().catch(() => {}); problem(''); if (!result.hidden) clear(); else turn++; });
+  input.addEventListener('input', () => { syncPhone();problem('');if (!result.hidden)clear();else turn++; });
   see.addEventListener('click', () => open('', see));
   result.addEventListener('click', event => {
     if (!event.target.closest('[data-dismiss]')) return;
@@ -693,9 +795,10 @@ aside#plkGaChoice button{background:#2a2018!important;color:#f3e9dc!important;bo
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
-    let p = input.value.replace(/[๐-๙]/g, c => String(c.charCodeAt(0) - 3664)).replace(/\D/g, '');
-    if (p.length === 11 && p.startsWith('66')) p = '0' + p.slice(2);
-    if (!/^0\d{9}$/.test(p)) return problem('ใส่เบอร์ 10 หลัก ขึ้นต้นด้วย 0 ตอนนี้มี ' + p.length + ' หลัก');
+    const p=normalize(input.value);
+    if(!/^[+๐-๙0-9() .\s-]+$/.test(input.value.trim()) && input.value.trim())return problem('กรุณาใส่เฉพาะเบอร์โทรศัพท์');
+    if(p.length!==10)return problem((p.length>10?'ตัวเลขเกิน กรุณาตรวจเบอร์':'กรอกเบอร์ให้ครบ 10 หลัก')+' ตอนนี้มี '+p.length+' หลัก');
+    if(!p.startsWith('0'))return problem('เบอร์ต้องขึ้นต้นด้วย 0 หรือ +66');
     open(p, form.querySelector('[type="submit"]'));
   });
 })();
