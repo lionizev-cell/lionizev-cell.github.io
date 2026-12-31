@@ -93,7 +93,7 @@
     const marker = 'plk_assist_at_v1', ttl = 30 * 60 * 1000;
     const topics = new Set(['phone','compare','stock','name','birth','plate','house','number',
       'report','recover','line','service','tools','help','other']);
-    const types = new Set(['open','ask','result','action','error','reset']);
+    const types = new Set(['open','ask','result','action','error','reset','helpful','miss','gemma','limit','fallback']);
     const allowed = () => enabled && read() === 'yes' && !excluded();
     let timer;
     function forget() {

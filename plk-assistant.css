@@ -44,3 +44,38 @@
 body:has(#plkGaChoice:not([hidden])) #paBack{display:none}
 @media(max-width:360px){#assistant{padding-inline:9px}#assistant .pa-head{gap:5px}#assistant .pa-head strong{font-size:1rem}#assistant .pa-star{width:21px}#paText{font-size:16px}#assistant #paStart{gap:3px}#assistant #paStart button{font-size:13px}}
 @media print{#assistant,#paBack{display:none!important}}
+
+#assistant :is(.pa-fb,.pa-fb-home,.pa-fb-style){display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px;margin-top:7px}
+#assistant :is(.pa-fb,.pa-fb-home,.pa-fb-panel){font-size:.85rem;color:#ddc9b3}
+#assistant :is(.pa-fb,.pa-fb-home,.pa-fb-panel) button{font:inherit;min-height:38px;justify-content:center;color:#ffdcad;border-radius:8px;padding:3px 6px}
+#assistant :is(.pa-fb,.pa-fb-home,.pa-fb-panel) button:hover{background:#3c2b1d}
+#assistant :is(.pa-fb,.pa-fb-home) button:last-child{margin-left:auto;color:#d2c0ad;text-decoration:underline;text-underline-offset:3px}
+#assistant :is(.pa-fb,.pa-fb-home) button[aria-expanded=true]{color:#ffcf8c}
+#assistant .pa-fb-panel{padding:10px 12px;border:1px solid #69492e;border-radius:12px;background:#18120d}
+#assistant .pa-fb-panel strong{color:#ffe0b4;font-size:.94rem}
+#assistant .pa-fb-panel p{margin:7px 0 4px;line-height:1.6}
+#assistant .pa-fb-style button{flex:1;border:1px solid #705237}
+#assistant .pa-fb-style button[aria-pressed=true]{background:#ffcf8c;color:#271a0b}
+#assistant .pa-fb-status{color:#b3e2b9}
+#assistant .pa-fb-panel>button{text-decoration:underline;text-underline-offset:3px}
+#assistant .pa-fb-panel>button:last-child{margin-left:auto;color:#d2c0ad}
+#assistant #paStart.pa-stock-first{grid-template-columns:1.47fr 1fr 1fr}
+#assistant :is(.pa-fb,.pa-fb-home,.pa-fb-panel) [hidden],#assistant .pa-fb-home[hidden],
+#assistant #paStart[hidden]+.pa-fb-home,#assistant #paStart[hidden]+.pa-fb-home+.pa-fb-panel,#assistant .pa-fb-status:empty{display:none}
+
+#assistant .pa-mode{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px;margin:6px 0 0;font-size:.9rem;color:#d2c2b1}
+#paMode{display:inline-flex;align-items:center;gap:7px;padding-left:4px}
+#paMode:before{content:"";border-radius:50%;width:7px;height:7px;background:#d8b98c}
+#assistant.pa-online #paMode{color:#abeac8}
+#assistant.pa-online #paMode:before{background:#86dcb1}
+#paCloud{color:var(--gold);background:#342514;border:1px solid #785537;border-radius:20px;padding:5px 13px;min-height:38px;line-height:1.4;font-size:.92rem}
+#paCloud[aria-pressed=true]{color:#b6efce;border-color:#3e7958;background:#192e22}
+#paConsent{margin-top:8px;padding:12px;border:1px solid var(--bronze);border-radius:13px;background:#17120e;font-size:.96rem;line-height:1.55;overflow-wrap:anywhere}
+#paConsent p{margin-top:7px;color:#e4d6c7}
+#paConsent strong,#paConsent a{color:var(--gold)}
+#paConsent a{text-decoration:underline;text-underline-offset:3px}
+#paPreview{padding:7px 11px;border-radius:8px;background:#392815}
+#assistant .pa-source{display:inline-block;max-width:100%;margin:9px 0 0;color:var(--gold);font-size:.9rem;text-decoration:underline;text-underline-offset:4px}
+#assistant .pa-v2{font-size:.78em;font-weight:normal;color:#efc087}
+#assistant .pa-mode+[hidden],#assistant [hidden]{display:none!important}
+@media(max-width:360px){#paCloud{padding-inline:9px;font-size:.88rem}#paInfo{font-size:.8rem}#assistant .pa-head strong{font-size:.98rem}#paMode{font-size:.86rem}}
