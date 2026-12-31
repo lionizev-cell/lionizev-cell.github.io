@@ -35,6 +35,7 @@
       return '';
     }
     function hit(step) {
+      if (step === 'pay') { try { window.PLKMetrics?.verified?.(); } catch (_) {} }
       const code = current();
       if (code && ['open','check','line','pay'].includes(step)) {
         try { navigator.sendBeacon(endpoint, code + '|' + step); } catch (_) {}

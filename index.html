@@ -394,6 +394,7 @@ if(!Element.prototype.replaceChildren){
 #occupation label{justify-content:space-between;width:100%}
 #workChoices button:focus-visible{outline-offset:1px}
 </style>
+<link rel="stylesheet" href="/plk-assistant.css?v=270101a">
 </head>
 <body id="home">
 <svg class="assets" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
@@ -432,6 +433,28 @@ if(!Element.prototype.replaceChildren){
 </header>
 
 <main class="wrap">
+  <section id="assistant" aria-label="ผู้ช่วย AI พลังตัวเลข" hidden>
+    <div class="pa-head">
+      <svg class="pa-star" viewBox="0 0 32 32" aria-hidden="true"><path d="M14 3C13 12 11 14 3 16c8 2 10 4 11 13 2-9 4-11 12-13C18 14 16 12 14 3Z"/><path d="m25 2 1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/></svg>
+      <strong>ผู้ช่วย AI พลังตัวเลข</strong>
+      <button id="paReset" type="button" hidden>เริ่มใหม่</button>
+      <a href="/privacy.html#web-assistant" aria-label="ข้อมูลส่วนตัวและการใช้ผู้ช่วย" id="paInfo">ข้อมูลส่วนตัว</a>
+    </div>
+    <div id="paHistory" role="log" aria-live="polite" aria-label="บทสนทนา" hidden></div>
+    <div id="paStatus" role="status" hidden></div>
+    <div id="paCompose">
+      <textarea id="paText" placeholder="อยากให้ช่วยอะไร พิมพ์ได้เลยครับ" rows="1" maxlength="360" autocomplete="off" spellcheck="false" aria-label="พิมพ์คำถามหรือคำสั่ง" enterkeyhint="send" aria-describedby="paNote"></textarea>
+      <button type="button" id="paSend" aria-label="ส่งคำถาม"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+    </div>
+    <div id="paStart" class="pa-actions">
+      <button type="button" data-query="เช็กเบอร์">เช็กเบอร์</button>
+      <button type="button" data-query="หาเบอร์ตามงบ">หาเบอร์ตามงบ</button>
+      <button type="button" data-query="เปิดรายงานเดิม">เปิดผลเดิม</button>
+    </div>
+    <p id="paNote" hidden>คุยในเครื่องนี้เท่านั้น · อย่าส่งรหัส สลิป หรือเลขบัตร</p>
+  </section>
+  <button id="paBack" type="button" hidden aria-controls="assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4Z"/><path d="M8 10h8m-8 3h5"/></svg> ถาม AI</button>
+
   <section class="start" id="check" aria-labelledby="title">
     <p class="intro-tag">อ่านครบ 15 ตำแหน่ง</p>
     <h1 id="title">เช็กเบอร์มือถือฟรี <span>อ่านได้ทั้งไปและกลับ</span></h1>
@@ -916,6 +939,7 @@ if(!Element.prototype.replaceChildren){
     const end = dismiss('ซ่อนผล'); end.className = 'end'; box.append(end);
     return box;
   }
+  window.PLKQuickRead = Object.freeze({ load, build, getEngine });
   function problem(message) {
     error.textContent = message;
     input.setAttribute('aria-invalid', String(Boolean(message)));
@@ -1083,5 +1107,6 @@ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
  THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
 -->
 <script defer src="/plk-campaign.js?v=20261230-3"></script>
+<script defer src="/plk-assistant.js?v=270101a"></script>
 </body>
 </html>
