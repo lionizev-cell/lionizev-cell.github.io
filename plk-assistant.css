@@ -1,0 +1,46 @@
+#assistant{
+  --gold:#ffcf8c;--bronze:#63452c;
+  margin:16px -3px 0;padding:10px 13px 11px;
+  background:radial-gradient(ellipse at 8% -20%,#573c212e,transparent 72%),linear-gradient(110deg,#251c12,#15110e 90%);
+  border:1px solid var(--bronze);border-radius:18px;color:var(--ink);
+  scroll-margin-top:8px;font:1rem/1.52 "Thai Body",Arial,sans-serif;
+}
+#assistant .pa-head,#paCompose,#assistant .pa-actions{display:flex;align-items:center;gap:8px}
+#assistant .pa-head{color:var(--gold);min-height:36px;margin-bottom:6px}
+#assistant .pa-star{width:26px;height:26px;fill:#ffcd83;stroke-width:.7}
+#assistant .pa-head strong{font-size:1.07rem;flex:1}
+#paReset,#paInfo{min-height:36px;font-size:.87rem;color:#dec9b3;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#846950}
+#paCompose{border:1px solid #806146;border-radius:13px;gap:4px;padding:4px 4px 4px 12px;background:#0e0b09}
+#paCompose:focus-within{border-color:var(--gold);box-shadow:0 0 0 2px #ffc17a29}
+#paText{flex:1;min-width:0;font:inherit;font-size:max(16px,1rem);resize:none;color:var(--ink);background:transparent;border:0;appearance:none;padding:6px 0;outline:none;min-height:38px;max-height:94px;line-height:1.55}
+#paText::placeholder{color:#bead9a;opacity:1}
+#paSend{background:#ffd08e;color:#241509;min-height:44px;width:44px;justify-content:center;border-radius:10px}
+#paSend svg{stroke-width:2.2;width:23px;height:23px}
+#assistant .pa-actions{flex-wrap:wrap;gap:7px;margin:10px 0 0}
+#assistant .pa-actions>*{flex:0 1 auto;justify-content:center;border:1px solid var(--bronze);min-height:42px;background:#271e16;color:#ffdbab;border-radius:12px;text-align:center;padding:7px 11px;font-size:.96rem;line-height:1.4}
+#assistant #paStart{display:grid;grid-template-columns:1fr 1.47fr 1fr;margin-top:8px;gap:6px}
+#assistant #paStart button{font-size:clamp(.86rem,3.78vw,.98rem);padding-inline:1px;border-radius:10px}
+#assistant .pa-actions>.pa-main{background:#ffcf8c;color:#271a0b;font-weight:700}
+#assistant .pa-actions>.pa-line{color:#99e6ba;border-color:#467053;background:#14261b}
+#assistant .pa-actions>*:hover,#paSend:hover{filter:brightness(1.18);border-color:#ffc17a}
+#assistant button:disabled{opacity:.65;cursor:progress}
+#assistant :is(button,a):focus-visible,#paBack:focus-visible{outline:2px solid #ffca82;outline-offset:2px}
+#paNote,#paStatus,#assistant .pa-hint{font-size:.86rem;color:#cfbeac;margin:9px 0 0;line-height:1.55}
+#paNote{text-align:center}
+#paStatus{margin:6px 0;color:var(--gold)}
+#paHistory{max-height:clamp(215px,49vh,565px);max-height:clamp(210px,49dvh,565px);overflow:auto;overscroll-behavior:contain;scrollbar-color:#916641 #16100c;margin:0 -3px 10px;padding:2px 4px 4px;scrollbar-width:thin}
+#paHistory .pa-turn{padding-block:4px;overflow-wrap:anywhere}
+#paHistory .pa-turn+.pa-turn{margin-top:11px;padding-top:15px;border-top:1px solid #57412b}
+#paHistory .pa-q{background:#503723;padding:6px 12px;border-radius:13px 13px 2px 13px;width:fit-content;max-width:95%;margin:0 0 10px auto;color:#ffe7c9}
+#paHistory .pa-text{white-space:pre-line;color:#eee3d6;margin-top:6px;line-height:1.65}
+#paHistory .pa-card{margin-top:9px;border:1px solid #4f3b28;padding:12px;background:#100e0b;border-radius:13px}
+#assistant .pa-card .pa-title{font-size:1.06rem;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.5}
+#assistant .pa-card .pa-text{font-size:.97rem}
+#assistant .pa-card summary{color:var(--gold);min-height:40px;font-size:.95rem}
+#assistant .pa-card summary:after{content:'＋'}
+#assistant .pa-card details[open] summary:after{content:'−'}
+#assistant .pa-card details .pa-text{border-top:1px solid #443323;padding:8px 0 0}
+#paBack{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:max(12px,calc((100vw - 564px)/2));z-index:5;border-radius:23px;background:#ffcf8c;color:#26170b;box-shadow:0 5px 24px #0009;padding:8px 15px;font-weight:700;gap:6px}
+body:has(#plkGaChoice:not([hidden])) #paBack{display:none}
+@media(max-width:360px){#assistant{padding-inline:9px}#assistant .pa-head{gap:5px}#assistant .pa-head strong{font-size:1rem}#assistant .pa-star{width:21px}#paText{font-size:16px}#assistant #paStart{gap:3px}#assistant #paStart button{font-size:13px}}
+@media print{#assistant,#paBack{display:none!important}}

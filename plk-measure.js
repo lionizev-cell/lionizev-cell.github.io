@@ -87,6 +87,76 @@
   function read() {
     try {return localStorage.getItem(key);} catch (_) {return null;}
   }
+  // Assistant events use the existing GA consent, exclusions and sanitised page info.
+  // Keep only the last interaction time in this tab. Never store a question or a receipt.
+  (() => {
+    const marker = 'plk_assist_at_v1', ttl = 30 * 60 * 1000;
+    const topics = new Set(['phone','compare','stock','name','birth','plate','house','number',
+      'report','recover','line','service','tools','help','other']);
+    const types = new Set(['open','ask','result','action','error','reset']);
+    const allowed = () => enabled && read() === 'yes' && !excluded();
+    let timer;
+    function forget() {
+      clearTimeout(timer);
+      try { sessionStorage.removeItem(marker); } catch (_) {}
+    }
+    function recent() {
+      try {
+        clearTimeout(timer);
+        const age = Date.now() - Number(sessionStorage.getItem(marker));
+        if (read() !== 'yes' || excluded() || !(age >= 0 && age < ttl)) {
+          forget();
+          return false;
+        }
+        timer = setTimeout(recent, ttl - age + 1);
+        return true;
+      } catch (_) { return false; }
+    }
+    function emit(name) {
+      try { tag('event', name, {...info, send_to:id}); } catch (_) {}
+    }
+    function track(type, topic) {
+      if (type === 'reset') forget();
+      if (!types.has(type) || !allowed()) return;
+      if (type === 'ask' || type === 'action') {
+        try { sessionStorage.setItem(marker, String(Date.now())); recent(); } catch (_) {}
+      }
+      const category = topics.has(topic) ? topic : 'other';
+      emit('assistant_' + type + (type === 'open' || type === 'reset' ? '' : '_' + category));
+    }
+    // The first verified checkout consumes the marker. No additional GA purchase or site counter.
+    function paid(sim) {
+      if (!phone || !allowed() || !recent()) return;
+      forget();
+      emit(sim ? 'assistant_paid_sim' : 'assistant_paid_report');
+    }
+    window.PLKMetrics = Object.freeze({track, verified: () => paid(false)});
+    if (phone && window.MutationObserver) {
+      // Observe only the clicked SIM checkout box. Its success button requires a verified slip.
+      document.addEventListener('click', event => {
+        const box = event.target.closest?.('button[data-buygo]')?.closest('.buybox');
+        if (!box || !allowed() || !recent()) return;
+        const done = () => { watcher.disconnect(); clearTimeout(timeout); };
+        const watcher = new MutationObserver(() => {
+          if (box.querySelector('button#buyline') && box.querySelector('.unlocked')) {
+            done();
+            paid(true);
+          }
+        });
+        const timeout = setTimeout(done, 120000);
+        watcher.observe(box, {childList:true});
+      }, true);
+    }
+    document.addEventListener('click', event => {
+      if (event.target.closest?.('#plkGaChoice button[data-choice="no"]')) forget();
+    }, true);
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === 'plk_notrack' || event.key === null) recent();
+    });
+    window.addEventListener('pageshow', recent);
+    recent();
+  })();
+
   // Count deliberate actions only, using fixed names. Never inspect the LINE draft or contact URL.
   const actions = new Map([
     ['start', 'report_399_start'], ['buy', 'report_399_click'],
@@ -119,7 +189,7 @@
   box.id = 'plkGaChoice';
   box.hidden = true;
   box.setAttribute('aria-label','ตัวเลือกคุกกี้สถิติ');
-  box.innerHTML = '<p>อนุญาตให้ใช้คุกกี้ Google Analytics เพื่อดูที่มาของผู้เข้าชม นับการวิเคราะห์สำเร็จและการกดปุ่มซื้อรายงานหรือปรึกษาทาง LINE ไหมครับ เราไม่ส่งเบอร์หรือข้อมูลที่กรอกให้ Google ปฏิเสธได้และยังใช้เว็บได้ตามปกติ <a href="/privacy.html#analytics" target="_blank" rel="noopener">รายละเอียด</a></p>'+
+  box.innerHTML = '<p>อนุญาตให้ใช้คุกกี้ Google Analytics เพื่อดูที่มาของผู้เข้าชม นับการวิเคราะห์สำเร็จ การกดซื้อหรือปรึกษาทาง LINE หมวดคำถาม การใช้ผู้ช่วย และการชำระสำเร็จหลังใช้ผู้ช่วย ไหมครับ เราไม่ส่งเบอร์หรือข้อมูลที่กรอกให้ Google ปฏิเสธได้และยังใช้เว็บได้ตามปกติ <a href="/privacy.html#analytics" target="_blank" rel="noopener">รายละเอียด</a></p>'+
     '<div><button type="button" data-choice="no">ปฏิเสธ</button><button type="button" data-choice="yes">ยอมรับ</button></div>';
   document.body.appendChild(box);
   const edit = document.createElement('button');
@@ -148,4 +218,79 @@
   window.addEventListener('storage', event => {if (event.key === key || event.key === 'plk_notrack' || event.key === null) sync();});
   window.addEventListener('pageshow',sync);
   sync();
+})();
+
+
+// One-use assistant handoff for the selected form. Independent of measurement consent.
+;(() => {
+  'use strict';
+  try {
+    if (window !== top || location.pathname !== '/palangtuaylek.html' || location.hash !== '#assist-fill') return;
+    const m = /^\?m=(cmp|house|plate|shop|name|biz)$/.exec(location.search);
+    if (!m) return;
+    const key = 'plk_ai_fill', raw = sessionStorage.getItem(key);
+    if (!raw) return;
+    sessionStorage.removeItem(key);
+    if (raw.length > 1024) return;
+    const {mode, fields, until} = JSON.parse(raw), now = Date.now();
+    if (mode !== m[1] || !Number.isSafeInteger(until) || until <= now || until > now + 60000 ||
+        !fields || typeof fields !== 'object' || Array.isArray(fields)) return;
+    const allowed = {cmp:['phone','phone2'], house:['house'], plate:['plate'], shop:['shop'],
+      name:['fname','lname'], biz:['fname']}[mode];
+    const ids = Object.keys(fields);
+    if (!ids.length || (mode !== 'name' && ids.length !== allowed.length)) return;
+    const values = {};
+    for (const id of ids) {
+      if (!allowed.includes(id) || typeof fields[id] !== 'string') return;
+      const v = fields[id].trim().replace(/[๐-๙]/g,c=>c.charCodeAt(0)-3664);
+      if (mode === 'cmp' ? !/^0\d{9}$/.test(v) :
+          mode === 'plate' ? !/^\d{0,2}[ก-ฮ]{1,3} ?\d{1,4}$/.test(v) :
+          mode === 'house' || mode === 'shop' ? !/^\d{1,6}(?:[/-]\d{1,6}){0,2}$/.test(v) :
+          !/[ก-ฮ]/.test(v) || !/^[ก-๎A-Za-z0-9 .&()'-]{1,40}$/.test(v)) return;
+      values[id] = v;
+    }
+    if (mode === 'cmp' && values.phone === values.phone2) return;
+    // The native form restores remembered profile fields and switches modes first.
+    setTimeout(() => {
+      try {
+        if (location.hash !== '#assist-fill' || location.search !== m[0] || Date.now() >= until ||
+            document.documentElement.classList.contains('plk-app') || sessionStorage.getItem('plk_app') === '1' ||
+            document.referrer.startsWith('android-app://') || typeof isOwner !== 'function' || isOwner() ||
+            window._ADMPIN || typeof MODE === 'undefined' || MODE !== mode || window.__userRun) return;
+        const form = document.getElementById('f');
+        if (!form || form.closest('[hidden]')) return;
+        const input = id => form.querySelector('input#'+id);
+        if (allowed.some(id => !input(id) || input(id).closest('[hidden]') ||
+            input(id).disabled || input(id).readOnly || input(id) === document.activeElement)) return;
+        const conflict = allowed.some(id => input(id).value && input(id).value !== values[id]);
+        if (!conflict) {
+          for (const id of ids) input(id).value = values[id];
+          for (const id of ids) input(id).dispatchEvent(new Event('input',{bubbles:true}));
+        }
+        const hint = document.createElement('p');
+        hint.className = 'note';
+        hint.setAttribute('role','status');
+        hint.dataset.show = mode;
+        hint.textContent = conflict ? 'พบข้อมูลเดิม จึงยังไม่ได้กรอกทับ กรุณาตรวจและแก้ไขด้วยตนเอง' :
+          'กรอกข้อมูลจากผู้ช่วยแล้ว กรุณาตรวจและกรอกส่วนที่เหลือก่อนกดวิเคราะห์';
+        form.prepend(hint);
+        form.addEventListener('input',()=>hint.remove(),{once:true});
+      } catch (_) {}
+    },100);
+  } catch (_) {}
+})();
+
+// Let readers return to the homepage assistant from the existing web navigation.
+;(() => {
+  try {
+    if (window !== top || document.documentElement.classList.contains('plk-app') ||
+        /[?&](engine|app)=1/.test(location.search) || document.referrer.startsWith('android-app://') ||
+        sessionStorage.getItem('plk_app') === '1') return;
+    const section = document.querySelector('#tnav .navlist') || document.getElementById('pkn');
+    if(!section || section.querySelector('a[href="/#assistant"]'))return;
+    const link=document.createElement('a');
+    link.href='/#assistant';
+    link.textContent='ถามผู้ช่วย AI';
+    section.prepend(link);
+  } catch (_) {}
 })();
