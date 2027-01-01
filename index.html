@@ -395,6 +395,32 @@ if(!Element.prototype.replaceChildren){
 #workChoices button:focus-visible{outline-offset:1px}
 </style>
 <link rel="stylesheet" href="/plk-assistant.css?v=270101b">
+<style>
+#plkPaths{grid-column:1/-1;display:grid;gap:10px;padding-top:18px}
+#plkPaths a{display:flex;align-items:center;text-decoration:none;box-sizing:border-box;overflow-wrap:anywhere;padding:12px 14px;min-height:72px;gap:13px;border:1px solid #825c37;color:#ffcf92;background:linear-gradient(115deg,#312111,#1a130e);border-radius:14px;line-height:1.4;min-width:0}
+#plkPaths svg{width:24px;height:24px;stroke-width:1.8}
+#plkPaths svg:last-child{width:19px;margin-left:auto}
+#plkPaths strong,#plkPaths small{display:block}
+#plkPaths strong{font-size:1.125rem}
+#plkPaths small{margin-top:3px;font-size:.93rem;color:#e6d8c9}
+#plkPaths #directFree{color:#b0f3cd;border-color:#387357;background:linear-gradient(115deg,#173528,#101d17)}
+#plkPaths #directOld{color:#21160a;border-color:#ffce87;background:linear-gradient(110deg,#ffda9f,#f4b66f)}
+#plkPaths #directOld small{color:#4b2b10}
+#plkPaths a:focus-visible,#plkPaths a:hover{box-shadow:inset 0 0 0 1px currentColor}
+#qkn{scroll-margin-top:82px}
+#check .go-direct:has(#directBirth){grid-template-columns:1fr}
+#check>.go-direct #directBirth{border-color:transparent;color:#ffce91;background:transparent;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:375px){#plkPaths a{gap:9px;padding:10px 11px}#plkPaths strong{font-size:1.04rem}#plkPaths svg:last-child{width:15px}}
+@media(min-width:920px){
+ main.wrap{row-gap:28px;padding-top:28px}
+ #plkPaths{padding:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ #assistant{grid-row:2;grid-column:2;margin:0}
+ #check{grid-row:2/span 2;grid-column:1}
+ #services{grid-row:3;grid-column:2}
+ #assistant[hidden]~#services{grid-row:2/span 2}
+}
+@media print{#plkPaths{display:none}}
+</style>
 </head>
 <body id="home">
 <svg class="assets" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
@@ -433,6 +459,11 @@ if(!Element.prototype.replaceChildren){
 </header>
 
 <main class="wrap">
+  <div id="plkPaths" role="group" aria-label="เลือกบริการวิเคราะห์เบอร์">
+    <a href="#qkn" id="directFree"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><span><strong>เช็กเบอร์ฟรี</strong><small>ดูคะแนนและความหมายคู่เลข</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a>
+    <a href="palangtuaylek.html#deep399" id="direct399" data-plk-action="start"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg><span><strong>วิเคราะห์เจาะลึก 399 บาท</strong><small>สำหรับ 1 คน ตรวจได้ 5 เบอร์ใน 30 วัน</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a>
+    <a href="palangtuaylek.html#return-report" id="directOld"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><strong>จ่ายแล้ว เปิดผลของฉัน</strong><small>อ่านผลเดิมหรือเช็กเบอร์เพิ่ม</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a>
+  </div>
   <section id="assistant" aria-label="ผู้ช่วย AI พลังตัวเลข" hidden>
     <div class="pa-head">
       <svg class="pa-star" viewBox="0 0 32 32" aria-hidden="true"><path d="M14 3C13 12 11 14 3 16c8 2 10 4 11 13 2-9 4-11 12-13C18 14 16 12 14 3Z"/><path d="m25 2 1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/></svg>
@@ -464,7 +495,7 @@ if(!Element.prototype.replaceChildren){
     <div id="paStart" class="pa-actions">
       <button type="button" data-query="เช็กเบอร์">เช็กเบอร์</button>
       <button type="button" data-query="หาเบอร์ตามงบ">หาเบอร์ตามงบ</button>
-      <button type="button" data-query="เปิดรายงานเดิม">เปิดผลเดิม</button>
+      <button type="button" data-query="เปิดรายงานเดิม">เปิดผลไม่ได้</button>
     </div>
     <p id="paNote" hidden>อ่านเบอร์ในเครื่อง · อย่าส่งรหัส สลิป หรือเลขบัตร</p>
   </section>
@@ -506,8 +537,7 @@ if(!Element.prototype.replaceChildren){
     </form>
 
     <div class="go-direct" aria-label="ทางลัด">
-      <a href="palangtuaylek.html" id="directBirth">เทียบวันเกิดฟรี</a>
-      <a href="palangtuaylek.html#return-report" id="directOld">เปิดรายงานเดิม</a>
+      <a href="palangtuaylek.html" id="directBirth">เทียบเบอร์กับวันเกิดฟรี</a>
     </div>
     <div id="qko" role="region" aria-label="ผลการอ่านเบอร์" hidden></div>
     <ol class="tiers" aria-label="ฟรีกับ 399 บาท ต่างกันอย่างไร">
@@ -545,8 +575,8 @@ if(!Element.prototype.replaceChildren){
       <span class="note">ค่าแพ็กเกจรายเดือนแยกจากค่าซิม</span>
     </a>
     <div class="chips"><p>เลือกตามงบค่าซิม หรือแบบซิม</p><a data-pre='{"max":1000}' href="palangtuaylek.html#stock">ไม่เกิน 1,000 บาท</a><a data-pre='{"max":2000}' href="palangtuaylek.html#stock">ไม่เกิน 2,000 บาท</a><a data-pre='{"max":3000}' href="palangtuaylek.html#stock">ไม่เกิน 3,000 บาท</a><a data-pre='{"max":5000}' href="palangtuaylek.html#stock">ไม่เกิน 5,000 บาท</a><a data-pre='{"type":"pre"}' href="palangtuaylek.html#stock">ซิมเติมเงิน</a><a data-pre='{"type":"post"}' href="palangtuaylek.html#stock">ซิมรายเดือน</a></div>
-    <a class="service" data-plk-action="start" href="palangtuaylek.html#deep399">
-      <span class="row"><strong>วิเคราะห์เจาะลึก</strong><span class="price"><b>399</b> บาท</span><svg class="next" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></span>
+    <a class="service" href="palangtuaylek.html#sample399">
+      <span class="row"><strong>ดูตัวอย่างรายงาน</strong><span class="price"><b>399</b> บาท</span><svg class="next" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></span>
       <span class="note">1 ดวง ตรวจได้ 5 เบอร์ ภายใน 30 วัน</span>
       <span class="note">เปิดผลเมื่อเว็บตรวจสลิปผ่าน</span>
     </a>
@@ -572,7 +602,7 @@ if(!Element.prototype.replaceChildren){
 <p><b>วิเคราะห์เจาะลึก 399 บาท</b></p><ul>
 <li>จ่ายครั้งเดียวต่อ 1 ดวง (วันเกิด เวลาเกิด และเพศเดียวกัน) ตรวจได้ 5 เบอร์ ภายใน 30 วัน เบอร์ของคนอื่นต้องซื้อแยก</li>
 <li>แนบสลิปในหน้าเว็บ ผลเปิดให้ทันที ไม่ต้องรอแอดมิน</li>
-<li>ได้รหัสปลดล็อก 6 หลักไว้เปิดผลอีกครั้ง แม้เปลี่ยนมือถือ ให้ใส่วันเกิด เวลาเกิด และเพศให้ตรงกับตอนซื้อ</li>
+<li>เปิดผลแล้วกด “ผูกรายงานนี้กับ LINE” เพื่อกลับมาอ่านจากเครื่องอื่นได้ เก็บรหัสเปิดรายงาน 6 หลักไว้เป็นทางสำรอง ใช้เบอร์ เพศ วันเกิดและเวลาเกิดเดิม รวมถึงตัวเลือกไม่ทราบเวลาเกิด</li>
 <li>เปิดผลไม่ได้ ผมแก้ให้ หรือคืนเงินเต็มจำนวน</li>
 <li>เป็นบริการแยก ไม่นำไปหักกับแพ็กเกจอื่น</li></ul>
 <p><b>ร้อยเรียงเบอร์ 2,999 บาท</b></p><ul>
@@ -727,6 +757,7 @@ if(!Element.prototype.replaceChildren){
       if(withJob && work.value.trim())sessionStorage.setItem('plkWorkOnce',JSON.stringify({phone,job:work.value.trim(),until:Date.now()+120000}));
     }catch(_){}
   }
+  byId('direct399').addEventListener('click',()=>handoff(normalize(input.value)));
   for(const key of ['directOld','directBirth','qkAlt'])byId(key).addEventListener('click',()=>handoff(normalize(input.value),key!=='directOld'));
   function go(phone){handoff(phone,true);location.href='palangtuaylek.html';}
   function busy(on){
@@ -1123,6 +1154,6 @@ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
  THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
 -->
 <script defer src="/plk-campaign.js?v=20261230-3"></script>
-<script defer src="/plk-assistant.js?v=270101c"></script>
+<script defer src="/plk-assistant.js?v=270101r399"></script>
 </body>
 </html>

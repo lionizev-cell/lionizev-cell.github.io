@@ -2,6 +2,10 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<script>
+const r399Ticket=(()=>{const m=/^#r399[.]([a-f0-9]{48}|error)$/.exec(location.hash);
+ if(!m)return "";try{history.replaceState(null,"",location.pathname+"#return-report")}catch(_){}return m[1]})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="canonical" href="https://www.palangtuaylek.com/palangtuaylek.html">
 <link rel="manifest" href="manifest.json">
@@ -700,6 +704,49 @@ if(!Element.prototype.replaceChildren){
   });
 }
 </script>
+<style>
+.skintro .uxLead{margin:12px 0 0;color:var(--body2);line-height:1.62}
+.skintro .uxLead:not([hidden])+.lead{display:none}
+#f .uxNum{display:inline-grid;place-items:center;min-width:29px;height:29px;padding:0 4px;flex:none;border-radius:50%;font:700 17px/1 var(--f-body);background:#ffd090;color:#251607}
+#f label[for="phone"]{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:10px}
+#f label[for="phone"] #phone,#f .uxNum[hidden]+#t_ph{grid-column:1/-1}
+#f .uxStep{font:700 19px/1.45 var(--f-body);margin:14px 0!important}
+#f .uxStep small{font:400 16px/1.5 var(--f-body);color:var(--body2)}
+#f .uxHint{color:var(--body2);font-size:16px;line-height:1.55;margin:-4px 0 13px}
+#f .uxHint b{font-weight:600;color:var(--link)}
+#f #uxReview{min-width:0;padding:12px 14px;background:#11251c;border:1px solid #37674f;color:#e1f5e8;font-size:16px;border-radius:13px;line-height:1.62;margin-bottom:12px}
+#uxReview strong{display:block;color:#a6eac6}
+#uxReview span{display:block;overflow-wrap:anywhere}
+#f #uxReview:empty{display:none}
+#f .uxStep:not([hidden])+.row.skn{margin-bottom:12px}
+#f .uxPhoneOnly:not([hidden])~.row.skt select:disabled{opacity:.55}
+@media(max-width:480px){
+ #f .uxPhoneOnly:not([hidden])~.row.skd{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+ #f .uxPhoneOnly:not([hidden])~.row.skd label[for=yy]{grid-column:1/-1}
+ #f .uxPhoneOnly:not([hidden])~.row.skt{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+}
+@media(max-width:350px){#f .uxPhoneOnly:not([hidden])~.row.skn{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+#plkReturn,.r399Tools,#r399Code{scroll-margin-top:86px;overflow-wrap:anywhere}
+#plkReturn button,.r399Tools button,#r399Code button{display:block;white-space:normal;min-height:48px;width:100%;padding:11px 13px;font-size:16px;line-height:1.45;border-radius:12px;margin:8px 0}
+#plkReturn button[hidden],#r399Code[hidden]{display:none!important}
+#plkReturn .r399Green,.r399Tools .r399Green{color:white;background:#08784c;border:1px solid #4cd592}
+#plkReturn strong,.r399Tools strong{font-size:18px;color:#ffd293}
+#plkReturn .r399row,#r399List:not(:empty),#r399Local:not(:empty){padding:12px 0 4px;border-top:1px solid var(--line)}
+#f #plkReturn #r399Note{color:#fce0a9;font-weight:700}
+#f #plkReturn .r399tip,.r399Tools p,#r399Code p{font-size:15px;line-height:1.6;margin:6px 0}
+#r399Code,.r399Tools{border:1px solid #82613b;background:var(--surface);padding:14px;border-radius:15px;margin:12px 0 16px}
+#r399Code .codebox{display:grid;grid-template-columns:100%;gap:4px}
+#r399Code #ucode{max-width:100%;width:100%;min-height:48px}
+#r399Code label{font-weight:700}
+body:has(#r399Code:not([hidden])) #paybar,body:has(#r399Code:not([hidden])) #result section.pay:not(.paiddone){display:none!important}
+#deep:focus{outline:none}#deep{scroll-margin-top:80px}
+#deep .codekeep{overflow-wrap:anywhere}
+#deep .reopen{margin-top:12px}
+body.pr .r399Tools,body.pr #r399Code,.plk-app .r399Tools,.plk-app #r399Code{display:none!important}
+@media print{.r399Tools,#r399Code,.codekeep,.nextph,.reopen,.r399private{display:none!important}}
+</style>
 </head>
 <body>
 <svg class="sksvg" aria-hidden="true" focusable="false"><defs><symbol id="k-menu" viewBox="0 0 24 24"><path d="M3 5.5H21M3 12H21M3 18.5H21"/></symbol><symbol id="k-close" viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></symbol><symbol id="k-chat" viewBox="0 0 24 24"><path d="M12 3C17.3 3 21.5 6.55 21.5 11.1C21.5 15.7 16.2 19.35 10.4 21L10.8 18.7C6 18.3 2.5 15.2 2.5 11S6.7 3 12 3ZM7.7 11H7.85 M11.95 11H12.1 M16.2 11H16.35"/></symbol><symbol id="k-check" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12ZM8 12L11 15L16.4 9.2"/></symbol><symbol id="k-arrow" viewBox="0 0 24 24"><path d="M3.5 12H20.5M13.5 5L20.5 12L13.5 19"/></symbol><symbol id="k-down" viewBox="0 0 24 24"><path d="M5 9L12 16L19 9"/></symbol><symbol id="k-user" viewBox="0 0 24 24"><path d="M15.9 7.1a3.9 3.9 0 1 1-7.8 0 3.9 3.9 0 1 1 7.8 0ZM4.5 21v-1.7a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6V21Z"/></symbol><symbol id="k-calendar" viewBox="0 0 24 24"><path d="M5 5H19Q21 5 21 7V19Q21 21 19 21H5Q3 21 3 19V7Q3 5 5 5ZM3 10H21M7 3V7M17 3V7M7.5 14H8M12 14H12.5M16.5 14H17M7.5 17H8M12 17H12.5"/></symbol><symbol id="k-lock" viewBox="0 0 24 24"><path d="M6 10H18Q20 10 20 12V19Q20 21 18 21H6Q4 21 4 19V12Q4 10 6 10ZM7.5 10V7A4.5 4.5 0 0 1 16.5 7V10M12 14V17"/></symbol><symbol id="k-work" viewBox="0 0 24 24"><path d="M5 7H19Q21 7 21 9V18Q21 20 19 20H5Q3 20 3 18V9Q3 7 5 7ZM8 7V5Q8 3 10 3H14Q16 3 16 5V7M3 11Q12 16 21 11M12 12.5V15"/></symbol><symbol id="k-money" viewBox="0 0 24 24"><path d="M20 9V7H5Q2 7 3.5 4.6L16 2.5V7M3 6V18Q3 20 5 20H20V16M21 10H16A3 3 0 0 0 16 16H21ZM16 13H16.3"/></symbol><symbol id="k-love" viewBox="0 0 24 24"><path d="M12 20.5L4 13A5.6 5.6 0 1 1 12 5.8A5.6 5.6 0 1 1 20 13Z"/></symbol><symbol id="k-star" viewBox="0 0 24 24"><path d="M11 3Q12 11 20 12Q12 13 11 21Q10 13 2 12Q10 11 11 3ZM19 2V7M16.5 4.5H21.5M19 17V21M17 19H21"/></symbol></defs></svg>
@@ -732,7 +779,7 @@ if(!Element.prototype.replaceChildren){
     <use href="#s4" x="0" y="-95"/><use href="#s4" x="0" y="95"/><use href="#s4" x="-95"/><use href="#s4" x="95"/>
     </g></svg><h1 id="fh">วิเคราะห์เบอร์มือถือ</h1>
   <p class="trust"><img id="tlogo" alt="" width="28" height="28"><span>วิเคราะห์โดย <a href="#about" class="flink" id="tabout"><b>ธนวัตน์ จิระเมธาทรัพย์</b></a> · <a href="#review" class="flink" id="trev">รีวิวลูกค้า</a></span></p>
-  <p class="lead">ใส่วันเวลาเกิดครั้งเดียว ผมผูกดวงให้ แล้วอ่านเบอร์ตามพื้นดวงของคุณ</p></div>
+  <p class="uxLead" data-show="phone" hidden>กรอกข้อมูลของคนที่จะใช้เบอร์ เว็บจะผูกดวงและเทียบเบอร์ให้เองเมื่อกดวิเคราะห์</p><p class="lead">ใส่วันเวลาเกิดครั้งเดียว ผมผูกดวงให้ แล้วอ่านเบอร์ตามพื้นดวงของคุณ</p></div>
   <form id="f" novalidate>
     <aside class="plk-path noprint" id="plkPath" hidden>
       <div class="plk-line"><strong id="plkDone" role="status"></strong><button id="plkNext" type="button"></button></div>
@@ -740,12 +787,19 @@ if(!Element.prototype.replaceChildren){
       <p id="plkHint" role="status" hidden></p>
     </aside>
     <details class="plk-return noprint plk-hide" id="plkReturn" hidden>
-      <summary>เคยชำระแล้ว เปิดรายงานเดิมอย่างไร</summary>
-      <p>กรอกเบอร์และข้อมูลเกิดชุดเดิม กดวิเคราะห์ แล้วเลือกปุ่มใต้หัวข้อผลเบอร์เพื่อดูรายงาน หรือใส่รหัสเดิม 6 หลัก</p>
-      <p>หากยังเปิดไม่ได้ กรุณาอย่าเพิ่งโอนซ้ำ <a href="https://lin.ee/TJ05Mnd" target="_blank" rel="noopener noreferrer">สอบถามทาง LINE</a></p>
+      <summary>จ่ายแล้ว เปิดผลของฉัน</summary>
+      <p>ถ้าเคยจ่าย 399 บาทแล้ว อย่าเพิ่งโอนซ้ำครับ</p>
+      <div id="r399Local"></div>
+      <button type="button" id="r399Login" class="r399Green">เปิดรายงานที่ผูกกับ LINE</button>
+      <p class="r399tip">ใช้ LINE เดิมบนเครื่องส่วนตัว เปิดแล้วเว็บจะจำสิทธิ์ในเครื่องนี้ <a href="/privacy.html#line-report" target="_blank" rel="noopener noreferrer">การใช้ข้อมูล</a></p>
+      <p id="r399Note" hidden role="status"></p>
+      <div id="r399List"></div>
+      <button type="button" class="ghost" id="r399Manual">ใช้รหัสเดิม 6 หลัก</button>
+      <p class="r399tip">ยังไม่เคยผูก LINE ให้ใส่เบอร์เดิม ตรวจเพศ วันเกิด เวลาเกิดและจังหวัด แล้วกด “วิเคราะห์เบอร์” หากผลไม่เปิด ให้กด “เคยชำระแล้ว ใช้รหัสเดิมที่นี่” ใต้หัวข้อผลเบอร์</p>
+      <p class="r399tip">ลืมรหัสและยังไม่ได้ผูก LINE <a href="https://lin.ee/TJ05Mnd" target="_blank" rel="noopener noreferrer">ให้ผมช่วยตรวจสิทธิ์</a></p>
     </details>
     <div class="phtop" data-show="phone cmp plate house shop bank idcard">
-    <label for="phone" class="phbig" data-show="phone cmp"><span id="t_ph">เบอร์มือถือที่ต้องการวิเคราะห์</span><input id="phone" type="tel" inputmode="tel" placeholder="0812345678" maxlength="30" autocomplete="off"></label>
+    <label for="phone" class="phbig" data-show="phone cmp"><b class="uxNum" aria-hidden="true" data-show="phone" hidden>1</b><span id="t_ph">เบอร์มือถือที่ต้องการวิเคราะห์</span><input id="phone" type="tel" inputmode="tel" placeholder="0812345678" maxlength="30" autocomplete="off"></label>
     <p class="note smpph off" id="smpph" style="margin:0">เบอร์ตัวอย่าง <button type="button" id="smpclr">ล้างช่อง</button></p>
     <label for="phone2" class="phbig" data-show="cmp" hidden>เบอร์ที่ 2<input id="phone2" type="tel" inputmode="numeric" placeholder="0898765432" maxlength="16" autocomplete="off"></label>
     <label for="plate" class="phbig" data-show="plate" hidden>ทะเบียนรถ (ใส่ตัวอักษรและตัวเลข ไม่ต้องใส่จังหวัด)<input id="plate" placeholder="เช่น 1กข 2345" maxlength="12" autocomplete="off"></label>
@@ -757,7 +811,8 @@ if(!Element.prototype.replaceChildren){
     
     </div>
     <h3 class="sub" data-show="love" style="margin:0" hidden>คนที่ 1 ข้อมูลของคุณ</h3>
-    <h2 class="skrule" data-show="phone cmp plate house shop bank idcard"><svg class="ski " viewBox="0 0 24 24" aria-hidden="true"><use href="#k-user"/></svg>ข้อมูลเจ้าของเบอร์</h2>
+    <h2 class="skrule" data-show="cmp plate house shop bank idcard"><svg class="ski " viewBox="0 0 24 24" aria-hidden="true"><use href="#k-user"/></svg>ข้อมูลเจ้าของเบอร์</h2>
+    <h2 class="skrule uxStep uxPhoneOnly" data-show="phone" hidden><span class="uxNum">2</span>ข้อมูลของผู้ใช้เบอร์</h2>
     <div class="row skn" data-show="phone name plate house idcard cmp rk love bank shop today baby dir chong pin wall card logo spack">
       <label for="sex">เพศ<select id="sex"><option value="m">ชาย</option><option value="f">หญิง</option></select></label>
       <label for="nick" id="nicklab"><span>ชื่อเล่น <small>(ไม่ใส่ก็ได้)</small></span><input id="nick" autocomplete="nickname"></label>
@@ -769,7 +824,7 @@ if(!Element.prototype.replaceChildren){
     </div>
     <label for="job" data-show="phone name plate house idcard cmp bank shop pin wall card logo spack">อาชีพ<input id="job" placeholder="พิมพ์อาชีพ เช่น ขายของออนไลน์" maxlength="80"></label>
     <div class="jobpick" data-show="phone name plate house idcard cmp bank shop pin wall card logo spack"><div id="jobchips" class="jobchips"></div><p class="note" id="jobhint" aria-live="polite"></p></div>
-    <h2 class="skrule" data-show="phone cmp plate house shop bank idcard"><svg class="ski " viewBox="0 0 24 24" aria-hidden="true"><use href="#k-calendar"/></svg>วันเวลาและจังหวัดเกิด</h2>
+    <h2 class="skrule" data-show="cmp plate house shop bank idcard"><svg class="ski " viewBox="0 0 24 24" aria-hidden="true"><use href="#k-calendar"/></svg>วันเวลาและจังหวัดเกิด</h2>
     <div class="row skd">
       <label for="dd"><span id="t_dd">วันเกิด</span><select id="dd"></select></label>
       <label for="mm">เดือน<select id="mm"></select></label>
@@ -780,7 +835,9 @@ if(!Element.prototype.replaceChildren){
       <label for="mi">นาที<select id="mi"></select></label>
     </div>
     <label class="check" for="notime"><input type="checkbox" id="notime"> <span id="t_nt">ไม่ทราบเวลาเกิด</span></label>
+    <p class="uxHint" data-show="phone" hidden>ถ้าไม่รู้เวลาเกิด ให้ติ๊กช่องด้านบนได้เลย ผลส่วนที่ใช้เวลาเกิดจะเป็นค่าประมาณ<span class="plk-hide"> <b>ถ้าเคยซื้อแล้ว ให้เลือกเหมือนตอนซื้อ</b></span></p>
     <label for="prov"><span id="t_pv">จังหวัดที่เกิด</span><select id="prov"></select></label>
+    <h2 id="uxJobStep" class="skrule uxStep " data-show="phone" hidden><span class="uxNum">3</span>อาชีพ<small>ข้ามได้</small></h2>
     <div class="row" data-show="rk" hidden><label for="rkact">งานที่จะทำ<select id="rkact"></select></label><label for="rkmon">ช่วงเวลาที่ต้องการ<select id="rkmon"></select></label></div>
     <div data-show="love" style="display:grid;gap:12px;border-top:1px solid var(--line);padding-top:12px" hidden>
       <h3 class="sub" style="margin:0">คนที่ 2 คู่ของคุณ</h3>
@@ -792,9 +849,11 @@ if(!Element.prototype.replaceChildren){
     </div>
     <div class="hsbox" data-show="house" hidden><p class="note" style="margin:0">ข้อมูลด้านบนคือของเจ้าบ้าน อยากรู้ว่าบ้านนี้หนุนคนอื่นในบ้านไหม เพิ่มได้อีก 5 คน</p><div id="hsppl"></div><button type="button" class="ghost" id="hsadd">เพิ่มคนในบ้าน</button></div>
     <label for="hdir" data-show="house shop" hidden>ทิศหน้าบ้าน หรือหน้าร้าน (ไม่ทราบไม่ต้องเลือก)<select id="hdir"><option value="">ไม่ทราบ หรือไม่ระบุ</option><option value="n">เหนือ</option><option value="ne">อีสาน (ตะวันออกเฉียงเหนือ)</option><option value="e">ตะวันออก</option><option value="se">อาคเนย์ (ตะวันออกเฉียงใต้)</option><option value="s">ใต้</option><option value="sw">หรดี (ตะวันตกเฉียงใต้)</option><option value="w">ตะวันตก</option><option value="nw">พายัพ (ตะวันตกเฉียงเหนือ)</option></select></label>
+    <h2 class="skrule uxStep " data-show="phone" hidden><span class="uxNum">4</span>ดูผลวิเคราะห์</h2>
+    <div id="uxReview" data-show="phone" hidden></div>
     <div class="privbox"><details class="privd"><summary><svg class="ski " viewBox="0 0 24 24" aria-hidden="true"><use href="#k-lock"/></svg><span>ผมใช้ข้อมูลของคุณยังไง</span></summary><ul class="plain">
       <li>เบอร์ ชื่อ วันเกิด และเลขอื่นที่คุณกรอก ใช้คำนวณผลให้คุณในมือถือเครื่องนี้</li>
-      <li>เว็บจำวันเกิดและอาชีพไว้ในมือถือเครื่องนี้ ครั้งหน้าจะได้ไม่ต้องกรอกใหม่ กดล้างได้ทุกเมื่อ</li>
+      <li>เว็บจำข้อมูลล่าสุดในเครื่องนี้ โปรดตรวจว่าเป็นข้อมูลของผู้ใช้เบอร์ หากกดยืนยันผูกรายงานกับ LINE เราจะเก็บข้อมูลเกิด อาชีพ เบอร์และสิทธิ์แบบเข้ารหัสเพื่อให้คุณเปิดข้ามเครื่องได้</li>
       <li class="plk-only">ข้อมูลที่กรอกวิเคราะห์จะถูกส่งออกเฉพาะตอนที่คุณกดเอง คือ ซื้อซิม (ส่งรูปสลิปไปตรวจยอดโอน กับเบอร์ซิมที่ซื้อเพื่อขึ้นว่าจองแล้ว ส่วนชื่อ ที่อยู่ และเบอร์ติดต่อ คุณกดส่งให้ผมทางไลน์เอง) ถาม AI (ส่งคำถาม เพศ กลุ่มอาชีพ และระดับดี กลาง ควรระวังของแต่ละเรื่อง ไปที่ Cloudflare ไม่ส่งเบอร์ คู่เลข วันเกิด หรือชื่อที่กรอกไว้ เราไม่เก็บคำถามกับคำตอบ และไม่นำไปฝึก AI) รายงานคำตอบ AI (เก็บคำถามกับคำตอบนั้นไม่เกิน 30 วัน) และกดส่งผลทางไลน์</li>
       <li class="plk-only">ตอนคุณกดสนใจเบอร์ฝากขาย เรานับจำนวนครั้ง โดยใช้รหัสย่อที่ย้อนกลับไม่ได้กันนับซ้ำ และลบภายใน 2 วัน</li>
       <li class="plk-hide">ข้อมูลจะถูกส่งออกเฉพาะตอนที่คุณกดเอง คือ จ่ายเงินเปิดผลละเอียด (ส่งสลิปกับเบอร์หรือวันเกิด เพื่อตรวจยอดโอนและบันทึกสิทธิ์เปิดผล) พิมพ์ถามคำถามเพิ่ม (เว็บเตรียมข้อความที่มีเบอร์ วันเวลาเกิด เพศ อาชีพ และคำถาม แล้วเปิดไลน์ให้คุณกดส่งเอง แก้หรือลบก่อนส่งได้) ซื้อเบอร์ ฝากขายเบอร์ สมัครคลับสมาชิก และกดส่งผลทางไลน์</li>
@@ -5002,6 +5061,35 @@ function explainCheck(inp,r){const T=buildTrace(inp,r), E=[], n=inp.phone.split(
   if(T.notime&&!/ไม่ได้ใส่เวลาเกิด/.test(h))E.push("notime not disclosed");
   if(T.job&&inp.jobText&&!h.includes(esc(inp.jobText)))E.push("job text missing");
   return E;}
+// Only format an already-open phone report. Leave the sample and score functions untouched.
+function plainReport399(inp,r,html){
+  try{
+    if(!r.band||!Array.isArray(r.rows)||!r.rows.length)return html;
+    const rows=r.rows, names={"เรื่องเงิน":"การเงิน","เรื่องงาน":"การงาน","ความรักและคู่ครอง":"ความรัก"};
+    const group=g=>rows.filter(x=>x.g===g).map(x=>names[x.name]||x.name).join(" · ");
+    const good=group("g"), caution=group("b"), mid=group("m");
+    const work=r.stg?"":r.jf?(r.jfs&&r.jfs.length>1?r.jfs:[r.jf]).map(x=>x.jn+" "+({g:"หนุนงานตรงจุด",m:"หนุนได้บางส่วน",b:"ยังไม่หนุนงานนี้"}[x.g]||"")+" ("+x.pct+"%)").join(" · "):
+      inp.jobText?"ยังเทียบกับอาชีพที่กรอกไม่ได้":"ยังไม่ได้ระบุอาชีพ";
+    const advice={good:"ใช้เบอร์นี้ต่อได้ หากตรงกับเรื่องที่คุณให้ความสำคัญ",ok:"ใช้ต่อได้ ลองดูว่าจุดที่ต้องระวังกระทบเรื่องสำคัญของคุณไหม",mid:"ลองเทียบกับเบอร์อื่นในเรื่องที่สำคัญกับคุณก่อนตัดสินใจ",bad:"แนะนำให้เทียบเบอร์อื่นก่อนเลือกใช้",fail:"แนะนำให้ดูเหตุผลด้านล่าง แล้วพิจารณาเบอร์อื่น"}[r.level];
+    const pairs=(r._plan&&r._plan.pick||[]).slice(0,3).map(x=>x.v).join(" · ");
+    const item=(label,value)=>value?`<div style="padding:9px 0;border-top:1px solid var(--line);break-inside:avoid"><dt style="font-weight:700">${label}</dt><dd style="margin:0">${esc(value)}</dd></div>`:"";
+    const jump=(id,title)=>html.includes('id="'+id+'"')?`<a href="#${id}" class="dgo" data-j2="${id}" style="min-height:46px;box-sizing:border-box;text-align:center;max-width:100%">${title}</a>`:"";
+    return `<section class="card" id="plkBrief399" aria-labelledby="plkBriefTitle" style="overflow-wrap:anywhere;line-height:1.65;margin-bottom:16px;border-color:var(--accent-deep);min-width:0">
+      <h2 id="plkBriefTitle">สรุปเบอร์ของคุณ</h2>
+      <p class="adv" style="margin-bottom:12px"><b>${esc(r.s1000)} / 1,000 คะแนน</b><br>${esc(r.band[1])}</p>
+      <dl style="margin:0">
+        ${item("จุดเด่น",good||"ยังไม่มีด้านที่เด่นชัด")}
+        ${item("ควรระวัง",caution||"ไม่มีด้านที่จัดอยู่ในกลุ่มต้องระวัง")}
+        ${item("ระดับปานกลาง",mid)}
+        ${item("เบอร์นี้เข้ากับงานแค่ไหน",work)}
+        ${item("ใช้ต่อหรือเปรียบเทียบเบอร์อื่น",advice)}
+        ${item("คู่เลขที่แนะนำถ้าจะเลือกเบอร์ใหม่",pairs)}
+      </dl>
+      <p class="note">${inp.notime?"คุณเลือกไม่ทราบเวลาเกิด ผลส่วนที่อิงเวลาเกิดจึงเป็นค่าประมาณ ":""}คะแนนและเปอร์เซ็นต์ใช้เปรียบเทียบตามหลักความเชื่อ ไม่รับประกันผล</p>
+      <div class="btns noprint">${jump("hexp","ดูเหตุผลรายเรื่อง")}${jump("hrec","ดูคู่เลขและตำแหน่ง")}</div>
+    </section>`+html;
+  }catch(_){return html;}
+}
 function deepFull(inp,r,NM){
   const ds=r.ds, lag=ds.lag, who=inp.nick?"คุณ"+esc(inp.nick):"คุณ", f=inp.sex==="f";
   const lords=LORD[lag];
@@ -5146,7 +5234,7 @@ function phoneUnlocked(inp){
   if(PLKPAY.phone(inp.phone,chartKey(inp))) return true;
   return legacyPhoneUnlocked(inp);}
 function phoneCodeNote(inp){const c=unlockCode(inp.phone); if(isOwner()||!c) return "";
-  return `<p class="note codekeep" style="margin:6px 0 0">รหัสของคุณคือ <b style="letter-spacing:2px;font-size:18px">${c}</b> แคปหน้าจอเก็บไว้ ถ้าเปลี่ยนมือถือ ใส่วันเกิดเดิม แล้วใส่รหัสนี้ในช่องรหัสปลดล็อก จะเปิดผลได้ทุกเบอร์ที่ตรวจไว้ รหัสนี้คนละรหัสกับรหัสมงคล 6 หลักที่แถมในรายงาน</p>`;}
+  return `<p class="note codekeep noprint" style="margin:6px 0 0">รหัสเปิดรายงานสำรอง <b style="letter-spacing:2px;font-size:18px">${c}</b> แคปหน้าจอเก็บไว้ ใช้รหัสเปิดรายงานนี้กับเบอร์ เพศ วันเกิด และเวลาเกิดเดิม หากเคยเลือกไม่ทราบเวลาเกิดให้เลือกเหมือนเดิม รหัสนี้คนละรหัสกับรหัสมงคล 6 หลักที่แถมในรายงาน</p>`;}
 function chartPassNote(inp){if(isOwner()) return ""; const bun=bundleHas(), p=chartPass(inp); if(!p&&!bun) return "";
   const left=bun?99:Math.max(0,CP_N-p.ph.length), d=p?new Date(p.t+CP_DAYS*864e5):null;
   const head=bun?"แพ็กรวม ตรวจเบอร์อื่นของวันเกิดนี้ได้ทุกเบอร์":left?`ตรวจเบอร์อื่นของดวงนี้ได้อีก ${left} เบอร์ ไม่ต้องจ่ายเพิ่ม`:`ดวงนี้ตรวจครบ ${CP_N} เบอร์แล้ว`;
@@ -5399,10 +5487,10 @@ function payHtml(inp,r){
     <p class="para">1. กดปุ่มด้านล่างเพื่อคัดลอกข้อความ แล้วส่งสลิปพร้อมข้อความทางไลน์<br>2. ผมจะส่งรหัส 6 หลักกลับไปให้<br>3. ใส่รหัสในช่องด้านล่าง แล้วกดดูผลได้เลย</p>`}
     <div class="btns"><button type="button" class="ghost" id="sendslip">คัดลอกข้อความ แล้วส่งสลิปทางไลน์</button></div>
     <p class="note" id="slipok" hidden>คัดลอกแล้ว วางในไลน์พร้อมสลิปได้เลย</p>
-    <label for="ucode">รหัสปลดล็อก 6 หลัก</label>
+    <label for="ucode">รหัสเปิดรายงาน 6 หลัก</label>
     <div class="codebox"><input id="ucode" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="000000"><button type="button" class="primary" id="unlock">ดูผลวิเคราะห์เจาะลึก</button></div>
     <p class="err" id="unlockerr" hidden>รหัสไม่ถูกต้อง ตรวจสอบอีกครั้ง หรือทักไลน์มาได้เลยครับ</p>
-    <p class="note">เคยจ่ายดวงนี้แล้ว ใส่รหัสเดิมได้เลย ใช้กับวันเกิดที่ใช้ตอนซื้อ ตรวจได้ 5 เบอร์ภายใน 30 วัน และใช้เปิดผลอีกครั้งได้แม้เปลี่ยนมือถือ</p>${(CONFIG.slipApi||CONFIG.thunderKey)?"</details>":""}
+    <p class="note">ใช้เบอร์ เพศ วันเกิด และเวลาเกิดเดิม รวมถึงตัวเลือกไม่ทราบเวลาเกิด รหัสมงคลที่แถมใช้เปิดผลไม่ได้</p>${(CONFIG.slipApi||CONFIG.thunderKey)?"</details>":""}
     ${isB()?bFaqHtml():""}
   </section>`;
 }
@@ -5722,10 +5810,16 @@ function render(inp,r,isSample){
   $("copyacc").onclick=()=>{const t=PAY.acc.replace(/-/g,"");try{navigator.clipboard.writeText(t).then(()=>{$("copyacc").textContent="คัดลอกแล้ว";},()=>fallback(t,()=>{$("copyacc").textContent="คัดลอกแล้ว";}));}catch(e){fallback(t,()=>{});}};
   if(!isSample) funnelHooks();
   if(!isSample) payTeaserWatch();
+  const thisDeep=$("deep");
   const openDeep=scroll=>{
-    if(!$("deepgen").dataset.done){$("deepgen").innerHTML=deepFull(inp,r,NM)+deepHtml(inp,r);$("deepgen").dataset.done="1";if(r.stg==="child")kidSweep($("deepgen")); else if(r.age>=65)kidSweep($("deepgen"),"senior");}
+    if(!thisDeep||!thisDeep.isConnected||$("deep")!==thisDeep)return;
+    if(!$("deepgen").dataset.done){$("deepgen").innerHTML=plainReport399(inp,r,deepFull(inp,r,NM)+deepHtml(inp,r));$("deepgen").dataset.done="1";if(r.stg==="child")kidSweep($("deepgen")); else if(r.age>=65)kidSweep($("deepgen"),"senior");}
     $("deep").hidden=false; document.querySelectorAll("#result .dprev").forEach(x=>x.remove()); document.querySelectorAll("#result details.sfold").forEach(d=>{d.open=true;});
-    {const u=document.querySelector("#deep p.unlocked"); if(u&&!document.querySelector("#deep .codekeep")&&!isSample) u.insertAdjacentHTML("afterend",phoneCodeNote(inp)+chartPassNote(inp));} if(scroll) $("deep").scrollIntoView({behavior:"smooth",block:"start"});
+    {const u=document.querySelector("#deep p.unlocked"); if(u&&!document.querySelector("#deep .codekeep")&&!isSample) u.insertAdjacentHTML("afterend",phoneCodeNote(inp)+chartPassNote(inp));} if(!isSample){
+      const panel=$("r399Code");if(panel)panel.hidden=true;
+      document.dispatchEvent(new CustomEvent("plk399-paid",{detail:{inp,deep:thisDeep}}));
+    }
+    if(scroll) $("deep").scrollIntoView({behavior:"smooth",block:"start"});
   };
   const PKG=PAY.amount;
   $("unlock").onclick=()=>codeTry("unlock","ucode","unlockerr",inp.phone,{chart:chartKey(inp)},()=>openDeep(true));
@@ -5758,9 +5852,14 @@ function render(inp,r,isSample){
       // เบอร์นี้เคยเปิดในเครื่องนี้แล้ว (มีรหัสหรือใบรับรองเก็บไว้) ให้ตรวจด้วยรหัสเดิม ไม่ใช้สิทธิ์ใหม่
       let rc={};try{rc=JSON.parse(localStorage.getItem("plk_rc")||"{}")||{};}catch(e){}
       const c0=PLKPAY.code(ph0);
-      if(c0) return PLKPAY.check(ph0,c0,{chart:ck0}).catch(()=>null).then(j=>{if(j&&j.ok&&$("deep"))openDeep(false);});
+      if(c0) return PLKPAY.check(ph0,c0,{chart:ck0}).catch(()=>null).then(j=>{
+         if(!thisDeep.isConnected)return;
+         if(j&&j.ok&&PLKPAY.phone(ph0,ck0)){openDeep(false);return;}
+         const btn=$("plkExisting");if(btn){const t=document.createElement("p");t.className="note";
+          t.textContent="พบรหัสเดิมแต่ยังตรวจสิทธิ์ไม่ได้ กรุณาเช็กเพศ วันและเวลาเกิด รวมถึงช่องไม่ทราบเวลาเกิด หรือเปิดผ่าน LINE ที่ผูกไว้ อย่าเพิ่งจ่ายซ้ำ";btn.after(t);}
+       });
       if(rc["u|"+ph0+"|"+ck0]) return;
-      return PLKPAY.tryPass(ph0,ck0).then(j=>{if(j&&j.ok&&$("deep"))openDeep(false);});});}
+      return PLKPAY.tryPass(ph0,ck0).then(j=>{if(j&&j.ok&&thisDeep.isConnected)openDeep(false);});});}
   const sr=$("stockrec"); if(sr) sr.addEventListener("click",e=>{const b=e.target.closest("button[data-ph]");if(!b)return;
     $("phone").value=b.dataset.ph;const i2=readForm();if(i2.error)return;render(i2,analyze(i2),false);$("result").scrollIntoView({behavior:"smooth",block:"start"});});
   if(isSample){
@@ -6819,7 +6918,7 @@ function readFormLoose(){const d=+$("dd").value,m=+$("mm").value,y=+$("yy").valu
 const REOPEN_K={deep:"phone",ndeep:"name",xdeep:"rk",vdeep:"love",kdeep:null,zdeep:"baby"};
 function reopenInject(){try{Object.keys(REOPEN_K).forEach(id=>{const el=$(id);if(!el||el.hidden||el.querySelector(".reopen"))return;const k=REOPEN_K[id]||MODE;if(!PDF_K[k])return;
   const u=el.querySelector("p.unlocked");if(!u)return;const box=document.createElement("div");box.className="reopen";
-  box.innerHTML=`<button type="button" class="ghost" data-reopen="${k}">คัดลอกลิงก์เปิดผลอีกครั้ง</button><p class="note" style="margin:6px 0 0">เก็บลิงก์นี้ไว้ในไลน์หรือโน้ต กดเมื่อไหร่ก็เปิดผลละเอียดได้ทันที จากเครื่องไหนก็ได้ ไม่ต้องจ่ายใหม่</p>`;u.after(box);});}catch(e){}}
+  box.innerHTML=`<button type="button" class="ghost" data-reopen="${k}">คัดลอกลิงก์เปิดผลอีกครั้ง</button><p class="note" style="margin:6px 0 0">ลิงก์นี้อาจมีข้อมูลเกิดและรหัสเปิดผล เก็บไว้เป็นส่วนตัว ห้ามส่งต่อ</p>`;u.after(box);});}catch(e){}}
 try{new MutationObserver(()=>reopenInject()).observe($("result"),{subtree:true,childList:true,attributes:true,attributeFilter:["hidden"]});}catch(e){}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button[data-reopen]");if(!b)return;const url=pdfLink(b.dataset.reopen);
   const ok=()=>{b.textContent="คัดลอกลิงก์แล้ว วางเก็บไว้ในไลน์ได้เลย";};try{navigator.clipboard.writeText(url).then(ok,()=>fallback(url,ok));}catch(_){fallback(url,ok);}});
@@ -11714,7 +11813,7 @@ const plkStage=(()=>{
  const emit=name=>document.dispatchEvent(new CustomEvent('plk-stage',{detail:name}));
  function clear(){last=null;observer&&observer.disconnect();r.replaceChildren();try{smpClear();}catch(e){}
    const pb=get('paybar');if(pb)pb.style.display='none';
-   tell(document.documentElement.classList.contains('plk-app')?'ข้อมูลเปลี่ยนแล้ว กดวิเคราะห์อีกครั้งเพื่อดูผลใหม่':'ข้อมูลเปลี่ยนแล้ว กดวิเคราะห์อีกครั้งก่อนชำระเงิน');}
+   tell(document.documentElement.classList.contains('plk-app')?'ข้อมูลเปลี่ยนแล้ว กดวิเคราะห์อีกครั้งเพื่อดูผลใหม่':'ข้อมูลเปลี่ยนแล้ว กดวิเคราะห์อีกครั้ง หากเปิดรายงานเดิมให้ใช้ข้อมูลตอนซื้อ');}
  function valid(){return MODE==='phone'&&last!==null&&last===state()}
  function changed(){if(MODE!=='phone'){last=null;note.hidden=true;return}
    if(last!==null&&!valid())clear();}
@@ -11866,7 +11965,20 @@ function clubPinHtml(inp,ch){
    const B=document.createElement("div");B.className="paygo plk-next";B.innerHTML='<button type="button" class="primary" id="paybuy" data-plk-action="buy" aria-expanded="false" aria-controls="payopen">ซื้อรายงาน '+PAY.amount+' บาท</button><a href="#hpay" class="plk-preview" data-plk-preview>ดูตัวอย่างรายงาน</a><button type="button" id="payhave">มีรหัสปลดล็อกแล้ว</button>';
    pay.append(B,X,W);W.append(...L);
    $("paybuy").onclick=()=>{cntHit("b-buy-click");goPay();};
-   $("payhave").onclick=()=>{payOpen();const c=$("ucode"),d=c&&c.closest("details");if(d)d.open=true;if(c){c.scrollIntoView({block:"center"});c.focus({preventScroll:true});}};
+   $("payhave").onclick=()=>{
+     const c=$("ucode"),anchor=$("plkExisting")||$("h1r");if(!c||!anchor)return;
+     let panel=$("r399Code");
+     if(!panel){
+       panel=document.createElement("div");panel.id="r399Code";panel.className="noprint";
+       const er=$("unlockerr"),label=document.querySelector('label[for="ucode"]'),row=c.closest(".codebox");
+       const marker=document.createComment("return code");label.before(marker);
+       const help=document.createElement("p");help.textContent="ใช้รหัสหลังชำระเงิน ตรวจเพศ วันและเวลาเกิดให้ตรงกับตอนซื้อ รหัสมงคลใช้เปิดผลไม่ได้";
+       const close=document.createElement("button");close.type="button";close.className="ghost";close.textContent="กลับไปดูผลเบื้องต้น";
+       close.onclick=()=>{marker.replaceWith(label,row,er);panel.remove();anchor.focus()};
+       panel.append(label,help,row,er,close);anchor.after(panel);
+     }
+     panel.hidden=false;c.scrollIntoView({block:"center"});c.focus({preventScroll:true});
+    };
   }
   // 3 ปุ่ม LINE เหลือชุดเดียวท้ายหน้า
   const cta=R.querySelector("section.cta");if(cta){[...cta.querySelectorAll(":scope>.btns")].forEach(x=>{if(/แอดไลน์อย่างเดียว/.test(x.textContent))x.remove();});const pk=[...cta.querySelectorAll(":scope>details.libd")].find(d=>/แพ็กเกจและราคา/.test(d.textContent)),pn=pk&&pk.nextElementSibling;if(pn&&pn.matches("p.note")&&/การวางเบอร์/.test(pn.textContent))pk.append(pn);cta.querySelectorAll(':scope>.btns>a').forEach(a=>{a.classList.add("skline");a.parentElement.classList.add("plk-next","ctaln");});}
@@ -12027,7 +12139,7 @@ function clubPinHtml(inp,ch){
     const first=group.find(Boolean);
     const total=group.filter(x=>!x).length;
     steps.forEach((x,i)=>x.classList.toggle('done',!group[i]));
-    $('plkDone').textContent=first?'กรอกแล้ว '+total+' จาก 5 ส่วน':'ข้อมูลครบแล้ว';
+    $('plkDone').textContent=first?'ข้อมูลจำเป็น '+total+'/5 รายการ':'ข้อมูลครบแล้ว';
     next.textContent=first?(invalid===first?'ตรวจ':'ไปที่')+labels[first]+' ↓':'ไปที่ปุ่มวิเคราะห์ ↓';
     next.dataset.field=first||'gobtn';
     info.hidden=!(invalid||ph.length>10||(ph.length===10&&ph[0]!=='0'));
@@ -12120,5 +12232,225 @@ function clubPinHtml(inp,ch){
     } finally { _PCTX=prior; }
   };
 })();
+</script>
+<script>
+(function phoneSteps(){
+  const get=id=>document.getElementById(id), form=get("f"), target=get("uxJobStep"), box=get("uxReview");
+  if(!form || !target || !box || /[?&]engine=1\b/.test(location.search) || location.hash==="#clubview")return;
+  const job=form.querySelector('label[for="job"]'), picker=form.querySelector(".jobpick");
+  // Move the same controls so focus order follows the visible steps. Restore on other tabs.
+  if(job && picker && typeof MutationObserver==="function"){
+    const source=document.createComment("job");
+    job.before(source);
+    function arrange(){
+      const slot=target.hidden?source:target;
+      if(slot.nextSibling!==job)slot.after(job,picker);
+    }
+    new MutationObserver(arrange).observe(target,{attributes:true,attributeFilter:["hidden"]});
+    arrange();
+  }
+  // A local, read-only preview. Never supply defaults or use it to grant a report.
+  const label=id=>{const el=get(id);return el.value && el.selectedOptions[0]?el.selectedOptions[0].textContent:"";};
+  function review(){
+    box.replaceChildren();
+    if(target.hidden)return;
+    const ph=get("phone").value.replace(/[๐-๙]/g,c=>String(c.charCodeAt(0)-3664)).replace(/\D/g,"").replace(/^66(\d{9})$/,"0$1");
+    if(!/^0\d{9}$/.test(ph) || !["sex","dd","mm","yy","prov"].every(label))return;
+    const y=Number(get("yy").value)-543,m=Number(get("mm").value)-1,d=Number(get("dd").value);
+    const day=new Date(Date.UTC(y,m,d));
+    if(day.getUTCMonth()!==m || day.getTime()>Date.now()+25200000)return;
+    const unknown=get("notime").checked;
+    if(!unknown && !(label("hh") && label("mi")))return;
+    const title=document.createElement("strong"),who=document.createElement("span"),birth=document.createElement("span");
+    title.textContent="ตรวจอีกครั้งก่อนวิเคราะห์";
+    who.textContent="เบอร์ลงท้าย "+ph.slice(-4)+" · "+label("sex")+" · "+label("prov");
+    birth.textContent=[label("dd"),label("mm"),label("yy")].join(" ")+" · "+(unknown?"ไม่ทราบเวลาเกิด":label("hh")+":"+label("mi")+" น.");
+    box.append(title,who,birth);
+  }
+  function refresh(){queueMicrotask(review);}
+  for(const e of ["input","change","reset"])form.addEventListener(e,refresh);
+  document.addEventListener("plk-stage",e=>{if(e.detail==="analysis_complete")refresh();});
+  window.addEventListener("pageshow",refresh);
+  if(typeof MutationObserver==="function")new MutationObserver(refresh).observe(target,{attributes:true,attributeFilter:["hidden"]});
+  review();
+})();
+</script>
+<script>
+// LINE is a private retrieval channel. Only PLKPAY can validate an existing receipt or use a pass.
+(function reportLibrary(){
+  const $=id=>document.getElementById(id), panel=$('plkReturn');
+  if(!panel || window!==top || document.documentElement.classList.contains('plk-app') || /[?&]engine=1\b/.test(location.search))return;
+  const start=$('r399Login'),list=$('r399List'),local=$('r399Local'),notice=$('r399Note'),manual=$('r399Manual');
+  const temp='plk399_return',fields='plk399_context',end=CONFIG.club+'/r399';
+  const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(_){return {}}};
+  const text=(parent,tag,s)=>{let el=document.createElement(tag);el.textContent=s;parent.append(el);return el};
+  function button(parent,label,fn,cls='ghost'){
+    const el=text(parent,'button',label);el.type='button';el.className=cls;
+    el.onclick=async()=>{if(el.disabled)return;el.disabled=true;try{await fn(el)}catch(e){show('เชื่อมต่อไม่ได้ชั่วคราว ลองอีกครั้งหรือใช้รหัสเดิมได้ครับ อย่าเพิ่งโอนซ้ำ')}finally{el.disabled=false}};
+    return el;
+  }
+  function show(s){notice.textContent=s;notice.hidden=!s}
+  function focusPanel(){panel.open=true;panel.scrollIntoView({block:'start'})}
+  const shape=/^u\|(0\d{9})\|(\d{1,2})\|(\d{1,2})\|(\d{4})\|(x|\d{1,2}:\d{1,2})\|([mf])$/;
+  const parse=p=>{const m=shape.exec(p);if(!m)return null;const [,phone,dd,mm,y,t,sex]=m,[hh,mi]=t.split(':');
+    return {phone,dd,mm,yy:String(+y+543),sex,notime:t==='x',hh:t==='x'?'':hh,mi:mi||'',key:p.split('|').slice(2).join('|')}};
+  function entry(p){
+    const a=parse(p);if(!a || !PLKPAY.phone(a.phone,a.key))return;
+    const s=read('plk_rc')[p],code=String(PLKPAY.code(a.phone)||''),x=read(fields)[p];
+    return {p,s,code,province:x?.province||'',job:x?.job||''};
+  }
+  const label=a=>'เบอร์ลงท้าย '+a.phone.slice(-4)+' · '+(a.notime?'ไม่ทราบเวลาเกิด':a.hh.padStart(2,'0')+':'+a.mi.padStart(2,'0')+' น.');
+  let token='',name='',linked=[],intent=null,expires=0,active=0,epoch=0;
+  function leave(){
+    const old=token;token='';name='';linked=[];intent=null;epoch++;clearTimeout(expires);
+    list.replaceChildren();start.hidden=false;show('');
+    if(old)request({op:'close',token:old}).catch(()=>{});
+  }
+  async function request(body){
+    const abort=new AbortController(),tm=setTimeout(()=>abort.abort(),20000);
+    try{
+      const response=await fetch(end,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'omit',
+        referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal:abort.signal,body:JSON.stringify(body)});
+      const data=await response.json();
+      if(!response.ok||!data.ok){
+        if(data.error==='session')leave();
+        const messages={session:'หมดเวลาแล้ว กรุณาเข้าสู่ LINE อีกครั้ง',conflict:'บันทึกไม่ได้ รายงานอาจผูกกับ LINE อื่นหรือรายการเต็ม ใช้รหัสเดิมได้ครับ',
+          receipt:'ยืนยันใบรับรองไม่ได้ ลองเปิดด้วยรหัสเดิมก่อนครับ',info:'กรุณาเปิดรายงานด้วยรหัสเดิมเพื่อตรวจข้อมูลอีกครั้ง'};
+        show(messages[data.error]||'ระบบยังไม่พร้อม ลองอีกครั้งหรือเปิดด้วยรหัสเดิม ไม่ต้องโอนซ้ำ');return null;
+      }
+      return data;
+    }finally{clearTimeout(tm)}
+  }
+  async function signIn(item){
+    if(token){intent=item||null;paint();focusPanel();return}
+    if(!window.crypto?.subtle){show('เปิดหน้านี้ใน Chrome หรือ Safari เพื่อใช้ LINE หรือใช้รหัสเดิมด้านล่าง');focusPanel();return}
+    try{
+      const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
+      const verifier=hex(crypto.getRandomValues(new Uint8Array(24)));
+      const challenge=hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)));
+      sessionStorage.setItem(temp,JSON.stringify({verifier,p:item?.p||null,at:Date.now()}));
+      location.assign(CONFIG.club+'/auth/line?r399='+challenge);
+    }catch(e){show('เปิดการจำข้อมูลของเว็บแล้วลองใหม่ หรือใช้รหัสเดิมได้เลยครับ');focusPanel()}
+  }
+  async function loadAccount(){
+    const id=epoch,data=await request({op:'list',token});
+    if(data&&id===epoch){linked=data.items.filter(x=>parse(x.p));paint()}
+  }
+  async function accept(){
+    const id=epoch, item=intent;
+    if(!item||!token)return;
+    show('กำลังบันทึกรายงาน...');
+    const done=await request({op:'save',item,consent:true,token});
+    if(!done||id!==epoch)return;
+    intent=null;show('ผูกกับ LINE แล้ว ครั้งหน้าเข้าด้วย LINE เดิมได้เลย');await loadAccount();
+  }
+  function paint(){
+    list.replaceChildren();start.hidden=!!token;
+    if(!token)return;
+    text(list,'strong','LINE ของ '+name);
+    if(intent){
+      const a=parse(intent.p);
+      text(list,'p','ยืนยันบันทึก'+label(a)+' ในบัญชีนี้หรือไม่');
+      text(list,'p','บันทึกเบอร์ ข้อมูลเกิด เพศ จังหวัด อาชีพ และหลักฐานเปิดผลพร้อมรหัสแบบเข้ารหัส เพื่อใช้ข้ามเครื่อง ยกเลิกการผูกได้ทุกเมื่อ');
+      button(list,'ยืนยันผูกรายงานนี้กับ LINE',accept,'r399Green');
+      button(list,'ยังไม่บันทึก',()=>{intent=null;paint();show('ยังไม่ได้ผูกกับ LINE สิทธิ์เดิมยังอยู่')});
+    }else if(!linked.length)text(list,'p','ยังไม่มีรายงานที่ผูกไว้ เปิดผลเดิมจากเครื่องนี้หรือใช้รหัสเดิม แล้วกด “ผูกรายงานนี้กับ LINE”');
+    for(const item of linked){
+      const a=parse(item.p),row=text(list,'div','');row.className='r399row';
+      button(row,'เปิด'+label(a),()=>restore(item,true),'primary');
+      const manage=text(row,'details','');text(manage,'summary','จัดการการผูก LINE');
+      text(manage,'p','ยกเลิกเฉพาะสำเนาใน LINE เก็บรหัสเปิดผลไว้ก่อน สิทธิ์ซื้อเดิมและข้อมูลในเครื่องยังอยู่');
+      button(manage,'ยืนยันยกเลิกการผูกเบอร์ลงท้าย '+a.phone.slice(-4),async()=>{
+        const id=epoch,d=await request({op:'remove',id:item.id,token});
+        if(d&&id===epoch){show('ยกเลิกการผูกแล้ว');await loadAccount()}
+      });
+    }
+    button(list,'ปิดรายการ LINE บนเครื่องนี้',()=>{leave();show('ปิดรายการ LINE แล้ว รายงานที่เปิดไว้ในเครื่องยังอยู่')});
+  }
+  function localList(){
+    local.replaceChildren();
+    const items=Object.keys(read('plk_rc')).filter(p=>shape.test(p)).map(entry).filter(Boolean);
+    if(!items.length)return;
+    text(local,'strong','รายงานที่เปิดไว้ในเครื่องนี้');
+    for(const item of items){
+      const a=parse(item.p);
+      button(local,'เปิด'+label(a),()=>restore(item,false));
+    }
+  }
+  function put(el,value){if(el.type==='checkbox')el.checked=value;else el.value=value;
+    el.dispatchEvent(new Event(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input',{bubbles:true}))}
+  async function restore(item,fromLine){
+    const a=parse(item.p);if(!a)return;
+    const id=++active,auth=epoch;
+    show('กำลังตรวจสิทธิ์เดิม…');
+    await PLKPAY.ready;
+    if(fromLine&&!PLKPAY.phone(a.phone,a.key)){
+      const j=await PLKPAY.check(a.phone,item.code,{chart:a.key});
+      if(id!==active||auth!==epoch)return;
+      if(!j?.ok||!PLKPAY.phone(a.phone,a.key)){show('ยังเปิดผลไม่ได้ ลองอีกครั้งหรือใช้รหัสเดิม ไม่ต้องโอนซ้ำครับ');return}
+    }
+    if(id!==active||auth!==epoch||!PLKPAY.phone(a.phone,a.key))return;
+    if(MODE!=='phone')setMode('phone');
+    const n=PROV.findIndex(x=>x[0]===item.province);
+    put($('nick'),'');put($('phone'),a.phone);
+    for(const k of ['sex','dd','mm','yy','notime','hh','mi'])put($(k),a[k]);
+    put($('job'),item.job||'');put($('prov'),n<0?'':String(n));
+    if(n<0){
+      show('ใส่ข้อมูลเดิมให้แล้ว เลือกจังหวัดเกิดและเติมอาชีพถ้าต้องการ จากนั้นกดวิเคราะห์เบอร์');
+      $('prov').focus();return;
+    }
+    const inp=readForm();
+    if(inp.error||chartKey(inp)!==a.key||inp.phone!==a.phone){show('กรุณาตรวจข้อมูลเกิดอีกครั้ง ยังไม่ใช้สิทธิ์เพิ่ม');return}
+    show('พบสิทธิ์เดิมแล้ว');$('gobtn').click();
+    const deep=$('deep');if(deep&&!deep.hidden){deep.tabIndex=-1;deep.focus({preventScroll:true});deep.scrollIntoView({block:'start'})}
+  }
+  function onPaid(inp,deep){
+    if(isOwner()||!deep||deep.hidden||deep.querySelector('.r399Tools')||MODE!=='phone')return;
+    const p='u|'+inp.phone+'|'+chartKey(inp);
+    if(!PLKPAY.phone(inp.phone,chartKey(inp)))return;
+    const meta=read(fields);
+    if(!meta[p]){meta[p]={province:inp.provName,job:inp.jobText||''};
+      try{localStorage.setItem(fields,JSON.stringify(meta))}catch(_){}}
+    const item=entry(p);if(!item)return;
+    const box=document.createElement('div');box.className='r399Tools noprint';
+    const intro=deep.querySelector('.unlocked');if(!intro)return;
+    deep.prepend(box);
+    text(box,'strong','รายงานของฉัน · ลงท้าย '+inp.phone.slice(-4));
+    const pass=PLKPAY.passInfo(chartKey(inp));
+    if(pass&&Number.isFinite(+pass.n)&&Number.isFinite(+pass.t)){
+      const used=Math.min(CP_N,Math.max(0,+pass.n)),dt=new Date(+pass.t+CP_DAYS*86400000);
+      text(box,'p','ตรวจแล้ว '+used+' จาก '+CP_N+' เบอร์ · เหลือ '+(CP_N-used)+' เบอร์ · ถึง '+dt.toLocaleDateString('th-TH',{timeZone:'Asia/Bangkok',day:'numeric',month:'short',year:'numeric'}));
+    }else text(box,'p','เปิดผลเบอร์เดิมได้ ไม่ต้องโอนซ้ำ');
+    if(item.s&&item.province&&/^\d{6}$/.test(item.code)){
+      if(linked.some(x=>x.p===p))text(box,'p','ผูกรายงานนี้กับ LINE แล้ว');
+      else button(box,'ผูกรายงานนี้กับ LINE',()=>signIn(item),'r399Green');
+    }else text(box,'p','เก็บรหัสและลิงก์เดิมไว้สำหรับเครื่องอื่น หากต้องการผูก LINE ให้เปิดด้วยรหัสเดิมก่อน');
+    button(box,'อ่านสรุปเบอร์ของฉัน',()=>($('plkBrief399')||$('deepgen')).scrollIntoView({block:'start'}),'primary');
+    if(deep.querySelector('.nextphin'))button(box,'ตรวจเบอร์เพิ่มในสิทธิ์เดิม',()=>{const el=deep.querySelector('.nextphin');el.focus();el.scrollIntoView({block:'center'})});
+    const pdf=deep.querySelector('[data-pdf="phone"]');if(pdf)button(box,'บันทึก PDF',()=>pdf.click());
+    localList();
+  }
+  document.addEventListener('plk399-paid',e=>{try{onPaid(e.detail.inp,e.detail.deep)}catch(_){}});
+  start.onclick=()=>signIn(null);
+  manual.onclick=()=>{$('phone').focus();$('phone').scrollIntoView({block:'center'})};
+  panel.addEventListener('toggle',()=>{if(panel.open)PLKPAY.ready.then(localList)});
+  $('memclr')?.addEventListener('click',()=>{try{localStorage.removeItem(fields);sessionStorage.removeItem(temp)}catch(_){}leave();local.replaceChildren()});
+  window.addEventListener('pagehide',()=>{token='';name='';linked=[];intent=null;epoch++;list.replaceChildren();start.hidden=false;clearTimeout(expires)});
+  async function resume(){
+    if(!r399Ticket){if(location.hash==='#return-report'){panel.open=true;await PLKPAY.ready;localList()}return}
+    focusPanel();
+    let state;try{state=JSON.parse(sessionStorage.getItem(temp));sessionStorage.removeItem(temp)}catch(_){}
+    if(!state||Date.now()-state.at>900000||r399Ticket==='error'){
+      show('ยังไม่ได้เชื่อม LINE กรุณาเปิดจากเบราว์เซอร์เดิมแล้วลองอีกครั้ง หรือใช้รหัสเดิม');return}
+    show('กำลังเปิดรายงานของฉัน…');
+    const data=await request({op:'exchange',ticket:r399Ticket,verifier:state.verifier});if(!data)return;
+    token=data.token;name=data.name;
+    expires=setTimeout(()=>{leave();show('หมดเวลาเชื่อมต่อ LINE กดเข้าสู่ระบบอีกครั้งได้ครับ')},600000);
+    await PLKPAY.ready;intent=state.p&&entry(state.p);
+    show(state.p&&!intent?'เปิดรายงานเดิมบนเครื่องนี้ก่อนผูกกับ LINE':'');paint();await loadAccount();focusPanel();
+  }
+  resume().catch(()=>show('เปิดรายการ LINE ไม่สำเร็จ ลองอีกครั้งหรือใช้รหัสเดิม ไม่ต้องโอนซ้ำครับ'));
+})();
+
 </script>
 </body></html>
