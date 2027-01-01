@@ -75,6 +75,33 @@ var PLKPAY=(function(){
       if(!from)return Promise.resolve({ok:false});
       return call({action:"p2pass",key:ph,chart:chart,from:from,code:c[from]}).then(absorb).catch(function(){return {ok:false}})}
   };
+  // Never call slip or grant another number on this path. Accept one signed report only.
+  api.read399=async function(ph,chart,proof,signal){
+    var stop=function(){return signal&&signal.aborted};
+    var no={ok:false,reason:'unavailable'};
+    if(stop()||!sub()||!/^0\d{9}$/.test(ph)||typeof chart!=='string'||!proof)return no;
+    var req={key:ph,chart:chart};
+    if(typeof proof.raw==='string'){
+      if(proof.raw.length>64||!proof.raw.length)return no;
+      req.action='p2recover399';req.raw=proof.raw;
+    }else{
+      if(typeof proof.s!=='string'||!/^\d{6}$/.test(proof.code))return no;
+      req.action='p2resume399';req.s=proof.s;req.code=proof.code;
+    }
+    var j;
+    try{j=await call(req)}catch(_){return no}
+    if(stop())return no;
+    if(!j||!j.ok)return {ok:false,reason:j&&j.reason||'unavailable'};
+    var p='u|'+ph+'|'+chart;
+    if(j.key!==ph||!/^\d{6}$/.test(String(j.code))||!Array.isArray(j.rc)||j.rc.length!==1||
+        !j.rc[0]||j.rc[0].p!==p||typeof j.rc[0].s!=='string'||!await vf(p,j.rc[0].s)||stop())return no;
+    var saved={ok:true,key:ph,code:String(j.code),rc:[{p:p,s:j.rc[0].s}]};
+    var pass=j.pass;
+    if(pass&&pass.c===chart&&Number.isInteger(pass.n)&&pass.n>=0&&pass.n<=5&&Number.isFinite(pass.t))
+      saved.pass={c:chart,n:pass.n,t:pass.t};
+    var res=await absorb(saved);
+    return res&&res.ok&&api.phone(ph,chart)?{ok:true}:no;
+  };
   return api;
 })();
 
@@ -739,6 +766,20 @@ if(!Element.prototype.replaceChildren){
 #r399Code,.r399Tools{border:1px solid #82613b;background:var(--surface);padding:14px;border-radius:15px;margin:12px 0 16px}
 #r399Code .codebox{display:grid;grid-template-columns:100%;gap:4px}
 #r399Code #ucode{max-width:100%;width:100%;min-height:48px}
+#plkReturn #r399Recover{border:1px solid #ce995b;color:#ffd9a7;background:#302014}
+#f .r399Recovery{border:1px solid #997444;background:var(--surface);border-radius:14px;min-width:0;overflow-wrap:anywhere;line-height:1.6;font-size:16px;padding:14px;scroll-margin-top:80px}
+#f .r399Recovery strong{color:#ffdaaa;font-size:19px}
+#f .r399Recovery p{margin:6px 0}
+#f .r399Recovery p:empty{display:none}
+#f .r399Recovery [role=status]{color:#ffe3ae;font-weight:600}
+#f .r399Recovery button,#f .r399Recovery a{display:block;width:100%;white-space:normal;min-height:48px;padding:11px;border-radius:12px;text-align:center;font-size:16px;line-height:1.5;margin-top:8px;box-sizing:border-box}
+#f .r399Recovery a{color:#adf0cf;text-decoration:underline}
+#f .r399Recovery[hidden],#f .r399Recovery [hidden]{display:none!important}
+#deep .r399Success{color:#9cf0bc;font-weight:700}
+body.r399Recovering:not(.r399HasQR) #f>*:not(#r399RecoverStart),
+body.r399Recovering :is(#plkReturn,#plkChange,#plkPath,#plkDeepIntro,#result,#paybar,#gobtn,#err,.skquick,.uxLead,.skmodes),
+body.r399Recovering #f .uxStep:has(+#uxReview){display:none!important}
+
 #r399Code label{font-weight:700}
 .r399Tools summary{padding:12px 0;color:#b7fcd5;font-size:16px;cursor:pointer}
 .r399Tools input{width:100%;max-width:100%;box-sizing:border-box;min-height:48px;font-size:18px}
@@ -798,7 +839,7 @@ body.pr .r399Tools,body.pr #r399Code,.plk-app .r399Tools,.plk-app #r399Code{disp
       <div id="r399List"></div>
       <button type="button" class="ghost" id="r399Manual">กรอกข้อมูลเพื่อใช้รหัสเดิม 6 หลัก</button>
       <p class="r399tip">ยังไม่เคยผูก LINE ให้ใส่เบอร์เดิม ตรวจเพศ วันเกิด เวลาเกิดและจังหวัด แล้วกด “วิเคราะห์เบอร์” หากผลไม่เปิด ให้กด “เคยชำระแล้ว ใช้รหัสเดิมที่นี่” ใต้หัวข้อผลเบอร์</p>
-      <p class="r399tip">ลืมรหัสและยังไม่ได้ผูก LINE <a href="https://lin.ee/TJ05Mnd" target="_blank" rel="noopener noreferrer">ให้ผมช่วยตรวจสิทธิ์</a></p>
+      <p class="r399tip">ข้อมูลไม่ครบหรือไม่มีสลิป <a href="https://lin.ee/TJ05Mnd" target="_blank" rel="noopener noreferrer">ให้ผมช่วยตรวจสิทธิ์</a></p>
     </details>
     <div class="phtop" data-show="phone cmp plate house shop bank idcard">
     <label for="phone" class="phbig" data-show="phone cmp"><b class="uxNum" aria-hidden="true" data-show="phone" hidden>1</b><span id="t_ph">เบอร์มือถือที่ต้องการวิเคราะห์</span><input id="phone" type="tel" inputmode="tel" placeholder="0812345678" maxlength="30" autocomplete="off"></label>
@@ -858,7 +899,7 @@ body.pr .r399Tools,body.pr #r399Code,.plk-app .r399Tools,.plk-app #r399Code{disp
       <li>เว็บจำข้อมูลล่าสุดในเครื่องนี้ โปรดตรวจว่าเป็นข้อมูลของผู้ใช้เบอร์ หากกดยืนยันผูกรายงานกับ LINE เราจะเก็บข้อมูลเกิด อาชีพ เบอร์และสิทธิ์แบบเข้ารหัสเพื่อให้คุณเปิดข้ามเครื่องได้</li>
       <li class="plk-only">ข้อมูลที่กรอกวิเคราะห์จะถูกส่งออกเฉพาะตอนที่คุณกดเอง คือ ซื้อซิม (ส่งรูปสลิปไปตรวจยอดโอน กับเบอร์ซิมที่ซื้อเพื่อขึ้นว่าจองแล้ว ส่วนชื่อ ที่อยู่ และเบอร์ติดต่อ คุณกดส่งให้ผมทางไลน์เอง) ถาม AI (ส่งคำถาม เพศ กลุ่มอาชีพ และระดับดี กลาง ควรระวังของแต่ละเรื่อง ไปที่ Cloudflare ไม่ส่งเบอร์ คู่เลข วันเกิด หรือชื่อที่กรอกไว้ เราไม่เก็บคำถามกับคำตอบ และไม่นำไปฝึก AI) รายงานคำตอบ AI (เก็บคำถามกับคำตอบนั้นไม่เกิน 30 วัน) และกดส่งผลทางไลน์</li>
       <li class="plk-only">ตอนคุณกดสนใจเบอร์ฝากขาย เรานับจำนวนครั้ง โดยใช้รหัสย่อที่ย้อนกลับไม่ได้กันนับซ้ำ และลบภายใน 2 วัน</li>
-      <li class="plk-hide">ข้อมูลจะถูกส่งออกเฉพาะตอนที่คุณกดเอง คือ จ่ายเงินเปิดผลละเอียด (ส่งสลิปกับเบอร์หรือวันเกิด เพื่อตรวจยอดโอนและบันทึกสิทธิ์เปิดผล) พิมพ์ถามคำถามเพิ่ม (เว็บเตรียมข้อความที่มีเบอร์ วันเวลาเกิด เพศ อาชีพ และคำถาม แล้วเปิดไลน์ให้คุณกดส่งเอง แก้หรือลบก่อนส่งได้) ซื้อเบอร์ ฝากขายเบอร์ สมัครคลับสมาชิก และกดส่งผลทางไลน์</li>
+      <li class="plk-hide">ข้อมูลจะถูกส่งออกเฉพาะตอนที่คุณกดเอง คือ จ่ายเงินเปิดผลละเอียด (ส่งสลิปกับเบอร์หรือวันเกิด เพื่อตรวจยอดโอนและบันทึกสิทธิ์เปิดผล) กู้รายงานด้วยสลิปเก่า (อ่านรูปในเครื่อง ส่งเฉพาะข้อมูล QR เบอร์ เพศ และวันเวลาเกิดเพื่อยืนยันสิทธิ์) พิมพ์ถามคำถามเพิ่ม (เว็บเตรียมข้อความที่มีเบอร์ วันเวลาเกิด เพศ อาชีพ และคำถาม แล้วเปิดไลน์ให้คุณกดส่งเอง แก้หรือลบก่อนส่งได้) ซื้อเบอร์ ฝากขายเบอร์ สมัครคลับสมาชิก และกดส่งผลทางไลน์</li>
       <li>เว็บนับยอดใช้งานรายวัน หากคุณยินยอม เราใช้ Google Analytics วัดการเข้าเว็บและการวิเคราะห์สำเร็จด้วย โดยไม่ส่งเบอร์หรือข้อมูลที่กรอกให้ Google</li>
       <li>เว็บนี้ไม่ขอรหัส OTP รหัสผ่าน หรือเลขหลังบัตร ถ้ามีใครอ้างชื่อเพจมาขอ อย่าให้เด็ดขาด</li></ul><p style="margin:6px 0 0"><a href="privacy.html" class="flink">อ่านนโยบายความเป็นส่วนตัวฉบับเต็ม</a></p></details></div>
     <p class="err" id="err" role="alert" hidden></p>
@@ -12277,6 +12318,8 @@ function clubPinHtml(inp,ch){
   review();
 })();
 </script>
+<script defer src="/recover/jsQR.js?v=270101"></script>
+<script defer src="/recover/qr399.js?v=270101"></script>
 <script>
 // LINE is a private retrieval channel. Only PLKPAY can validate an existing receipt or use a pass.
 (function reportLibrary(){
@@ -12387,7 +12430,7 @@ function clubPinHtml(inp,ch){
     show('กำลังตรวจสิทธิ์เดิม…');
     await PLKPAY.ready;
     if(fromLine&&!PLKPAY.phone(a.phone,a.key)){
-      const j=await PLKPAY.check(a.phone,item.code,{chart:a.key});
+      const j=await PLKPAY.read399(a.phone,a.key,{code:item.code,s:item.s});
       if(id!==active||auth!==epoch)return;
       if(!j?.ok||!PLKPAY.phone(a.phone,a.key)){show('ยังเปิดผลไม่ได้ ลองอีกครั้งหรือใช้รหัสเดิม ไม่ต้องโอนซ้ำครับ');return}
     }
@@ -12405,6 +12448,15 @@ function clubPinHtml(inp,ch){
     if(inp.error||chartKey(inp)!==a.key||inp.phone!==a.phone){show('กรุณาตรวจข้อมูลเกิดอีกครั้ง ยังไม่ใช้สิทธิ์เพิ่ม');return}
     show('พบสิทธิ์เดิมแล้ว');$('gobtn').click();
     const deep=$('deep');if(deep&&!deep.hidden){deep.tabIndex=-1;deep.focus({preventScroll:true});deep.scrollIntoView({block:'start'})}
+  }
+  async function recoverReceipt({raw,inp,signal}){
+    const key=chartKey(inp),p='u|'+inp.phone+'|'+key;
+    const r=await PLKPAY.read399(inp.phone,key,{raw},signal);
+    if(!r?.ok||signal?.aborted||!PLKPAY.phone(inp.phone,key))return r;
+    const meta=read(fields);
+    meta[p]={province:inp.provName,job:inp.jobText||''};
+    try{localStorage.setItem(fields,JSON.stringify(meta))}catch(_){}
+    return {ok:true};
   }
   function verifyPrevious(box,inp,deep,p){
     const detail=text(box,'details','');
@@ -12480,6 +12532,154 @@ function clubPinHtml(inp,ch){
     show(state.p&&!intent?'เปิดรายงานเดิมบนเครื่องนี้ก่อนผูกกับ LINE':'');paint();await loadAccount();focusPanel();
   }
   resume().catch(()=>show('เปิดรายการ LINE ไม่สำเร็จ ลองอีกครั้งหรือใช้รหัสเดิม ไม่ต้องโอนซ้ำครับ'));
+// Mount in reportLibrary. Keep slip recovery separate from checkout and pass consumption.
+(function slipRecovery399(){
+  const form=$('f'),go=$('gobtn'),body=document.body;
+  if(!form||!go||!manual?.before||typeof recoverReceipt!=='function')return;
+  const make=(parent,tag,id,s='')=>{const el=text(parent,tag,s);el.id=id;return el};
+  const action=(parent,id,label,cls='ghost')=>{
+    const el=make(parent,'button',id,label);el.type='button';el.className=cls;return el
+  };
+  const status=(parent,id)=>{const el=make(parent,'p',id);el.setAttribute('role','status');return el};
+  function help(parent){
+    const link=text(parent,'a','ให้ผู้ดูแลช่วยตรวจสิทธิ์');link.href=CONFIG.chatUrl;
+    link.target='_blank';link.rel='noopener noreferrer';return link
+  }
+  function center(el){el.focus({preventScroll:true});el.scrollIntoView({block:'center'})}
+  const trigger=action(panel,'r399Recover','ลืมรหัส กู้ด้วยสลิปเก่า');
+  manual.before(trigger);
+  const pick=make(form,'section','r399RecoverStart'),submit=make(form,'section','r399RecoverEnd');
+  panel.after(pick);go.before(submit);pick.hidden=submit.hidden=true;
+  pick.className=submit.className='r399Recovery noprint plk-hide';
+  text(pick,'strong','กู้รายงานเบอร์ 399 บาท');
+  text(pick,'p','เลือกรูปสลิปเดิมไม่เกิน 12 MB ให้เห็น QR ชัดเจน เว็บอ่านรูปในเครื่อง ไม่ส่งรูปขึ้นระบบ');
+  const file=make(pick,'input','r399SlipFile');file.type='file';file.accept='image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif';file.hidden=true;
+  const policy=text(pick,'a','ดูวิธีใช้ข้อมูลสลิป');policy.href='/privacy.html#recover399';policy.target='_blank';policy.rel='noopener noreferrer';
+  const choose=action(pick,'r399Pick','เลือกรูปสลิปเดิม','primary');
+  const info=status(pick,'r399SlipNote');
+  const assist=help(pick);assist.hidden=true;
+  const cancel=action(pick,'r399RecoverBack','กลับไปเลือกวิธีอื่น');
+  text(submit,'p','เมื่อกดตรวจ เว็บจะเทียบข้อมูล QR เบอร์ และข้อมูลเกิดกับสิทธิ์เดิม ไม่หักจำนวนเบอร์เพิ่ม');
+  const check=action(submit,'r399RecoverCheck','ตรวจสิทธิ์และเปิดรายงานเดิม','primary');
+  const note=status(submit,'r399RecoverNote');
+  const retry=action(submit,'r399Retry','เปลี่ยนรูปสลิป');
+  const leaveFlow=action(submit,'r399Cancel','ยกเลิกการกู้คืน');
+  const contact=help(submit);contact.hidden=retry.hidden=true;
+  let live=false,raw='',seq=0,pending=null,wasDisabled=false;
+  const keys=['phone','sex','dd','mm','yy','hh','mi','notime','prov','job','nick'];
+  const signature=()=>JSON.stringify(keys.map(k=>k==='notime'?$(k).checked:$(k).value));
+  function abort(){
+    pending?.abort();pending=null;check.disabled=false;
+    note.textContent='';contact.hidden=retry.hidden=true
+  }
+  function reset(){
+    ++seq;abort();raw='';file.value='';info.textContent='';assist.hidden=submit.hidden=true;
+    choose.textContent='เลือกรูปสลิปเดิม';choose.className='primary';choose.disabled=false;
+    body.classList.remove('r399HasQR')
+  }
+  function end(){
+    if(!live)return;
+    reset();live=false;pick.hidden=true;go.disabled=wasDisabled;
+    body.classList.remove('r399Recovering')
+  }
+  trigger.onclick=()=>{
+    if(live||MODE!=='phone')return;
+    ++active;live=true;wasDisabled=go.disabled;go.disabled=true;reset();
+    body.classList.add('r399Recovering');pick.hidden=false;center(choose)
+  };
+  cancel.onclick=leaveFlow.onclick=()=>{end();panel.open=true;center(trigger)};
+  choose.onclick=()=>file.click();
+  retry.onclick=()=>{center(choose);choose.click()};
+  file.onchange=async()=>{
+    const image=file.files?.[0];file.value='';
+    if(!live||!image)return;
+    reset();const id=seq;choose.disabled=true;info.textContent='กำลังอ่าน QR จากสลิป…';
+    try{
+      if(typeof PLKSlipQR==='undefined')throw {code:'UNSUPPORTED'};
+      const result=await PLKSlipQR.read(image);
+      if(!live||id!==seq||MODE!=='phone')return;
+      if(typeof result?.raw!=='string'||!result.raw.trim())throw Error('unreadable');
+      raw=result.raw;submit.hidden=false;body.classList.add('r399HasQR');
+      choose.textContent='เปลี่ยนรูปสลิป';choose.className='ghost';
+      info.textContent='อ่าน QR แล้ว กรอกเบอร์แรกที่ซื้อและข้อมูลเกิดให้ตรงกับตอนซื้อ รวมถึงช่องไม่ทราบเวลาเกิด';
+      pick.scrollIntoView({block:'start'})
+    }catch(err){
+      if(live&&id===seq){
+        const msg={FILE_SIZE:'รูปใหญ่เกินไป ลองใช้ภาพหน้าจอสลิปไม่เกิน 12 MB',
+          MULTIPLE_QR:'พบหลายสลิป กรุณาเลือกรูปที่มีสลิปเดียว',
+          UNSUPPORTED:'อุปกรณ์นี้อ่านรูปไม่ได้ ลองใช้ Chrome หรือ Safari รุ่นล่าสุด',
+          INVALID_FILE:'เลือกไฟล์รูปภาพ เช่น JPG หรือ PNG',
+          READ_ERROR:'เปิดรูปไม่ได้ ลองใช้ภาพหน้าจอแบบ JPG หรือ PNG'};
+        info.textContent=(msg[err?.code]||'อ่าน QR ไม่ได้ ลองใช้รูปสลิปจากแอปธนาคารที่เห็น QR ครบทุกมุม')+' ไม่ต้องโอนซ้ำ';
+        assist.hidden=false
+      }
+    }finally{if(id===seq)choose.disabled=false}
+  };
+  // Prevent Enter, sticky controls or requestSubmit from invoking the normal analysis path.
+  document.addEventListener('submit',e=>{
+    if(live&&e.target===form&&MODE==='phone'){
+      e.preventDefault();e.stopImmediatePropagation();center(raw?check:choose)
+    }
+  },true);
+  for(const ev of ['input','change'])form.addEventListener(ev,e=>{
+    if(live&&keys.includes(e.target.id))abort()
+  });
+  document.addEventListener('click',e=>{
+    if(live&&e.target.closest?.('[data-m],[data-go],#frmclr,#memclr'))end()
+  },true);
+  if(typeof MutationObserver==='function')new MutationObserver(()=>{if(live&&MODE!=='phone')end()})
+    .observe(go,{childList:true});
+  window.addEventListener('pagehide',end);
+  function openSlip(){
+    if(location.hash==='#recover399'&&MODE==='phone'&&!live&&!r399Ticket){
+      panel.open=true;trigger.click();
+    }
+  }
+  window.addEventListener('hashchange',()=>{end();openSlip()});
+  if(location.hash==='#recover399')window.addEventListener('DOMContentLoaded',openSlip,{once:true});
+  function fail(reason){
+    const unavailable=['unavailable','network','offline','timeout','busy'].includes(reason);
+    const limited=['rate','rate_limited','limit'].includes(reason);
+    note.textContent=unavailable?'ระบบยังไม่พร้อม ลองอีกครั้งภายหลัง ไม่ต้องโอนซ้ำ':
+      limited?'ลองหลายครั้งแล้ว กรุณาพักสักครู่หรือติดต่อผู้ดูแล ไม่ต้องโอนซ้ำ':
+      'ยังยืนยันสิทธิ์ไม่ได้ ตรวจสลิป เบอร์ และข้อมูลเกิดเดิม หากรายการเก่าไม่มีข้อมูลเชื่อมกัน ให้ผู้ดูแลช่วยตรวจ ไม่ต้องโอนซ้ำ';
+    contact.hidden=retry.hidden=false;note.scrollIntoView({block:'center'})
+  }
+  check.onclick=async()=>{
+    if(!live||pending||!raw||MODE!=='phone')return;
+    abort();
+    const required=['phone','sex','dd','mm','yy',...($('notime').checked?[]:['hh','mi']),'prov'];
+    const missing=required.find(k=>!$(k).value.trim());
+    if(missing){note.textContent='กรุณากรอกข้อมูลตอนซื้อให้ครบ';center($(missing));return}
+    const inp=readForm();
+    if(inp.error){note.textContent=inp.error;center(/เบอร์/.test(inp.error)?$('phone'):$('dd'));return}
+    const key=chartKey(inp),phone=inp.phone,stamp=signature(),ctl=new AbortController();
+    pending=ctl;check.disabled=true;note.textContent='กำลังตรวจสิทธิ์เดิม…';
+    const current=()=>live&&pending===ctl&&MODE==='phone'&&signature()===stamp;
+    try{
+      await PLKPAY.ready;
+      if(!current())return;
+      const result=await recoverReceipt({raw,inp,signal:ctl.signal});
+      if(!current())return;
+      if(!result?.ok||!PLKPAY.phone(phone,key)||phone!==inp.phone||key!==chartKey(inp)){
+        fail(result?.reason);return
+      }
+      // render opens a verified receipt directly. Its existing onPaid offers opt-in LINE binding.
+      window.__userRun=1;smpClear();render(inp,analyze(inp),false);
+      const deep=$('deep');
+      if(!deep||deep.hidden){fail('unavailable');return}
+      end();show('เปิดรายงานเดิมแล้ว');
+      const tools=deep.querySelector('.r399Tools');
+      if(tools){
+        const success=document.createElement('p');success.className='r399Success';
+        success.textContent='กู้คืนสำเร็จแล้ว เปิดผลครั้งหน้าด้วย LINE ได้เมื่อยืนยันการผูกด้านล่าง';tools.prepend(success)
+      }
+      deep.tabIndex=-1;deep.focus({preventScroll:true});deep.scrollIntoView({block:'start'})
+    }catch(_){if(current())fail('unavailable')}
+    finally{if(pending===ctl){if(!current())note.textContent='';pending=null;check.disabled=false}}
+  };
+})();
+
 })();
 
 </script>
