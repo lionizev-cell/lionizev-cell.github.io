@@ -127,11 +127,16 @@ async function main() {
     const remote=async(url,opts)=>{
       const body=JSON.parse(opts.body);
       if(url===endpoint)return Response.json(await call(body));
-      if(!url.startsWith('https://script.google.com/')||body.action!=='p2code')throw Error('unexpected request');
-      assert.equal(body.code,bill.code);
+      if(!url.startsWith('https://script.google.com/')||!['p2code','p2resume399','p2recover399'].includes(body.action))throw Error('unexpected request');
+      if(body.action==='p2recover399'){
+        assert.equal(body.raw,'0039000600000101030140218000PLKdemo-TEST0075102TH91046D2D');
+        assert.deepEqual(Object.keys(body).sort(),['action','chart','key','raw']);
+      }else assert.equal(body.code,bill.code);
+      if(body.action==='p2resume399')assert.equal(body.s,bill.s);
       assert.equal('u|'+body.key+'|'+body.chart,bill.p);
+      if (checked<2)assert.equal(body.action,checked===0?'p2recover399':'p2resume399');
       checked++;
-      return Response.json({ok:true,key:body.key,code:body.code,rc:[{p:bill.p,s:bill.s}],pass:{n:1,t:now,c:body.chart}});
+      return Response.json({ok:true,key:body.key,code:bill.code,rc:[{p:bill.p,s:bill.s}],pass:{n:1,t:now,c:body.chart}});
     };
     const mod=new Function('window','top','document','location','localStorage','sessionStorage','fetch','r399Ticket','CONFIG','setTimeout','clearTimeout',
       pay+'\n'+parseKey+`\nconst MODE='phone',CP_N=5,CP_DAYS=30,PROV=[['เลย']];const isOwner=()=>false,bundleHas=()=>false,normDigits=s=>s;
@@ -143,7 +148,8 @@ async function main() {
   }
   const dev1=device(),ui1=await boot(dev1);
   const fi={phone:'0800000999',sex:'m',d:12,m:5,y:1990,h:7,mi:43,notime:false,provName:'เลย',jobText:'ค้าขาย'};
-  const j=await ui1.pay.check(fi.phone,bill.code,{chart:'12|5|1990|7:43|m'});
+  const j=await ui1.pay.read399(fi.phone,'12|5|1990|7:43|m',{raw:'0039000600000101030140218000PLKdemo-TEST0075102TH91046D2D'});
+  check(j.ok&&ui1.pay.code(fi.phone)===bill.code,'Old slip recovers a verified signed report and preserves original code');
   assert(j.ok);const paid=ui1.get('deep');
   ui1.doc.events['plk399-paid']({detail:{inp:fi,deep:paid}});
   check(paid.children[0].findtxt('เหลือ 4 เบอร์'),'Verified report displays remaining allowance');

@@ -284,15 +284,17 @@ def main():
     # New flows use only routed, locally served fixtures with payment and LINE requests blocked.
     if os.path.isfile(os.path.join(os.path.dirname(__file__), "report_mobile.py")):
         from report_mobile import return_flow
+        from success_test import check_positive
         try:
             with sync_playwright() as pw:
                 browser = pw.chromium.launch()
                 try:
+                    check_positive(browser)
                     for viewport in ((360, 780), (390, 844)):
                         return_flow(browser, *viewport)
                 finally:
                     browser.close()
-            oks.append("Mobile 360/390: entry, return, time choice, code-only view, app mode")
+            oks.append("Mobile 360/390: local slip decode, matched and denied recovery, LINE opt-in, quota, original code and app mode")
         except Exception as exc:
             fails.append("Mobile report return check: " + str(exc)[:450])
 
