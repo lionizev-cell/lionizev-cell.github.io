@@ -1,0 +1,88 @@
+/* Keep the original terms, amount, bank details, QR code and slip controls together. */
+@media screen{
+  #result.sk .t50-checkout{
+    --t50-line:#725637;
+    --t50-gold:#ffdaa0;
+    overflow-wrap:anywhere;
+  }
+  #result.sk .t50-checkout #plkCheck{
+    background:linear-gradient(135deg,#fff7e5,#f6e7cd);color:#34200e;
+    padding:clamp(12px,3.8vw,20px);border-radius:16px;
+  }
+  #result.sk .t50-checkout #plkCheck dl{
+    border-block:1px solid #d7c4a3;padding-block:8px;margin-block:9px;
+  }
+  #result.sk .t50-checkout #plkCheck dt{color:#775730}
+  #result.sk .t50-checkout #plkCheck span{font-size:16px}
+  #result.sk .t50-checkout :is(button,a,summary){
+    max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;
+  }
+  #result.sk .t50-checkout #payedit{margin-bottom:0}
+  #result.sk .t50-jump{
+    padding:10px 0;min-height:48px;line-height:1.6;width:100%;margin:2px 0 9px;
+    color:var(--t50-gold);font:600 16px/1.6 var(--f-body);cursor:pointer;
+    text-decoration:underline;text-underline-offset:4px;background:none;border:0;
+  }
+  #result.sk #payopen.t50-checkout .payget{
+    border:1px solid var(--t50-line);border-radius:16px;padding:14px;
+    line-height:1.55;background:linear-gradient(155deg,#2c2218,#19181a 52%);
+  }
+  #result.sk .t50-checkout .payget h3{margin:0;color:var(--ink)}
+  #result.sk .t50-checkout .payget ul.plain>li{padding-block:4px;font-size:16px}
+  #result.sk .t50-checkout .payget ul.plain>li:nth-child(-n+2){
+    padding-left:0;color:var(--t50-gold);font-weight:600;
+  }
+  #result.sk .t50-checkout .payget ul.plain>li:nth-child(-n+2)::before{content:none}
+  #result.sk .t50-checkout .payget ul.plain>li:first-child{font-size:21px;padding-bottom:0}
+  #result.sk .t50-checkout .payget ul.plain>li:nth-child(2){
+    border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px;
+  }
+  #result.sk .t50-checkout .skstep{scroll-margin-top:100px;align-items:center}
+  #result.sk .t50-checkout .skstep>b{
+    font-size:18px;line-height:32px;min-width:32px;text-align:center;
+    border:1px solid var(--t50-line);border-radius:50%;color:var(--t50-gold);
+  }
+  #result.sk .t50-verify{
+    line-height:1.65;font-size:16px;margin:8px 0 14px;padding-left:12px;
+    border-left:3px solid var(--t50-gold);color:var(--body2);
+  }
+  #result.sk .t50-verify strong{display:block;color:var(--t50-gold)}
+  #result.sk .t50-checkout .paybox{
+    justify-content:center;gap:14px;border-radius:16px;padding:clamp(10px,3vw,18px);
+  }
+  #result.sk .t50-checkout #payqr{
+    display:block;max-width:100%;width:200px;height:auto;aspect-ratio:1;object-fit:contain;
+  }
+  #result.sk .t50-checkout .payinfo{
+    flex:1 1 236px;text-align:center;line-height:1.65;grid-template-columns:minmax(0,1fr);
+  }
+  #result.sk .t50-checkout .payinfo p+p,
+  #result.sk .t50-checkout .payinfo button+p{
+    padding-top:10px;border-top:1px solid var(--line);
+  }
+  #result.sk .t50-checkout .payinfo :is(.acc,#payamt){
+    color:var(--t50-gold);font-variant-numeric:tabular-nums;font-size:22px;
+  }
+  #result.sk .t50-privacy{line-height:1.65;margin:8px 0;font-size:16px}
+  #result.sk .t50-privacy>summary{cursor:pointer;padding:10px 0;color:var(--t50-gold)}
+  #result.sk .t50-privacy p{margin:0;color:var(--body2)}
+  #result.sk .t50-checkout :is(.t50-privacy>a,a[href="#recover399"]){
+    display:flex;align-items:center;padding-block:8px;min-height:46px;
+  }
+  #result.sk .t50-checkout #slipname{
+    max-width:100%;min-width:0;overflow-wrap:anywhere;line-height:1.6;
+  }
+  #result.sk .t50-checkout .slipup{grid-template-columns:minmax(0,1fr)}
+  #result.sk .t50-checkout .slipup:has(~#slipgo:enabled){border-style:solid}
+  #result.sk .t50-checkout #slipgo:enabled{
+    background:var(--t50-gold);color:#281907;min-height:50px;font-weight:700;
+  }
+  #result.sk .t50-checkout :is(button,a,summary,.skstep):focus-visible,
+  #result.sk .t50-checkout .slipup:focus-within{outline:3px solid var(--t50-gold);outline-offset:3px}
+  html.er-big #result.sk .t50-checkout :is(button,summary,#slipname,#plkCheck span,.payget ul.plain>li){
+    font-size:20px;line-height:1.6;
+  }
+}
+body:is(.p20Upload,.pr,.r10Manual,.r10Hub,.r399Recovering) :is(.t50-verify,.t50-jump,.t50-privacy),
+html.plk-app :is(.t50-verify,.t50-jump,.t50-privacy){display:none!important}
+@media print{.t50-verify,.t50-jump,.t50-privacy{display:none!important}}

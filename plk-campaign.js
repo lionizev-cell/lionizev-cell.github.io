@@ -288,3 +288,22 @@
  css.rel='stylesheet';css.href='/paths40.css?v=40a';document.head.append(css);
  const js=document.createElement('script');js.id='ui40';js.src='/paths40.js?v=40a';document.head.append(js);
 })();
+
+/* Optional display enhancements. No campaign, login or measurement dependency.
+   Only load the assets belonging to the page, never the embedded scoring engine. */
+;(function display50(){
+ if(typeof document==='undefined'||!document.head||window.top!==window||
+    !['/','/index.html','/palangtuaylek.html'].includes(location.pathname) ||
+    document.documentElement.classList.contains('plk-app') || document.getElementById('ui50'))return;
+ const q=new URLSearchParams(location.search);
+ if(q.has('engine')||q.get('app')==='1'||/^#(owner|admin|clubview)/.test(location.hash))return;
+ const home=!!document.getElementById('qko');
+ const mods=home?['quick50']:['report50','offer50','trust50','services50'];
+ for(const mod of mods){
+   const css=document.createElement('link');
+   css.rel='stylesheet';css.href='/'+mod+'.css?v=50a';document.head.append(css);
+   const js=document.createElement('script');
+   if(mod===mods[0])js.id='ui50';
+   js.src='/'+mod+'.js?v=50a';document.head.append(js);
+ }
+})();

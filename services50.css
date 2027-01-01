@@ -1,0 +1,51 @@
+/* Screen-only service offers keep the baby page's own light colour scheme. */
+@media screen {
+  html:not(.kid) #result .svc50:not(.paiddone) {
+    --accent:#f4c784; --accent-deep:#8e683f; --link:#ffdaa1; --surface:#19181a;
+    --line:#4a3b2a; --body2:#ded5ca; --muted:#cdc1b5;
+    background:linear-gradient(165deg,#312518 0,transparent 230px),var(--surface)
+  }
+  #result .svc50:not(.paiddone) {
+    min-width:0; grid-template-columns:minmax(0,1fr);
+    gap:12px; padding:clamp(12px,4vw,24px); border-radius:18px; overflow-wrap:anywhere
+  }
+  #result .svc50 > h2 {
+    display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between;
+    gap:4px 16px; color:var(--ink); font-size:clamp(21px,5vw,26px); margin:0; text-wrap:balance
+  }
+  #result .svc50-price {color:var(--link);font:700 1.15em/1.4 var(--f-body);font-variant-numeric:tabular-nums}
+  #result .svc50-intro {color:var(--body2);line-height:1.55}
+  #result .svc50 .svc50-terms {
+    margin:0; border-left:3px solid var(--accent); color:var(--ink);
+    padding:3px 0 3px 12px; line-height:1.65
+  }
+  #result .svc50-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #result .svc50-jump {
+    font:600 16px/1.5 var(--f-body); background:var(--bg); color:var(--link);
+    border:1px solid var(--accent-deep); padding:8px 4px; border-radius:10px;
+    min-height:46px; cursor:pointer; white-space:normal
+  }
+  #result .svc50 .plain {gap:8px; line-height:1.65}
+  #result .svc50 .plain li::marker {color:var(--accent)}
+  #result .svc50-more {border-bottom:1px solid var(--line);margin-top:-8px}
+  #result .svc50-more[open] {padding-bottom:12px}
+  #result .svc50 .libd:not(.bundle)>summary,#result .svc50-more>summary,
+  #result .svc50-restore {
+    font-size:16px; color:var(--link); cursor:pointer; min-height:46px; line-height:1.6; padding:10px 0
+  }
+  #result .svc50-restore {display:block;text-underline-offset:4px}
+  #result .svc50-check {margin:4px 0 -4px; line-height:1.6; color:var(--body2); font-size:16px}
+  #result .svc50 > .paybox {
+    justify-content:center; padding:clamp(8px,3vw,16px); border:1px solid var(--line);
+    background:var(--bg); gap:16px 24px
+  }
+  #result .svc50 > .paybox .payinfo {flex:1 1 220px;max-width:100%}
+  #result .svc50 > .paybox b {color:var(--link)}
+  #result .svc50 > .slipup {margin:0; color:var(--link); border-color:var(--accent); min-height:56px}
+  #result .svc50 :is(button,input,summary,.slipup,a) {scroll-margin-block:84px;max-width:100%}
+  #result .svc50 .codebox input {max-width:min(180px,100%);min-width:0}
+  #result .svc50 button {white-space:normal;min-height:46px}
+  #result .svc50 :is(.slipup:focus-within,button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible) {
+    outline:3px solid var(--link); outline-offset:3px
+  }
+}

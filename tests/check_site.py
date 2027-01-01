@@ -325,7 +325,11 @@ def main():
                     from design40 import check_design40
                     from reading40 import check_reading40
                     from commerce40 import check_commerce40
-                    for test in (check_design40,check_reading40,check_commerce40,check_home,lambda b:check_guide(b,360),check_paid,check_service,check_services30,check_forms):
+                    from journey50 import check_journey50
+                    from report50 import check_report50
+                    from trust50 import check_trust50
+                    from services50 import check_services50
+                    for test in (check_journey50,check_report50,check_trust50,check_services50,check_design40,check_reading40,check_commerce40,check_home,lambda b:check_guide(b,360),check_paid,check_service,check_services30,check_forms):
                         print('Testing',test.__name__,flush=True)
                         try:
                             test(browser)
