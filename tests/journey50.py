@@ -6,9 +6,11 @@ from report_mobile import REPORT, ORIGIN, decline_tracking, fits, offline
 from reading40 import _free_analysis
 from choices51 import check_choices51
 from ebook53_qa import check_ebook53
+from home54_qa import check_home54
 
 
 def check_journey50(browser):
+    check_home54(browser)
     check_ebook53(browser)
     check_choices51(browser)
     for width in (320,390,1280):

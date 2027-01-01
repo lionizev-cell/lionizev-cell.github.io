@@ -22,7 +22,8 @@ def check_home(browser):
             decline_tracking(page)
             loc=page.locator
             fits(page,'#easyPaths',('directFree','directPaid','directShop','directTrack','directHelp'))
-            assert loc('#easyPaths a').count()==5
+            expect(loc('#easyPaths a')).to_have_count(6)
+            expect(loc('#birth54')).to_have_attribute('href','palangtuaylek.html?guide=1')
             expect(loc('#directShop')).to_have_attribute('href','palangtuaylek.html#stock')
             expect(loc('#directOld')).to_have_attribute('href','palangtuaylek.html#return-report')
             loc('#directFree').click()

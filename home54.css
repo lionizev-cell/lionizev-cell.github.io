@@ -1,0 +1,35 @@
+/* Equal, in-flow choices. The example, results and book stay outside the form. */
+#home #check #plkPaths .sub40{margin:10px auto 12px;text-wrap:balance}
+#home #free54{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2.5vw,14px);
+  width:100%;min-width:0;container-type:inline-size;
+}
+#home #check #qk #free54 > :is(button,a){
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;margin:0;padding:12px 3px 11px;min-height:96px;min-width:0;width:100%;
+  box-sizing:border-box;border:1px solid #f4ca88;border-radius:14px;cursor:pointer;
+  line-height:1.42;font-size:clamp(14px,4.25vw,19px);font-weight:700;text-align:center;
+  color:#2b1b07;background:linear-gradient(112deg,#edba72,#ffe2ab 55%,#f2c17e);
+  box-shadow:inset 0 1px #fff5,0 4px 12px #08060433;
+  overflow-wrap:anywhere;text-wrap:balance;text-decoration:none;scroll-margin-block:95px;
+}
+#home #check #qk #free54 > #birth54{
+  background:linear-gradient(112deg,#8bcbb7,#c2f1dc 55%,#95d8c1);
+  color:#0a3026;border-color:#a7ddc5;
+}
+#home #check #free54 svg{
+  width:24px;height:24px;stroke-width:1.75;margin:0 0 3px;color:inherit;
+}
+#home #free54 strong{font-weight:700;font-size:inherit}
+#home #free54 small{font-weight:400;font-size:clamp(13px,3.92cqi,16px);line-height:1.45}
+#home #check #qk #free54 > :is(button,a):hover{filter:brightness(1.07)}
+#home #check #qk #free54 > :is(button,a):active{filter:brightness(.94)}
+#home #check #qk #free54 > :is(button,a):focus-visible{outline:3px solid #fff3d9;outline-offset:2px}
+#home #free54 .busy54,#home #free54 button:disabled strong{display:none}
+#home #check #qk #free54 button:disabled{cursor:progress}
+#home #free54 button:disabled .busy54{display:block}
+@container (min-width:370px){
+  #home #check #qk #free54 > :is(button,a){font-size:clamp(17px,4.6cqi,19px);padding-block:14px}
+}
+html.er-big #home #check #qk #free54 > :is(button,a){font-size:1.24rem}
+html.er-big #home #free54 small{font-size:1.03rem}

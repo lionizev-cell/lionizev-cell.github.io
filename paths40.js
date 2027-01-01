@@ -70,6 +70,66 @@
    });
  }
  if(!home)return;
+ // Enhance only the web home. Keep the original form action and link working
+ // until the paired layout loads. No phone or birth data is read here.
+ const quick=document.querySelector('#qk button[type="submit"]');
+ const birth=el('directBirth');
+ if(quick && birth && !el('free54')){
+   const sheet=document.createElement('link');
+   sheet.rel='stylesheet';
+   sheet.href='/home54.css?v=54a';
+   sheet.addEventListener('load',()=>{
+     if(el('free54') || !quick.isConnected)return;
+     const pair=document.createElement('div');
+     pair.id='free54';
+     pair.setAttribute('role','group');
+     pair.setAttribute('aria-label','เลือกวิธีเช็กเบอร์ฟรี');
+     // The home form writes loading text into submit.firstChild on every edit.
+     // Keep that slot separate so editing the number cannot erase either label.
+     const status=document.createElement('span');
+     status.className='busy54';
+     status.setAttribute('role','status');
+     status.textContent=quick.firstChild.textContent;
+     const guide=birth.cloneNode(false);
+     guide.id='birth54';
+     function label(control,name,hintId,hint,shape){
+       control.setAttribute('aria-label',name);
+       control.setAttribute('aria-describedby',hintId);
+       const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+       svg.setAttribute('viewBox','0 0 24 24');
+       svg.setAttribute('aria-hidden','true');
+       const path=document.createElementNS(svg.namespaceURI,'path');
+       path.setAttribute('d',shape);
+       svg.append(path);
+       const title=document.createElement('strong'),detail=document.createElement('small');
+       title.textContent=name;
+       detail.id=hintId;
+       detail.textContent=hint;
+       control.append(svg,title,detail);
+     }
+     quick.replaceChildren(status);
+     label(quick,'เช็กเบอร์เบื้องต้นฟรี','quickHint54','ใช้แค่เบอร์มือถือ',
+       'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3M9 18h2M9 6h2M12 11l3 3 6-7');
+     label(guide,'เช็กเบอร์กับพื้นดวงฟรี','birthHint54','เพิ่มวันและเวลาเกิด',
+       'M19.5 15A9 9 0 0 1 9 4.5 8.6 8.6 0 1 0 19.5 15ZM17 2l1 4 4 1-4 1-1 4-1-4-4-1Z');
+     const job=el('workInput');
+     const refresh=()=>{
+       el('quickHint54').textContent=job?.value.trim()?'เทียบกับอาชีพด้วย':'ใช้แค่เบอร์มือถือ';
+     };
+     job?.addEventListener('input',refresh);
+     el('erase')?.addEventListener('click',refresh);
+     window.addEventListener('pageshow',refresh);
+     // The existing same-origin navigation handler transfers the phone and
+     // optional occupation to the guide once, without URL parameters.
+     guide.addEventListener('click',()=>metric('home_guide'));
+     quick.before(pair);
+     pair.append(quick,guide);
+     refresh();
+     const intro=document.querySelector('#plkPaths .sub40');
+     if(intro)intro.textContent='ใส่เบอร์ครั้งเดียว เลือกเช็กฟรีได้ 2 แบบ';
+   },{once:true});
+   document.head.append(sheet);
+ }
  // Show the book outside the analysis and its three offers, with the original
  // article link still available when scripting is disabled.
  const result=el('qko'), example=el('example'), nav=el('nav');
