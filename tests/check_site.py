@@ -247,7 +247,7 @@ def main():
     old_path, new_path = sys.argv[1], sys.argv[2]
     import subprocess
     # Run new purchase, assistant, totals and form tests from the site root.
-    for suite in ("assistant30", "forms30", "sales30", "services30"):
+    for suite in ("assistant30", "forms30", "sales30", "services30", "metrics50"):
         subprocess.run(["node", "tests/"+suite+".cjs"],check=True,cwd=os.path.dirname(os.path.abspath(new_path)))
     fails, warns, oks = [], [], []
 

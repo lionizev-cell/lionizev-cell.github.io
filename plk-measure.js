@@ -98,7 +98,6 @@
     let timer;
     function forget() {
       clearTimeout(timer);
-      attempted=null;
       try { sessionStorage.removeItem(marker); } catch (_) {}
     }
     function recent() {
@@ -144,7 +143,7 @@
     function verified(){
       const submit=attempted;
       attempted=null;
-      if(submit?.isConnected && allowed() && submit.closest('#payopen:not([hidden])')
+      if(submit?.isConnected && submit.disabled && allowed() && submit.closest('#payopen:not([hidden])')
          && document.getElementById('slipgo')===submit){
         emit('report_399_slip_confirmed');
       }
@@ -168,10 +167,10 @@
       }, true);
     }
     document.addEventListener('click', event => {
-      if (event.target.closest?.('#plkGaChoice button[data-choice="no"]')) forget();
+      if (event.target.closest?.('#plkGaChoice button[data-choice="no"]')) { attempted=null; forget(); }
     }, true);
     window.addEventListener('storage', event => {
-      if (event.key === key || event.key === 'plk_notrack' || event.key === null) recent();
+      if (event.key === key || event.key === 'plk_notrack' || event.key === null) { attempted=null; recent(); }
     });
     window.addEventListener('pageshow', recent);
     recent();

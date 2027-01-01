@@ -44,7 +44,7 @@
        controls.forEach(c=>c.setAttribute('aria-expanded',String(c===btn&&open)));
        panel.replaceChildren();panel.hidden=!open;
        if(!open)return;
-       metric('quick_group');
+       if(out.querySelector('.q50-offer'))metric('quick_group');
        for(const row of hits){
          const name=row.querySelector('.row strong,:scope > b')?.textContent;
          const pair=row.querySelector('.reading strong,.pair-number')?.textContent;
@@ -54,10 +54,11 @@
          option.addEventListener('click',()=>{
            details.querySelectorAll('.q50-match').forEach(node=>node.classList.remove('q50-match'));
            row.classList.add('q50-match');
+           const wasOpen=details.open;
            const back=make('button','q50-back','กลับไปเลือกตำแหน่งอื่น');
            details.querySelector('.q50-back')?.remove();
            row.append(back);
-           back.onclick=()=>{row.classList.remove('q50-match');back.remove();btn.focus({preventScroll:true});picker.scrollIntoView({block:'start'})};
+           back.onclick=()=>{row.classList.remove('q50-match');back.remove();details.open=wasOpen;btn.focus({preventScroll:true});picker.scrollIntoView({block:'start'})};
            details.open=true;move(row);
          });
          panel.append(option);
@@ -96,7 +97,7 @@
      const status=make('p','q50-status','กำลังเปิดตัวอย่าง…');
      status.setAttribute('role','status');
      const viewer=make('div','q50-view'),controls=make('div','q50-controls');
-     const resume=make('button','q50-resume','กลับไปดูรายละเอียดก่อนซื้อ');
+     const resume=make('button','q50-resume','ปิดตัวอย่างและกลับไปที่รายงาน');
      resume.onclick=()=>{dlg.close();start.focus({preventScroll:true});start.scrollIntoView({block:'center'})};
      head.append(title,close);dlg.append(head,note,status,viewer,controls,resume);
      out.append(dlg);
@@ -117,6 +118,7 @@
        const img=make('img');
        viewer.tabIndex=0;viewer.setAttribute('role','region');viewer.setAttribute('aria-label','ภาพรายงาน เลื่อนเพื่ออ่าน');
        img.onerror=fail;
+       img.addEventListener('load',()=>{if(dlg.open&&dlg.isConnected)metric('quick_sample')},{once:true});
        let i=0;
        function scale(on){
          viewer.classList.toggle('zoom',on);
@@ -133,7 +135,6 @@
        prev.onclick=()=>show(i-1);next.onclick=()=>show(i+1);
        zoom.onclick=()=>scale(!viewer.classList.contains('zoom'));
        controls.append(prev,zoom,next);viewer.append(img);show(0);
-       metric('quick_sample');
      }catch(_){fail()}
    });
  }

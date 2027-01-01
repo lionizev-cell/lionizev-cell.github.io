@@ -1,5 +1,4 @@
 """Exercise real report markup only on intercepted, in-memory pages. No live events or payments."""
-import json
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import expect
@@ -58,12 +57,12 @@ def check_journey50(browser):
                 loc('.q50-back').click()
                 expect(btn).to_be_focused()
             assert total==15
-            loc('#qko .read-more[open]>summary').first.press('Enter')
+            expect(loc('#qko > details.read-more')).not_to_have_attribute('open','')
             before=len(images)
             loc('.q50-actions .plk-preview').click()
             expect(loc('.q50-preview')).to_be_visible()
             if width==1280:
-                expect(loc('.q50-view a')).to_have_attribute('href','palangtuaylek.html#sample399')
+                expect(loc('.q50-view a')).to_have_attribute('href',REPORT+'#sample399')
                 page.keyboard.press('Escape')
             else:
                 page.wait_for_function("document.querySelector('.q50-view img')?.naturalWidth > 0")

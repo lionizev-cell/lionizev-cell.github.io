@@ -49,12 +49,13 @@
    if(preview)preview.textContent='ดูตัวอย่างฟรี 3 หน้าก่อนซื้อ';
    // The native gallery is below the offer, so return to its actual controls after reading.
    const back=make('button','o50-back noprint','กลับไปดูราคาและสิทธิ์');
-   back.onclick=()=>{
+   const showPrice=()=>{
      const title=card.querySelector('#hpay');
      title.tabIndex=-1;
      title.focus({preventScroll:true});
      title.scrollIntoView({block:'start',behavior:'instant'});
    };
+   back.onclick=showPrice;
    sample.append(back);
 
    // Reduce the second layout's long comparison to a disclosure. The full price,
@@ -75,7 +76,7 @@
      const ask=make('strong','','คู่เลขไหนเหมาะกับพื้นดวงของคุณ?');
      const jump=make('button','','ดูสิ่งที่ได้ในรายงาน 399 บาท');
      jump.setAttribute('aria-controls','hpay');
-     jump.onclick=()=>{metric('offer_jump');back.click()};
+     jump.onclick=()=>{metric('offer_jump');showPrice()};
      nav.append(ask,jump);story.after(nav);
    }
    if(window.IntersectionObserver){
