@@ -33,6 +33,7 @@ def check_home(browser):
             loc('#directAccount').click()
             loc('#directHelp').click()
             expect(loc('#homeHelp[open] #paHistory')).to_be_visible()
+            loc('#directStaff').click()
             def pick(label):
                 loc('#paHistory .pa-turn').last.get_by_text(label,exact=True).click()
             pick('จ่าย 399 แล้ว เปิดผล')
@@ -42,7 +43,7 @@ def check_home(browser):
             loc('#paText').fill('โอนแล้ว ยังไม่เห็นผล')
             loc('#paSend').click()
             pick('ตรวจรายการที่เพิ่งโอน')
-            assert page.evaluate('homeCalls')==['paid','track','account','help','pending']
+            assert page.evaluate('homeCalls')==['paid','track','account','help','pending'],page.evaluate('homeCalls')
             assert not posts and not errors,(posts,errors)
             loc('#paText').fill('พากรอกทีละข้อ')
             loc('#paSend').click()

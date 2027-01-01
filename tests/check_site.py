@@ -318,7 +318,12 @@ def main():
                     from easy_service import check_service
                     for test in (check_home,lambda b:check_guide(b,360),check_paid,check_service):
                         print('Testing',test.__name__,flush=True)
-                        test(browser)
+                        try:
+                            test(browser)
+                        except Exception as exc:
+                            import traceback
+                            traceback.print_exc(limit=6)
+                            fails.append(test.__name__ + " mobile check failed " + str(exc)[:350])
                 finally:
                     browser.close()
             oks.append("Mobile 360/390: local slip decode, matched and denied recovery, LINE opt-in, quota, original code and app mode")

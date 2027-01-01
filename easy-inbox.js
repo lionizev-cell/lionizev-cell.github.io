@@ -61,27 +61,27 @@
   }
   function privateDetails(parent,item){
     const wrap=node(parent,'details',undefined,'i20Private');
-    node(wrap,'summary',item.kind==='deliver'?'ดูผู้รับและที่อยู่จัดส่ง':'ดูข้อมูลผู้รับซิมที่ศูนย์');
+    node(wrap,'summary',item.paymentReview?'ดูข้อมูลที่ส่งให้ร้านตรวจสอบ':item.kind==='deliver'?'ดูผู้รับและที่อยู่จัดส่ง':'ดูข้อมูลผู้รับซิมที่ศูนย์');
     const box=node(wrap,'div');
     // Materialise private fields only while the owner is viewing this section.
     wrap.addEventListener('toggle',()=>{
       box.replaceChildren();if(!wrap.open)return;
       const a=item.address||{};
       for(const [label,value] of [['เบอร์จอง',item.phone],['ผู้รับ',a.name],['ติดต่อ',a.contact],['LINE',a.line],
-         ['ที่อยู่',item.kind==='deliver'?a.addr:''],['อ้างอิงการชำระ',item.reference]]){
+         ['ที่อยู่',(item.kind==='deliver'||item.paymentReview)?a.addr:''],['อ้างอิงการชำระ',item.reference]]){
         if(!value)continue;
         const p=node(box,'p');node(p,'b',label+' ');node(p,'span',String(value).slice(0,320));
       }
     });
   }
   function editCard(host,item,submit,lookup){
-    if(!item||!validId(item.id)||!Object.hasOwn(kinds,item.kind)||!statuses(item.kind).includes(item.state)||
+    if(!item||!validId(item.id)||!Object.prototype.hasOwnProperty.call(kinds,item.kind)||!statuses(item.kind).includes(item.state)||
         !Number.isSafeInteger(item.updated)||item.updated<=0){
       node(host,'p','พบข้อมูลไม่ครบ กรุณาโหลดคิวใหม่');return;
     }
     const order=['deliver','pickup'].includes(item.kind);
     const card=node(host,'details',undefined,'i20Case'),heading=node(card,'summary');
-    node(heading,'strong',kinds[item.kind]+(order && /^[0-9]{4}$/.test(item.tail)?' · ลงท้าย '+item.tail:''));
+    node(heading,'strong',(item.paymentReview?'ตรวจการจองซิม':kinds[item.kind])+(order && /^[0-9]{4}$/.test(item.tail)?' · ลงท้าย '+item.tail:''));
     node(heading,'span',steps[item.state],'i20Tag');
     const caption=node(heading,'small',item.id+' · '+when(item.at));caption.dir='auto';
     const body=node(card,'div',undefined,'i20Body');
@@ -95,6 +95,12 @@
       node(body,'p','อัปเดตล่าสุด '+when(item.updated)+' น.','i20Small');
       if(order){
         node(body,'b','ยอดที่ตรวจแล้ว '+count(item.amount).toLocaleString('th-TH')+' บาท');
+        privateDetails(body,item);
+      }
+      if(item.kind==='sim'&&item.paymentReview===true){
+        node(body,'b',item.paymentConfirmed?'ยอดผ่านแล้ว คำสั่งซื้อยังไม่สมบูรณ์':'ยังยืนยันยอดไม่ได้ ตรวจหลักฐานก่อนจัดส่ง');
+        node(body,'p','ราคาที่แจ้ง '+count(item.amount).toLocaleString('th-TH')+' บาท · '+(item.address?.pick?'รับที่ศูนย์':'จัดส่ง'));
+        node(body,'p','ตรวจสถานะเบอร์ในสต็อกและยืนยันกับผู้ซื้อก่อนปิดงาน โดยไม่ให้โอนซ้ำ');
         privateDetails(body,item);
       }
       if(validId(item.related))btn(body,'ดูรายการที่เกี่ยวข้อง '+item.related,()=>lookup(item.related));

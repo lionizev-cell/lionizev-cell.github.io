@@ -73,7 +73,12 @@
      });
    };
    // Some direct booking links render before the optional files finish loading.
-   document.querySelectorAll('.buybox:has([data-buygo])').forEach(box=>{delete box.dataset.w;window.buyWire(box)});
+   document.querySelectorAll('.buybox').forEach(box=>{
+     const pending=box.querySelector('template.s20Waiting');
+     if(pending)box.replaceChildren(pending.content);
+     if(!box.querySelector('[data-buygo]'))return;
+     delete box.dataset.w;window.buyWire(box);
+   });
    function stockButtons(){
      const h=$('hstock');if(!h||$('simStatus20'))return;
      const b=document.createElement('button');b.type='button';b.id='simStatus20';b.className='ghost';

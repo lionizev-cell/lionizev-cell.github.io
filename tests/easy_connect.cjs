@@ -42,3 +42,18 @@ const setup=({verified=false,stale=false,ok=false,changed=false,owner=false,app=
  assert.equal((await admin.api.service20({action:'e20.inbox'})).ok,true);assert.equal(admin.state()[3],1);
  console.log('PASS receipt gate, stale and replaced files, app, owner call isolation, and consent-based allowlist');
 })().catch(e=>{console.error(e);process.exitCode=1});
+// Before the other assets arrive there must be no reachable transfer or upload controls.
+{
+ const glue=fs.readFileSync('plk-share.js','utf8');
+ const guard=glue.slice(glue.indexOf('  // Keep transfer details inert'),glue.indexOf('  const load=(name,css)=>'));
+ const original={go:true},queued=[original],store=[];
+ let sent=0;
+ const box={get firstChild(){return queued[0]},append(...e){queued.push(...e)},
+  querySelector(k){return k==='[data-buygo]'&&queued.includes(original)?original:null}};
+ const window={buyWire(){sent++}};
+ const document={createElement(n){return n==='template'?{content:{append(c){store.push(queued.shift())}}}:{}},querySelectorAll:()=>[]};
+ vm.runInNewContext(guard,{window,document});
+ window.buyWire(box);
+ assert.equal(sent,0);assert.equal(queued.includes(original),false);assert.equal(store[0],original);
+ assert.ok(queued.some(e=>e.href==='https://lin.ee/TJ05Mnd'));
+}

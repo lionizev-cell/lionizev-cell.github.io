@@ -27,7 +27,11 @@
   function remember(t,keep,order,id=''){
     const record={t,at:Date.now(),order,id};
     memory=[record,...memory.filter(x=>x.t!==t)].slice(0,30);
-    const k=keep?'localStorage':'sessionStorage';
+    const k=keep?'localStorage':'sessionStorage',other=keep?'sessionStorage':'localStorage';
+    try{
+      const all=read(other);
+      if(all.some(x=>x.t===t))window[other].setItem(key,JSON.stringify(all.filter(x=>x.t!==t)));
+    }catch(_){return false}
     try{window[k].setItem(key,JSON.stringify([record,...read(k).filter(x=>x.t!==t)].slice(0,30)));return true}catch(_){return false}
   }
   async function call(action,args){
@@ -48,7 +52,13 @@
     const top=el(dialog,'div','','s20Top'),h=el(top,'h2',title);h.id='s20Title';h.tabIndex=-1;
     button(top,'ปิด',()=>dialog.close());
     body=el(dialog,'div','','s20Body');
-    if(!dialog.open)dialog.showModal();
+    if(!dialog.open){
+      if(typeof dialog.showModal==='function')dialog.showModal();
+      else{
+        dialog.setAttribute('open','');
+        dialog.close=()=>{dialog.removeAttribute('open');dialog.dispatchEvent(new Event('close'))};
+      }
+    }
     dialog.scrollTop=0;h.focus({preventScroll:true});
     return body;
   }
@@ -121,11 +131,18 @@
     const keep=opt(p,'จำทางเข้าไว้ในเครื่องส่วนตัว 90 วัน ถ้าไม่เลือก ให้เก็บรหัสก่อนปิดแท็บ');
     const t=pin(),st=el(p,'p');st.role='status';
     const send=button(p,'ยืนยันส่งเรื่องให้ร้าน',async()=>{
-      send.disabled=true;st.textContent='กำลังส่งเรื่อง…';
+      send.disabled=keep.disabled=true;st.textContent='กำลังส่งเรื่อง…';
       const r=serial,save=keep.checked;remember(t,save,false);
       const res=await call('help',{topic,related,ticket:t,consent:true});
-      if(res.ok&&res.item){remember(t,save,false,res.item.id);metric('help_sent');if(serial===r)card(sheet('เลขเรื่องของคุณ'),res.item,t)}
-      else if(serial===r){st.textContent='ยังยืนยันการส่งไม่ได้ ลองอีกครั้งหรือติดต่อร้านทาง LINE';send.disabled=false}
+      if(res.ok&&res.item){
+        const stored=remember(t,save,false,res.item.id);metric('help_sent');
+        if(serial===r){
+          const out=sheet('เลขเรื่องของคุณ');
+          if(!stored||!save)el(out,'p','เก็บรหัสส่วนตัวด้านล่างก่อนปิดแท็บ เพื่อกลับมาอ่านคำตอบได้','s20Ref');
+          card(out,res.item,t);
+        }
+      }
+      else if(serial===r){st.textContent='ยังยืนยันการส่งไม่ได้ ลองอีกครั้งหรือติดต่อร้านทาง LINE';send.disabled=keep.disabled=false}
     },true);
     line(p,'ขอความช่วยเหลือเรื่อง '+topics[topic]);button(p,'เลือกเรื่องอื่น',()=>help());
   }
@@ -135,7 +152,7 @@
     }
     if(['account','paid','pending'].includes(which)){
       if(app)return false;
-      if(dialog?.open)dialog.close();
+      if(dialog?.hasAttribute('open'))dialog.close();
       if(!report){location.assign('/palangtuaylek.html?easy='+which);return true}
       if(!window.plkPaidOpen?.(which))location.hash='return-report';return true;
     }
@@ -173,13 +190,13 @@
       if(available){panel.after(body);box.append(more,ask)}
     }
     function show(data,keep){
-      remember(t,keep,true,data.item.id);
+      const stored=remember(t,keep,true,data.item.id);
       if(data.item.tail!==ph.slice(-4))return;
       try{helpers.mark()}catch(_){}
       box.replaceChildren();const result=el(box,'div','','s20Body');
       el(result,'h2','จองซิมเรียบร้อย');
       el(result,'p',pick?'ร้านได้รับข้อมูลผู้ลงทะเบียนแล้ว':'ร้านได้รับที่อยู่จัดส่งแล้ว ไม่ต้องส่งซ้ำทาง LINE','s20Ref');
-      if(!keep)el(result,'p','เก็บรหัสส่วนตัวด้านล่างไว้ก่อนปิดแท็บ');
+      if(!keep||!stored)el(result,'p','เก็บรหัสส่วนตัวด้านล่างไว้ก่อนปิดแท็บ');
       card(result,data.item,t);metric('order_ok');result.scrollIntoView({block:'start'});
     }
     go.onclick=async()=>{
@@ -212,12 +229,14 @@
       const reason={stock:'ข้อมูลราคา หรือสถานะเบอร์เปลี่ยนแล้ว',taken:'เบอร์นี้มีผู้จองแล้ว',receipt:'สลิปยังไม่ผ่านการยืนยัน',duplicate:'สลิปนี้เคยใช้แล้ว',rate:'ระบบกำลังรับหลายรายการ',invalid:'ข้อมูลผู้รับหรือไฟล์สลิปไม่ครบ'};
       st.textContent=(reason[data.reason]||'ยังยืนยันคำสั่งซื้อไม่ได้')+' ถ้าโอนแล้วอย่าโอนซ้ำ กดตรวจสถานะเดิมหรือติดต่อร้าน';
       st.scrollIntoView({block:'center'});
+      if(['invalid','receipt','duplicate','stock','taken','rate'].includes(data.reason))forget(t);
       if(data.reason==='invalid'){
-        forget(t);busy=false;go.disabled=false;c.forEach(f=>f.disabled=false);
+        busy=false;go.disabled=false;c.forEach(f=>f.disabled=false);
       }else{
         const p=el(box,'div','','s20Body');
-        button(p,'ตรวจสถานะเดิม',()=>lookup(t),true);
-        line(p,'โอนค่าซิมแล้ว แต่ยังยืนยันการจองไม่ได้ ขอให้ร้านช่วยตรวจครับ');saveCode(p,t,true);
+        if(!reason[data.reason]){button(p,'ตรวจสถานะเดิม',()=>lookup(t),true);saveCode(p,t,true)}
+        else button(p,'ดูรายการที่เคยทำไว้',track,true);
+        line(p,'โอนค่าซิมแล้ว แต่ยังยืนยันการจองไม่ได้ ขอให้ร้านช่วยตรวจครับ');
       }
     };
     check();
