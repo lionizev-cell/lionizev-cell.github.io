@@ -302,7 +302,7 @@
  for(const mod of mods){
    const css=document.createElement('link');
    const ordered=['choices51','quick50','offer50'].includes(mod);
-   const version=ordered?'51a':'50a';
+   const version=ordered?'52a':'50a';
    css.rel='stylesheet';css.href='/'+mod+'.css?v='+version;document.head.append(css);
    const js=document.createElement('script');
    if(mod===mods[0])js.id='ui50';

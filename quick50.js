@@ -161,15 +161,35 @@
    paid.textContent='เริ่มทำรายงาน 399 บาท';
    sample.textContent='ดูตัวอย่างฟรี 3 หน้า';
    const plans=window.PLKChoices51(paid,sample);
-   plans.querySelector('.choice51').classList.add('q50-plan');
-   plans.querySelector('.actions51').classList.add('q50-actions');
+   plans.querySelector('#report52').classList.add('q50-plan');
+   plans.querySelector('#report52 .actions51').classList.add('q50-actions');
    contact.querySelector('summary').textContent='ปรึกษาเรื่องเบอร์เดิมหรือสอบถามเพิ่มเติม';
    old.textContent='จ่ายแล้ว เปิดผลเดิมได้ที่นี่';
    offer.classList.add('q50-offer');
    offer.replaceChildren(plans,old,contact);
+   window.dispatchEvent(new CustomEvent('plk-plans-ready',{detail:plans}));
    preview(sample,paid);
    const free=out.querySelector(':scope > button.cta');
    if(free)free.before(make('p','q50-free','อยากอ่านเบอร์นี้กับวันเกิดของคุณ?'));
+ }
+ // Give the service directory the same ordering, with the original destinations.
+ const directory=document.querySelector('#services .reports40');
+ const direct=directory?.querySelector('#direct399');
+ const plan=document.querySelector('#custom40 a[data-plk-action="plan"]');
+ const source=document.querySelector('#custom40 a[data-plk-action="source"]');
+ if(direct&&plan&&source&&!directory.classList.contains('directory52')){
+   const link=(original,title,description)=>{
+     const a=original.cloneNode(false);
+     const label=make('span');
+     label.append(make('strong','',title),make('small','',description));
+     a.append(label);
+     return a;
+   };
+   const heading=document.getElementById('svc');
+   if(heading)heading.textContent='บริการเปลี่ยนเบอร์และรายงาน';
+   directory.classList.add('directory52');
+   directory.prepend(link(plan,'ร้อยเรียงเลข 2,999 บาท','ปรึกษาผมทาง LINE ภายใน 30 วัน ไม่รวมค่าเบอร์'),
+     link(source,'เบอร์พร้อมใช้ 5,999 บาทขึ้นไป','แจ้งงบทาง LINE ผมจัดหาเบอร์ให้'),direct);
  }
  new MutationObserver(build).observe(out,{childList:true});
  build();
