@@ -281,6 +281,21 @@ def main():
     except Exception as exc:
         fails.append("เส้นทางซื้อและปรึกษาไม่ผ่าน " + str(exc)[:350])
 
+    # New flows use only routed, locally served fixtures with payment and LINE requests blocked.
+    if os.path.isfile(os.path.join(os.path.dirname(__file__), "report_mobile.py")):
+        from report_mobile import return_flow
+        try:
+            with sync_playwright() as pw:
+                browser = pw.chromium.launch()
+                try:
+                    for viewport in ((360, 780), (390, 844)):
+                        return_flow(browser, *viewport)
+                finally:
+                    browser.close()
+            oks.append("Mobile 360/390: entry, return, time choice, code-only view, app mode")
+        except Exception as exc:
+            fails.append("Mobile report return check: " + str(exc)[:450])
+
     lines = ["## ผลตรวจเว็บ palangtuaylek", ""]
     lines += ["### ❌ ต้องแก้ก่อน Merge"] + [f"- {x}" for x in fails] + [""] if fails else []
     lines += ["### ⚠️ ผลเปลี่ยน ตรวจว่าตั้งใจหรือไม่"] + [f"- {x}" for x in warns] + [""] if warns else []
