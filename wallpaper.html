@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><script>/* แอป Play Store: หน้านี้มีของที่จ่ายเงินดิจิทัล เปิดจากแอปให้ไปหน้าวิเคราะห์แทน บนเว็บปกติเหมือนเดิม */(function(){try{if(/[?&]app=1/.test(location.search)||document.referrer.indexOf("android-app://")===0||sessionStorage.getItem("plk_app")==="1"){sessionStorage.setItem("plk_app","1");location.replace("palangtuaylek.html?app=1")}}catch(e){}})();</script>
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><script>/* แอป Play Store: หน้านี้มีของที่จ่ายเงินดิจิทัล เปิดจากแอปให้ไปหน้าวิเคราะห์แทน บนเว็บปกติเหมือนเดิม */(function(){try{if(/[?&]app=1/.test(location.search)||document.referrer.indexOf("android-app://")===0||sessionStorage.getItem("plk_app")==="1"){sessionStorage.setItem("plk_app","1");location.replace("palangtuaylek.html?app=1")}}catch(e){}})();</script>
 
 <script>if(location.protocol==="http:"&&/(^|\.)palangtuaylek\.com$/.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash)</script>
 <script>/* เปิดต่อจากแอป Facebook/ไลน์: รับข้อมูลแล้วลบออกจากลิงก์ทันที */(function(){try{var m=location.search.match(/[?&]o=([\w-]+)/);if(!m||location.protocol==="http:")return;window.__open=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")))));history.replaceState(null,"",location.pathname)}catch(e){}})()</script>
@@ -786,14 +786,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const manual = byId('manualSave'), large = byId('largePreview');
   const inApp = () => { try { return W.inAppBrowser(); } catch (_) { return false; } };
   const UA = navigator.userAgent, IOS = /iPhone|iPad|iPod/i.test(UA), LINEAPP = /Line\//i.test(UA);
-  // ลิงก์เปิดภาพเดิมในเบราว์เซอร์จริง เพราะแอป Facebook และไลน์บันทึกรูปไม่ได้
-  const token = () => btoa(unescape(encodeURIComponent(JSON.stringify({ ...person, c: code })))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  const outUrl = () => 'https://' + location.host + location.pathname + '?o=' + token();
+  // New handoffs never contain identity or redemption data. Existing bookmarks are still checked.
+  const outUrl = () => 'https://' + location.host + location.pathname + '?resume=1';
   const openDialog = () => {
     const app = inApp();
-    byId('saveHow').innerHTML = !app ? 'แตะภาพค้างไว้แล้วเลือกบันทึกภาพ<br>หรือกดปุ่มดาวน์โหลดด้านล่างครับ' : IOS ? 'แตะภาพค้างไว้แล้วเลือกบันทึกภาพ<br>ถ้าไม่มีให้เลือก กดคัดลอกลิงก์ไปเปิดใน Safari ครับ' : 'แอปนี้บันทึกรูปไม่ได้ กดปุ่มด้านล่าง<br>ผมจะเปิดภาพเดิมใน Chrome ให้ ไม่ต้องโอนใหม่ครับ';
-    manual.hidden = app; byId('openOut').hidden = !app || IOS; byId('copyOut').hidden = !app; byId('outNote').hidden = true;
-    if (app) { try { history.replaceState(null, '', location.pathname + '?o=' + token() + '#done'); } catch (_) {} }
+    byId('saveHow').textContent = app ? 'แตะภาพค้างไว้เพื่อบันทึก หรือจดรหัสเปิดภาพไว้ก่อน แล้วใช้รหัสและข้อมูลเดิมในเบราว์เซอร์ ไม่ต้องโอนซ้ำ' : 'แตะภาพค้างไว้เพื่อบันทึก หรือกดปุ่มดาวน์โหลดภาพ';
+    manual.hidden = false; byId('openOut').hidden = !app || IOS; byId('copyOut').hidden = !app; byId('outNote').hidden = true;
     if (dialog.showModal) { if (!dialog.open) dialog.showModal(); } else dialog.setAttribute('open', '');
   };
   const cleanUrl = () => { if (/[?&]o=/.test(location.search)) { try { history.replaceState(null, '', location.pathname + '#done'); } catch (_) {} } };
@@ -804,12 +802,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const u = outUrl();
     if (LINEAPP) location.href = u + '&openExternalBrowser=1';
     else location.href = 'intent://' + u.slice(8) + '#Intent;scheme=https;package=com.android.chrome;action=android.intent.action.VIEW;end';
-    setTimeout(() => { if (!document.hidden) tell('ถ้า Chrome ไม่เปิด กด 3 จุดมุมขวาบน แล้วเลือกเปิดในเบราว์เซอร์ ภาพเดิมจะเปิดให้เอง'); }, 1800);
+    setTimeout(() => { if (!document.hidden) tell('ถ้า Chrome ไม่เปิด กด 3 จุดมุมขวาบน แล้วเลือกเปิดในเบราว์เซอร์ แล้วใช้รหัสเปิดภาพกับข้อมูลเดิม'); }, 1800);
   });
   byId('copyOut').addEventListener('click', async () => {
     const u = outUrl(); let ok = false;
     try { await navigator.clipboard.writeText(u); ok = true; } catch (_) { const t = document.createElement('textarea'); t.value = u; dialog.append(t); t.select(); try { ok = document.execCommand('copy'); } catch (e) {} t.remove(); }
-    tell(ok ? 'คัดลอกแล้ว วางในช่องที่อยู่ของ Chrome หรือ Safari ลิงก์นี้มีวันเกิดของคุณ ไม่ควรส่งให้คนอื่นครับ' : 'คัดลอกไม่ได้ กด 3 จุดมุมขวาบน แล้วเลือกเปิดในเบราว์เซอร์แทนครับ');
+    tell(ok ? 'คัดลอกแล้ว วางในช่องที่อยู่ของ Chrome หรือ Safari ใช้รหัสและข้อมูลเดิมเพื่อเปิดภาพ' : 'คัดลอกไม่ได้ กด 3 จุดมุมขวาบน แล้วเลือกเปิดในเบราว์เซอร์แทนครับ');
   });
   const fileOf = (url, name) => { const b = atob(url.split(',')[1]), u = new Uint8Array(b.length); for (let i = 0; i < u.length; i++) u[i] = b.charCodeAt(i); return new File([u], name, { type: 'image/jpeg' }); };
   let blobUrl = '';
@@ -847,10 +845,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   window.addEventListener('popstate', () => show(location.hash.slice(1), false));
   show(location.hash.slice(1), false, true);
   // เปิดต่อจากแอปอื่น: เติมข้อมูลและรหัสให้ แล้วเปิดภาพเดิมเลย
+  function guide30(){
+    byId('formGo').firstChild.textContent=codeMode?'เปิดภาพด้วยรหัสเดิม ':'ดูตัวอย่างก่อนจ่าย ';
+  }
+  byId('haveCode').addEventListener('click',guide30);
+  for(const b of all('[data-go]'))b.addEventListener('click',guide30);
+  byId('revisitCode').addEventListener('input',e=>{
+    e.target.value=e.target.value.replace(/[๐-๙]/g,c=>String(c.charCodeAt(0)-3664));
+  });
+  if(!window.__open&&new URLSearchParams(location.search).get('resume')==='1')byId('haveCode').click();
   if (window.__open) {
     const q = window.__open; window.__open = null;
     nickname.value = q.n || ''; byId('gender').value = q.s || ''; byId('job').value = q.j || ''; day.value = q.d || ''; month.value = q.m || ''; year.value = q.y || ''; birthTime.value = q.t || ''; unknown.checked = !!q.u; province.value = q.p || ''; timeField();
-    codeMode = true; byId('codeBox').hidden = false; byId('revisitCode').value = q.c || ''; show('form'); byId('formGo').scrollIntoView({ block: 'center' }); setTimeout(() => byId('formGo').click(), 50);
+    codeMode = true; guide30(); byId('codeBox').hidden = false; byId('revisitCode').value = q.c || ''; show('form'); byId('formGo').scrollIntoView({ block: 'center' }); setTimeout(() => byId('formGo').click(), 50);
   }
   window.addEventListener('beforeunload', ev => { if (busy && slip) { ev.preventDefault(); ev.returnValue = ''; } });
 })();

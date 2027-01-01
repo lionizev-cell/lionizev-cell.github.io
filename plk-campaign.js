@@ -98,3 +98,181 @@
       a.setAttribute('href',tagged);
     },true);
   })();
+
+
+/* Optional, offline-first service controls on the two pages which share this entry point.
+   No access to account data, receipt codes or uploads. The original forms keep their validation. */
+(function serviceControls30(){
+ 'use strict';
+ const book=location.pathname.endsWith('/ebook.html'),duang=location.pathname.endsWith('/duang.html');
+ if(window!==top)return;
+ // The older shared chart counter also counted pairs. Keep its full historical series,
+ // but read only the separated counter in the current chart row. Never rewrite prior records.
+ if(location.pathname.endsWith('/palangtuaylek.html')){
+    if(typeof CNT_KEYS!=='undefined'&&typeof saleLabels30!=='undefined'&&saleLabels30['pay-pair']){
+      const old=CNT_KEYS.find(x=>x[0]==='pay-horo');
+      if(old&&typeof cntGet==='function'){
+         const readCounter=cntGet;
+         cntGet=function(name,tries){return readCounter(name.replace(/^pay-horo(?=-|$)/,'pay-chart30'),tries)};
+      }
+    }
+    return;
+ }
+ if(!book&&!duang)return;
+ const $=id=>document.getElementById(id);
+ const make=(tag,text,klass)=>{const e=document.createElement(tag);if(klass)e.className=klass;if(text)e.textContent=text;return e};
+ const link=(url,label)=>{const a=make('a',label,'flink');a.href=url;a.rel='noreferrer noopener';return a};
+ // Legacy inbound parameters were already parsed by the original page before this deferred script.
+ const old=new URLSearchParams(location.search);
+ const clean=()=>{try{history.replaceState(history.state,'',location.pathname+location.hash)}catch(_){}};
+ if(duang&&['d','u','pdf','n'].some(k=>old.has(k)))clean();
+ if(book&&(old.has('ep')||old.has('ec'))){
+   // The original ebook reader awaits PLKPAY.ready and then reads legacy links synchronously.
+   Promise.resolve(window.PLKPAY?.ready).then(clean,clean);
+ }
+ const app=/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|KAKAOTALK|MicroMessenger|TikTok|musical_ly|Bytedance|; wv\)/i.test(navigator.userAgent);
+ const pdfPage=book?'ebook.html#resume':'duang.html';
+ const cleanLink=()=>new URL(pdfPage,location.href).href;
+ document.addEventListener('click',e=>{
+   const button=e.target.closest?.(book?'#ebpdf':'#pdfbtn');
+   if(!button||(!app&&typeof window.print==='function'))return;
+   e.preventDefault();e.stopImmediatePropagation();
+   if($('save30')){$('save30').hidden=!$('save30').hidden;return}
+   const box=make('div',null,'card');box.id='save30';
+   box.append(make('p','เปิดหน้าบริการใน Chrome หรือ Safari แล้วเลือกบันทึก PDF อีกครั้ง เก็บรหัสไว้กับตัวและใช้ข้อมูลเดิม ไม่ต้องโอนซ้ำ'));
+   const copy=make('button','คัดลอกทางเข้าเท่านั้น','ghost'),note=make('p','ลิงก์ไม่แนบข้อมูลส่วนตัวหรือรหัส','note');
+   copy.type='button';note.setAttribute('role','status');
+   copy.onclick=async()=>{
+      try{await navigator.clipboard.writeText(cleanLink());note.textContent='คัดลอกแล้ว วางในเบราว์เซอร์ได้เลย'}
+      catch(_){note.textContent='คัดลอกทางเข้านี้ไปเปิดเอง '+cleanLink()}
+   };
+   box.append(copy,note,link('my-purchases.html#'+(book?'ebook':'duang'),'เปิดผลไม่ได้ ขอความช่วยเหลือ'));
+   button.after(box);
+ },true);
+ if(book){
+   const parent=$('ebpaywrap');
+   if(!parent||!$('ebbuy'))return;
+   const button=link('#resume','ซื้อแล้ว เปิดอ่าน');
+   button.id='ebResume';$('ebbuy').after(button);
+   const recover=link('my-purchases.html#ebook','ลืมรหัสหรือเปลี่ยนเครื่อง');
+   $('ebbuy').parentElement.append(recover);
+   const resume=()=>{
+     const returning=location.hash==='#resume';
+     const area=$('ebpay');
+     if(!area){
+       if(returning&&$('eblocked')&&!$('eblocked').hidden)$('eblocked').scrollIntoView({block:'start'});
+       return;
+     }
+     if(!$('ebcode')||!$('ebph'))return;
+     const info=$('ebcode').closest('details');
+     if(!$('ebNew30')){
+       const sale=make('div');sale.id='ebNew30';
+       const title=make('div');title.id='ebBack30';title.style.scrollMarginTop='82px';
+       title.append(make('h2','เปิดอีบุ๊กที่ซื้อแล้ว'),make('p','ใช้เบอร์ที่ซื้อกับรหัสอีบุ๊ก 6 หลัก ยังไม่ต้องโอนซ้ำ'),link('my-purchases.html#ebook','ลืมรหัสอีบุ๊ก'));
+       sale.append(...area.querySelectorAll(':scope>h2,:scope>ul,:scope>.paybox'));
+       area.prepend(sale,title);
+     }
+     $('ebBack30').hidden=!returning;$('ebNew30').hidden=returning;
+     if(returning){
+       $('ebph').parentElement.after(info);info.open=true;
+       $('ebBack30').scrollIntoView({block:'start'});$('ebph').focus({preventScroll:true});
+     }
+   };
+   const observer=new MutationObserver(resume);
+   observer.observe(parent,{childList:true});
+   window.addEventListener('hashchange',resume);
+   button.addEventListener('click',()=>{if(location.hash==='#resume')resume()});
+   resume();
+   return;
+ }
+ if(!$('f')||!$('pf'))return;
+ function hPaidEvent30(key){
+   if(/^pair:/.test(key))return 'pay-pair';
+   if(/\|y2570$/.test(key))return 'pay-y2570';
+   if(/\|job$/.test(key))return 'pay-job';
+   return 'pay-horo';
+ }
+ // Full and pair previously shared a counter. Do not add either old counter to confirmed totals.
+ // Observe successful UI events only. Never send form content, amounts or receipt identifiers.
+ const counted=new WeakSet();
+ function countChart30(pair){
+   const message=$(pair?'slipst2':'slipst');
+   if(!message||counted.has(message)||!message.textContent.startsWith('ตรวจสลิปผ่านแล้ว ขอบคุณครับ'))return;
+   counted.add(message);
+   if(!/(^|\.)palangtuaylek\.com$/.test(location.hostname)||window.PLKPAY?.owner?.()||navigator.globalPrivacyControl)return;
+   const now=new Date(),day=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+   const k=pair?hPaidEvent30('pair:'):'pay-chart30';
+   for(const kind of [k,k+'-'+day])fetch('https://abacus.jasoncameron.dev/hit/palangtuaylek-lionizev/'+kind,{credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
+ }
+ for(const pair of [true,false])new MutationObserver(()=>countChart30(pair)).observe($(pair?'pres2':'result'),{childList:true,subtree:true});
+ // Guard a form while performing its original check; the same fields are restored when it ends.
+ function watch30(formId,areaId,warningId,reset){
+   var form=document.getElementById(formId),area=document.getElementById(areaId),last=null;
+   function fingerprint(){return JSON.stringify(Array.from(form.elements,function(el){return el.type==='checkbox'?el.checked:el.value}))}
+   function refresh(e){
+     if(last===null||last===fingerprint())return;
+     last=null;reset();area.replaceChildren();
+     if(areaId==='result')area.style.display='none';
+     document.getElementById(warningId).textContent='ข้อมูลเปลี่ยนแล้ว กรุณาคำนวณอีกครั้งก่อนชำระ หากเคยซื้อแล้ว ให้ใช้ข้อมูลเดิม';
+     if(e&&area.contains(e.currentTarget)){e.preventDefault();e.stopImmediatePropagation()}
+   }
+   ['input','change','submit'].forEach(function(ev){form.addEventListener(ev,refresh,true)});
+   ['click','keydown','change'].forEach(function(ev){area.addEventListener(ev,refresh,true)});
+   window.addEventListener('pageshow',refresh);
+   return function(){last=fingerprint()};
+ }
+ const rememberChart30=watch30('f','result','err',()=>{}),rememberPair30=watch30('pf','pres2','perr',()=>{});
+ function later30(d){return d>new Date(Date.now()+25200000).toISOString().slice(0,10)}
+ // End UI state helpers
+ for(const pair of [false,true]){
+   const form=$(pair?'pf':'f'),area=$(pair?'pres2':'result'),err=$(pair?'perr':'err');
+   const fields=pair?[$('pdate1'),$('pdate2')]:[$('date')];
+   const remember=pair?rememberPair30:rememberChart30;
+   let other=null;
+   form.addEventListener('submit',e=>{
+     if(fields.some(el=>later30(el.value))){
+       e.preventDefault();e.stopImmediatePropagation();
+       err.textContent='กรุณาเลือกวันเกิดที่ไม่เกินวันนี้';return;
+     }
+     if(!pair&&!$('pdate1').value)other=['pname1','pdate1','ptime1','pprov1'].map(id=>[id,$(id).value]);
+   },true);
+   form.addEventListener('submit',()=>{
+     if(other){for(const [id,value] of other)$(id).value=value;other=null}
+     if(area.childElementCount)remember();
+   });
+   area.addEventListener('click',e=>{
+     if(!e.target.closest?.('button[id^=slipgo],button[id^=ugo]'))return;
+     const bt=e.target.closest('button');
+     queueMicrotask(()=>{
+       if(!bt.disabled||!bt.isConnected||form.inert)return;
+       form.inert=true;
+       const wait=()=>{if(!bt.disabled||!bt.isConnected){form.inert=false;observer.disconnect()}};
+       const observer=new MutationObserver(wait);observer.observe(area,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});
+       setTimeout(()=>{observer.disconnect();form.inert=false},35000);
+     });
+   });
+ }
+ // Chart → phone only on an explicit action. Do not use a URL containing a phone number.
+ document.addEventListener('click',e=>{
+   if(!e.target.closest?.('#pbtn'))return;
+   e.preventDefault();e.stopImmediatePropagation();
+   const ph=$('pnum').value.replace(/[๐-๙]/g,c=>String(c.charCodeAt(0)-3664)).replace(/\D/g,'').replace(/^66(\d{9})$/,'0$1');
+   if(!/^0\d{9}$/.test(ph)){$('pres').textContent='ใส่เบอร์ 10 หลัก ขึ้นต้นด้วย 0';return}
+   const fields={ph,d:$('date').value,t:$('time').value,p:$('prov').selectedOptions[0]?.textContent.trim()||''};
+   try{sessionStorage.setItem('plk_to_palangtuaylek.html',JSON.stringify({fields,until:Date.now()+90000}));location.assign('palangtuaylek.html?from=chart')}
+   catch(_){location.assign('palangtuaylek.html')}
+ },true);
+ if(old.get('from')==='chart'){
+   clean();
+   try{
+     const key='plk_to_duang.html',data=JSON.parse(sessionStorage.getItem(key)||'null');sessionStorage.removeItem(key);
+     if(data&&Number.isFinite(data.until)&&data.until>Date.now()&&data.until<=Date.now()+90000){
+       const {d,t,p}=data.fields;
+       $('date').value=d||'';$('time').value=t||'';
+       const opt=[...$('prov').options].find(o=>o.textContent.trim()===p);
+       if(opt)$('prov').value=opt.value;
+       if(t&&opt)$('f').requestSubmit();else $('time').focus();
+     }
+   }catch(_){}
+ }
+})();
