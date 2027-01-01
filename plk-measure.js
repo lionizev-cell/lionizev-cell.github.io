@@ -131,7 +131,25 @@
       emit(sim ? 'assistant_paid_sim' : 'assistant_paid_report');
     }
     window.addEventListener('plk20',e=>{if(e.detail?.step==='order_ok')paid(true)});
-    window.PLKMetrics = Object.freeze({track, verified: () => paid(false)});
+    // A voluntary phone-report upload can be counted only on the existing, verified
+    // and deduplicated slip-success callback. A restore or an opened report is not a sale.
+    let attempted=null;
+    if(phone)document.addEventListener('click',event=>{
+      if(!event.isTrusted || !allowed())return;
+      const submit=event.target.closest?.('#result section.pay[aria-labelledby="hpay"] #slipgo');
+      if(!submit||submit.disabled||!submit.closest('#payopen:not([hidden])'))return;
+      attempted=submit;
+    },true);
+    function verified(){
+      const submit=attempted;
+      attempted=null;
+      if(submit?.isConnected && submit.disabled && allowed() && submit.closest('#payopen:not([hidden])')
+         && document.getElementById('slipgo')===submit){
+        emit('report_399_slip_confirmed');
+      }
+      paid(false);
+    }
+    window.PLKMetrics = Object.freeze({track, verified});
     if (phone && window.MutationObserver) {
       // Observe only the clicked SIM checkout box. Its success button requires a verified slip.
       document.addEventListener('click', event => {
@@ -149,10 +167,10 @@
       }, true);
     }
     document.addEventListener('click', event => {
-      if (event.target.closest?.('#plkGaChoice button[data-choice="no"]')) forget();
+      if (event.target.closest?.('#plkGaChoice button[data-choice="no"]')) { attempted=null; forget(); }
     }, true);
     window.addEventListener('storage', event => {
-      if (event.key === key || event.key === 'plk_notrack' || event.key === null) recent();
+      if (event.key === key || event.key === 'plk_notrack' || event.key === null) { attempted=null; recent(); }
     });
     window.addEventListener('pageshow', recent);
     recent();
@@ -160,7 +178,7 @@
 
   // One anonymous event per stage per loaded page, with existing consent and exclusions.
   if (phone || home) {
-    const stages=new Set('guide_start guide_review guide_done guide_error guide_back home_free home_guide home_shop assistant_guide paid_pending paid_open paid_missing paid_recover paid_verified paid_help large_text read_aloud track_open track_found track_missing help_sent order_submit order_ok order_issue home_result home_browse home_restore home_assistant home_example nav_home nav_shop nav_sky nav_tools nav_mine shop_budget read_all'.split(' '));
+    const stages=new Set('guide_start guide_review guide_done guide_error guide_back home_free home_guide home_shop assistant_guide paid_pending paid_open paid_missing paid_recover paid_verified paid_help large_text read_aloud track_open track_found track_missing help_sent order_submit order_ok order_issue home_result home_browse home_restore home_assistant home_example nav_home nav_shop nav_sky nav_tools nav_mine shop_budget read_all quick_group quick_sample offer_seen offer_jump offer_sample offer_details offer_return'.split(' '));
     const once=new Set();
     window.addEventListener('plk20',e=>{
       const step=e.detail?.step;
