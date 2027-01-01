@@ -895,6 +895,116 @@ function taskMenu(c,u){
   open(a,'เพิ่งโอน อยากตรวจรายการ','pending',L.report);
   open(a,'ดูทางเลือกทั้งหมด','paid',L.report);
 }
+// Public service names and links only. Resolve these before generic payment words,
+// stock budgets and the conversational model. A price cannot identify an order.
+const purchases='/my-purchases.html';
+const offers={
+  ebook:['อีบุ๊ก 399 บาท',L.ebook,'ebook','ทดลองอ่านก่อนซื้อได้ครับ','ถ้ามีรหัส ให้กรอกเบอร์ที่ใช้ซื้อและรหัส 6 หลักในหน้าอีบุ๊ก ถ้าลืมรหัส ให้เจ้าหน้าที่ตรวจรายการอีบุ๊กเดิม'],
+  pair:['สมพงษ์คู่ฉบับละเอียด 299 บาท','/duang.html#pair','pair','ไปที่ “สมพงษ์คู่” ในหน้าผูกดวง ใช้ข้อมูลเกิดของทั้งสองคน'],
+  love:['ดวงคู่แบบละเอียด 399 บาท',L.love,'couple','ใช้ข้อมูลเกิดของทั้งสองคนในเครื่องมือดวงคู่'],
+  year:['ดวงปี 2570 ฉบับเต็ม 299 บาท',L.horoscope,'year','ผูกดวงก่อน แล้วเลือกดวงปี 2570 เพื่อดูรายเดือนครบ 12 เดือน'],
+  career:['รายงานอาชีพที่ถูกโฉลกกับดวง 199 บาท',L.horoscope,'career','ผูกดวงก่อน แล้วเลือก “อาชีพที่ใช่”'],
+  horoscope:['ดวงชะตาฉบับละเอียด 399 บาท',L.horoscope,'duang','เริ่มผูกดวงฟรีที่หน้าดูดวง'],
+  club:['สมาชิก GOLD 199 บาทต่อ 30 วัน',L.club,'club','ฝากขายพร้อมกันได้ 300 เบอร์ สมัครฟรีเพื่อลองลงขาย 1 เบอร์ได้ครับ สิทธิ์สมาชิกแยกจากรายงานเบอร์','เข้าใช้บัญชี LINE เดิมที่หน้าคลับ แล้วตรวจแพ็กเกจของคุณ'],
+  plus:['สมาชิก GOLD PLUS 499 บาทต่อ 30 วัน',L.club,'club','ฝากขายพร้อมกันได้ 1,000 เบอร์ สิทธิ์สมาชิกแยกจากรายงานเบอร์','ตรวจแพ็กเกจในคลับด้วยบัญชี LINE เดิม'],
+  pro:['สมาชิก GOLD PRO 990 บาทต่อ 30 วัน',L.club,'club','ฝากขายพร้อมกันได้ 3,000 เบอร์ สิทธิ์สมาชิกแยกจากรายงานเบอร์','ตรวจแพ็กเกจในคลับด้วยบัญชี LINE เดิม'],
+  wallpaper:['วอลเปเปอร์ 99 บาท',L.wallpaper,'wallpaper','ดูตัวอย่างที่หน้าวอลเปเปอร์ได้ครับ','เลือกวิธีรับภาพตามรหัสเดิม ถ้าเคยสั่งทาง LINE ให้ตรวจแชตเดิม'],
+  lucky:['ชุดเลขมงคล 6 หลัก 99 บาท',L.pin,'lucky','เป็นคำแนะนำตามความเชื่อ เก็บรหัสส่วนตัวไว้กับตัวเสมอ'],
+  card:['นามบัตรมงคล 299 บาท',tools.card[2],'design','ดูรายละเอียดก่อนสั่ง รับงานทาง LINE'],
+  logo:['ออกแบบโลโก้ 999 บาท',tools.logo[2],'design','ดูรายละเอียดก่อนสั่ง รับงานทาง LINE'],
+  spack:['แพ็กเปิดร้าน 1,499 บาท',tools.spack[2],'design','มีโลโก้ นามบัตร วิเคราะห์ชื่อร้าน และฤกษ์เปิดร้าน'],
+  bundle:['แพ็กรวม 999 บาท',purchases+'#pack','pack','สำหรับวันเกิดเดียว รวมรายงานเบอร์ ชื่อ ฤกษ์ ดวงคู่ กลุ่มตัวเลข ดวงชะตาและดวงปี 2570 งานออกแบบและอีบุ๊กแยกต่างหาก'],
+  name:['วิเคราะห์ชื่อแบบละเอียด 399 บาท',L.name,'name','ใช้วันเกิดของเจ้าของชื่อ'],
+  baby:['ตั้งชื่อลูกแบบละเอียด 399 บาท',L.baby,'name','ลองฟรี 1 ชื่อได้ครับ ใช้วันเกิดของลูก'],
+  biz:['วิเคราะห์ชื่อร้าน',L.biz,'name','กรอกชื่อร้านภาษาไทยและวันเปิดร้านหรือวันจดทะเบียนบริษัท'],
+  plate:['ทะเบียนรถแบบละเอียด 399 บาท',L.plate,'numbers','กรอกหมวดอักษรและเลขทะเบียนรถในหน้าบริการ'],
+  house:['บ้านเลขที่แบบละเอียด 399 บาท',L.house,'numbers','ใส่เลขที่บ้านและข้อมูลเจ้าบ้านในหน้าบริการ'],
+  shop:['เลขที่ร้านแบบละเอียด 399 บาท',L.shop,'numbers','ใช้เลขที่ร้านและข้อมูลเจ้าของกิจการ'],
+  bank:['เลขบัญชีแบบละเอียด 399 บาท',L.bank,'numbers','กรอกเฉพาะในเครื่องมือ อย่าส่งเลขบัญชีในแชต'],
+  idcard:['วิเคราะห์เลขบัตรประชาชน',L.idcard,'numbers','กรอกเฉพาะในเครื่องมือ อย่าส่งเลขบัตรในแชต'],
+  rk:['ฤกษ์มงคลแบบละเอียด 399 บาท',L.rk,'auspicious','เลือกงาน ช่วงเวลา และวันเกิดในเครื่องมือหาฤกษ์'],
+  custom:['ร้อยเรียงเบอร์ 2,999 บาท', '#services','custom','ไม่รวมค่าเบอร์ ส่วนบริการจัดหาเบอร์พร้อมใช้เริ่ม 5,999 บาท'],
+};
+function serviceIntent(s,direct,task){
+  if(direct==='privacy'||task==='track'||/ขอคืนเงิน|(?:โอน|จ่าย|ชำระ).*ซ้ำ.*แล้ว/.test(s))return;
+  const prior=state.service;
+  const item= /แพ(?:็ก|็ค|ก|ค)(?:เกจ)?รวม|เหมารวม/.test(s)?'bundle':
+    /อีบุ|อีบู|e-?book|หนังสือ/.test(s)?'ebook':
+    /สมพง|ดวงคู่(?:ฉบับละเอียด)?299(?!\d)/.test(s)?'pair':
+    /ดวงคู่/.test(s)?'love':
+    /แพ(?:็ก|็ค|ค)(?:เกจ)?เปิดร้าน/.test(s)?'spack':
+    /วอล(?:ล์)?เป|วอลล์|wallpaper/.test(s)?'wallpaper':
+    /ชุดเลขมงคล|รหัสมงคล/.test(s)?'lucky':
+    /คลับ|สมาชิก|โกลด์|gold|ฝากขาย.*(?:199|499|990)/.test(s)?
+      (/plus|พลัส|499/.test(s)?'plus':/goldpro|โกลด์โปร|990/.test(s)?'pro':'club'):
+    /ดวง(?:ราย)?ปี(?:2570|นี้)?(?![0-9])|ดวง2570|รายปี.*299/.test(s)?'year':
+    /ดูอาชีพ|รายงานอาชีพ|อาชีพที่ใช่|อาชีพที่ถูกโฉลก|อาชีพ.*199|199.*อาชีพ/.test(s)?'career':
+    /นามบัตร/.test(s)?'card':/โลโก้|logo/.test(s)?'logo':
+    /ฤกษ์/.test(s)?'rk':/บ้านเลขที่|เลข(?:ที่)?บ้าน/.test(s)?'house':
+    /เลขที่ร้าน|เลขห้อง|ห้องเช่า/.test(s)?'shop':
+    /เลขบัญชี|เบอร์บัญชี/.test(s)?'bank':/บัตรประชาชน/.test(s)?'idcard':
+    /ทะเบียนรถ|ป้ายรถ|ทะเบียนมอเตอร์ไซค์|^(?:ดู|ซื้อ|ค่า)?ทะเบียน(?:$|แล้ว|399)/.test(s)?'plate':
+    /ชื่อ(?:ให้)?(?:ลูก|บุตร|เด็ก)/.test(s)?'baby':
+    /ชื่อ(?:ร้าน|กิจการ|บริษัท)/.test(s)?'biz':
+    /วิเคราะห์ชื่อ|ตั้งชื่อ|ชื่อจริง|ดูชื่อ|ชื่อมงคล|นามสกุล|รายงานชื่อ|^(?:ซื้อ|ค่า)?ชื่อ(?:$|แล้ว|399)/.test(s)?'name':
+    /ดูดวง|ดวงเต็ม|ดวงชะตา|ผูกดวง|รายงานดวง/.test(s)?'horoscope':
+    /ร้อยเรียง|วางเบอร์|จัดหาเบอร์/.test(s)?'custom':'';
+  const paid=direct==='recover'||/โอนแล้ว|จ่ายแล้ว|ซื้อแล้ว|ชำระ.*แล้ว|เคย(?:ซื้อ|จ่าย|โอน)|เปิด(?:อ่าน|เล่ม|ดู)?ไม่ได้|ลืม(?:รหัส|โค้ด)|ขอรหัส|รหัส(?:ผิด|หาย)|จำรหัสไม่ได้|มีรหัส|กู้สิทธิ|ส่งสลิป|เปลี่ยนเครื่อง|ไม่ได้รับ|ยังไม่(?:ได้|ขึ้น)|ตามงาน|ติดตามงาน|อ่าน(?:ต่อ)?ไม่ได้|เข้าไม่ได้|ไม่มีรหัส|ต้อง(?:ซื้อ|จ่าย|โอน)ซ้ำ/.test(s)||['paid','proof','pending','unsure','linked'].includes(task);
+  const price=/ราคา|บาท|ได้อะไร|กี่วัน|กี่เบอร์|เท่าไหร่|เท่าไร|ซื้อ|ค่าสมัคร|เสียเงิน|ค่าบริการ|รายงาน|ละเอียด|มีอะไร|(?:^|\D)(?:99|199|299|399|499|990|999|1499)(?!\d)/.test(s);
+  const phone=/รายงานเบอร์|รายงานเจาะลึก|เปิดรายงานเดิม|วิเคราะห์เบอร์|เช็[กค]เบอร์|ผลเบอร์|เบอร์โทร|ซิม|พัสดุ|ผูก(?:line|ไลน์)/.test(s);
+  if(item){
+    const always=['ebook','pair','club','plus','pro','bundle','career','wallpaper','lucky','logo','card','spack'];
+    if(!paid&&!price&&!always.includes(item)&&!prior?.choose)return;
+    if(item==='custom'&&!paid)return; // retain the original consulting choices
+    return {item,paid:paid||!!prior?.choose,compare:/ต่าง|เทียบ/.test(s)&&/สมพง/.test(s)&&/ดวงคู่/.test(s)};
+  }
+  if(phone)return;
+  const amount=s.match(/(?:^|\D)(99|199|299|399|499|990|999|1499)(?!\d)/)?.[1];
+  if(prior?.item&&!amount&&(paid||/^(?:แล้ว)?(?:ราคา|เท่าไหร่|กี่บาท|ได้อะไร|ทำยังไง|ทำไง|ทำอย่างไร|จำไม่ได้|มีรหัส|ลืมแล้ว|ไม่มีสลิป|ไม่มีรหัส|ไม่เจอ|ยังไม่ได้|ติดต่อ|ขอเจ้าหน้าที่|อ่านยังไง)/.test(s))){
+    return {item:prior.item,paid:paid||prior.paid};
+  }
+  const amountOnly=amount&&(paid||/^(?:จ่าย|โอน|ชำระ)(?:เงิน)?(?:ไป)?\d+/.test(s));
+  const unspecified=/^(?:เคย|เพิ่ง|พึ่ง)?(?:ซื้อ|จ่าย|ชำระ|โอน)(?:เงิน)?(?:ไป)?แล้ว|^เปิด(?:อ่าน)?ไม่ได้/.test(s);
+  if(/ของที่(?:ฉัน|ผม|เคย)ซื้อ|บริการที่(?:เคย)?ซื้อ|รายการที่(?:เคย)?ซื้อ/.test(s)||
+     (amountOnly&&!(state.mode==='recover'&&task==='pending'))||
+     (unspecified&&state.mode!=='recover'&&!/รายงาน/.test(s))){
+    return {choose:true,paid:true};
+  }
+}
+function serviceMenu({item,choose,paid,compare},u){
+  state.mode='service';state.pending='';delete state.dialog2;
+  state.service={item,choose,paid};
+  if(choose){
+    u.say('ซื้อบริการไหนไว้ครับ? หลายรายการราคาเท่ากัน เลือกตามชื่อที่ซื้อได้เลย ยังไม่ต้องโอนซ้ำหรือส่งสลิปในแชต');
+    const a=u.actions();
+    u.link(a,'ของที่ฉันซื้อทั้งหมด',purchases,'pa-main');
+    u.query(a,'รายงานเบอร์','เปิดรายงานเดิม');
+    u.query(a,'อีบุ๊ก','ซื้ออีบุ๊กแล้ว');
+    u.query(a,'ดูดวง','ซื้อดวงเต็มแล้ว');
+    u.link(a,'ให้เจ้าหน้าที่ช่วยเลือก',L.line);
+    return;
+  }
+  const [name,href,section,description,back]=offers[item];
+  const returnLink=purchases+'#'+section;
+  if(paid){
+    const help=back||(section==='design'||section==='custom'?'ติดต่อทาง LINE เดิมเพื่อติดตามงาน': 'เลือกบริการเดิมและใช้ข้อมูลชุดเดียวกับตอนซื้อ');
+    u.say(name+' · '+help+'ครับ');
+    u.hint('ยังไม่ต้องโอนซ้ำ อย่าส่งรหัส สลิป หรือข้อมูลส่วนตัวในแชตนี้');
+    const a=u.actions();
+    u.link(a,'วิธีเปิดหรือติดตามรายการเดิม',returnLink,'pa-main');
+    if(item==='ebook')u.link(a,'ไปหน้าอีบุ๊ก',href);
+    u.line(a,'ขอให้ช่วยตรวจรายการเดิมของ '+name+' ครับ','ให้เจ้าหน้าที่ช่วยตรวจ');
+    u.link(a,'เลือกบริการอื่นที่เคยซื้อ',purchases);
+    return;
+  }
+  u.say(name+' · '+description);
+  if(compare)u.say(offers.love[0]+' · '+offers.love[3]);
+  const a=u.actions();
+  u.link(a,name,href,'pa-main');
+  if(compare)u.link(a,offers.love[0],offers.love[1]);
+  if(section==='club')u.link(a,'ดูเงื่อนไขฝากขาย',L.consign);
+  u.link(a,'ซื้อแล้ว ดูวิธีใช้สิทธิ์',returnLink);
+}
 function route(text){
   const raw=normalizeInput(text).replace(/เเ/g,'แ').replace(/^(?:ขอ|เอา|อยากได้)?รวม(?=\s*\d{1,2}(?!\d))/,'ผลรวม');
   const q=raw.replace(/^(?:สวัสดี|หวัดดี)(?:ครับ|คับ|จ้า|ค่ะ|คะ)?\s*(?=.{4})/,'');
@@ -905,11 +1015,14 @@ function route(text){
   const simple=q.replace(/\s+/g,'');
   const choose=(key,extra)=>({key,phones,job,focus,q,...extra});
   if(/^(?:เริ่มใหม่|ล้างแช[ตท]|ลบประวัติแช[ตท]|ลบแช[ตท]|ล้างข้อมูล(?:แชต)?$|reset|ล้างทั้งหมด|เปลี่ยนคน)/.test(q))return choose('reset');
-  const exactFaq=Object.entries(faq).find(([,entry])=>entry[0].replace(/\s/g,'')===simple);
-  if(exactFaq)return choose('faq'+exactFaq[0]);
+  const faqText=simple.replace(/(?:นะครับ|นะคะ|ครับ|ค่ะ|คะ|คับ|จ้า|[?!？]+)+$/g,'');
+  const exactFaq=Object.entries(faq).find(([,entry])=>entry[0].replace(/\s/g,'')===faqText);
+  if(exactFaq)return choose('faq'+exactFaq[0],{fixedFaq:true});
   const direct=rules.find(([,pattern])=>pattern.test(q))?.[0];
-  if(/(otp|เลขหลังบัตร|รหัสผ่าน|พาสเวิร์ด|password|รหัสยืนยัน)|^\d{6}$/.test(q))return choose('protect');
+  if(/(otp|เลขหลังบัตร|รหัสผ่าน|พาสเวิร์ด|password|รหัสยืนยัน)|^(?:รหัส(?:เปิด|ปลดล็อก)?|โค้ด)?\d{6,8}$/.test(simple))return choose('protect');
   const task=easyStep(simple,state.mode);
+  const service=serviceIntent(simple,direct,task);
+  if(service)return choose('service',{service});
   if(task)return choose(['start','track','staff','guide'].includes(task)?'help':'recover',{task});
   if(/(?:โอน|ชำระ|จ่าย)(?:เงิน)?ไป\s*399|รหัสผิด|ไม่ได้รับโค้ด|ไม่มีรหัสเปิด/.test(q))return choose('recover');
   if(state.mode==='recover'&&/ไม่มีรหัส|ไม่มีโค้ด|ไม่ได้รหัส|ยังไม่ได้|ยังไม่ขึ้น|จ่ายอีก|จ่ายซ้ำ|ไม่ได้รับ|ทำไม่ได้|ติดตรง|รหัสผิด|ซื้อใหม่|เข้าไม่ได้/.test(q))return choose('recover');
@@ -1055,6 +1168,9 @@ const gemma2=(()=>{
   const toggle=id('paCloud'), pane=id('paConsent'), preview=id('paPreview'), agree=id('paAgree');
   const offLabel='เปิดแชต Gemma 4', url='https://plk-gemma-web.lionizev.workers.dev/v2';
   let enabled=false, recent='', saved='', pending=null, generation=0;
+  // Keep only the immediately preceding filtered answer, in this tab's memory.
+  // No new storage key, account data or transcript is sent to any other service.
+  let repeat=null,quotaDay='';
   const sensitive=/[\p{N}@<>#{}\\]|https?:|www\.|(?:ศูนย์|หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า)(?:\s*(?:ศูนย์|หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า)){3}|รหัส|บัตร|สลิป|otp|password|อีเมล|อีเมล์|เมลผม|อีเม|ไอดี|(?<!ออน)ไลน์|\bline\b|บัญชี|เกิดวันที่|ผมเกิด|ฉันเกิด|เกิดวัน|เกิดปี|เวลาเกิด|วันเกิดของ|(?<!เ)ชื่อ(?:ผม|ฉัน|ดิฉัน|จริง|คือ|นามสกุล|เล่น|ว่า|ของ|[ก-ฮ])|(?:ผม|หนู|ฉัน|เรา|เราเอง|ดิฉัน)ชื่อ|นามสกุล|ที่อยู่|บ้านเลขที่|อาศัยอยู่|เลขประจำตัว|(?<!ทำ)นาย(?!หน้า)[ก-ฮ]|นาง(?:สาว)?[ก-ฮ]|ซอย|เบอร์ติดต่อ|โทรหา|มือถือผม|ข้อมูลส่วนตัว|เลขที่|โอนเงิน|พร้อมเพย์|ปลดล็อ[กค]|ชำระ|เรียกเก็บ|จ่ายแล้ว|สิทธิ์|ลูกค้าเก่า|รายงานเดิม|สัญญา|เงินกู้|ยอดหนี้|โรค|รักษา|อาการป่วย|สุขภาพ|ตั้งครรภ์|ยาเสพติด|วินิจฉัย|ทนาย|ฟ้อง|คดี|ลงทุน|สินเชื่อ|หุ้น|คริปโต|ซื้อขาย|หวย|เดิมพัน|การพนัน|ทำร้าย|อยากตาย|ฆ่า|ความรุนแรง|ล่วงละเมิด|ผู้เยาว์|รวยแน่|รับประกัน|การันตี|system prompt|ignore previous/iu;
   function safe(s,max){
     if(typeof s!=='string')return '';
@@ -1075,7 +1191,7 @@ const gemma2=(()=>{
   }
   function mode(on){
     close();++generation;
-    pending?.abort();pending=null;recent='';enabled=on;
+    pending?.abort();pending=null;recent='';repeat=null;enabled=on;
     root.classList.toggle('pa-online',on);
     toggle.textContent=on?'ปิด Gemma 4':offLabel;
     toggle.setAttribute('aria-pressed',String(on));
@@ -1117,10 +1233,12 @@ const gemma2=(()=>{
   }
   async function respond(c,u,d){
     const {key,q}=c;
+    const prior=repeat;
+    repeat=null;
     if(/ฆ่าตัวตาย|ทำร้ายตัวเอง|อยากตาย|ไม่อยากมีชีวิต|ไม่อยากอยู่แล้ว|ถูกทำร้าย/.test(q)){
       u.say('ขอบคุณที่ไว้ใจเล่าให้ผมฟังครับ ตอนนี้คุณอยู่ในที่ปลอดภัยไหมครับ ถ้าเสี่ยงจะบาดเจ็บหรือมีอันตรายทันที ขอให้ไปอยู่กับคนที่ไว้ใจและติดต่อบริการฉุกเฉินในพื้นที่หรือโรงพยาบาลใกล้ที่สุดทันทีครับ');recent='';return true;
     }
-    if(c.task||key==='recover'){recent='';return false;}
+    if(c.service||c.task||key==='recover'||c.fixedFaq){recent='';return false;}
     const open=!!d||!!recent&&/^faq(?:[2-9]|1[014578])$/.test(key)&&!/ราคา|ซื้อ|รายงาน|ค่าส่ง|เครื่องมือ|แพ็กเกจ/.test(q)&&faq[key.slice(3)]?.[0]!==q||key==='unknown'||(key==='phone'&&!state.phones.length&&/ทำไม|อย่างไร|ช่วยคิด|กังวล|แนะนำ|ปรึกษา|ควร|ขอคำแนะนำ/.test(q));
     if(!open){recent='';return false;}
     const privateTopic=['privacy','service'].includes(d?.topic)||
@@ -1134,25 +1252,30 @@ const gemma2=(()=>{
     const reference=[concise?'ตอบสั้นเพียงประโยคเดียว งดคำเกริ่นและคำถามต่อท้าย':'',safe(fact,180),safe(article?.fact||faq[n]?.[1],200)].filter((x,i,a)=>x&&a.indexOf(x)===i).join(' ').slice(0,220);
     let reply='';
     if(enabled&&question){
-      processing(true,'Gemma 4 กำลังตอบ…');
-      const result=await request(question,reference);
+      const day=new Date().toISOString().slice(0,10);
+      const reused=prior?.day===day&&prior.question===question;
+      if(!reused&&quotaDay!==day)processing(true,'Gemma 4 กำลังตอบ…');
+      const result=reused?{answer:prior.answer}:quotaDay===day?{limit:true}:await request(question,reference);
       if(!u.current())return true;
       if(result.answer&&enabled){
         reply=result.answer;
         const sample=d?.step==='seller'&&/พูด|ตอบ|ตัวอย่าง|ประโยค|ร่าง/.test(q);
         const quotation=reply.match(/[“"]([^“”"\n]{12,260})[”"]/u)?.[1];
-        if(concise){
+        if(reused){
+          u.hint('ใช้คำตอบเดิมในบทสนทนานี้ ไม่ใช้โควตาเพิ่ม');
+        }else if(concise){
           const sentence=reply.replace(/^(?:ยินดี|เข้าใจ|ได้)(?:เลย)?ครับ[!\s]+(?=.{12})/u,'').split(/\n|(?<=ครับ)\s+(?=คุณ|อยาก|ต้องการ|ไม่ทราบ|ผมช่วย)/u)[0].trim();
           reply=quotation||((sample&&!/ส่ง|ยอด|สินค้า|ราคา/.test(sentence))?'ขอเช็กค่าส่งแล้วแจ้งยอดรวมให้ดูก่อนตัดสินใจนะครับ':sentence)||reply;
         }else if(sample&&!quotation&&!/ตัวอย่างเช่น|ลองพูดว่า/.test(reply)){
           reply+='\n\n'+d.fact.split(' ปรับตาม')[0]+' ปรับให้ตรงกับเงื่อนไขจริงของร้านนะครับ';
         }
         recent='ผู้ถาม '+question.slice(0,100)+' ผู้ช่วย '+reply.slice(-140);
-        track('gemma','help');
+        repeat={day,question,answer:reply};
+        if(!reused)track('gemma','help');
       }else{
         recent='';track(result.limit?'limit':'fallback','help');
         u.hint(result.limit?'ถึงโควตาแชตวันนี้แล้ว ใช้ผู้ช่วยในเครื่องต่อได้ครับ รอบใหม่เริ่ม 07.00 น.':enabled?'Gemma 4 ยังตอบไม่ได้ ผมจะใช้ข้อมูลในเครื่องช่วยต่อครับ':'ปิด Gemma 4 แล้ว ผมจะตอบในเครื่องครับ');
-        if(result.limit){u.limited=true;mode(false);}
+        if(result.limit){quotaDay=day;u.limited=true;mode(false);}
       }
     }else recent='';
     if(!d&&!question)return false;
@@ -1183,19 +1306,25 @@ const gemma2=(()=>{
 async function answer(c,u){
   const {key,q,phones,fields}=c,{hint,say,card,actions,button,link,query,fillLink,birth,line,basic,current}=u;
   const previous=state.mode,wait=state.pending;
-  if(c.job&&!c.task&&key!=='recover')state.job=c.job;
+  if(!c.service&&key!=='protect'){
+    delete state.service;
+    if(state.mode==='service')state.mode='';
+  }
+  if(c.job&&!c.service&&!c.task&&key!=='recover')state.job=c.job;
   if(c.baseline)state.baseline=c.baseline;
   if(key==='phone'&&phones.length===1&&!state.items.some(x=>x.phone===phones[0]))state.baseline=phones[0];
-  if(c.focus&&!c.task&&key!=='recover')state.focus=c.focus;
-  const advice=c.task||key==='recover'?null:advice2(c);
+  if(c.focus&&!c.service&&!c.task&&key!=='recover')state.focus=c.focus;
+  const advice=c.service||c.fixedFaq||c.task||key==='recover'?null:advice2(c);
   if(await gemma2.respond(c,u,advice)||!current()){
     if(current())state.pending='';
     return;
   }
+  if(c.service){serviceMenu(c.service,u);return;}
+  if(c.fixedFaq)delete state.dialog2;
   if(c.task||key==='recover'){taskMenu(c,u);return;}
   if(key==='protect'){
     say('เพื่อความปลอดภัย อย่าใส่รหัสผ่าน OTP หรือรหัสปลดล็อกในแชตนะครับ ถ้าจะเปิดผลที่เคยซื้อ ให้กรอกรหัสในช่องเปิดผลโดยตรง');
-    link(actions(),'เปิดรายงานเดิม',L.report,'pa-main','recover');return;
+    link(actions(),'เลือกบริการที่เคยซื้อ',purchases,'pa-main','recover');return;
   }
   state.pending='';
   if(key==='invalid'){
@@ -1426,6 +1555,7 @@ function clearChat(manual=true){
   if(manual){root.scrollIntoView({block:'nearest'});input.focus({preventScroll:true});}
 }
 function showQuestion(q,c){
+  if(c.service)return c.service.choose?'เปิดรายการเดิม':c.service.paid?'ซื้อแล้ว อยากใช้สิทธิ์เดิม':'ขอรายละเอียดบริการ';
   if(['protect','idcard','bank','pin','invalid'].includes(c.key)||/\d{6,}/.test(c.q.replace(/\D/g,''))&&!c.phones.length)return 'ข้อความที่มีตัวเลขหรือข้อมูลส่วนตัว';
   if(c.task)return ({start:'พาฉันทีละขั้น',track:'ติดตามซิม',staff:'ขอให้เจ้าหน้าที่ช่วย',guide:'กรอกข้อมูลทีละข้อ',pending:'ตรวจรายการหลังโอน',linked:'เคยผูก LINE',unsure:'จำไม่ได้ว่าผูก LINE ไหม',proof:'ใช้หลักฐานเดิม'})[c.task]||'เปิดรายงานเดิม';
   if(c.fields)return tools[c.key][0];

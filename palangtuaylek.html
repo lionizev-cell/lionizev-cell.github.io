@@ -1,7 +1,28 @@
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<script>
+// Clean existing bookmarks before subresources load. Only the original form consumes the old values.
+const takeLegacy30=(()=>{
+ let old=null;
+ try {
+   const url=new URL(location.href);
+   if((location.protocol==="https:" || !/(^|\.)palangtuaylek\.com$/.test(location.hostname))
+      && ["r","ph","d","u","phone","bank","idcard"].some(k=>url.searchParams.has(k))){
+     old=new URLSearchParams(url.search);
+     for(const key of [...url.searchParams.keys()]){
+       if(!/^(utm_source|utm_campaign|utm_medium|utm_content|src|guide|engine|work|app|notrack|v)$/.test(key))url.searchParams.delete(key);
+     }
+     history.replaceState(history.state,"",url.pathname+url.search+url.hash);
+   }
+ }catch(_){}
+ return kind=>{
+   if(!old||(old.has("r")?"report":"form")!==kind)return new URLSearchParams(location.search);
+   const q=old;old=null;return q;
+ };
+})();
+</script>
 <script>
 const r399Ticket=(()=>{const m=/^#r399[.]([a-f0-9]{48}|error)$/.exec(location.hash);
  if(!m)return "";try{history.replaceState(null,"",location.pathname+"#return-report")}catch(_){}return m[1]})();
@@ -837,6 +858,28 @@ body:has(#r399Code:not([hidden])) #paybar,body:has(#r399Code:not([hidden])) #res
 body.pr .r399Tools,body.pr #r399Code,.plk-app .r399Tools,.plk-app #r399Code{display:none!important}
 @media print{.r399Tools,#r399Code,.codekeep,.nextph,.reopen,.r399private{display:none!important}}
 </style>
+<script>
+function carry30(to,fields){
+  try{
+    if(new URL(to,location.href).origin!==location.origin)return to;
+    sessionStorage.setItem('plk_to_'+to,JSON.stringify({fields,until:Date.now()+90000}));
+    return to+'?from=chart';
+  }catch(_){return to}
+}
+function receive30(q){
+  try{
+    if(q.get('from')!=='chart'||window!==top)return q;
+    const key='plk_to_'+location.pathname.split('/').pop();
+    const raw=sessionStorage.getItem(key);sessionStorage.removeItem(key);
+    history.replaceState(history.state,'',location.pathname+location.hash);
+    if(!raw)return q;
+    const data=JSON.parse(raw);
+    if(!Number.isFinite(data.until)||data.until<=Date.now()||data.until>Date.now()+90000)return q;
+    for(const k of ['d','t','p','ph'])if(typeof data.fields[k]==='string')q.set(k,data.fields[k].slice(0,64));
+  }catch(_){}
+  return q;
+}
+</script>
 </head>
 <body>
 <svg class="sksvg" aria-hidden="true" focusable="false"><defs><symbol id="k-menu" viewBox="0 0 24 24"><path d="M3 5.5H21M3 12H21M3 18.5H21"/></symbol><symbol id="k-close" viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></symbol><symbol id="k-chat" viewBox="0 0 24 24"><path d="M12 3C17.3 3 21.5 6.55 21.5 11.1C21.5 15.7 16.2 19.35 10.4 21L10.8 18.7C6 18.3 2.5 15.2 2.5 11S6.7 3 12 3ZM7.7 11H7.85 M11.95 11H12.1 M16.2 11H16.35"/></symbol><symbol id="k-check" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12ZM8 12L11 15L16.4 9.2"/></symbol><symbol id="k-arrow" viewBox="0 0 24 24"><path d="M3.5 12H20.5M13.5 5L20.5 12L13.5 19"/></symbol><symbol id="k-down" viewBox="0 0 24 24"><path d="M5 9L12 16L19 9"/></symbol><symbol id="k-user" viewBox="0 0 24 24"><path d="M15.9 7.1a3.9 3.9 0 1 1-7.8 0 3.9 3.9 0 1 1 7.8 0ZM4.5 21v-1.7a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6V21Z"/></symbol><symbol id="k-calendar" viewBox="0 0 24 24"><path d="M5 5H19Q21 5 21 7V19Q21 21 19 21H5Q3 21 3 19V7Q3 5 5 5ZM3 10H21M7 3V7M17 3V7M7.5 14H8M12 14H12.5M16.5 14H17M7.5 17H8M12 17H12.5"/></symbol><symbol id="k-lock" viewBox="0 0 24 24"><path d="M6 10H18Q20 10 20 12V19Q20 21 18 21H6Q4 21 4 19V12Q4 10 6 10ZM7.5 10V7A4.5 4.5 0 0 1 16.5 7V10M12 14V17"/></symbol><symbol id="k-work" viewBox="0 0 24 24"><path d="M5 7H19Q21 7 21 9V18Q21 20 19 20H5Q3 20 3 18V9Q3 7 5 7ZM8 7V5Q8 3 10 3H14Q16 3 16 5V7M3 11Q12 16 21 11M12 12.5V15"/></symbol><symbol id="k-money" viewBox="0 0 24 24"><path d="M20 9V7H5Q2 7 3.5 4.6L16 2.5V7M3 6V18Q3 20 5 20H20V16M21 10H16A3 3 0 0 0 16 16H21ZM16 13H16.3"/></symbol><symbol id="k-love" viewBox="0 0 24 24"><path d="M12 20.5L4 13A5.6 5.6 0 1 1 12 5.8A5.6 5.6 0 1 1 20 13Z"/></symbol><symbol id="k-star" viewBox="0 0 24 24"><path d="M11 3Q12 11 20 12Q12 13 11 21Q10 13 2 12Q10 11 11 3ZM19 2V7M16.5 4.5H21.5M19 17V21M17 19H21"/></symbol></defs></svg>
@@ -898,9 +941,10 @@ body.pr .r399Tools,body.pr #r399Code,.plk-app .r399Tools,.plk-app #r399Code{disp
       <p id="r399Note" hidden role="status"></p>
       <div id="r399List"></div>
       <button type="button" class="ghost" id="r399Manual">มีรหัสเปิดรายงาน 6 หลัก</button>
+      <a class="flink plk-hide" href="my-purchases.html">ของที่ฉันซื้อ · อีบุ๊ก ดวง และบริการอื่น</a>
       <details class="r10Help"><summary>ซื้อบริการอื่น หรือได้รับผลแถมจากซิม</summary>
         <p>ซื้อซิมในสต็อก รับผลแถมทาง LINE หากซื้อชื่อ ดวงคู่ หรือบริการอื่น ให้เปิดผลที่หน้าบริการเดิม</p>
-        <a href="/#services">เลือกบริการที่เคยซื้อ</a>
+        <a href="my-purchases.html">เลือกบริการที่เคยซื้อ</a>
         <a href="https://lin.ee/TJ05Mnd" target="_blank" rel="noopener noreferrer">ติดต่อเรื่องผลแถมจากซิม</a>
       </details>
       <a class="flink" href="https://lin.ee/TJ05Mnd" target="_blank" rel="noopener noreferrer">ไม่มีรหัสหรือสลิป ให้ผู้ดูแลช่วยตรวจ</a>
@@ -5336,7 +5380,7 @@ function codeTry(btId,inId,erId,key,opt,ok){const c=normDigits($(inId).value),e=
   const bk=typeof bundleKey==="function"?bundleKey():"";
   PLKPAY.check(String(key),c,Object.assign({alt:bk?[bk]:[]},opt||{}))
     .catch(()=>({ok:false,msg:"เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่ หรือทักไลน์มาได้เลยครับ"}))
-    .then(j=>{b.disabled=false;b.textContent=t0;if(j&&j.ok){ok(j);return;}
+    .then(j=>{if(!b.isConnected)return;b.disabled=false;b.textContent=t0;if(j&&j.ok){ok(j);return;}
       e.textContent=(j&&j.msg)||"รหัสไม่ถูกต้อง ตรวจสอบอีกครั้ง หรือทักไลน์มาได้เลยครับ";e.hidden=false;});}
 // 399 ต่อ 1 พื้นดวง: ดวงเดิม (วันเวลาเกิดและเพศเดิม) ตรวจได้ 5 เบอร์ภายใน 30 วัน ในเครื่องเดิม
 const CP_KEY="plk_chartpass", CP_N=5, CP_DAYS=30;
@@ -5397,7 +5441,7 @@ function adminRender(){
   let stLoaded=false;
   const show=k=>{TABS.forEach(([t])=>{const on=t===k;$("admt-"+t).setAttribute("aria-selected",on);$("admp-"+t).hidden=!on;});try{sessionStorage.setItem("plk_admt",k);}catch(e){}
     if(k==="stats"&&!$("admled"))$("admp-stats").insertAdjacentHTML("afterbegin",`<p class="para" id="admled" style="margin:0 0 10px"><a class="flink" href="${CONFIG.club}/" target="_blank" rel="noopener">เปิดบัญชียอดขายและลิงก์โพสต์ ที่แท็บยอดขายในคลับ</a></p>`);
-    if(k==="stats"&&!stLoaded){stLoaded=true;admStatsUI();}};
+    if(k==="stats"&&!stLoaded){stLoaded=true;mountReceipts30();admStatsUI();}};
   window.admShow=show;
   el.querySelectorAll("[data-admt]").forEach(b=>b.onclick=()=>show(b.dataset.admt));
   const ownUI=()=>{const o=isOwner();$("ownst").innerHTML=o?"<b>เปิดอยู่ในเครื่องนี้</b> วิเคราะห์เบอร์ไหนก็เห็นผลเจาะลึกทันที และไม่ถูกนับในสถิติ":"ปิดอยู่ เครื่องนี้เห็นหน้าเว็บเหมือนลูกค้า";$("owntog").textContent=o?"ปิดโหมดเจ้าของ (ดูแบบลูกค้า)":"เปิดโหมดเจ้าของในเครื่องนี้";};
@@ -6784,8 +6828,10 @@ opt($("mi"),Array.from({length:60},(_,i)=>[i,pad(i)]));
 opt($("prov"),PROV.map((p,i)=>[i,p[0]]));
 
 $("notime").onchange=()=>{$("hh").disabled=$("mi").disabled=$("notime").checked;};
-opt($("dd2"),Array.from({length:31},(_,i)=>[i+1,i+1]));opt($("mm2"),MONTHS.map((m,i)=>[i+1,m]));opt($("yy2"),Array.from({length:2569-2480+1},(_,i)=>[2569-i,2569-i]));
-opt($("hh2"),Array.from({length:24},(_,i)=>[i,pad(i)]));opt($("mi2"),Array.from({length:60},(_,i)=>[i,pad(i)]));opt($("prov2"),PROV.map((p,i)=>[i,p[0]]));$("yy2").value="2535";
+opt($("dd2"),Array.from({length:31},(_,i)=>[i+1,i+1]));opt($("mm2"),MONTHS.map((m,i)=>[i+1,m]));opt($("yy2"),[...$("yy").options].filter(o=>o.value).map(o=>[o.value,o.value]));
+opt($("hh2"),Array.from({length:24},(_,i)=>[i,pad(i)]));opt($("mi2"),Array.from({length:60},(_,i)=>[i,pad(i)]));opt($("prov2"),PROV.map((p,i)=>[i,p[0]]));
+function choose30(sel){sel.add(new Option("เลือก…",""),0);sel.value="";}
+["dd2","mm2","yy2","sex2","hh2","mi2","prov2"].forEach(id=>choose30($(id)));
 $("notime2").onchange=()=>{$("hh2").disabled=$("mi2").disabled=$("notime2").checked;};
 
 // เด็กอายุต่ำกว่า 15 ปีไม่อ่านตามอาชีพ / ผู้ชายที่พิมพ์แม่บ้าน เรียกว่าพ่อบ้าน
@@ -6830,7 +6876,33 @@ const MODES={
  card:{btn:"ดูสีนามบัตรของฉัน",title:"นามบัตรมงคล ใช้สีตามพื้นดวงของคุณ"},
  logo:{btn:"ดูโลโก้มงคลของฉัน",title:"โลโก้มงคล ออกแบบตามพื้นดวงเจ้าของกิจการ"},
  spack:{btn:"ดูแพ็กเปิดร้านของฉัน",title:"แพ็กเปิดร้านมงคล ตามพื้นดวงเจ้าของกิจการ"}};
+// Each context keeps its own draft in this page only. Never store a business opening or a child as the returning customer.
+const drafts30=new Map(), dir30=new Map();
+function owner30(m){return m==="biz"||m==="baby"?m:"person"}
+function swap30(before,after){
+  const a=owner30(before), b=owner30(after);
+  if(before!==after){
+    if(before==="house"||before==="shop")dir30.set(before,$("hdir").value);
+    $("hdir").value=dir30.get(after)||"";
+    const bar=$("paybar");if(bar)bar.style.display="none";
+    const status=$("plkChange");if(status)status.hidden=true;
+  }
+  if(a===b)return;
+  const fields=["nick","sex","fname","lname","job","dd","mm","yy","hh","mi","notime","prov"];
+  const draft={};for(const id of fields)draft[id]=id==="notime"?$(id).checked:$(id).value;
+  drafts30.set(a,draft);
+  const target=drafts30.get(b)||{};
+  for(const id of fields){
+    if(id==="notime")$(id).checked=!!target[id];
+    else $(id).value=target[id]||"";
+  }
+  $("fname").autocomplete=b==="biz"?"off":"given-name";
+  $("lname").autocomplete=b==="baby"?"off":"family-name";
+  $("nick").autocomplete=b==="person"?"nickname":"off";
+  $("notime").onchange();jobHint();
+}
 function setMode(m,init){if(/^(pin|wall|card|logo|spack)$/.test(m)&&document.documentElement.classList.contains("plk-app"))m="phone";
+  if(!init)swap30(MODE,m);
   MODE=m;document.documentElement.classList.toggle("kid",m==="baby");{const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=m==="baby"?"#ffeef2":"#0b0907";}{let k=document.getElementById("kidpg");if(m==="baby"&&!k){k=document.createElement("style");k.id="kidpg";k.textContent="@page{background:#fff}";document.head.appendChild(k);}else if(m!=="baby"&&k)k.remove();}{const L=document.querySelector(".skintro .lead");if(L){if(!L.dataset.t)L.dataset.t=L.textContent;L.textContent=m==="baby"?"ใส่วันเวลาเกิดกับนามสกุล ผมเลือกชื่อที่เข้ากับดวงลูกให้ฟรี 1 ชื่อ":L.dataset.t;}}
   document.querySelectorAll(".modetabs button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.m===m);if(b.dataset.m===m){try{const r=b.parentElement;r.scrollTo({left:b.offsetLeft-r.offsetLeft-12,behavior:init?"auto":"smooth"});}catch(e){}}});
   document.querySelectorAll("[data-show]").forEach(el=>{el.hidden=!el.dataset.show.split(" ").includes(m);});
@@ -6872,7 +6944,54 @@ const KIND={
  house:{name:"บ้านเลขที่",lead:"บ้านเลขที่คือพลังของที่อยู่อาศัย ส่งผลกับความสงบในบ้าน ความสัมพันธ์ของคนในครอบครัว การเงินที่ไหลเข้าออกบ้าน และสุขภาพของคนที่อยู่ หลักการอ่านคือรวมทุกตัวเลข รวมเลขหลังเครื่องหมาย / ด้วย แล้วอ่านคู่เลขที่อยู่ติดกัน โดยเลขท้ายส่งผลแรงที่สุด",tail:"เลขท้ายบ้านเลขที่"},
  bank:{name:"เลขบัญชีธนาคาร",lead:"เลขบัญชีธนาคารคือเลขที่เงินเข้าออกทุกวัน ส่งผลเรื่องการเงิน การเก็บเงิน และเงินที่ไหลเข้ามา คนค้าขายออนไลน์ที่ให้ลูกค้าโอนเข้าบัญชียิ่งควรดู หลักการอ่านคือรวมทุกตัวเลข แล้วอ่านคู่เลขที่อยู่ติดกัน โดยช่วงท้ายส่งผลแรงที่สุด",tail:"คู่ท้ายเลขบัญชี"},
  idcard:{name:"เลขบัตรประชาชน",lead:"เลขบัตรประชาชนเป็นเลขประจำตัวที่ติดตัวไปตลอดชีวิตและเปลี่ยนไม่ได้ จึงบอกพลังพื้นฐานที่ติดตัวเรามา การอ่านมีไว้เพื่อรู้จุดแข็งจุดอ่อน แล้วใช้เบอร์มือถือ ชื่อ หรือทะเบียนรถช่วยเสริมส่วนที่ขาด หลักการอ่านคือรวมทั้ง 13 หลักเป็นผลรวม และอ่านคู่เลขที่อยู่ติดกัน โดยให้น้ำหนักหลักที่ 9 ถึง 13 เป็นหลัก คู่ท้ายบัตรส่งผลแรงที่สุด ส่วนหลักที่ 1 ถึง 8 เป็นรหัสประเภทบุคคลและพื้นที่ที่ออกเลข คนเกิดที่เดียวกันจึงมักได้เลขชุดนี้คล้ายกัน ผมนับให้ส่งผลน้อย",tail:"คู่ท้ายบัตร"}};
+// Input normalization only. Never silently score just the first fragment of an address.
+function digits30(v){return String(v||"").replace(/[๐-๙]/g,c=>String(c.charCodeAt(0)-3664))}
+document.addEventListener("input",e=>{
+  const el=e.target;
+  if(e.isComposing||!el.matches?.('input[type="tel"],input[inputmode="numeric"],#plate,#house,#shop,#ncmpin,#libq,#triq,#snum')||!/[๐-๙]/.test(el.value))return;
+  const a=el.selectionStart,b=el.selectionEnd;el.value=digits30(el.value);
+  if(a!=null)el.setSelectionRange(a,b);
+},true);
+function validDay30(d,m,y,allowPlanned){
+  const dt=new Date(Date.UTC(y,m-1,d));
+  return y>=1937&&dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d&&(allowPlanned||+dt<=Date.now()+25200000);
+}
 function readMode(){
+  const planned=MODE==="biz"||MODE==="baby";
+  const need=([...(MODE==="biz"?[]:["sex"]),"dd","mm","yy",...($("notime").checked?[]:["hh","mi"]),"prov"]).find(k=>$(k).value==="");
+  if(need)return {error:MODE==="biz"?"เลือกวัน เวลา และจังหวัดที่เปิดร้านให้ครบ หรือเลือกไม่ทราบเวลาเปิดร้าน":"เลือกข้อมูลเกิดให้ครบ ถ้าจำเวลาไม่ได้ ให้เลือกไม่ทราบเวลาเกิด"};
+  if(!validDay30(+$("dd").value,+$("mm").value,+$("yy").value-543,planned))
+    return {error:MODE==="biz"?"วันเปิดร้านนี้ไม่มีในปฏิทิน":"ตรวจวันเดือนปีเกิดอีกครั้ง เลือกวันที่มีจริงในปฏิทินและไม่เกินวันนี้"};
+  if(MODE==="love"){
+    const req=["sex2","dd2","mm2","yy2",...($("notime2").checked?[]:["hh2","mi2"]),"prov2"];
+    const miss=req.find(k=>$(k).value==="");
+    if(miss){$(miss).focus();return {error:"เลือกข้อมูลของคนที่ 2 ให้ครบ ถ้าจำเวลาไม่ได้ ให้เลือกไม่ทราบเวลาเกิด"}}
+    if(!validDay30(+$("dd2").value,+$("mm2").value,+$("yy2").value-543,false))
+      return {error:"เลือกวันเกิดของคนที่ 2 ที่มีจริงในปฏิทินและไม่เกินวันนี้"};
+  }
+  if(MODE==="house"){
+    for(const row of $("hsppl").querySelectorAll(".hsp")){
+      const field=c=>row.querySelector("."+c).value;
+      if(!field("hs")||!validDay30(+field("hd"),+field("hm"),+field("hy")-543,false))
+        return {error:"ตรวจเพศและวันเกิดของคนในบ้านให้ครบ หากไม่ต้องการเทียบ ให้กดลบคนนี้"};
+    }
+  }
+  if(["plate","house","shop","bank","idcard","cmp"].includes(MODE)){
+    const ids=MODE==="cmp"?["phone","phone2"]:[MODE];
+    for(const id of ids){
+      const s=digits30($(id).value).trim();$(id).value=s;
+      if(id==="plate"&&!/^[ก-ฮ0-9\s-]+$/.test(s))return {error:"กรอกเฉพาะตัวอักษรไทยและเลขทะเบียน เช่น 1กข 2345"};
+      if(["house","shop"].includes(id)&&!/^\d+(?:\s*\/\s*\d+)?$/.test(s))return {error:"ใช้เลขชุดเดียวหรือคั่นด้วย / หนึ่งครั้ง เช่น 123/45 หากมีขีดหรือหลายส่วน กรุณาตรวจรูปแบบก่อนคำนวณ"};
+      if(["idcard","bank"].includes(id)&&!/^[0-9\s-]+$/.test(s))return {error:"ใช้เฉพาะตัวเลข เว้นวรรคหรือใส่ขีดได้"};
+      if(MODE==="cmp"&&!/^\+?[\d\s()-]+$/.test(s))return {error:"ตรวจเบอร์ทั้งสองอีกครั้ง ใช้ตัวเลขหรือ +66 ได้"};
+    }
+  }
+  if(["name","baby","biz"].includes(MODE)){
+    for(const id of MODE==="baby"?["lname"]:MODE==="biz"?["fname"]:["fname","lname"]){
+      const name=$(id).value.trim();
+      if(name&&(!/[ก-ฮ]/.test(name)||nameCalc(name).unk.length))return {error:"กรอกชื่อหรือนามสกุลเป็นภาษาไทยโดยไม่ใส่ตัวเลขหรือเครื่องหมายพิเศษ เพื่อให้อ่านได้ครบทุกตัว"};
+    }
+  }
   const d=+$("dd").value,m=+$("mm").value,y=+$("yy").value-543;
   const dt=new Date(Date.UTC(y,m-1,d));
   if(dt.getUTCMonth()!==m-1) return {error:"วันที่นี้ไม่มีในปฏิทิน ลองเช็กวันและเดือนเกิดอีกครั้ง"};
@@ -6883,7 +7002,7 @@ function readMode(){
   if(MODE==="plate"){ const t=$("plate").value.replace(/\s+/g,""); const L=[...t].filter(c=>/[ก-ฮ]/.test(c)); const D=[...t].filter(c=>/\d/.test(c)).map(Number);
     if(!D.length||!L.length) return {error:"ใส่ทะเบียนรถให้มีทั้งตัวอักษรและตัวเลข เช่น 1กข 2345"}; inp.plate=t; inp.letters=L; inp.digits=D; }
   if(MODE==="house"||MODE==="shop"){ const t=$(MODE).value.trim().replace(/[๐-๙]/g,c=>String("๐๑๒๓๔๕๖๗๘๙".indexOf(c))); const D=[...t].filter(c=>/\d/.test(c)).map(Number);
-    if(D.length<1) return {error:MODE==="shop"?"ใส่เลขที่ร้าน เช่น 88/9":"ใส่บ้านเลขที่ เช่น 123/45"}; inp.house=t; inp.digits=D; inp.hdir=($("hdir")||{}).value||""; inp.hparts=hsParse(t); if(!inp.hparts.length) inp.hparts=[D]; }
+    if(D.length<1) return {error:MODE==="shop"?"ใส่เลขที่ร้าน เช่น 88/9":"ใส่บ้านเลขที่ เช่น 123/45"}; inp.house=t; inp.digits=D; inp.hdir=($("hdir")||{}).value||""; inp.hparts=hsParse(t); if(!inp.hparts.length)return {error:"ตรวจรูปแบบเลขที่อีกครั้ง เช่น 123/45"}; }
   if(MODE==="biz"){ if(!/[ก-ฮ]/.test(inp.fname)) return {error:"ใส่ชื่อร้านหรือชื่อบริษัทเป็นภาษาไทย"}; inp.lname=""; }
   if(MODE==="cmp"){ const nz=v=>{let p=v.replace(/\D/g,"");if(p.length===11&&p.startsWith("66"))p="0"+p.slice(2);return p;}; inp.p1=nz($("phone").value); inp.p2=nz($("phone2").value);
     if(!/^0\d{9}$/.test(inp.p1)||!/^0\d{9}$/.test(inp.p2)) return {error:"ใส่เบอร์มือถือ 10 หลักให้ครบทั้ง 2 เบอร์"}; if(inp.p1===inp.p2) return {error:"ใส่เบอร์ที่ต่างกัน 2 เบอร์"}; }
@@ -7156,7 +7275,7 @@ function bindNamePay(inp,key,open){
     $("nslipfile").onchange=()=>{const f=$("nslipfile").files[0];$("nslipname").textContent=f?f.name:"แตะเพื่อเลือกรูปสลิป";$("nslipgo").disabled=!f;$("nslipst").textContent="";};
     $("nslipgo").onclick=async()=>{const f=$("nslipfile").files[0];if(!f)return;const st=$("nslipst"),btn=$("nslipgo");btn.disabled=true;st.style.color="";st.textContent="กำลังตรวจสลิป รอสักครู่...";
       try{const b64=await slipToBase64(f);let j;
-        j=await thunderCheck(b64,key);
+        if(!btn.isConnected)return; j=await thunderCheck(b64,key);if(!btn.isConnected)return;
         if(j.ok&&j.code===unlockCode(key)){st.style.color="var(--good)";st.textContent="ตรวจสลิปผ่านแล้ว ขอบคุณครับ รหัสปลดล็อกของคุณคือ "+j.code+" (เก็บไว้ใช้เปิดดูอีกครั้ง)";$("nucode").value=j.code;markUnlocked(key);cntHit("slip-ok");cntHit("pay-name");open(true);}
         else{slipFail(st,j,"nucode");btn.disabled=!!j.code;}
       }catch(err){st.style.color="var(--bad)";st.textContent="ตอนนี้ตรวจสลิปไม่ได้ ส่งสลิปทางไลน์ได้เลยครับ";btn.disabled=false;}};
@@ -7169,11 +7288,10 @@ function bindNamePay(inp,key,open){
 
 // ===== บันทึกผลวิเคราะห์ 399 เป็น PDF (รองรับเบราว์เซอร์ในแอป Facebook LINE IG) =====
 function inAppBrowser(){const u=navigator.userAgent||"";return /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|KAKAOTALK|MicroMessenger|TikTok|musical_ly|Bytedance/i.test(u)||(/Android/i.test(u)&&/; wv\)/.test(u));}
-function pdfLink(kind){const q=new URLSearchParams(),v=id=>$(id)?$(id).value:"";
-  q.set("r",kind);["dd","mm","yy","hh","mi","prov","sex","fname","lname","nick","job","phone","rkact","rkmon","nick2","sex2","dd2","mm2","yy2","hh2","mi2","prov2","house","shop","plate","bank","hdir"].forEach(id=>{const x=v(id);if(x!=="")q.set(id,x);});
-  if($("notime").checked)q.set("notime","1"); if($("notime2").checked)q.set("notime2","1");
-  try{const key=pdfKeyOf(kind);const uc=key&&unlockCode(key);if(uc)q.set("u",uc);}catch(e){}
-  return location.origin+location.pathname+"?"+q.toString();}
+function pdfLink(kind){
+  const m={phone:"#return-report",name:"?m=name",rk:"?m=rk",love:"?m=love",house:"?m=house",shop:"?m=shop",plate:"?m=plate",bank:"?m=bank",baby:"?m=baby",idcard:"?m=idcard"};
+  return location.origin+location.pathname+(Object.prototype.hasOwnProperty.call(m,kind)?m[kind]:"");
+}
 function pdfKeyOf(k){const i=readFormLoose();if(typeof NUMK!=="undefined"&&NUMK[k])return numKey(i);if(k==="name"||k==="baby")return nameKey(i);if(k==="rk")return rkKey(i);if(k==="love"){const B2={d:+$("dd2").value,m:+$("mm2").value,y:+$("yy2").value-543};return lvKey(i,B2);}return i.phone;}
 const PDF_K={phone:["deep",1,"ผลวิเคราะห์เบอร์แบบละเอียด"],name:["ndeep",2,"ผลวิเคราะห์ชื่อแบบละเอียด"],rk:["xdeep",1,"ฤกษ์มงคลเฉพาะดวง"],love:["vdeep",1,"ดวงคู่แบบละเอียด"],house:["kdeep",1,"ผลวิเคราะห์บ้านเลขที่แบบละเอียด"],shop:["kdeep",1,"ผลวิเคราะห์เลขที่ร้านแบบละเอียด"],plate:["kdeep",1,"ผลวิเคราะห์ทะเบียนรถแบบละเอียด"],bank:["kdeep",1,"ผลวิเคราะห์เลขบัญชีแบบละเอียด"],baby:["zdeep",2,"รายชื่อมงคลสำหรับลูก"]};
 function readFormLoose(){const d=+$("dd").value,m=+$("mm").value,y=+$("yy").value-543;return {d,m,y,phone:$("phone").value.replace(/\D/g,"")};}
@@ -7181,14 +7299,14 @@ function readFormLoose(){const d=+$("dd").value,m=+$("mm").value,y=+$("yy").valu
 const REOPEN_K={deep:"phone",ndeep:"name",xdeep:"rk",vdeep:"love",kdeep:null,zdeep:"baby"};
 function reopenInject(){try{Object.keys(REOPEN_K).forEach(id=>{const el=$(id);if(!el||el.hidden||el.querySelector(".reopen"))return;const k=REOPEN_K[id]||MODE;if(!PDF_K[k])return;
   const u=el.querySelector("p.unlocked");if(!u)return;const box=document.createElement("div");box.className="reopen";
-  box.innerHTML=`<button type="button" class="ghost" data-reopen="${k}">คัดลอกลิงก์เปิดผลอีกครั้ง</button><p class="note" style="margin:6px 0 0">ลิงก์นี้อาจมีข้อมูลเกิดและรหัสเปิดผล เก็บไว้เป็นส่วนตัว ห้ามส่งต่อ</p>`;u.after(box);});}catch(e){}}
+  box.innerHTML=`<button type="button" class="ghost" data-reopen="${k}">คัดลอกทางเข้าเปิดผลเดิม</button><p class="note" style="margin:6px 0 0">ลิงก์นี้ไม่มีข้อมูลส่วนตัวหรือรหัส เมื่อเปลี่ยนเครื่องให้ใช้ข้อมูลเดิมและรหัสของบริการนี้ ไม่ต้องโอนซ้ำ</p>`;u.after(box);});}catch(e){}}
 try{new MutationObserver(()=>reopenInject()).observe($("result"),{subtree:true,childList:true,attributes:true,attributeFilter:["hidden"]});}catch(e){}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button[data-reopen]");if(!b)return;const url=pdfLink(b.dataset.reopen);
   const ok=()=>{b.textContent="คัดลอกลิงก์แล้ว วางเก็บไว้ในไลน์ได้เลย";};try{navigator.clipboard.writeText(url).then(ok,()=>fallback(url,ok));}catch(_){fallback(url,ok);}});
 function pdfHelp(btn,kind){let box=btn.parentNode.querySelector(".pdfhelp");if(box){box.hidden=!box.hidden;return;}
   const url=pdfLink(kind),and=/Android/i.test(navigator.userAgent||"");
   box=document.createElement("div");box.className="pdfhelp card";box.style.cssText="margin:10px 0 0;padding:14px";
-  box.innerHTML=`<p style="margin:0 0 8px"><b>แอปที่เปิดอยู่ตอนนี้ (เช่น Facebook หรือ LINE) บันทึก PDF ไม่ได้</b> ให้เปิดหน้านี้ใน ${and?"Chrome":"Safari"} ก่อน ผลวิเคราะห์ที่ปลดล็อกแล้วจะเปิดให้อัตโนมัติ ไม่ต้องจ่ายใหม่</p>${and?`<p style="margin:0 0 8px"><a class="btn" href="intent://${url.replace(/^https?:\/\//,"")}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(url)};end">เปิดใน Chrome</a></p>`:""}<p style="margin:0 0 8px"><button type="button" class="ghost pdfcp">คัดลอกลิงก์ ไปวางในเบราว์เซอร์</button> <span class="note pdfok" hidden>คัดลอกแล้ว</span></p><p class="note" style="margin:0">หรือกดปุ่มเมนูมุมขวาบนของแอป แล้วเลือก เปิดในเบราว์เซอร์ จากนั้นกดบันทึก PDF อีกครั้ง</p>`;
+  box.innerHTML=`<p style="margin:0 0 8px"><b>แอปที่เปิดอยู่ตอนนี้ (เช่น Facebook หรือ LINE) บันทึก PDF ไม่ได้</b> ให้เปิดหน้านี้ใน ${and?"Chrome":"Safari"} ก่อน ลิงก์เปิดหน้าบริการเท่านั้น โปรดเก็บรหัสไว้แล้วใช้ข้อมูลเดิมเพื่อเปิดผล ไม่ต้องโอนซ้ำ</p>${and?`<p style="margin:0 0 8px"><a class="btn" href="intent://${url.split("#")[0].replace(/^https?:\/\//,"")}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(url)};end">เปิดใน Chrome</a></p>`:""}<p style="margin:0 0 8px"><button type="button" class="ghost pdfcp">คัดลอกลิงก์ ไปวางในเบราว์เซอร์</button> <span class="note pdfok" hidden>คัดลอกแล้ว</span></p><p class="note" style="margin:0">หรือกดปุ่มเมนูมุมขวาบนของแอป แล้วเลือก เปิดในเบราว์เซอร์ จากนั้นกดบันทึก PDF อีกครั้ง</p>`;
   btn.insertAdjacentElement("afterend",box);
   box.querySelector(".pdfcp").onclick=()=>{const ok=()=>{box.querySelector(".pdfok").hidden=false;};try{navigator.clipboard.writeText(url).then(ok,()=>fallback(url,ok));}catch(e){fallback(url,ok);}};}
 function pdfPrint(kind){
@@ -7208,7 +7326,10 @@ function pdfPrint(kind){
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button[data-pdf]");if(!b)return;const k=b.dataset.pdf;
   if(inAppBrowser()||typeof window.print!=="function"){pdfHelp(b,k);return;} cntHit("pdf-"+k); pdfPrint(k);});
 // เปิดจากลิงก์บันทึก PDF: เติมฟอร์ม ปลดล็อก แล้ววิเคราะห์ให้เลย
-function pdfRestore(){try{const q=new URLSearchParams(location.search),k=q.get("r");if(!PDF_K[k])return;
+function pdfRestore(){try{const q=takeLegacy30("report"),k=q.get("r");if(!Object.prototype.hasOwnProperty.call(PDF_K,k))return;
+  const extra={phone:"phone fname lname job nick",name:"fname lname nick",rk:"rkact rkmon nick",love:"nick nick2 sex2 dd2 mm2 yy2 hh2 mi2 prov2 notime2",house:"house hdir nick",shop:"shop hdir nick",plate:"plate nick",bank:"bank nick",baby:"fname lname nick"};
+  const fields=new Set(("dd mm yy hh mi notime prov sex u "+(extra[k]||"")).split(" "));
+  for(const name of [...q.keys()])if(!fields.has(name))q.delete(name);
   const PM={name:"name",rk:"rk",love:"love",phone:"phone",house:"house",shop:"shop",plate:"plate",bank:"bank",baby:"baby"}[k];if(PM&&MODE!==PM)setMode(PM);
   ["dd","mm","yy","sex","prov","rkact","rkmon","sex2","dd2","mm2","yy2","prov2","hdir"].forEach(id=>{if(q.has(id)&&$(id)){$(id).value=q.get(id);$(id).dispatchEvent(new Event("change",{bubbles:true}));}});
   const nt=q.get("notime")==="1";if($("notime").checked!==nt){$("notime").checked=nt;$("notime").dispatchEvent(new Event("change",{bubbles:true}));}
@@ -7669,7 +7790,7 @@ function admUpdUI(){
 const CNT={ns:"palangtuaylek-lionizev",base:"https://abacus.jasoncameron.dev"};
 // Meta Pixel: ใส่เลข Pixel ที่ PLK_PIXEL แล้วจะเริ่มทำงาน ไม่นับเครื่องเจ้าของ
 const PLK_PIXEL="";
-const PX_PRICE={"pay-phone":399,"pay-name":399,"pay-rk":399,"pay-love":399,"pay-num":399,"pay-bundle":999,"pay-baby":399,"pay-pin":99,"pay-wall":99,"pay-horo":399,"pay-y2570":299,"pay-ebook":399};
+const PX_PRICE={"pay-phone":399,"pay-name":399,"pay-rk":399,"pay-love":399,"pay-num":399,"pay-bundle":999,"pay-baby":399,"pay-pin":99,"pay-wall":99,"pay-horo":399,"pay-pair":299,"pay-job":199,"pay-y2570":299,"pay-ebook":399};
 function pxEv(key){try{if(!PLK_PIXEL)return;
   if(!window.fbq){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",PLK_PIXEL);}
   if(key==="visit")fbq("track","PageView");
@@ -7814,13 +7935,108 @@ function funnelHooks(){
     const sg=$("slipgo"); if(sg) sg.addEventListener("click",()=>cntHit("f-slip-send"));
   }catch(e){}
 }
-const CNT_KEYS=[["home-quick","เช็กเบื้องต้นที่หน้าแรก"],["src-pair","เข้าจากหน้าคู่เลข"],["src-invite","เปิดจากลิงก์ที่แชร์"],["share-done","แชร์การ์ดผ่านเครื่อง"],["share-save","บันทึกการ์ด"],["invite-copy","คัดลอกลิงก์"],["ny70-open","เปิดหน้าจากแคมเปญปีใหม่"],["ny70-result","เปิดผลเบอร์จากแคมเปญปีใหม่"],["visit","คนเข้าเว็บ"],["src-ad","เข้าเว็บจากโฆษณา"],["src-page","เข้าเว็บจากลิงก์บนเพจ"],["src-cm","เข้าเว็บจากลิงก์ตอบคอมเมนต์"],["src-line","เข้าเว็บจากลิงก์ในไลน์"],["an-phone","วิเคราะห์เบอร์"],["an-name","วิเคราะห์ชื่อ"],["an-plate","ทะเบียนรถ"],["an-house","บ้านเลขที่"],["an-idcard","บัตรประชาชน"],["an-biz","ชื่อร้าน"],["an-cmp","เทียบเบอร์"],["an-rk","หาฤกษ์"],["an-love","ดวงคู่"],["an-bank","เลขบัญชี"],["an-shop","เลขที่ร้าน"],["an-today","สีมงคลวันนี้"],["an-baby","ตั้งชื่อลูก"],["an-dir","ทิศมงคล"],["an-chong","ปีชง"],["horo-visit","เข้าหน้าดูดวง"],["horo-read","ดูดวง (ผูกดวงแล้ว)"],["f-pay-view","ขั้นขาย: เห็นกล่อง 399"],["f-pay-jump","ขั้นขาย: กดไปกล่อง 399"],["f-paybar","ขั้นขาย: กดแถบลอยไปกล่อง 399"],["daily","กดดูสีมงคลวันนี้จากการ์ดลูกค้าเก่า"],["f-mid-cta-view","ขั้นขาย: เห็นกล่องข้อเสนอกลางหน้า"],["f-mid-cta-click","ขั้นขาย: กดปุ่มกล่องกลางหน้า"],["f-sticky-click","ขั้นขาย: กดแถบติดล่างจอ"],["f-scroll-50","ขั้นขาย: เลื่อนถึงครึ่งหน้าผล"],["ask-btn","กดปุ่มคำถามสำเร็จรูป"],["ask-line","ส่งคำถามให้อาจารย์ทางไลน์"],["f-top-cta","ขั้นขาย: กดปุ่มเจาะลึกใต้คะแนน"],["f-copyacc","ขั้นขาย: คัดลอกเลขบัญชี"],["f-slip-pick","ขั้นขาย: เลือกรูปสลิป"],["f-slip-send","ขั้นขาย: กดตรวจสลิป"],["slip-ok","ปลดล็อกด้วยสลิป รวมทุกแบบ"],["an-start","กดวิเคราะห์ (ทุกครั้ง)"],["an-err","กดวิเคราะห์แต่ข้อมูลไม่ครบหรือผิด"],["an-phone-u","วิเคราะห์เบอร์สำเร็จ (คนไม่ซ้ำต่อวัน)"],["f-pay-view-u","เห็นกล่อง 399 (คนไม่ซ้ำต่อวัน)"],["f-sum-view","แบบ B: เห็นกล่องสรุปใต้คะแนน"],["f-sample-view","เห็นตัวอย่างรายงานในกล่อง 399"],["f-checkout-view","เห็นช่องโอนเงิน (QR และเลขบัญชี)"],["f-checkout-view-u","เห็นช่องโอนเงิน (คนไม่ซ้ำต่อวัน)"],["f-copyacc-u","คัดลอกเลขบัญชี (คนไม่ซ้ำต่อวัน)"],["slip-ok-u","ปลดล็อกด้วยสลิป (คนไม่ซ้ำต่อวัน)"],["f-story-open","แบบ B: กดเปิดอ่านหัวข้อที่พับไว้"],["b-buy-click","แบบใหม่: กดปุ่มซื้อ 399"],["b-sample-click","แบบใหม่: กดดูตัวอย่าง"],["abb-an-phone","ทดลอง B: วิเคราะห์เบอร์"],["abb-f-checkout-view","ทดลอง B: เห็นช่องโอนเงิน"],["aba-f-checkout-view","ทดลอง A: เห็นช่องโอนเงิน"],["abb-f-sample-view","ทดลอง B: เห็นตัวอย่าง"],["aba-f-sample-view","ทดลอง A: เห็นตัวอย่าง"],["abb-f-pay-view","ทดลอง B: เห็นกล่อง 399"],["abb-f-copyacc","ทดลอง B: คัดลอกเลขบัญชี"],["abb-slip-ok","ทดลอง B: ปลดล็อกด้วยสลิป"],["aba-an-phone","ทดลอง A: วิเคราะห์เบอร์"],["aba-f-pay-view","ทดลอง A: เห็นกล่อง 399"],["aba-f-copyacc","ทดลอง A: คัดลอกเลขบัญชี"],["aba-slip-ok","ทดลอง A: ปลดล็อกด้วยสลิป"],["pay-phone","จ่ายเบอร์ 399"],["pay-name","จ่ายชื่อ 399"],["pay-rk","จ่ายฤกษ์ 399"],["pay-love","จ่ายดวงคู่ 399"],["pay-num","จ่ายตัวเลขละเอียด 399"],["pay-bundle","จ่ายแพ็กรวม 999"],["pay-baby","จ่ายตั้งชื่อลูก 399"],["pay-pin","จ่ายรหัสมงคล 99"],["an-pin","ดูรหัสมงคล"],["pay-wall","จ่ายวอลเปเปอร์ 99"],["card-line","นามบัตร กดส่ง LINE"],["logo-line","โลโก้ กดส่ง LINE"],["spack-line","แพ็กเปิดร้าน กดส่ง LINE"],["xsell","กดบริการแนะนำ"],["line-top","ส่งผลเบอร์ทาง LINE (ปุ่มใต้คะแนน)"],["stk-interest","กดสนใจเบอร์ในสต็อก"],["stk-match","หาเบอร์ที่เข้ากับดวงในหน้าสต็อก"],["stk-all","กดดูเบอร์ที่เข้ากับดวงทั้งหมด"],["an-wall","ดูวอลเปเปอร์"],["wall-gen","สร้างภาพวอลเปเปอร์"],["pay-horo","จ่ายดูดวงละเอียด 399"],["pay-y2570","จ่ายดวงปี 2570 299"],["pay-ebook","ซื้ออีบุ๊ก 399"],["ebook-visit","เข้าหน้าอีบุ๊ก"],["pdf-ebook","บันทึก PDF อีบุ๊ก"],["pdf-horo","บันทึก PDF ดูดวง"],["pdf-phone","บันทึก PDF เบอร์"],["pdf-name","บันทึก PDF ชื่อ"],["pdf-rk","บันทึก PDF ฤกษ์"],["pdf-love","บันทึก PDF ดวงคู่"],["line-paid","ลูกค้าที่จ่ายแล้วกดแอดไลน์"],["ask-phone","ทักถามก่อนซื้อ เบอร์"],["ask-name","ทักถามก่อนซื้อ ชื่อ"],["ask-rk","ทักถามก่อนซื้อ ฤกษ์"],["ask-love","ทักถามก่อนซื้อ ดวงคู่"],["ask-num","ทักถามก่อนซื้อ ตัวเลขละเอียด"],["ask-baby","ทักถามก่อนซื้อ ตั้งชื่อลูก"],["ai-ask","ถามเบอร์ผ่าน AI"],["share","บันทึกผลเป็นรูป"],["line","กดเปิด LINE"],["line-data","เปิด LINE หลังตรวจข้อความ"],["consign","ส่งฝากขายเบอร์"],["buy","ซื้อเบอร์ผ่านเว็บ (สลิปผ่าน)"]];
+const CNT_KEYS=[["home-quick","เช็กเบื้องต้นที่หน้าแรก"],["src-pair","เข้าจากหน้าคู่เลข"],["src-invite","เปิดจากลิงก์ที่แชร์"],["share-done","แชร์การ์ดผ่านเครื่อง"],["share-save","บันทึกการ์ด"],["invite-copy","คัดลอกลิงก์"],["ny70-open","เปิดหน้าจากแคมเปญปีใหม่"],["ny70-result","เปิดผลเบอร์จากแคมเปญปีใหม่"],["visit","คนเข้าเว็บ"],["src-ad","เข้าเว็บจากโฆษณา"],["src-page","เข้าเว็บจากลิงก์บนเพจ"],["src-cm","เข้าเว็บจากลิงก์ตอบคอมเมนต์"],["src-line","เข้าเว็บจากลิงก์ในไลน์"],["an-phone","วิเคราะห์เบอร์"],["an-name","วิเคราะห์ชื่อ"],["an-plate","ทะเบียนรถ"],["an-house","บ้านเลขที่"],["an-idcard","บัตรประชาชน"],["an-biz","ชื่อร้าน"],["an-cmp","เทียบเบอร์"],["an-rk","หาฤกษ์"],["an-love","ดวงคู่"],["an-bank","เลขบัญชี"],["an-shop","เลขที่ร้าน"],["an-today","สีมงคลวันนี้"],["an-baby","ตั้งชื่อลูก"],["an-dir","ทิศมงคล"],["an-chong","ปีชง"],["horo-visit","เข้าหน้าดูดวง"],["horo-read","ดูดวง (ผูกดวงแล้ว)"],["f-pay-view","ขั้นขาย: เห็นกล่อง 399"],["f-pay-jump","ขั้นขาย: กดไปกล่อง 399"],["f-paybar","ขั้นขาย: กดแถบลอยไปกล่อง 399"],["daily","กดดูสีมงคลวันนี้จากการ์ดลูกค้าเก่า"],["f-mid-cta-view","ขั้นขาย: เห็นกล่องข้อเสนอกลางหน้า"],["f-mid-cta-click","ขั้นขาย: กดปุ่มกล่องกลางหน้า"],["f-sticky-click","ขั้นขาย: กดแถบติดล่างจอ"],["f-scroll-50","ขั้นขาย: เลื่อนถึงครึ่งหน้าผล"],["ask-btn","กดปุ่มคำถามสำเร็จรูป"],["ask-line","ส่งคำถามให้อาจารย์ทางไลน์"],["f-top-cta","ขั้นขาย: กดปุ่มเจาะลึกใต้คะแนน"],["f-copyacc","ขั้นขาย: คัดลอกเลขบัญชี"],["f-slip-pick","ขั้นขาย: เลือกรูปสลิป"],["f-slip-send","ขั้นขาย: กดตรวจสลิป"],["slip-ok","ปลดล็อกด้วยสลิป รวมทุกแบบ"],["an-start","กดวิเคราะห์ (ทุกครั้ง)"],["an-err","กดวิเคราะห์แต่ข้อมูลไม่ครบหรือผิด"],["an-phone-u","วิเคราะห์เบอร์สำเร็จ (คนไม่ซ้ำต่อวัน)"],["f-pay-view-u","เห็นกล่อง 399 (คนไม่ซ้ำต่อวัน)"],["f-sum-view","แบบ B: เห็นกล่องสรุปใต้คะแนน"],["f-sample-view","เห็นตัวอย่างรายงานในกล่อง 399"],["f-checkout-view","เห็นช่องโอนเงิน (QR และเลขบัญชี)"],["f-checkout-view-u","เห็นช่องโอนเงิน (คนไม่ซ้ำต่อวัน)"],["f-copyacc-u","คัดลอกเลขบัญชี (คนไม่ซ้ำต่อวัน)"],["slip-ok-u","ปลดล็อกด้วยสลิป (คนไม่ซ้ำต่อวัน)"],["f-story-open","แบบ B: กดเปิดอ่านหัวข้อที่พับไว้"],["b-buy-click","แบบใหม่: กดปุ่มซื้อ 399"],["b-sample-click","แบบใหม่: กดดูตัวอย่าง"],["abb-an-phone","ทดลอง B: วิเคราะห์เบอร์"],["abb-f-checkout-view","ทดลอง B: เห็นช่องโอนเงิน"],["aba-f-checkout-view","ทดลอง A: เห็นช่องโอนเงิน"],["abb-f-sample-view","ทดลอง B: เห็นตัวอย่าง"],["aba-f-sample-view","ทดลอง A: เห็นตัวอย่าง"],["abb-f-pay-view","ทดลอง B: เห็นกล่อง 399"],["abb-f-copyacc","ทดลอง B: คัดลอกเลขบัญชี"],["abb-slip-ok","ทดลอง B: ปลดล็อกด้วยสลิป"],["aba-an-phone","ทดลอง A: วิเคราะห์เบอร์"],["aba-f-pay-view","ทดลอง A: เห็นกล่อง 399"],["aba-f-copyacc","ทดลอง A: คัดลอกเลขบัญชี"],["aba-slip-ok","ทดลอง A: ปลดล็อกด้วยสลิป"],["pay-phone","จ่ายเบอร์ 399"],["pay-name","จ่ายชื่อ 399"],["pay-rk","จ่ายฤกษ์ 399"],["pay-love","จ่ายดวงคู่ 399"],["pay-num","จ่ายตัวเลขละเอียด 399"],["pay-bundle","จ่ายแพ็กรวม 999"],["pay-baby","จ่ายตั้งชื่อลูก 399"],["pay-pin","จ่ายรหัสมงคล 99"],["an-pin","ดูรหัสมงคล"],["pay-wall","จ่ายวอลเปเปอร์ 99"],["card-line","นามบัตร กดส่ง LINE"],["logo-line","โลโก้ กดส่ง LINE"],["spack-line","แพ็กเปิดร้าน กดส่ง LINE"],["xsell","กดบริการแนะนำ"],["line-top","ส่งผลเบอร์ทาง LINE (ปุ่มใต้คะแนน)"],["stk-interest","กดสนใจเบอร์ในสต็อก"],["stk-match","หาเบอร์ที่เข้ากับดวงในหน้าสต็อก"],["stk-all","กดดูเบอร์ที่เข้ากับดวงทั้งหมด"],["an-wall","ดูวอลเปเปอร์"],["wall-gen","สร้างภาพวอลเปเปอร์"],["pay-horo","จ่ายดูดวงละเอียด 399"],["pay-pair","จ่ายสมพงษ์คู่ 299"],["pay-job","จ่ายดูอาชีพ 199"],["pay-y2570","จ่ายดวงปี 2570 299"],["pay-ebook","ซื้ออีบุ๊ก 399"],["ebook-visit","เข้าหน้าอีบุ๊ก"],["pdf-ebook","บันทึก PDF อีบุ๊ก"],["pdf-horo","บันทึก PDF ดูดวง"],["pdf-phone","บันทึก PDF เบอร์"],["pdf-name","บันทึก PDF ชื่อ"],["pdf-rk","บันทึก PDF ฤกษ์"],["pdf-love","บันทึก PDF ดวงคู่"],["line-paid","ลูกค้าที่จ่ายแล้วกดแอดไลน์"],["ask-phone","ทักถามก่อนซื้อ เบอร์"],["ask-name","ทักถามก่อนซื้อ ชื่อ"],["ask-rk","ทักถามก่อนซื้อ ฤกษ์"],["ask-love","ทักถามก่อนซื้อ ดวงคู่"],["ask-num","ทักถามก่อนซื้อ ตัวเลขละเอียด"],["ask-baby","ทักถามก่อนซื้อ ตั้งชื่อลูก"],["ai-ask","ถามเบอร์ผ่าน AI"],["share","บันทึกผลเป็นรูป"],["line","กดเปิด LINE"],["line-data","เปิด LINE หลังตรวจข้อความ"],["consign","ส่งฝากขายเบอร์"],["buy","ซื้อเบอร์ผ่านเว็บ (สลิปผ่าน)"]];
 let _CQ=Promise.resolve(),_CN=0;
 const CNT_GATE={ts:[],pause:0};
 /* abacus ให้ดึงได้ 30 ครั้งต่อ 10 วินาที ต่อเครื่อง จึงคุมจังหวะไม่ให้เกิน จะได้ไม่โดนบล็อก */
 async function cntSlot(){for(;;){const n=Date.now();if(n<CNT_GATE.pause){await new Promise(r=>setTimeout(r,CNT_GATE.pause-n));continue;}CNT_GATE.ts=CNT_GATE.ts.filter(t=>n-t<10600);if(CNT_GATE.ts.length<27){CNT_GATE.ts.push(n);return;}await new Promise(r=>setTimeout(r,10600-(n-CNT_GATE.ts[0])+30));}}
 async function cntGet(k,tries){for(let t=0;t<(tries||3);t++){try{await cntSlot();const ac=typeof AbortController!=="undefined"?new AbortController():null, to=ac?setTimeout(()=>ac.abort(),15000):0;const r=await fetch(`${CNT.base}/get/${CNT.ns}/${k}`,{cache:"no-store",signal:ac?ac.signal:undefined});clearTimeout(to);if(r.status===404)return 0;if(r.ok){const j=await r.json();return +j.value||0;}if(r.status===429){CNT_GATE.pause=Date.now()+3500;continue;}if(r.status>=500){await new Promise(s=>setTimeout(s,1200*(t+1)));continue;}return null;}catch(e){await new Promise(s=>setTimeout(s,800*(t+1)));}}return null;}
-const ST_MAIN=["visit","src-ad","src-page","src-cm","src-line","home-quick","an-phone","an-name","an-plate","an-house","an-idcard","an-biz","an-cmp","line","line-data","slip-ok","buy","an-phone-u","f-checkout-view-u","slip-ok-u","pay-phone","pay-name","pay-rk","pay-love","pay-num","pay-bundle","pay-horo","pay-y2570","pay-baby","pay-pin","pay-wall","pay-ebook"];
+const ST_MAIN=["visit","src-ad","src-page","src-cm","src-line","home-quick","an-phone","an-name","an-plate","an-house","an-idcard","an-biz","an-cmp","line","line-data","slip-ok","buy","an-phone-u","f-checkout-view-u","slip-ok-u","pay-phone","pay-name","pay-rk","pay-love","pay-num","pay-bundle","pay-horo","pay-pair","pay-job","pay-y2570","pay-baby","pay-pin","pay-wall","pay-ebook"];
+// Client counters are events, never an accounting ledger. Use only the
+// existing verified-slip log for reconciliation. No upload, lookup or writes.
+const saleLabels30={
+  "pay-phone":"วิเคราะห์เบอร์","pay-name":"วิเคราะห์ชื่อ","pay-rk":"ฤกษ์","pay-love":"ดวงคู่",
+  "pay-num":"ตัวเลขละเอียด","pay-bundle":"แพ็กรวม","pay-horo":"ดวงเต็ม","pay-pair":"สมพงษ์คู่",
+  "pay-job":"ดูอาชีพ","pay-y2570":"ดวงปี 2570","pay-baby":"ตั้งชื่อลูก","pay-pin":"รหัสมงคล",
+  "pay-wall":"วอลเปเปอร์","pay-ebook":"อีบุ๊ก"
+};
+function receiptSummary30(text){
+  // Columns from SHEET_NAME in Apps Script, optionally with a product column.
+  const rows=csvRows(text.replace(/^\uFEFF/,""));
+  const header=(rows.shift()||[]).map(x=>x.trim());
+  const column=name=>{const i=header.indexOf(name);if(i<0||header.lastIndexOf(name)!==i)throw Error("column");return i};
+  const ref=column("เลขอ้างอิงสลิป"),paid=column("ยอดในสลิป"),due=column("ยอดที่ต้องจ่าย"),state=column("ผล");
+  const product=header.findIndex(s=>["บริการ","สินค้า","ประเภทบริการ"].includes(s)),site=header.indexOf("เว็บ");
+  function satang(value){
+    const s=value.trim();
+    if(!/^(?:\d{1,9}|\d{1,3}(?:,\d{3}){1,2})(?:\.\d{1,2})?$/.test(s))return 0;
+    const [baht,fraction=""]=s.replace(/,/g,"").split(".");
+    return Number(baht)*100+Number(fraction.padEnd(2,"0"));
+  }
+  const labelFor=(row,amount)=>{
+    const code=(row[product]||"").trim().toLowerCase(),source=(row[site]||"").trim().toLowerCase();
+    const service=code||source;
+    const k=Object.keys(saleLabels30).find(k=>[k,k.slice(4),saleLabels30[k]].includes(service));
+    if(k&&PX_PRICE[k]*100===amount)return saleLabels30[k];
+    if(!code&&source==="sim20")return "ซิม";
+    if(!code&&source==="duang"){
+      if(amount===29900)return "ดวงปีหรือสมพงษ์คู่";
+      if(amount===39900)return "ดวงเต็ม";
+      if(amount===19900)return "ดูอาชีพ";
+    }
+    return "ไม่ระบุบริการ";
+  };
+  const receipts=new Map(),groups=new Map();
+  let skipped=0,duplicates=0,conflicts=0,total=0,count=0;
+  for(const row of rows){
+    if(!row.some(v=>v.trim()))continue;
+    if(row.length!==header.length||row[state].trim()!=="ผ่าน"){skipped++;continue}
+    const id=row[ref].trim().replace(/^'(?=[=+@-])/,"");
+    if(!id||id.length>140||/\s/.test(id)||/^(-|n\/a|null|undefined)$/i.test(id)){skipped++;continue}
+    const amount=satang(row[paid]),label=labelFor(row,amount);
+    if(!amount||amount!==satang(row[due])){receipts.set(id,null);skipped++;continue}
+    if(receipts.has(id)){
+      const old=receipts.get(id);
+      if(!old||old.amount!==amount||old.label!==label){receipts.set(id,null);conflicts++}
+      else duplicates++;
+    }else receipts.set(id,{amount,label});
+  }
+  for(const item of receipts.values()){
+    if(!item)continue;
+    const {amount,label}=item,entry=groups.get(label)||{label,count:0,sum:0};
+    total+=amount;if(!Number.isSafeInteger(total))throw Error("amount");
+    count++;entry.count++;entry.sum+=amount;groups.set(label,entry);
+  }
+  return {total,count,items:Array.from(groups.values()),skipped,duplicates,conflicts};
+}
+function mountReceipts30(){
+  const pane=$("admp-stats");
+  if(!pane||$("salesFile30"))return;
+  const box=document.createElement("details");box.className="libd";
+  box.innerHTML=`<summary>รวมยอดจากไฟล์สลิปที่ตรวจแล้ว</summary>
+    <p class="note">เลือกไฟล์ CSV จากตารางตรวจสลิปของร้าน นับเฉพาะแถวที่ระบุว่าผ่าน ยอดตรง และมีเลขอ้างอิง นับเลขเดิมครั้งเดียว ถ้ายอดขัดกันจะกันทั้งรายการไว้ให้ตรวจเอง</p>
+    <p class="note">ใช้เฉพาะคอลัมน์ ผล เลขอ้างอิงสลิป ยอดที่ต้องจ่าย และยอดในสลิป ใส่เว็บหรือบริการเพิ่มได้ ไม่ต้องใส่ชื่อผู้โอน อ่านในเครื่องโดยไม่ส่งไฟล์หรือบันทึกไว้</p>
+    <label for="salesFile30">เลือกไฟล์ CSV จากร้าน (UTF-8 ไม่เกิน 4 MB)</label>
+    <input type="file" id="salesFile30" accept=".csv,text/csv" style="max-width:100%">
+    <div id="salesOut30" aria-live="polite"></div>
+    <button type="button" class="ghost" id="salesClear30" hidden>ล้างผลรวม</button>`;
+  pane.insertBefore(box,$("admstats"));
+  const picker=$("salesFile30"),out=$("salesOut30"),clear=$("salesClear30");
+  let serial=0;
+  const reset=()=>{++serial;picker.value="";out.textContent="";clear.hidden=true};
+  clear.onclick=reset;
+  addEventListener("pagehide",reset);
+  const watch=new MutationObserver(()=>{if(pane.hidden||$("adminpage").hidden||$("admin").hidden)reset()});
+  for(const n of [pane,$("adminpage"),$("admin")])watch.observe(n,{attributes:true,attributeFilter:["hidden"]});
+  picker.onchange=async()=>{
+    const file=picker.files[0];reset();if(!file)return;
+    const ticket=serial;
+    if(file.size>4*1024*1024){out.textContent="ไฟล์ใหญ่เกิน 4 MB กรุณาแบ่งตามช่วงวันที่";return}
+    out.textContent="กำลังรวมยอดในเครื่อง";
+    try{
+      const data=new TextDecoder("utf-8",{fatal:true}).decode(await file.arrayBuffer());
+      if(ticket!==serial)return;
+      const s=receiptSummary30(data),money=n=>(n/100).toLocaleString("th-TH",{maximumFractionDigits:2});
+      // Only fixed labels and calculated numbers. Never display raw CSV fields.
+      out.innerHTML=`<h3>ยอดผ่านตามไฟล์ ${money(s.total)} บาท · ${s.count} รายการ</h3>
+        ${s.count?`<table class="admtb"><thead><tr><th>บริการ</th><th>รายการ</th><th>บาท</th></tr></thead>
+        <tbody>${s.items.map(g=>`<tr><td>${g.label}</td><td>${g.count}</td><td>${money(g.sum)}</td></tr>`).join("")}</tbody></table>`:""}
+        <p class="note">ข้าม ${s.skipped} แถว · ซ้ำ ${s.duplicates} แถว · ข้อมูลขัดกัน ${s.conflicts} ครั้ง</p>
+        <p class="note">รวมทุกวันที่ในไฟล์ ยังไม่หักเงินคืน โปรดเทียบกับบัญชีร้านก่อนปิดยอด</p>`;
+      clear.hidden=false;
+    }catch(_){if(ticket===serial)out.textContent="อ่านไฟล์ไม่ได้ กรุณาตรวจชื่อคอลัมน์และบันทึก CSV แบบ UTF-8 อีกครั้ง"}
+  };
+}
 let ST_RUN=0;
 async function admStatsUI(all){
   const run=++ST_RUN;
@@ -7839,17 +8055,23 @@ async function admStatsUI(all){
     const td=x=>`<td${x.old?' style="opacity:.45"':""}>${x.v??"-"}</td>`;
     const an=["an-phone","an-name","an-plate","an-house","an-idcard","an-biz","an-cmp"].map(V).reduce((a,b)=>[a[0]+b[0],a[1]+b[1]],[0,0]);
     const pc=(x,y)=>{if(!y)return "-";const p=x/y*100;return (p>=10?p.toFixed(0):p>=1?p.toFixed(1):p.toFixed(2))+"%";};const L=[V("line"),V("line-data")].reduce((a,b)=>[a[0]+b[0],a[1]+b[1]],[0,0]),S=V("slip-ok"),B=V("buy");
-    const P=[["pay-phone",399,"วิเคราะห์เบอร์ 399"],["pay-name",399,"วิเคราะห์ชื่อ 399"],["pay-rk",399,"ฤกษ์ 399"],["pay-love",399,"ดวงคู่ 399"],["pay-num",399,"ตัวเลขละเอียด 399"],["pay-bundle",999,"แพ็กรวม 999"],["pay-horo",399,"ดูดวงละเอียด 399"],["pay-y2570",299,"ดวงปี 2570 299"],["pay-baby",399,"ตั้งชื่อลูก 399"],["pay-pin",99,"รหัสมงคล 99"],["pay-wall",99,"วอลเปเปอร์ 99"],["pay-ebook",399,"อีบุ๊ก 399"]].map(([k,pr,l])=>{const v=V(k);return {l,pr,a:v[0],b:v[1]};});
-    const t0=P.reduce((x,p)=>x+p.a*p.pr,0),t1=P.reduce((x,p)=>x+p.b*p.pr,0),f=n=>n.toLocaleString("th-TH");
+    const P=Object.entries(saleLabels30).map(([k,label])=>{
+      const i=CNT_KEYS.findIndex(x=>x[0]===k);
+      const event=c=>{const item=cell(i,c);return item.v===null?"–":item.v.toLocaleString("th-TH")+(item.old?"*":"")};
+      return [label+" "+PX_PRICE[k],event(0),event(1)];
+    });
+    const f=n=>n.toLocaleString("th-TH");
     const VI=V("visit"),n0=k=>f(V(k)[0]),card=(t,v,w)=>`<div><span>${t}</span><b>${v}</b><small>ทั้งหมด ${w}</small></div>`;
     const tb=(h,L)=>`<table class="admtb"><thead><tr><th>${h}</th><th>วันนี้</th><th>ทั้งหมด</th></tr></thead><tbody>${L.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join("")}</tbody></table>`;
-    const kr=(k,t)=>{const v=V(k);return [t,f(v[0]),f(v[1])];}, sold=P.filter(p=>p.b), none=P.filter(p=>!p.b);
+    const kr=(k,t)=>{const v=V(k);return [t,f(v[0]),f(v[1])];};
     const A=V("an-phone-u"),K=V("f-checkout-view-u"),Z=V("slip-ok-u");
     const grp=k=>/^ab[ab]-/.test(k)?"การทดลองแบบ A กับ B":/^(f-|b-)/.test(k)?"ขั้นตอนก่อนซื้อ":/^ask-|^ai-ask/.test(k)?"คำถามจากลูกค้า":/^pdf-|^share|^invite|^src-invite/.test(k)?"บันทึกและแชร์":/^an-|^horo|^daily|^wall-gen/.test(k)?"การใช้บริการ":"อื่น ๆ";
     const G={};if(all)CNT_KEYS.forEach((x,i)=>{if(ST_MAIN.includes(x[0]))return;(G[grp(x[0])]=G[grp(x[0])]||[]).push([x[1],cell(i,0).v??"-",cell(i,1).v??"-"]);});
-    out.innerHTML=`<div class="admkpi">${card("คนเข้าเว็บวันนี้",f(VI[0]),f(VI[1]))}${card("วิเคราะห์วันนี้",f(an[0]),f(an[1]))}${card("ทักไลน์วันนี้",f(L[0]),f(L[1]))}${card("ยอดสลิปผ่านวันนี้",f(t0)+" บาท",f(t1)+" บาท")}</div>
-     <h3>ขายได้จากสลิปบนเว็บ</h3>${sold.length?tb("สินค้า",sold.map(p=>[p.l,f(p.a),f(p.b)])):""}<p class="note">${none.length?"ยังไม่มียอด: "+none.map(p=>p.l).join(", ")+"<br>":""}ไม่รวมรหัสที่คุณส่งเองทางไลน์ เบอร์ที่ซื้อผ่านเว็บ ${f(B[1])} ครั้ง</p>
-     <h3>จากวิเคราะห์ไปถึงจ่าย</h3>${tb("คนไม่ซ้ำต่อวัน",[["วิเคราะห์เบอร์สำเร็จ",f(A[0]),f(A[1])],["เห็นช่องโอนเงิน",f(K[0])+" ("+pc(K[0],A[0])+")",f(K[1])+" ("+pc(K[1],A[1])+")"],["จ่ายสำเร็จ",f(Z[0])+" ("+pc(Z[0],A[0])+")",f(Z[1])+" ("+pc(Z[1],A[1])+")"]])}
+    out.innerHTML=`<div class="admkpi">${card("คนเข้าเว็บวันนี้",f(VI[0]),f(VI[1]))}${card("วิเคราะห์วันนี้",f(an[0]),f(an[1]))}${card("ทักไลน์วันนี้",f(L[0]),f(L[1]))}${card("แจ้งสลิปผ่านวันนี้ (ครั้ง)",f(S[0]),f(S[1]))}</div>
+     <h3>จำนวนครั้งที่หน้าเว็บแจ้งว่าสลิปผ่าน</h3>
+     <p class="note">ตัวนับอาจซ้ำหรือตกหล่น ให้ใช้บัญชียอดขายหรือไฟล์สลิปด้านบนเมื่อต้องการยอดรับ ดวงเต็มก่อนแยกหมวดอาจรวมสมพงษ์คู่ไว้ด้วย</p>
+     ${tb("บริการและราคา (บาท)",P)}<p class="note">* ค่าจากครั้งก่อน · – ยังไม่มีข้อมูล · ซื้อซิมผ่านเว็บ ${f(B[1])} ครั้ง</p>
+     <h3>การใช้งานแต่ละขั้น</h3>${tb("เครื่องไม่ซ้ำต่อวัน",[["วิเคราะห์เบอร์สำเร็จ",f(A[0]),f(A[1])],["เห็นช่องโอนเงิน",f(K[0])+" ("+pc(K[0],A[0])+")",f(K[1])+" ("+pc(K[1],A[1])+")"],["แจ้งสลิปผ่านทุกบริการ",f(Z[0]),f(Z[1])]])}
      <h3>ลูกค้ามาจากไหน</h3>${tb("ช่องทาง",[kr("src-ad","โฆษณา"),kr("src-page","ลิงก์บนเพจ"),kr("src-cm","ลิงก์ตอบคอมเมนต์"),kr("src-line","ลิงก์ในไลน์"),kr("home-quick","เช็กเบอร์ที่หน้าแรก")])}
      ${all?`<h3>ตัวเลขละเอียด</h3>`+Object.entries(G).map(([g,x])=>`<details class="libd"><summary>${g} (${x.length})</summary>${tb("รายการ",x)}</details>`).join(""):`<button type="button" class="ghost" id="admstall">โหลดตัวเลขละเอียดทุกรายการ</button>`}`;
     if($("admstall"))$("admstall").onclick=()=>admStatsUI(true);};
@@ -8109,7 +8331,7 @@ function modeTabsInit(){
 $("f").addEventListener("submit",e=>{
   e.preventDefault(); if(!PLKPAY.isReady()){PLKPAY.ready.then(()=>{$("f").requestSubmit?$("f").requestSubmit():$("gobtn").click();});return;} window.__userRun=1; smpClear(); cntHit("an-start");
   const anOk=()=>{anHit(); if(MODE!=="baby") memSave();};
-  if(MODE!=="phone"){const mi=readMode();if(mi.error){$("err").textContent=mi.error;$("err").hidden=false;cntHit("an-err");return;}$("err").hidden=true;renderMode(mi);anOk();$("result").scrollIntoView({behavior:"smooth",block:"start"});return;}
+  if(MODE!=="phone"){if(typeof plkStage!=="undefined")plkStage.reset();const mi=readMode();if(mi.error){$("err").textContent=mi.error;$("err").hidden=false;cntHit("an-err");return;}$("err").hidden=true;renderMode(mi);plkStage.serviceReady();anOk();$("result").scrollIntoView({behavior:"smooth",block:"start"});return;}
   const inp=readForm();
   if(inp.error){$("err").textContent=inp.error;$("err").hidden=false;errFocus(inp.error);cntHit("an-err");return;}
   $("err").hidden=true;render(inp,analyze(inp),false);anOk();
@@ -9059,9 +9281,9 @@ function readMoreHtml(inp,r){
   }catch(e){return horoCard();}
 }
 const HORO_ART="https://claude.ai/artifact/Ewch7F88G3NEzKw6oDMjUe", HORO_URL=/github\.io$|palangtuaylek\.com$/.test(location.hostname)?"duang.html":"https://www.palangtuaylek.com/duang.html";
-function horoHref(){try{const y=+$("yy").value,m=+$("mm").value,d=+$("dd").value;if(!y||!m||!d)return HORO_URL;const p2=v=>String(v).padStart(2,"0");
+function horoHref(){try{if(MODE==="biz"||MODE==="baby")return HORO_URL;const y=+$("yy").value,m=+$("mm").value,d=+$("dd").value;if(!y||!m||!d)return HORO_URL;const p2=v=>String(v).padStart(2,"0");
   const q=new URLSearchParams({d:(y-543)+"-"+p2(m)+"-"+p2(d)});if(!$("notime").checked)q.set("t",p2(+$("hh").value)+":"+p2(+$("mi").value));
-  const pv=PROV[+$("prov").value];if(pv)q.set("p",pv[0]);const nk=($("nick")&&$("nick").value.trim())||"";if(nk)q.set("n",nk);return HORO_URL+"?"+q.toString();}catch(e){return HORO_URL;}}
+  const pv=PROV[+$("prov").value];if(pv)q.set("p",pv[0]);return carry30(HORO_URL,Object.fromEntries(q));}catch(e){return HORO_URL;}}
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a.horo");if(!a)return;a.href=horoHref();});
 function horoCard(){return `<section class="card"><h2>อยากรู้ดวงชะตาของคุณละเอียดกว่านี้</h2><p>ผูกดวงราศีจักรจากวันเวลาเกิดเดียวกัน ดูพื้นดวง ไพ่ทาโรต์ และดวงสมพงษ์คู่รัก ได้ที่เว็บดูดวงของเพจ</p><div class="btns"><a class="horo" href="${HORO_URL}">ไปดูดวงชะตา</a></div></section>`;}
 function shareBar(k){
@@ -10573,9 +10795,12 @@ if(/^#(buy|shop)/.test(location.hash)) buyDeep();
 // ===== จำข้อมูลผู้ใช้ไว้ในเครื่อง (localStorage) =====
 const MEMF=["nick","sex","fname","lname","job","dd","mm","yy","hh","mi","notime","prov"];
 function memDateOk(o){if(!o.dd||!o.mm||!o.yy)return false;const y=+o.yy-543,m=+o.mm,d=+o.dd,dt=new Date(Date.UTC(y,m-1,d));return dt.getUTCMonth()===m-1&&dt.getUTCDate()===d;}
-function memSave(){if(MODE==="phone"&&plk10Profile.guest)return;try{const o={};MEMF.forEach(k=>{const el=$(k);if(!el)return;o[k]=el.type==="checkbox"?el.checked:el.value;});if(!memDateOk(o)){delete o.dd;delete o.mm;delete o.yy;}localStorage.setItem("plk_mem",JSON.stringify(o));$("memnote").hidden=false;}catch(e){}}
+function memSave(){if(owner30(MODE)!=="person"||plk10Profile.guest)return;try{const o={};MEMF.forEach(k=>{const el=$(k);if(!el)return;o[k]=el.type==="checkbox"?el.checked:el.value;});if(!memDateOk(o)){delete o.dd;delete o.mm;delete o.yy;}localStorage.setItem("plk_mem",JSON.stringify(o));$("memnote").hidden=false;}catch(e){}}
 // ล้างฟอร์มและผลวิเคราะห์ในหน้า ไม่ลบสิทธิ์รายงานที่จ่ายแล้ว (plk_rc plk_codes plk_pass อยู่ครบ)
 function plkClearForm(){try{
+  drafts30.clear();dir30.clear();$("hdir").value="";$("hsppl").replaceChildren();$("hsadd").hidden=false;
+  for(const id of ["nick2","sex2","dd2","mm2","yy2","hh2","mi2","prov2"])$(id).value="";
+  $("notime2").checked=false;$("notime2").onchange();
   if($("stkmatch")){
     stkLastSource="";
     for(const k of [...Object.keys(STK_PERSON),"smph"])$(k).value="";
@@ -10591,7 +10816,7 @@ function plkClearForm(){try{
   const show=()=>{L.hidden=false;P.hidden=true;};
   A.addEventListener("click",e=>{e.preventDefault();show();N.focus();});
   N.addEventListener("input",()=>{if(N.value)show();});})();
-function memLoad(){try{const o=JSON.parse(localStorage.getItem("plk_mem")||"null");if(!o)return;
+function memLoad(){if(owner30(MODE)!=="person"||plk10Profile.guest)return;try{const o=JSON.parse(localStorage.getItem("plk_mem")||"null");if(!o)return;
   if((o.dd||o.mm||o.yy)&&!memDateOk(o)){delete o.dd;delete o.mm;delete o.yy;try{localStorage.setItem("plk_mem",JSON.stringify(o));}catch(_){}}
   MEMF.forEach(k=>{const el=$(k);if(!el||o[k]==null)return;if(el.type==="checkbox"){el.checked=!!o[k];el.dispatchEvent(new Event("change",{bubbles:true}));}else if(String(o[k])!==""||el.tagName==="SELECT"){if(el.tagName==="SELECT"&&![...el.options].some(x=>x.value===String(o[k])))return;el.value=o[k];el.dispatchEvent(new Event(el.tagName==="SELECT"?"change":"input",{bubbles:true}));}});
   $("memnote").hidden=false;}catch(e){}}
@@ -10601,7 +10826,7 @@ function memLoad(){try{const o=JSON.parse(localStorage.getItem("plk_mem")||"null
   // New phone analyses start blank until the user explicitly chooses the saved birth data.
   setTimeout(()=>{
     const q=new URLSearchParams(location.search), m=q.get("m");
-    if(!q.has("r")&&!q.has("d")&&((m&&m!=="phone"&&MODES[m])||MODE!=="phone"))memLoad();
+    if(owner30(m)==="person"&&!q.has("r")&&!q.has("d")&&((m&&m!=="phone"&&MODES[m])||MODE!=="phone"))memLoad();
   },0);setTimeout(dailyCard,60);})();
 // ลูกค้าที่เคยกรอกวันเกิดไว้ กลับมาแล้วเห็นการ์ดดูสีมงคลและเลขนำโชควันนี้ได้ในปุ่มเดียว
 function dailyCard(){try{const o=JSON.parse(localStorage.getItem("plk_mem")||"null");if(!o||!o.dd||!o.mm||!o.yy||$("dailyc"))return;
@@ -10629,7 +10854,7 @@ function takePhoneForm(q){
     return {phone:v.phone,job:v.job.trim()};
   }catch(_){}
 }
-function urlPrefill(){try{const q=new URLSearchParams(location.search),d=q.get("d"),incoming=takePhoneForm(q);
+function urlPrefill(){try{const q=receive30(takeLegacy30("form")),d=q.get("d"),incoming=takePhoneForm(q);
   if(["#return-report","#recover399","#sample399"].includes(location.hash)||q.has("r"))return;
   if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d)){
     if(incoming){
@@ -10744,7 +10969,7 @@ function bindPayKit(P,key,open,lineMsg){
   if($(P+"slipfile")){
     $(P+"slipfile").onchange=()=>{const f=$(P+"slipfile").files[0];$(P+"slipname").textContent=f?f.name:"แตะเพื่อเลือกรูปสลิป";$(P+"slipgo").disabled=!f;$(P+"slipst").textContent="";};
     $(P+"slipgo").onclick=async()=>{const f=$(P+"slipfile").files[0];if(!f)return;const st=$(P+"slipst"),btn=$(P+"slipgo");btn.disabled=true;st.style.color="";st.textContent="กำลังตรวจสลิป รอสักครู่...";
-      try{const b64=await slipToBase64(f);const j=await thunderCheck(b64,key,PK[P].amount);
+      try{const b64=await slipToBase64(f);if(!btn.isConnected)return;const j=await thunderCheck(b64,key,PK[P].amount);if(!btn.isConnected)return;
         if(j.ok&&j.code===unlockCode(key)){st.style.color="var(--good)";st.textContent="ตรวจสลิปผ่านแล้ว ขอบคุณครับ รหัสปลดล็อกของคุณคือ "+j.code+" (เก็บไว้ใช้เปิดดูอีกครั้ง)";$(P+"ucode").value=j.code;markUnlocked(key);cntHit("slip-ok");cntHit("pay-"+PK[P].cnt);open(true);}
         else{slipFail(st,j,P+"ucode");btn.disabled=!!j.code;}
       }catch(err){st.style.color="var(--bad)";st.textContent="ตอนนี้ตรวจสลิปไม่ได้ ส่งสลิปทางไลน์ได้เลยครับ";btn.disabled=false;}};
@@ -11404,8 +11629,9 @@ const SH_AREA=[
  {k:"team",n:"หุ้นส่วนและลูกน้อง",d:{2:1,5:0.8,6:0.6,1:0.5,7:0.5},t:{g:"ได้ลูกน้องดี หุ้นส่วนไว้ใจได้ ทำงานเป็นทีมราบรื่น",m:"คนในร้านทำงานได้ตามปกติ มีเปลี่ยนคนบ้าง",b:"ลูกน้องเข้าออกบ่อย หุ้นส่วนขัดใจกัน ต้องตกลงกันให้ชัด"}},
  {k:"name",n:"ชื่อเสียงและความน่าเชื่อถือ",d:{1:1,5:0.8,9:0.7,4:0.5},t:{g:"ร้านเป็นที่รู้จัก ลูกค้าบอกต่อ คนเชื่อถือ",m:"ชื่อเสียงค่อย ๆ สร้าง ต้องทำการตลาดเอง",b:"ร้านไม่ค่อยเป็นที่จดจำ หรือมีเรื่องให้ถูกพูดถึงในทางไม่ดี"}},
  {k:"smooth",n:"ความราบรื่นของกิจการ",d:{5:0.9,2:0.6,7:0.7,0:0.8,3:0.6,9:0.5},t:{g:"กิจการราบรื่น ไม่ค่อยมีปัญหาเรื่องเอกสาร สัญญา หรือคู่แข่ง",m:"มีปัญหาบ้างเป็นช่วง ๆ แต่แก้ไขได้",b:"ระวังเรื่องสัญญา คู่แข่ง และปัญหาที่เข้ามาไม่คาดคิด"}}];
-function hsParse(t){const g=String(t||"").replace(/[๐-๙]/g,c=>String("๐๑๒๓๔๕๖๗๘๙".indexOf(c))).split("/").map(x=>(x.match(/\d+/)||[""])[0]).filter(Boolean);
-  return g.slice(0,2).map(x=>x.split("").map(Number));}
+function hsParse(t){const s=digits30(t).trim();
+  if(!/^\d+(?:\s*\/\s*\d+)?$/.test(s))return [];
+  return s.split("/").map(x=>Array.from(x.trim(),Number));}
 // อ่านคู่เลขทีละส่วน ไม่อ่านข้ามเครื่องหมาย /
 function hsPairs(parts,inp,ds,wf){
   const out=[];const last=parts.length-1;
@@ -11452,11 +11678,12 @@ function hsPersonEval(parts,p,hdir){
   return {H,good,bad,v,ds};}
 function hsExtraRows(){return [...document.querySelectorAll("#hsppl .hsp")].map(r=>{const q=s=>r.querySelector(s);const d=+q(".hd").value,m=+q(".hm").value,y=+q(".hy").value-543;
   if(!d||!m||!y)return null;const pv=PROV[+$("prov").value];return {nick:q(".hn").value.trim(),sex:q(".hs").value,d,m,y,...ntTime(y,m,d,pv[1],pv[2]),notime:true,lat:pv[1],lon:pv[2],job:-1,jobs:[]};}).filter(Boolean);}
-function hsAddRow(){const box=$("hsppl");if(!box||box.children.length>=5)return;const yo=Array.from({length:2569-2480+1},(_,i)=>2569-i).map(v=>`<option value="${v}"${v===2540?" selected":""}>${v}</option>`).join("");
+function hsAddRow(){const box=$("hsppl");if(!box||box.children.length>=5)return;const yo=[...$("yy").options].filter(o=>o.value).map(o=>`<option value="${o.value}">${o.value}</option>`).join("");
   const row=document.createElement("div");row.className="hsp";
   row.innerHTML=`<div class="row"><label>ชื่อเล่น หรือความสัมพันธ์<input class="hn" placeholder="เช่น แม่ ลูกคนโต" maxlength="20"></label><label>เพศ<select class="hs"><option value="f">หญิง</option><option value="m">ชาย</option></select></label></div>
   <div class="row"><label>วันเกิด<select class="hd">${Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join("")}</select></label><label>เดือน<select class="hm">${MONTHS.map((t,i)=>`<option value="${i+1}">${t}</option>`).join("")}</select></label><label>ปี พ.ศ.<select class="hy">${yo}</select></label></div>
   <button type="button" class="ghost hsdel">ลบคนนี้</button>`;
+  row.querySelectorAll("select").forEach(choose30);
   row.querySelector(".hsdel").onclick=()=>{row.remove();$("hsadd").hidden=false;};box.appendChild(row);if(box.children.length>=5)$("hsadd").hidden=true;}
 function renderHouse(inp,ch,ds,who,cta){
   const SHOP=MODE==="shop", parts=inp.hparts,H=hsScore(parts,inp,ds),areas=hsAreas(H,ds,SHOP?SH_AREA:HS_AREA),F=hsFinal(H,areas);const DX=hsDirApply(F,inp,ds);H.score=F.score;
@@ -11506,7 +11733,7 @@ function renderHouse(inp,ch,ds,who,cta){
 
 // ===== ทะเบียนรถ: อ่านแบบเดียวกับบ้านเลขที่ แยกเป็นเรื่อง และคะแนนเต็ม 1000 =====
 function calcPlate(t,inp,ds){
-  t=String(t).replace(/\s+/g,""); const fi=t.search(/[ก-ฮ]/); if(fi<0) return null;
+  t=digits30(t).replace(/\s+/g,""); const fi=t.search(/[ก-ฮ]/); if(fi<0) return null;
   const letters=[...t].filter(c=>/[ก-ฮ]/.test(c)), digits=[...t].filter(c=>/\d/.test(c)).map(Number); if(!digits.length) return null;
   const front=[...t.slice(0,fi)].filter(c=>/\d/.test(c)).map(Number), back=[...t.slice(fi)].filter(c=>/\d/.test(c)).map(Number);
   const main=back.length?back:front, parts=[main];
@@ -11587,7 +11814,7 @@ function renderBankId(inp,ch,ds,who,cta){
   const pairLi=p=>`<li><div class="pv ${p.g}">${p.s}</div><div><h3>${p.info[1]} <span class="pill ${p.g}">${HS_GL[p.g]}</span></h3><p class="note" style="margin:0">${p.tail?"คู่ท้าย ส่งผลแรงที่สุด":!bank?(p.i>=8?"อยู่ในช่วงหลัก 9 ถึง 13 ส่งผลหลัก":"อยู่ในช่วงรหัสต้นบัตร ส่งผลน้อย"):p.w===2?"ส่งผลรองลงมา":"ส่งผลน้อย"}</p><p>${p.info[2]}${p.info[3]?" "+p.info[3]:""}</p><p class="note">${p.s.split("").map(d=>"เลข "+d+" "+DL[ds.cls[+d]]).join(" ")} ในดวงคุณ${wkNote(p.s,p.g,ds.cls,p.info[3])}</p></div></li>`;
   const showNum=bank?D.join(""):D.join("").replace(/^(\d)(\d{4})(\d{5})(\d{2})(\d)$/,"$1 $2 $3 $4 $5");
   $("result").innerHTML=`<section class="card"><h2>${nm}ของ${who}</h2>
-    <div class="num" style="font-size:26px;letter-spacing:2px;text-align:center;font-family:var(--f-mono)">${showNum}</div>
+    <div class="num" style="font-size:26px;letter-spacing:2px;text-align:center;font-family:var(--f-mono)"><span id="privateDigits30">•••• ${D.slice(-4).join("")}</span> <button type="button" class="ghost" id="reveal30" aria-pressed="false" style="font-size:16px;min-height:44px">ดูเลขเต็ม</button></div>
     <div class="verdict"><div class="score">${H.score} <small>/ 1000</small></div><div><span class="pill ${band[0]}">${band[1]}</span></div></div>
     <div class="easy"><h3 class="sub">สรุป</h3><p class="para">${summ.join(" ")}</p>
     <h3 class="sub">${bank?"เลขบัญชีนี้ส่งผลกับการเงินอย่างไร":"พลังพื้นฐานที่ติดตัวมาจากเลขบัตร"}</h3>
@@ -11597,7 +11824,7 @@ function renderBankId(inp,ch,ds,who,cta){
     <div class="lucky"><span class="lbl">เลขพลังอ่อน ควรร้อยเรียงอย่างระวัง</span><div class="chs">${bad.map(d=>`<b class="ch b">${d}</b>`).join("")||"<span class='note'>ไม่มี</span>"}</div></div>
     ${hsCompHtml(F)}</div></section>
   <section class="card"><h2>หลักการอ่าน${nm}</h2><p class="para">${KIND[MODE].lead} จากนั้นแยกผลเป็น 5 เรื่อง${bank?"ของการเงิน":"ของพื้นชีวิต"} และให้คะแนนเต็ม 1000 ตามหมวด</p><p class="note">ทุกอย่างคำนวณในเครื่องของคุณเท่านั้น ไม่ได้ส่งหรือเก็บเลข${bank?"บัญชี":"บัตร"}ไว้ที่ไหน</p></section>
-  <section class="card"><h2>ผลรวม ${H.sum}</h2><p class="para">${D.join(" + ")} = <b>${H.sum}</b></p>
+  <section class="card"><h2>ผลรวม ${H.sum}</h2><p class="para"><span id="privateSum30">ผลรวมตัวเลข</span> = <b>${H.sum}</b></p>
     <p><span class="pill ${H.si[0]}">${HS_GL[H.si[0]]}</span> <b>${H.si[1]}</b> ${H.si[2]}${H.si[3]?" "+H.si[3]:""}${H.sum>=10?wkNote(H.sum,H.si[0],ds.cls,H.si[3]):""}</p></section>
   <section class="card"><h2>อ่านทีละคู่</h2><p class="note" style="margin:0 0 8px">เรียงจากคู่ท้ายซึ่งส่งผลแรงที่สุด</p><ul class="pairs">${top.map(pairLi).join("")}</ul>
     ${rest.length?`<details><summary class="note" style="cursor:pointer;padding:6px 0">ดูคู่ที่เหลืออีก ${rest.length} คู่</summary><ul class="pairs">${rest.map(pairLi).join("")}</ul></details>`:""}</section>
@@ -11605,6 +11832,16 @@ function renderBankId(inp,ch,ds,who,cta){
     ${bank?`<li>ไม่ต้องปิดบัญชีเดิม เปิดบัญชีใหม่สำหรับรับเงินค้าขาย แล้วใส่หลายเลขเทียบคะแนนก่อนเลือก</li><li>ผูกพร้อมเพย์กับเบอร์มือถือที่มีเลขพลังดีในดวงคุณ${good.length?" คือ "+good.join(" "):""}</li>`:`<li>เลขบัตรเปลี่ยนไม่ได้ ให้ใช้เบอร์มือถือ ชื่อ หรือทะเบียนรถที่มีเลขพลังดีในดวงคุณ${good.length?" คือ "+good.join(" "):""} เสริมเรื่องที่ได้คะแนนต่ำ</li>`}
     <li>เรื่องไหนได้คะแนนต่ำ ทักไลน์มาให้ผมดูได้ว่าควรเสริมด้วยอะไร</li></ul></section>
   ${cta}`;
+  const toggle=$("reveal30"),masked="•••• "+D.slice(-4).join("");
+  function display30(show){
+    if(!toggle.isConnected)return;
+    toggle.setAttribute("aria-pressed",String(show));
+    toggle.textContent=show?"ซ่อนเลข":"ดูเลขเต็ม";
+    $("privateDigits30").textContent=show?showNum:masked;
+    $("privateSum30").textContent=show?D.join(" + "):"ผลรวมตัวเลข";
+  }
+  toggle.onclick=()=>display30(toggle.getAttribute("aria-pressed")!=="true");
+  toggle.onblur=()=>display30(false);
   if(bank) numExtras("bank",inp,ds,who,{H,areas,F,t:D.join("")});
   else idAgesInject(inp,ds,who,D);
   addShare({kind:"ผลวิเคราะห์"+nm,main:bank?"เลขบัญชี":"บัตรประชาชน",mono:false,score:H.score,max:1000,verdict:band[1],vc:band[0],lines:summ.slice(0,3).map(x=>shortTxt(x,120))});
@@ -11674,7 +11911,8 @@ function idAgesInject(inp,ds,who,D){try{
 const NUMK={house:{n:"บ้านเลขที่",ar:()=>HS_AREA,ex:"เช่น 123/45",rk:"home"},shop:{n:"เลขที่ร้าน",ar:()=>SH_AREA,ex:"เช่น 88/9",rk:"shop"},plate:{n:"ทะเบียนรถ",ar:()=>PL_AREA,ex:"เช่น 1กข 2345",rk:"car"},bank:{n:"เลขบัญชี",ar:()=>BK_AREA,ex:"เช่น 1234567890",rk:""}};
 function numCalcFor(mode,val,inp,ds){
   val=String(val||"").trim().replace(/[๐-๙]/g,c=>String("๐๑๒๓๔๕๖๗๘๙".indexOf(c))); if(!val) return null;
-  if(mode==="plate") return calcPlate(val,inp,ds);
+  if(mode==="plate") return /^[ก-ฮ0-9\s-]+$/.test(val)?calcPlate(val,inp,ds):null;
+  if(mode==="bank"&&!/^[0-9\s-]+$/.test(val))return null;
   if(mode==="bank"){const D=[...val].filter(c=>/\d/.test(c)).map(Number);if(D.length<10||D.length>15)return null;const C=calcDigitsK(D,inp,ds,BK_AREA,"เลขบัญชี");C.t=val;return C;}
   const C=calcHouseLike(val,inp,ds,NUMK[mode].ar()); if(C){hsDirApply(C.F,inp,ds);C.score=C.F.score;} return C;}
 function numKey(inp){const y=inp.y<2400?inp.y+543:inp.y;return "9"+pad(inp.d)+pad(inp.m)+y;}
@@ -11713,10 +11951,10 @@ function numExtras(mode,inp,ds,who,C){
   $("ncmpgo").onclick=()=>{const L=$("ncmpin").value.split(/\n|,/).map(x=>x.trim()).filter(Boolean).slice(0,5);
     const rows=L.map(v=>({v,c:numCalcFor(mode,v,inp,ds)})).filter(x=>x.c).sort((a,b)=>b.c.score-a.c.score);
     if(!rows.length){$("ncmpout").innerHTML=`<p class="err">ยังอ่านเลขไม่ได้ ลองใส่ใหม่ ${K.ex}</p>`;return;}
-    $("ncmpout").innerHTML=`<ul class="hsres" style="margin-top:10px">${rows.map((x,i)=>{const b=hsBand(x.c.score,""),s=x.c.areas.slice().sort((a,c)=>c.pct-a.pct);return `<li><b>${i+1}. <span style="font-family:var(--f-mono)">${esc(x.v)}</span></b><span class="pill ${b[0]}">${x.c.score} / 1000</span><p class="note" style="margin:4px 0 0">เด่นเรื่อง${s[0].n} ${s[0].pct}% อ่อนเรื่อง${s[s.length-1].n} ${s[s.length-1].pct}%</p></li>`;}).join("")}</ul>
-      <p class="note">${rows.length>1?"เลขที่ "+esc(rows[0].v)+" เข้ากับดวงที่สุด":""}${rows.length<L.length?" มีบางเลขที่อ่านไม่ได้ ข้ามไป":""}</p>`;cntHit("an-cmp-"+mode);};
+    $("ncmpout").innerHTML=`<ul class="hsres" style="margin-top:10px">${rows.map((x,i)=>{const b=hsBand(x.c.score,""),s=x.c.areas.slice().sort((a,c)=>c.pct-a.pct);return `<li><b>${i+1}. <span style="font-family:var(--f-mono)">${mode==="bank"?"•••• "+esc(x.c.t.replace(/\D/g,"").slice(-4)):esc(x.v)}</span></b><span class="pill ${b[0]}">${x.c.score} / 1000</span><p class="note" style="margin:4px 0 0">เด่นเรื่อง${s[0].n} ${s[0].pct}% อ่อนเรื่อง${s[s.length-1].n} ${s[s.length-1].pct}%</p></li>`;}).join("")}</ul>
+      <p class="note">${rows.length>1?"เลขที่ "+(mode==="bank"?"ลงท้าย "+esc(rows[0].c.t.replace(/\D/g,"").slice(-4)):esc(rows[0].v))+" เข้ากับดวงที่สุด":""}${rows.length<L.length?" มีบางเลขที่อ่านไม่ได้ ข้ามไป":""}</p>`;cntHit("an-cmp-"+mode);};
   const open=sc=>{const el=$("kdeepgen");if(!el.dataset.done){el.innerHTML=numDeepHtml(mode,inp,ds,who,C);el.dataset.done="1";}$("kdeep").hidden=false;if(sc)$("kdeep").scrollIntoView({behavior:"smooth",block:"start"});};
-  bindPayKit("k",KEY,open,"โอนค่าวิเคราะห์ตัวเลขแบบละเอียด "+PAY.amount+" บาทแล้วครับ/ค่ะ ขอรหัสปลดล็อก วันเกิด "+pad(inp.d)+"/"+pad(inp.m)+"/"+(inp.y+543)+" ("+K.n+" "+(C.t||"")+") (แนบสลิป)");
+  bindPayKit("k",KEY,open,"โอนค่าวิเคราะห์ตัวเลขแบบละเอียด "+PAY.amount+" บาทแล้วครับ/ค่ะ ขอรหัสปลดล็อก วันเกิด "+pad(inp.d)+"/"+pad(inp.m)+"/"+(inp.y+543)+" ("+K.n+") (แนบสลิป)");
   if(wasUnlocked(KEY)) open(false);
 }
 
@@ -11975,8 +12213,8 @@ function bundleInject(){try{if(isOwner())return;document.querySelectorAll("#resu
   const f=s.querySelector(".bslipfile"),go=s.querySelector(".bslipgo"),st=s.querySelector(".bslipst");if(!f)return;
   f.onchange=()=>{s.querySelector(".bslipname").textContent=f.files[0]?f.files[0].name:"แตะเพื่อเลือกรูปสลิป";go.disabled=!f.files[0];st.textContent="";};
   go.onclick=async()=>{const k=bundleKey();if(!k||!f.files[0])return;go.disabled=true;st.style.color="";st.textContent="กำลังตรวจสลิป รอสักครู่...";
-    try{const j=await thunderCheck(await slipToBase64(f.files[0]),k,BUNDLE_PRICE);
-      if(j.ok&&j.code===unlockCode(k)){markUnlocked(k);cntHit("slip-ok");cntHit("pay-bundle");st.style.color="var(--good)";st.textContent="ตรวจสลิปผ่านแล้ว รหัสแพ็กรวมของคุณคือ "+j.code+" เก็บไว้ใช้เปิดทุกบริการของวันเกิดนี้";setTimeout(()=>$("gobtn").click(),900);}
+    try{const image=await slipToBase64(f.files[0]);if(!go.isConnected)return;const j=await thunderCheck(image,k,BUNDLE_PRICE);if(!go.isConnected)return;
+      if(j.ok&&j.code===unlockCode(k)){markUnlocked(k);cntHit("slip-ok");cntHit("pay-bundle");st.style.color="var(--good)";st.textContent="ตรวจสลิปผ่านแล้ว รหัสแพ็กรวมของคุณคือ "+j.code+" เก็บไว้ใช้เปิดทุกบริการของวันเกิดนี้";setTimeout(()=>{if(go.isConnected)$("gobtn").click()},900);}
       else{slipFail(st,j,"");go.disabled=!!j.code;}}
     catch(e){st.style.color="var(--bad)";st.textContent="ตอนนี้ตรวจสลิปไม่ได้ ส่งสลิปทางไลน์ได้เลยครับ";go.disabled=false;}};});}catch(e){}}
 function bundleCode(){return false;} // รหัสแพ็กรวมตรวจที่หลังบ้านพร้อมรหัสของบริการ
@@ -12230,7 +12468,22 @@ const plkStage=(()=>{
  const get=id=>document.getElementById(id),form=get('f'),r=get('result');
  const fields=['phone','nick','job','sex','dd','mm','yy','hh','mi','notime','prov'];
  const state=()=>JSON.stringify(fields.map(k=>{const e=get(k);return !e?'':k==='notime'?e.checked:e.value}));
- let last=null,observer;
+ let last=null,observer,service=null;
+ const serviceState=()=>JSON.stringify([MODE,...Array.from(form.querySelectorAll('input,select,textarea')).filter(el=>
+   fields.includes(el.id)||['phone2','nick2','sex2','dd2','mm2','yy2','hh2','mi2','notime2','prov2','fname','lname','plate','house','shop','bank','idcard','rkact','rkmon','hdir'].includes(el.id)||el.closest('#hsppl')
+ ).map(el=>el.type==='checkbox'?el.checked:el.value)]);
+ function serviceReady(){service=serviceState();note.hidden=true;}
+ function guardService(){
+   if(service===null)return true;
+   if(MODE==='phone'||!r.firstElementChild){service=null;return true}
+   if(service===serviceState())return true;
+   service=null;clear();return false;
+ }
+ for(const evt of ['input','change'])form.addEventListener(evt,guardService,true);
+ for(const evt of ['click','change','keydown'])r.addEventListener(evt,e=>{
+   if(!guardService()){e.preventDefault();e.stopImmediatePropagation()}
+ },true);
+ new MutationObserver(guardService).observe(get("hsppl"),{childList:true});
  const note=document.createElement('div');note.id='plkChange';note.hidden=true;note.setAttribute('role','status');form.before(note);
  const tell=msg=>{note.textContent=msg;note.hidden=false};
  const emit=name=>document.dispatchEvent(new CustomEvent('plk-stage',{detail:name}));
@@ -12238,7 +12491,7 @@ const plkStage=(()=>{
    const pb=get('paybar');if(pb)pb.style.display='none';
    tell(document.documentElement.classList.contains('plk-app')?'ข้อมูลเปลี่ยนแล้ว กดวิเคราะห์อีกครั้งเพื่อดูผลใหม่':'ข้อมูลเปลี่ยนแล้ว กดวิเคราะห์อีกครั้ง หากเปิดรายงานเดิมให้ใช้ข้อมูลตอนซื้อ');}
  function valid(){return MODE==='phone'&&last!==null&&last===state()}
- function changed(){if(MODE!=='phone'){last=null;note.hidden=true;return}
+ function changed(){if(MODE!=='phone'){last=null;guardService();return}
    if(last!==null&&!valid())clear();}
  for(const ev of ['input','change'])form.addEventListener(ev,e=>{if(fields.includes(e.target.id))changed()});
  document.addEventListener('click',()=>queueMicrotask(changed));
@@ -12269,8 +12522,8 @@ const plkStage=(()=>{
    const d=document.createElement('p');d.className='para smpnopay';d.innerHTML='<b>นี่คือผลตัวอย่างจากข้อมูลสมมติ</b> กรอกเบอร์และวันเกิดของคุณ แล้วกดวิเคราะห์ ช่องชำระเงินจะขึ้นในผลของคุณเอง';
    const f=sec.querySelector(':scope > .bfaq');f?f.before(d):sec.append(d);}
  const _render=render;render=function(inp,res,isSample){const o=_render.apply(this,arguments);try{if(isSample)samplePay();else if(MODE==='phone')completed();}catch(e){}return o;};
- function reset(){last=null;observer&&observer.disconnect();r.replaceChildren();try{smpClear();}catch(e){}const pb=get('paybar');if(pb)pb.style.display='none';note.hidden=true;}
- return {valid,completed,reset};
+ function reset(){last=null;service=null;observer&&observer.disconnect();r.replaceChildren();try{smpClear();}catch(e){}const pb=get('paybar');if(pb)pb.style.display='none';note.hidden=true;}
+ return {valid,completed,reset,serviceReady};
 })();
 // นับขั้นการขายเพิ่ม (นับแบบไม่ระบุตัวตน ไม่ส่งเบอร์ ดวง สลิป หรือรหัส) analysis_complete ไม่นับซ้ำเพราะมี an-phone อยู่แล้ว
 (function(){const K={summary_view:"f-sum-view",sample_view:"f-sample-view",checkout_view:"f-checkout-view"};

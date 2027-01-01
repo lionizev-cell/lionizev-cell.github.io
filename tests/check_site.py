@@ -245,6 +245,10 @@ def check_sales(path):
 
 def main():
     old_path, new_path = sys.argv[1], sys.argv[2]
+    import subprocess
+    # Run new purchase, assistant, totals and form tests from the site root.
+    for suite in ("assistant30", "forms30", "sales30", "services30"):
+        subprocess.run(["node", "tests/"+suite+".cjs"],check=True,cwd=os.path.dirname(os.path.abspath(new_path)))
     fails, warns, oks = [], [], []
 
     old_cfg, new_cfg = config_values(old_path), config_values(new_path)
@@ -316,7 +320,9 @@ def main():
                     from easy_home import check_home
                     from easy_paid import check_paid
                     from easy_service import check_service
-                    for test in (check_home,lambda b:check_guide(b,360),check_paid,check_service):
+                    from services_mobile30 import check_services30
+                    from forms_mobile30 import check_forms
+                    for test in (check_home,lambda b:check_guide(b,360),check_paid,check_service,check_services30,check_forms):
                         print('Testing',test.__name__,flush=True)
                         try:
                             test(browser)
