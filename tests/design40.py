@@ -35,7 +35,8 @@ def check_design40(browser):
                 }""")
             decline_tracking(page)
             fits(page,'#plkPaths',('qkn','directShop','browse40','resume40'))
-            expect(loc('#qk .cta')).to_contain_text('เช็กเบอร์ฟรี')
+            expect(loc('#qk .cta')).to_have_accessible_name('เช็กเบอร์เบื้องต้นฟรี')
+            expect(loc('#birth54')).to_have_accessible_name('เช็กเบอร์กับพื้นดวงฟรี')
             expect(loc('#dock40 a')).to_have_count(5)
             metrics=page.evaluate("""() => {
               const rect=sel=>document.querySelector(sel).getBoundingClientRect();
