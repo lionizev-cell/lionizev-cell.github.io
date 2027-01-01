@@ -1,0 +1,98 @@
+/* Mobile and desktop phone report, independent of form, stock, other services and print. */
+@media screen {
+  html:not(.kid) body:not(.pr) :is(#result.sk > .skfirst,#result.sk > .rjump,#result.sk > .pay[aria-labelledby="hpay"],#plkBrief399,#plkDeepIntro) {
+    --accent:#efc382;--accent-deep:#916b40;--link:#ffd996;--on-accent:#241608;
+    --rule:#5d4a36;--line:#3f3832;--body2:#e2dcd3;--soft:#c9bba6;--surface:#19181a;
+    min-width:0;overflow-wrap:anywhere;
+  }
+  body:not(.pr) #result.sk .rjump a{white-space:normal;text-align:center;line-height:1.4;min-width:0}
+  #result.sk:has(#deep:not([hidden])) .rjump [data-j="hpay"],
+  #result.sk:has(#r10Pass:not([data-done])) .rjump [data-j="hpay"],
+  .plk-app #result.sk .rjump [data-j="hpay"]{display:none!important}
+  #result.sk .skfirst .uxScoreContext{margin:8px 0 12px;color:var(--body2);line-height:1.6}
+  html:not(.kid) body:not(.pr) #result.sk .skfirst .skpanel{
+    padding:18px clamp(10px,3vw,20px) 14px;border-color:#745835;border-radius:20px;
+    background:radial-gradient(ellipse at 50% 0,#382916,transparent 75%),#171619
+  }
+  #result.sk .skfirst .skpanel::before{
+    left:18%;right:18%;height:2px;border:0;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent)
+  }
+  #result.sk .skpanel .num b{font-size:clamp(24px,7.5vw,34px);letter-spacing:.025em}
+  #result.sk .skpanel .num .pre b{color:var(--body2);font-size:clamp(24px,7.5vw,34px);letter-spacing:.025em}
+  #result.sk .skpanel .verdict{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);text-align:center}
+  #result.sk .skfirst .skdial .score{font-size:clamp(26px,8.1vw,42px);font-variant-numeric:tabular-nums;color:var(--link)}
+  #result.sk .skfirst .sumline b{color:var(--link)}
+  #result.sk .skfirst .skpanel .note{text-align:center}
+  #result.sk .skfirst .easy>.hl{gap:9px;margin:14px 0 6px}
+  #result.sk .skfirst .easy>.hl>.hlb{border-radius:12px;padding:12px 14px;line-height:1.65;color:var(--ink);min-width:0}
+  #result.sk .skfirst .easy>.hl>.hlb.g{background:var(--good-bg)}
+  #result.sk .skfirst .easy>.hl>.hlb.m{background:var(--mid-bg)}
+  #result.sk .skfirst .easy>.hl>.hlb.b{background:var(--bad-bg)}
+  #result.sk .skfirst .easy>.hl .hlb b{display:block;margin:0 0 2px;padding:0}
+  #result.sk .skfirst .easy>.hl .hlb.g b{color:var(--good)}
+  #result.sk .skfirst .easy>.hl .hlb.m b{color:var(--mid)}
+  #result.sk .skfirst .easy>.hl .hlb.b b{color:var(--bad)}
+  #result.sk .r40-tools{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;margin:10px 0}
+  #result.sk .r40-tools .sfnote{font-size:16px;color:var(--body2);flex:1 1 155px}
+  #result.sk .r40-tools button{min-height:46px;border:1px solid var(--accent-deep);padding:8px 12px;
+    border-radius:12px;background:var(--surface);font:700 16px/1.5 var(--f-body);color:var(--link);cursor:pointer}
+  #result.sk .skfirst details.sktopic>summary{scroll-margin-block:92px 130px}
+  #result.sk .skfirst .sktopic .ski{color:var(--accent)}
+  #result.sk .skfirst .sktopic .sktrack{height:5px}
+  #result.sk .skfirst .sktopic[open] .sktrack{margin-bottom:4px}
+  #result.sk .skfirst ol.story .para{line-height:1.8}
+  #result.sk :is(.r40-tools button,.r40-benefits>summary,details.sktopic>summary,#payhave,#paybuy,a.plk-preview):focus-visible{
+    outline:3px solid var(--link);outline-offset:3px
+  }
+  #result.sk #plkBrief399{border-radius:18px;line-height:1.7}
+  #result.sk #plkBrief399 .adv{padding:14px;border-left:3px solid var(--accent);background:var(--surface)}
+  #result.sk #plkBrief399 .adv b{font-size:22px;color:var(--link)}
+  #result.sk #plkBrief399 dd{line-height:1.75;overflow-wrap:anywhere}
+  #result.sk #plkBrief399 .btns a{white-space:normal}
+  /* The original price and quota remain visible and come from the live template. */
+  html:not(.kid) body:not(.pr) #plkDeepIntro{border-radius:16px;border-color:#715839;background:linear-gradient(140deg,#2b2219,#161517);padding:16px}
+  #plkDeepIntro>strong{font-size:21px}
+  #plkDeepIntro>p{line-height:1.7}
+  #plkDeepIntro>details>summary,#result.sk section.pay :is(.r40-benefits,#payinfo2)>summary{
+    border-block:1px solid var(--line);min-height:48px;line-height:1.6;padding:12px 0;cursor:pointer;color:var(--link);
+    scroll-margin-block:90px 120px
+  }
+  #result.sk section.pay #hpay{font-size:clamp(22px,5.8vw,28px);text-wrap:balance}
+  #result.sk section.pay .skprice{justify-content:center;padding:14px 8px 6px;border-radius:16px 16px 0 0;background:var(--surface)}
+  #result.sk section.pay .skprice b{font-size:38px}
+  #result.sk section.pay .skterms{border:0;border-radius:0 0 16px 16px;text-align:center;margin:0 0 14px;padding:2px 8px 12px;background:var(--surface);font-size:17px}
+  #result.sk .r40-compare dl{display:grid;margin:0;gap:12px}
+  #result.sk .r40-compare dl>div{padding-left:12px;border-left:2px solid var(--rule);min-width:0}
+  #result.sk .r40-compare dl>div:last-child{border-color:var(--accent)}
+  #result.sk .r40-compare dt{font-weight:700;color:var(--ink)}
+  #result.sk .r40-compare dl>div:last-child dt{color:var(--link)}
+  #result.sk .r40-compare dd{margin:2px 0 0;color:var(--body2);line-height:1.65}
+  #result.sk .r40-compare p{margin:12px 0;font-size:16px;line-height:1.65}
+  #result.sk section.pay .r40-benefits{margin:6px 0 10px}
+  #result.sk section.pay .paygo{gap:8px}
+  #result.sk section.pay .paygo :is(button,a){border-radius:12px;white-space:normal;text-align:center;min-width:0}
+  html:not(.kid) #result.sk section.pay #paybuy{background:linear-gradient(100deg,#edba70,#ffe2a0 55%,#e9b86a);color:#281907;font-weight:700;border:0}
+  #result.sk #plkCheck dl{grid-template-columns:auto minmax(0,1fr);row-gap:6px}
+  #result.sk #plkCheck dd{overflow-wrap:anywhere}
+  #result.sk #plkCheck>b{font-size:19px}
+  #result.sk #payopen .payget{line-height:1.65}
+}
+@media screen and (max-width:480px){
+  #result.sk .skfirst details.sktopic>summary{
+    grid-template-columns:21px minmax(0,1fr) auto 16px;gap:6px 8px;
+    grid-template-areas:"icon title percent arrow" ". line level arrow"
+  }
+  #result.sk .sktopic>summary .ski{grid-area:icon}
+  #result.sk .sktopic>summary h3{grid-area:title}
+  #result.sk .sktopic>summary .pct{grid-area:percent;justify-self:end;font-size:19px}
+  #result.sk .sktopic>summary .pill{grid-area:level;justify-self:end;font-size:15px;white-space:normal}
+  #result.sk .sktopic>summary .sfx{grid-area:arrow}
+  #result.sk .sktopic>summary .sktrack{grid-area:line;min-width:0}
+}
+@media screen and (min-width:580px){
+  #result.sk .skfirst .easy>.hl,#result.sk .r40-compare dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #result.sk .skfirst .easy>.hl>.hlb:only-child{grid-column:1/-1}
+  #result.sk #plkBrief399 dl>div{display:grid;grid-template-columns:35% minmax(0,1fr);gap:16px}
+  #result.sk #plkBrief399 dl>div dd{margin:0}
+}

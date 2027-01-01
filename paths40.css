@@ -1,0 +1,27 @@
+#dock40{display:none}
+img.portrait40,.pk-mast .pk-brand img[src*="logo.jpg"],.mast .mbrand img.portrait40{border-radius:50%!important;outline:1px solid #ad8452;object-fit:cover}
+@media screen and (max-width:919px){
+ html.hasDock40{--dockH:calc(68px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:var(--dockH)}
+ html.hasDock40 body:after{content:"";display:block;clear:both;min-height:var(--dockH);pointer-events:none}
+ html.hasDock40 body #dock40:not([hidden]){
+  position:fixed;left:0;right:0;bottom:0;z-index:16;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  align-items:stretch;gap:0;padding:0 max(4px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px));
+  background:#151418;border-top:1px solid #4a4138;box-shadow:0 -6px 19px #09071033;
+ }
+ #dock40 a{min-width:0;box-sizing:border-box;min-height:62px;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:4px;padding:8px 0 5px;position:relative;color:#d3cbc4;text-decoration:none;border:0;touch-action:manipulation;font:500 13px/1.4 'Thai Body',system-ui,sans-serif}
+ #dock40 a[aria-current],#dock40 a:active{color:#ffdb99;font-weight:700}
+ #dock40 a[aria-current]:before{content:"";position:absolute;top:0;width:29px;height:2px;background:#f5c97f}
+ #dock40 a:focus-visible{outline:2px solid #ffd18b;outline-offset:-3px}
+ #dock40 svg{height:22px;width:22px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
+ html.er-big #dock40 a{font-size:15px}
+ body:has(:is(input:not([type="radio"],[type="checkbox"]),textarea,select,[contenteditable]):focus) #dock40,
+ body:not(#home):has(#plkGaChoice:not([hidden])) #dock40, body:has(#paybar[style*="display: flex"],#paybar[style*="display:flex"],dialog[open],.shmodal:not([hidden]),.plkqr:not([hidden]),.ep20-modal:not([hidden])) #dock40,
+ body:is(.pr,.r10Manual,.r399Recovering,.eg-guiding) #dock40,html.plk-app #dock40{display:none!important}
+}
+@media(max-height:410px),print{#dock40{display:none!important}}
+@media screen{
+ #home #plkGaChoice{position:static;transform:none;grid-column:1/-1;order:2;width:min(100%,620px);margin:18px auto 0;max-height:none;overflow:visible;box-shadow:none;background:#1e1c20;color:#f7eee1;border-color:#786246;font-size:14px;padding:11px 14px}
+ #home #plkGaChoice a{display:inline;min-height:auto;color:#f2cd91}
+ #home #plkGaChoice button{background:#292520;border:1px solid #ad926c;color:#ffdfaf;justify-content:center;min-height:44px}
+ #home #plkGaChoice button:focus-visible,#home #plkGaChoice button:hover{outline:2px solid #f5ce8d}
+}

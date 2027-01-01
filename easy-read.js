@@ -81,7 +81,7 @@
       : 'แตะชื่อเรื่องที่สนใจเพื่อเปิดดูรายละเอียด คะแนนรวมบอกภาพรวมของเบอร์ เปอร์เซ็นต์ใช้เทียบแต่ละเรื่องตามความเชื่อ';
   }
   function hints() {
-    if (home) return 'เลือกเช็กเบอร์ของฉันฟรี ถ้าเคยชำระแล้ว ให้เลือกจ่ายแล้วอยากดูผล หากต้องการซื้อซิม เลือกหาเบอร์ใหม่ตามงบ หรือเลือกติดตามซิมที่สั่งไว้';
+    if (home) return 'กรอกเบอร์มือถือสิบหลัก แล้วกดเช็กเบอร์ฟรี ถ้าเคยชำระแล้ว ให้เลือก ซื้อแล้ว เปิดผลเดิม หากต้องการซื้อซิม เลือกหาเบอร์ใหม่ตามงบ หรือเลือกติดตามซิมที่สั่งไว้';
     if (document.body.classList.contains('eg-guiding')) {
       const n = Number($('egProgress')?.value);
       if (Number.isInteger(n) && n>=1 && n<=questions.length) return questions[n-1];
@@ -173,7 +173,7 @@
     tools.append(link);
   }
   function position() {
-    if (home) { host.prepend(bar); return; }
+    if (home) { ($('access40') || host).prepend(bar); return; }
     const guided = document.body.classList.contains('eg-guiding') && $('egHead');
     if (guided) {
       if (bar.parentElement!==guided) guided.prepend(bar);

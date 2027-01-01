@@ -160,7 +160,7 @@
 
   // One anonymous event per stage per loaded page, with existing consent and exclusions.
   if (phone || home) {
-    const stages=new Set('guide_start guide_review guide_done guide_error guide_back home_free home_guide home_shop assistant_guide paid_pending paid_open paid_missing paid_recover paid_verified paid_help large_text read_aloud track_open track_found track_missing help_sent order_submit order_ok order_issue'.split(' '));
+    const stages=new Set('guide_start guide_review guide_done guide_error guide_back home_free home_guide home_shop assistant_guide paid_pending paid_open paid_missing paid_recover paid_verified paid_help large_text read_aloud track_open track_found track_missing help_sent order_submit order_ok order_issue home_result home_browse home_restore home_assistant home_example nav_home nav_shop nav_sky nav_tools nav_mine shop_budget read_all'.split(' '));
     const once=new Set();
     window.addEventListener('plk20',e=>{
       const step=e.detail?.step;
@@ -242,9 +242,12 @@
   box.id = 'plkGaChoice';
   box.hidden = true;
   box.setAttribute('aria-label','ตัวเลือกคุกกี้สถิติ');
-  box.innerHTML = '<p>อนุญาตให้ใช้คุกกี้ Google Analytics เพื่อดูที่มาของผู้เข้าชม นับการวิเคราะห์สำเร็จ การกดซื้อหรือปรึกษาทาง LINE ขั้นตอนกรอกข้อมูล เปิดผล กู้สิทธิ์ ผูก LINE และการใช้ผู้ช่วย ไหมครับ เราไม่ส่งเบอร์หรือข้อมูลที่กรอกให้ Google ปฏิเสธได้และยังใช้เว็บได้ตามปกติ <a href="/privacy.html#analytics" target="_blank" rel="noopener">รายละเอียด</a></p>'+
+  box.innerHTML = '<p>อนุญาตให้ใช้คุกกี้ Google Analytics เพื่อดูที่มาของผู้เข้าชม นับการวิเคราะห์สำเร็จ การกดซื้อหรือปรึกษาทาง LINE การเลือกเมนูและตัวกรอง ขั้นตอนกรอกข้อมูล เปิดผล กู้สิทธิ์ ผูก LINE และการใช้ผู้ช่วย ไหมครับ เราไม่ส่งเบอร์หรือข้อมูลที่กรอกให้ Google ปฏิเสธได้และยังใช้เว็บได้ตามปกติ <a href="/privacy.html#analytics" target="_blank" rel="noopener">รายละเอียด</a></p>'+
     '<div><button type="button" data-choice="no">ปฏิเสธ</button><button type="button" data-choice="yes">ยอมรับ</button></div>';
-  document.body.appendChild(box);
+  // Leave the first action and mobile controls reachable before a choice.
+  const flow=home && document.getElementById('plkPaths');
+  if(flow)flow.after(box);
+  else document.body.appendChild(box);
   const edit = document.createElement('button');
   edit.type = 'button';
   edit.id = 'plkGaEdit';
