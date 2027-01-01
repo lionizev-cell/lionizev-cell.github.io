@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><script>/* แอป Play Store: หน้านี้มีของที่จ่ายเงินดิจิทัล เปิดจากแอปให้ไปหน้าวิเคราะห์แทน บนเว็บปกติเหมือนเดิม */(function(){try{if(/[?&]app=1/.test(location.search)||document.referrer.indexOf("android-app://")===0||sessionStorage.getItem("plk_app")==="1"){sessionStorage.setItem("plk_app","1");location.replace("palangtuaylek.html?app=1")}}catch(e){}})();</script>
+<meta charset="utf-8"><script>/* แอป Play Store: หน้านี้มีของที่จ่ายเงินดิจิทัล เปิดจากแอปให้ไปหน้าวิเคราะห์แทน บนเว็บปกติเหมือนเดิม */(function(){var app=/[?&]app=1(?:&|$)/.test(location.search)||document.referrer.indexOf("android-app://")===0;try{app=app||sessionStorage.getItem("plk_app")==="1";if(app)sessionStorage.setItem("plk_app","1")}catch(e){}if(app){document.documentElement.hidden=true;location.replace("palangtuaylek.html?app=1")}})();</script>
 
 <script>if(location.protocol==="http:"&&/(^|\.)palangtuaylek\.com$/.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -29,7 +29,7 @@
 "makesOffer":[{"@type":"Offer","name":"วิเคราะห์เบอร์เบื้องต้น","price":"0","priceCurrency":"THB"},{"@type":"Offer","name":"วิเคราะห์เจาะลึก","price":"399","priceCurrency":"THB"},{"@type":"Offer","name":"ร้อยเรียงเบอร์ตามดวง","price":"2999","priceCurrency":"THB"},{"@type":"Offer","name":"เบอร์พร้อมใช้งาน ร้อยเรียงตามดวง","price":"5999","priceCurrency":"THB"}]},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"ทำไมต้องใช้วันเวลาเกิด","acceptedAnswer":{"@type":"Answer","text":"เลขแต่ละตัวแทนดาวแต่ละดวง ดาวที่ดีในดวงคนหนึ่งอาจอ่อนในดวงอีกคน เบอร์เดียวกันจึงให้ผลต่างกัน ต้องดูพื้นดวงจริงของเจ้าของเบอร์"}},
-{"@type":"Question","name":"วิเคราะห์เจาะลึก 399 บาทได้อะไรบ้าง","acceptedAnswer":{"@type":"Answer","text":"ดวงพื้นฐาน พลังเลข 0 ถึง 9 ในดวง ด้านชีวิต 12 เรื่อง พรสวรรค์และอาชีพที่เหมาะ อ่านเบอร์ทุกตำแหน่ง คู่เลขที่แนะนำ ตัวอย่างการจัดวางเลข 5 เบอร์ และแถมรหัสมงคล 6 หลักล็อกหน้าจอและ ATM เสริมดวง"}},
+{"@type":"Question","name":"วิเคราะห์เจาะลึก 399 บาทได้อะไรบ้าง","acceptedAnswer":{"@type":"Answer","text":"ดวงพื้นฐาน พลังเลข 0 ถึง 9 ในดวง ด้านชีวิต 12 เรื่อง พรสวรรค์และอาชีพที่เหมาะ อ่านเบอร์ทุกตำแหน่ง คู่เลขที่แนะนำ ตัวอย่างการจัดวางเลข 5 แบบ พร้อมชุดเลขมงคล 6 หลักตามความเชื่อ ใช้เปิดรายงานไม่ได้ และไม่ควรนำไปตั้งรหัสผ่าน"}},
 {"@type":"Question","name":"เบอร์ที่ผลรวมดีเป็นเบอร์ดีเสมอไหม","acceptedAnswer":{"@type":"Answer","text":"ไม่เสมอครับ ผลรวมส่งผลระยะยาว แต่ท้ายเบอร์และตำแหน่งดูดทรัพย์ส่งผลแรงกว่า ต้องดูทั้งเบอร์ อาชีพ เพศ วัย และพื้นดวงประกอบกัน"}}]}
 ]}
 </script>
@@ -123,7 +123,7 @@ summary{list-style:none}
 summary::-webkit-details-marker{display:none}
 summary,.club{justify-content:space-between}
 summary svg,.club svg{color:var(--soft);width:19px;height:19px}
-details[open] summary svg{transform:rotate(180deg)}
+details[open]>summary svg{transform:rotate(180deg)}
 .extra{border-bottom:1px solid var(--edge)}
 .extra:first-of-type{margin-top:9px}
 .extra summary,.club{font-size:1.0625rem;padding:10px 0;min-height:68px}
@@ -291,7 +291,7 @@ aside#plkGaChoice button{background:#2a2018!important;color:#f3e9dc!important;bo
 <style>
 #qko .plk-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:9px;min-width:0;margin:20px 0 12px}
 #qko .plk-next a{display:flex;align-items:center;justify-content:center;min-height:49px;min-width:0;padding:11px 10px;text-align:center;line-height:1.45;font-size:16px;font-weight:700;background:#11251c;color:#bce8c5;border:1px solid #447658;border-radius:10px;text-decoration:none;overflow-wrap:anywhere}
-#qko .plk-next a:first-child{grid-column:1/-1;background:#f4bd77;color:#231508;border-color:#f4bd77;font-size:18px}
+#qko .plk-next > a:first-child{grid-column:1/-1;background:#f4bd77;color:#231508;border-color:#f4bd77;font-size:18px}
 #qko .plk-next a.plk-preview{grid-column:1/-1;color:#ffd398;background:transparent;border:1px solid #95744c}
 #qko .plk-next a:hover{text-decoration:underline}
 #qko .plk-next a:focus-visible{outline:3px solid #f4bd77;outline-offset:3px}
@@ -396,30 +396,88 @@ if(!Element.prototype.replaceChildren){
 </style>
 <link rel="stylesheet" href="/plk-assistant.css?v=270101b">
 <style>
-#plkPaths{grid-column:1/-1;display:grid;gap:10px;padding-top:18px}
-#plkPaths a{display:flex;align-items:center;text-decoration:none;box-sizing:border-box;overflow-wrap:anywhere;padding:12px 14px;min-height:72px;gap:13px;border:1px solid #825c37;color:#ffcf92;background:linear-gradient(115deg,#312111,#1a130e);border-radius:14px;line-height:1.4;min-width:0}
-#plkPaths svg{width:24px;height:24px;stroke-width:1.8}
-#plkPaths svg:last-child{width:19px;margin-left:auto}
-#plkPaths strong,#plkPaths small{display:block}
-#plkPaths strong{font-size:1.125rem}
-#plkPaths small{margin-top:3px;font-size:.93rem;color:#e6d8c9}
-#plkPaths #directFree{color:#b0f3cd;border-color:#387357;background:linear-gradient(115deg,#173528,#101d17)}
-#plkPaths #directOld{color:#21160a;border-color:#ffce87;background:linear-gradient(110deg,#ffda9f,#f4b66f)}
-#plkPaths #directOld small{color:#4b2b10}
-#plkPaths a:focus-visible,#plkPaths a:hover{box-shadow:inset 0 0 0 1px currentColor}
-#qkn{scroll-margin-top:82px}
-#check .go-direct:has(#directBirth){grid-template-columns:1fr}
-#check>.go-direct #directBirth{border-color:transparent;color:#ffce91;background:transparent;text-decoration:underline;text-underline-offset:4px}
-@media(max-width:375px){#plkPaths a{gap:9px;padding:10px 11px}#plkPaths strong{font-size:1.04rem}#plkPaths svg:last-child{width:15px}}
+/* Keep the number field and the "already paid" route in the first section. */
+#plkPaths{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);min-width:0}
+#directFree{min-height:44px;color:#fff1db;line-height:1.36}
+#directFree svg{width:1em;height:1em;color:#f5c68a}
+#check #qk{margin:0;box-shadow:0 8px 36px #10090038}
+#check #qk label span{font-size:.9rem;width:auto;margin:0}
+#check #qk .cta,#qko button.cta{background:linear-gradient(105deg,#ffdaa3,#f9bd73);border-color:#ffd095;color:#251506}
+#check #qk .cta{font-size:1.14rem}
+#qkn{scroll-margin-top:80px}
+#qk #erase,#workClear{min-width:44px}
+#occupation>summary{justify-content:space-between;font-weight:700;color:#ffcf92}
+#occupation>summary svg{margin-left:auto;width:18px}
+#occupation[open]>summary svg,#homeHelp[open]>summary>svg:last-child{transform:rotate(180deg)}
+#occupation[open]>summary{margin-bottom:4px}
+#occupation:not([open]){margin:-5px 0 9px}
+#occupation .work-optional{font-weight:400;color:var(--body);font-size:.92rem}
+#directOld,#direct399{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:68px;border:1px solid #80603b;border-radius:14px;color:#ffce90;background:#1f160e;line-height:1.4}
+#directOld{background:linear-gradient(105deg,#173a2b,#0f231a);color:#bcf7d5;border-color:#438860}
+#plkPaths .home-action strong,#plkPaths .home-action small{display:block}
+#plkPaths .home-action strong{font-size:1.11rem}
+#plkPaths .home-action small{color:#e2d9cc;margin-top:3px;font-size:.94rem}
+#plkPaths .home-action svg:last-child,#homeHelp>summary svg:last-child{margin-left:auto;width:18px}
+#plkPaths .home-action:hover{box-shadow:inset 0 0 0 1px currentColor}
+#directBirth{font-weight:700;color:#ffd094;min-height:44px;justify-content:center;text-decoration:underline;text-underline-offset:5px}
+.home-tools{display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:0 10px;padding:8px 0}
+.home-tools a{color:var(--body);text-decoration:underline;text-underline-offset:4px;min-height:44px}
+#homeHelp>summary{font-size:1.04rem;color:#ffce8f;min-height:52px;padding:9px 12px;border:1px solid #5c452f;border-radius:12px;background:#17120d}
+#homeHelp>summary>svg:first-child{transform:none}
+#homeHelp>summary:hover,#directBirth:hover,.home-tools a:hover{color:#fff1da}
+#homeHelp #assistant{margin:10px 0 0}
+#assistant :is(button,a){min-height:44px}
+#assistant .pa-mode #paCloud{min-height:44px}
+#check #paBack{max-width:90vw}
+#homeHelp:not([open])~#paBack{display:none}
+#qko .plk-next [data-plk-action=start]{grid-column:1/-1;color:#ffd398;background:#281d10;border:1px solid #855c2b}
+#qko .plk-next .old-report{background:#143725;color:#c2ffde;border-color:#478361}
+#qko .plk-next .plk-preview{border:0;text-decoration:underline;text-underline-offset:4px}
+#qko .plk-next details[open] a{margin-bottom:9px}
+#qko .plk-next details summary{margin:0 0 10px}
+#qko .pair-overview{padding:10px 0 4px}
+#qko .pair-overview p{margin:0 0 10px;line-height:1.6}
+#qko .pair-overview strong{display:block}
+#qko .pair-overview .warn{color:var(--warn)}
+#tools .cond a{color:#ffce91;border-top:1px solid var(--rule);padding-block:6px}
+#tools .cond p{margin-bottom:10px}
+#services .cond a{display:inline-flex;color:#ffce91;text-decoration:underline;text-underline-offset:4px}
+#qko .rough-caption{font-size:1rem;color:#ffd398;margin:0 0 8px}
+#qko .read-more>summary{margin:14px 0;min-height:54px;justify-content:space-between;font-weight:700;color:#ffce8d;border-block:1px solid var(--rule)}
+#qko .read-more>summary:after{content:'+';font-size:1.35rem}
+#qko .read-more[open]>summary:after{content:'−'}
+#qko .digit-strip{display:flex;align-items:center;flex-wrap:wrap;gap:3px;margin:5px 0 10px}
+#qko .digit-strip span{width:10px;text-align:center;color:#b7a897}
+#qko .digit-strip b{font:700 1rem/1.55 var(--numbers);background:#ffcf92;color:#271b0d;border-radius:5px;min-width:17px;text-align:center}
+#qko .digit-strip small{color:var(--body);font-size:.9rem;margin-left:7px}
+#qko .duo .digit-strip small{width:100%;margin-left:0}
+#check .tiers-info{margin-top:12px}
+#check .tiers-info .tiers{margin-top:3px}
+#check .tiers-info summary{min-height:48px;color:#efd6b4}
+#services .service .note{line-height:1.55}
+#services .return-help{color:#a6edc8;line-height:1.45;font-weight:700;padding:8px 0}
+#services .return-help svg{flex-shrink:0}
+#services .svc-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px}
+#services .svc-row a{font-weight:700;color:#ffd297}
+#faq .return-help{color:#a6edc8}
+@media(max-width:375px){
+ #plkPaths .home-action{gap:9px;padding:11px 10px}
+ #plkPaths .home-action strong{font-size:1.04rem}
+ #plkPaths .home-action small{font-size:.92rem}
+ #check #qk label span{font-size:.85rem}
+ #qko .digit-strip{gap:2px}
+ #qko .digit-strip span{width:8px}
+ #qko .digit-strip b{min-width:15px}
+}
+@media(max-width:340px){#check .home-action svg:first-child{display:none}#qko .summary p{flex-wrap:wrap}}
 @media(min-width:920px){
  main.wrap{row-gap:28px;padding-top:28px}
- #plkPaths{padding:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
- #assistant{grid-row:2;grid-column:2;margin:0}
- #check{grid-row:2/span 2;grid-column:1}
- #services{grid-row:3;grid-column:2}
- #assistant[hidden]~#services{grid-row:2/span 2}
+ #check{grid-row:1;grid-column:1}
+ #services{grid-row:1;grid-column:2}
+ #services-heading{font-size:1.72rem;margin:12px 0 0}
+ #directFree{font-size:clamp(1.85rem,3.1vw,2.37rem)}
 }
-@media print{#plkPaths{display:none}}
+@media print{#plkPaths,#homeHelp,.home-tools{display:none}}
 </style>
 </head>
 <body id="home">
@@ -459,15 +517,65 @@ if(!Element.prototype.replaceChildren){
 </header>
 
 <main class="wrap">
-  <div id="plkPaths" role="group" aria-label="เลือกบริการวิเคราะห์เบอร์">
-    <a href="#qkn" id="directFree"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><span><strong>เช็กเบอร์ฟรี</strong><small>ดูคะแนนและความหมายคู่เลข</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a>
-    <a href="palangtuaylek.html#deep399" id="direct399" data-plk-action="start"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg><span><strong>วิเคราะห์เจาะลึก 399 บาท</strong><small>สำหรับ 1 คน ตรวจได้ 5 เบอร์ใน 30 วัน</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a>
-    <a href="palangtuaylek.html#return-report" id="directOld"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><strong>จ่ายแล้ว เปิดผลของฉัน</strong><small>อ่านผลเดิมหรือเช็กเบอร์เพิ่ม</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a>
-  </div>
-  <section id="assistant" aria-label="ผู้ช่วย AI พลังตัวเลข" hidden>
+  <section class="start" id="check" aria-labelledby="title">
+   <div id="plkPaths" role="group" aria-labelledby="title">
+    <h1 id="title"><a href="#qkn" id="directFree">เช็กเบอร์มือถือฟรี <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a></h1>
+    <form id="qk" autocomplete="off" novalidate>
+      <label for="qkn"><b>ใส่เบอร์ของคุณ</b> <span>ใช้เลขไทยหรือ +66 ได้</span></label>
+      <div class="input-shell">
+        <svg class="phone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>
+        <input id="qkn" type="tel" inputmode="numeric" dir="ltr" placeholder="0XX XXX XXXX"
+               enterkeyhint="go" autocomplete="off" spellcheck="false" aria-describedby="digits qke" required>
+        <span id="digits">0/10</span>
+        <button id="erase" type="button" aria-label="ล้างเบอร์ อาชีพ และผลที่แสดง" hidden>×</button>
+      </div>
+      <p id="qke" role="alert" aria-live="assertive"></p>
+      <p class="warn" id="checkNumber" role="status" hidden>ดูตัวอย่างผลได้ กรุณาเปลี่ยนเป็นเบอร์ที่ใช้งานจริงก่อนเริ่มทำรายงาน</p>
+      <details id="occupation">
+        <summary>เพิ่มอาชีพ <span class="work-optional">ข้ามได้</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <label for="workInput"><b>เทียบเบอร์กับงานที่ทำ</b></label>
+        <div class="input-shell">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12c6 3 14 3 20 0M12 12v4"/></svg>
+          <input id="workInput" type="text" placeholder="เช่น ขายออนไลน์ ครู" maxlength="80" autocomplete="off" enterkeyhint="go" aria-describedby="workHint" spellcheck="false">
+          <button id="workClear" aria-label="ล้างอาชีพ" type="button" hidden>×</button>
+        </div>
+        <div class="work-tools">
+          <span id="workHint">คั่นแต่ละงานด้วยช่องว่าง</span>
+          <button type="button" id="workToggle" aria-expanded="false" aria-controls="workChoices">เลือกอาชีพ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        </div>
+        <div id="workChoices" role="group" aria-label="เลือกได้หลายอาชีพ" hidden></div>
+        <p id="workAlert" role="alert"></p>
+      </details>
+      <button class="cta" type="submit" aria-controls="qko">ดูผลเบื้องต้นฟรี <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+      <p class="free"><svg class="check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> ดูคู่เลขและคะแนนได้โดยไม่ต้องใส่วันเกิด</p>
+      <div id="qkHelp" role="status" hidden>โหลดคำอ่านไม่สำเร็จ ลองกดอ่านผลอีกครั้ง หรือ
+        <a href="palangtuaylek.html" id="qkAlt">ไปหน้าวิเคราะห์โดยใช้เบอร์นี้</a>
+      </div>
+    </form>
+
+    <a class="home-action" href="palangtuaylek.html#return-report" id="directOld">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>
+      <span><strong>จ่ายแล้ว เปิดรายงานของฉัน</strong><small>ใช้ LINE รหัสเดิม หรือกู้ด้วยสลิปเก่า</small></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg>
+    </a>
+    <a class="home-action" href="palangtuaylek.html#deep399" id="direct399" data-plk-action="start">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg>
+      <span><strong>เริ่มทำรายงานเบอร์โทร 399 บาท</strong><small>1 พื้นดวง รวม 5 เบอร์ใน 30 วัน ไม่รวมซิม</small></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg>
+    </a>
+   </div>
+   <div class="home-tools" role="group" aria-label="ทางลัด">
+     <a href="palangtuaylek.html" id="directBirth">เทียบวันเกิดฟรี</a>
+     <a href="palangtuaylek.html#stock">เลือกซื้อซิม</a>
+     <a href="#services">บริการอื่น</a>
+   </div>
+    <details id="homeHelp">
+      <summary><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg>ถามวิธีใช้กับผู้ช่วย AI<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></summary>
+      <a class="reads" href="faq.html">ดูคำถามที่พบบ่อย</a>
+      <section id="assistant" aria-label="ผู้ช่วย AI พลังตัวเลข" hidden>
     <div class="pa-head">
       <svg class="pa-star" viewBox="0 0 32 32" aria-hidden="true"><path d="M14 3C13 12 11 14 3 16c8 2 10 4 11 13 2-9 4-11 12-13C18 14 16 12 14 3Z"/><path d="m25 2 1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/></svg>
-      <strong>ผู้ช่วย AI พลังตัวเลข <span class="pa-v2">2.0</span></strong>
+      <strong>ผู้ช่วย AI</strong>
       <button id="paReset" type="button" hidden>เริ่มใหม่</button>
       <a href="/privacy.html#web-assistant" aria-label="ข้อมูลส่วนตัวและการใช้ผู้ช่วย" id="paInfo">ข้อมูลส่วนตัว</a>
     </div>
@@ -499,52 +607,17 @@ if(!Element.prototype.replaceChildren){
     </div>
     <p id="paNote" hidden>อ่านเบอร์ในเครื่อง · อย่าส่งรหัส สลิป หรือเลขบัตร</p>
   </section>
-  <button id="paBack" type="button" hidden aria-controls="assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4Z"/><path d="M8 10h8m-8 3h5"/></svg> ถาม AI</button>
-
-  <section class="start" id="check" aria-labelledby="title">
-    <p class="intro-tag">อ่านครบ 15 ตำแหน่ง</p>
-    <h1 id="title">เช็กเบอร์มือถือฟรี <span>อ่านได้ทั้งไปและกลับ</span></h1>
-    <p class="lead">กรอกเบอร์เพื่อดูคู่เลขและผลรวม เพิ่มอาชีพเพื่อดูว่าเบอร์นี้เข้ากับงานของคุณอย่างไร</p>
-    <form id="qk" autocomplete="off" novalidate>
-      <label for="qkn"><b>ใส่เบอร์ของคุณ</b> <span>ใช้เลขไทยหรือ +66 ได้</span></label>
-      <div class="input-shell">
-        <svg class="phone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>
-        <input id="qkn" type="tel" inputmode="numeric" dir="ltr" placeholder="0XX XXX XXXX"
-               enterkeyhint="go" autocomplete="off" spellcheck="false" aria-describedby="digits qke" required>
-        <span id="digits">0/10</span>
-        <button id="erase" type="button" aria-label="ล้างเบอร์ อาชีพ และผลที่แสดง" hidden>×</button>
-      </div>
-      <p id="qke" role="alert" aria-live="assertive"></p>
-      <div id="occupation">
-        <label for="workInput"><b>อาชีพของคุณ</b><span>เว้นว่างได้</span></label>
-        <div class="input-shell">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12c6 3 14 3 20 0M12 12v4"/></svg>
-          <input id="workInput" type="text" placeholder="เช่น ขายออนไลน์ ครู" maxlength="80" autocomplete="off" enterkeyhint="go" aria-describedby="workHint" spellcheck="false">
-          <button id="workClear" aria-label="ล้างอาชีพ" type="button" hidden>×</button>
-        </div>
-        <div class="work-tools">
-          <span id="workHint">คั่นแต่ละงานด้วยช่องว่าง</span>
-          <button type="button" id="workToggle" aria-expanded="false" aria-controls="workChoices">เลือกอาชีพ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        </div>
-        <div id="workChoices" role="group" aria-label="เลือกได้หลายอาชีพ" hidden></div>
-        <p id="workAlert" role="alert"></p>
-      </div>
-      <button class="cta" type="submit" aria-controls="qko">อ่านผลฟรี <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
-      <p class="free"><svg class="check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> คำนวณในมือถือของคุณ รู้ผลทันที</p>
-      <div id="qkHelp" role="status" hidden>โหลดคำอ่านไม่สำเร็จ ลองกดอ่านผลอีกครั้ง หรือ
-        <a href="palangtuaylek.html" id="qkAlt">ไปหน้าวิเคราะห์โดยใช้เบอร์นี้</a>
-      </div>
-    </form>
-
-    <div class="go-direct" aria-label="ทางลัด">
-      <a href="palangtuaylek.html" id="directBirth">เทียบเบอร์กับวันเกิดฟรี</a>
-    </div>
+    </details>
+    <button id="paBack" type="button" hidden aria-controls="assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4Z"/><path d="M8 10h8m-8 3h5"/></svg> ถาม AI</button>
     <div id="qko" role="region" aria-label="ผลการอ่านเบอร์" hidden></div>
-    <ol class="tiers" aria-label="ฟรีกับ 399 บาท ต่างกันอย่างไร">
+    <details class="sub tiers-info">
+     <summary>ผลฟรีกับรายงาน 399 บาท ต่างกันอย่างไร <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></summary>
+     <ol class="tiers" aria-label="ฟรีกับ 399 บาท ต่างกันอย่างไร">
       <li><b>เช็กเบอร์ <i>ฟรี</i></b><span>คะแนนเบื้องต้นและความหมายคู่เลข ยังไม่ได้เทียบพื้นดวง</span></li>
       <li><b>เทียบพื้นดวง <i>ฟรี</i></b><span>อ่านเบอร์ร่วมกับวันเวลาเกิดและอาชีพของคุณ</span></li>
-      <li><b>วิเคราะห์เจาะลึก 399 บาท</b><span>รายละเอียดเฉพาะพื้นดวง คู่เลขแนะนำ และตัวอย่างการจัดวางเลข 5 เบอร์</span><span>นำเบอร์ที่ใช้หรือเล็งไว้มาตรวจได้ 5 เบอร์ ภายใน 30 วัน สำหรับ 1 พื้นดวง</span></li>
-    </ol>
+      <li><b>รายงานเบอร์โทร 399 บาท</b><span>ใช้กับ 1 พื้นดวง ตรวจได้รวม 5 เบอร์ใน 30 วัน นับเบอร์แรกด้วย เปิดผลเดิมซ้ำได้ ไม่รวมค่าซิม</span><span>มีคู่เลขแนะนำและตัวอย่างจัดวางเลขอีก 5 แบบสำหรับใช้เป็นแนวทาง</span></li>
+     </ol>
+    </details>
     <div id="example" class="example">
       <h2 class="example-title">ตัวอย่างเบอร์ลงท้าย 56</h2>
       <div class="duo">
@@ -562,10 +635,11 @@ if(!Element.prototype.replaceChildren){
   </section>
 
   <section id="services" aria-labelledby="services-heading">
-    <h2 id="services-heading">บริการหลัก</h2>
+    <h2 id="services-heading"><span id="svc">เลือกบริการที่ต้องการ</span></h2>
+    <a class="return-help" href="palangtuaylek.html#return-report">จ่ายแล้ว เปิดรายงานของฉัน <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a>
     <a class="service" href="palangtuaylek.html">
       <span class="row"><strong>วิเคราะห์เบอร์เทียบดวง</strong><b class="green">ฟรี</b><svg class="next" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></span>
-      <span class="note">ใช้วันและเวลาเกิดของคุณ</span>
+      <span class="note">กรอกข้อมูลเกิดครั้งเดียว เว็บผูกดวงให้เอง ถ้าไม่รู้เวลาเกิดให้เลือก “ไม่ทราบเวลาเกิด”</span>
     </a>
     <a class="service nb" href="palangtuaylek.html#stock">
       <span class="row"><strong>เลือกซื้อเบอร์มงคลในสต็อก</strong><svg class="next" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></span>
@@ -573,13 +647,14 @@ if(!Element.prototype.replaceChildren){
       <span class="note">เบอร์เติมเงินส่งซิมฟรีทั่วประเทศ</span>
       <span class="note">เบอร์ทรูรายเดือนรับซิมที่ศูนย์ทรู</span>
       <span class="note">ค่าแพ็กเกจรายเดือนแยกจากค่าซิม</span>
+      <span class="note">ผลวิเคราะห์ที่แถมเมื่อซื้อซิมในสต็อกจะส่งทาง LINE</span>
     </a>
     <div class="chips"><p>เลือกตามงบค่าซิม หรือแบบซิม</p><a data-pre='{"max":1000}' href="palangtuaylek.html#stock">ไม่เกิน 1,000 บาท</a><a data-pre='{"max":2000}' href="palangtuaylek.html#stock">ไม่เกิน 2,000 บาท</a><a data-pre='{"max":3000}' href="palangtuaylek.html#stock">ไม่เกิน 3,000 บาท</a><a data-pre='{"max":5000}' href="palangtuaylek.html#stock">ไม่เกิน 5,000 บาท</a><a data-pre='{"type":"pre"}' href="palangtuaylek.html#stock">ซิมเติมเงิน</a><a data-pre='{"type":"post"}' href="palangtuaylek.html#stock">ซิมรายเดือน</a></div>
-    <a class="service" href="palangtuaylek.html#sample399">
-      <span class="row"><strong>ดูตัวอย่างรายงาน</strong><span class="price"><b>399</b> บาท</span><svg class="next" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></span>
-      <span class="note">1 ดวง ตรวจได้ 5 เบอร์ ภายใน 30 วัน</span>
-      <span class="note">เปิดผลเมื่อเว็บตรวจสลิปผ่าน</span>
+    <a class="service nb" href="palangtuaylek.html#sample399">
+      <span class="row"><strong>ดูตัวอย่างรายงาน</strong><b class="green">ฟรี</b><svg class="next" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></span>
+      <span class="note">ดูรูปแบบรายงานเบอร์โทร 399 บาทก่อนตัดสินใจ ไม่มีการใช้สิทธิ์</span>
     </a>
+    <div class="svc-row"><a href="palangtuaylek.html#return-report">เปิดผลเดิม</a><a href="palangtuaylek.html#deep399" data-plk-action="start">เริ่มทำรายงาน 399 บาท</a></div>
     <details class="extra">
       <summary><span><b>ให้อาจารย์ร้อยเรียงเบอร์ให้</b><span class="note"><strong>2,999 บาท</strong> ไม่รวมค่าเบอร์</span></span><svg class="down" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></summary>
       <div class="terms"><p>ผมวางเลขจากดวง งาน และวัยของคุณ คุณหาเบอร์เอง ปรึกษาและเช็กเบอร์ได้ไม่จำกัดภายใน 30 วัน</p>
@@ -600,8 +675,8 @@ if(!Element.prototype.replaceChildren){
     </a>
     <details class="sub"><summary>เงื่อนไขแต่ละแบบ <svg class="down" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></summary><div class="cond">
 <p><b>วิเคราะห์เจาะลึก 399 บาท</b></p><ul>
-<li>จ่ายครั้งเดียวต่อ 1 ดวง (วันเกิด เวลาเกิด และเพศเดียวกัน) ตรวจได้ 5 เบอร์ ภายใน 30 วัน เบอร์ของคนอื่นต้องซื้อแยก</li>
-<li>แนบสลิปในหน้าเว็บ ผลเปิดให้ทันที ไม่ต้องรอแอดมิน</li>
+<li>จ่ายครั้งเดียวต่อ 1 ดวง (วันเกิด เวลาเกิด และเพศเดียวกัน) ตรวจได้รวม 5 เบอร์ใน 30 วัน นับเบอร์แรกด้วย เปิดเบอร์เดิมซ้ำได้ ไม่รวมค่าซิม เบอร์ของคนอื่นต้องซื้อแยก</li>
+<li>แนบสลิปในหน้าชำระเงิน ผลเปิดเมื่อระบบตรวจผ่าน หากยังไม่เห็นผล อย่าเพิ่งโอนซ้ำ</li>
 <li>ลืมรหัสและยังไม่เคยผูก LINE <a href="palangtuaylek.html#recover399">กู้ด้วยสลิปเก่า</a> ใช้เบอร์และข้อมูลเกิดเดิม ไม่ต้องโอนซ้ำ</li>
 <li>เปิดผลแล้วกด “ผูกรายงานนี้กับ LINE” เพื่อกลับมาอ่านจากเครื่องอื่นได้ เก็บรหัสเปิดรายงาน 6 หลักไว้เป็นทางสำรอง ใช้เบอร์ เพศ วันเกิดและเวลาเกิดเดิม รวมถึงตัวเลือกไม่ทราบเวลาเกิด</li>
 <li>เปิดผลไม่ได้ ผมแก้ให้ หรือคืนเงินเต็มจำนวน</li>
@@ -630,6 +705,16 @@ if(!Element.prototype.replaceChildren){
 
   <section class="tools" id="tools" aria-labelledby="tools-heading">
     <h2 id="tools-heading">เครื่องมืออื่น</h2>
+    <details class="sub"><summary>บริการไหนเหมาะกับฉัน <svg class="down" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></summary>
+     <div class="cond"><p>สิทธิ์รายงานเบอร์โทร 399 บาทใช้ได้เฉพาะการวิเคราะห์เบอร์ บริการชื่อ ดวงคู่ และอีบุ๊กเป็นคนละรายการ หากเคยซื้อให้เปิดจากหน้าบริการเดิม</p>
+      <a href="compat.html#love">เทียบเบอร์คู่ ใช้เบอร์มือถือ 2 เบอร์</a>
+      <a href="duang.html#pair">ดูสมพงษ์ ใช้ข้อมูลเกิดของทั้งสองคน</a>
+      <a href="sv-love.html">ดวงคู่แบบละเอียด 399 บาท ดูงาน เงิน และความรัก</a>
+      <a href="sv-name.html">วิเคราะห์ชื่อ แบบละเอียด 399 บาท</a>
+      <a href="sv-baby.html">ตั้งชื่อลูก ฟรี 1 ชื่อ หรือดูตัวเลือกเพิ่ม 399 บาท</a>
+      <a href="ebook.html">อีบุ๊กอ่านเบอร์ 399 บาท</a>
+     </div>
+    </details>
     <div class="tools-grid">
       <a href="daily.html"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>ดวงวันนี้</a>
       <a href="compat.html#love"><svg class="love" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-love"/></svg>เทียบเบอร์คู่</a>
@@ -638,7 +723,7 @@ if(!Element.prototype.replaceChildren){
       <a href="duang.html"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>ดูดวง</a>
       <a href="lek.html"><svg class="pair" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-pair"/></svg>ความหมายคู่เลข</a>
     </div>
-    <details class="sub"><summary>ดูเครื่องมือทั้งหมด <svg class="down" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></summary><ul class="links"><li><a href="compat.html#love">คู่รัก หัวหน้ากับลูกน้อง และหุ้นส่วน</a></li><li><a href="compat.html#name">ชื่อกับเบอร์ส่งเสริมกันตรงไหน</a></li><li><a href="palm.html">ดูลายมือจากภาพบนมือถือ</a></li><li><a href="palangtuaylek.html">วิเคราะห์เบอร์มือถือ</a> ดูการงาน การเงิน ความรัก โชคลาภ และตัวตน</li><li><a href="sv-name.html">วิเคราะห์ชื่อ นามสกุล</a> อักษรกาลกิณีและนามดาวตามวันเกิด</li><li><a href="sv-biz.html">วิเคราะห์ชื่อร้าน ชื่อบริษัท</a> ตามวันเปิดกิจการ</li><li><a href="sv-rk.html">หาฤกษ์มงคล</a> เปิดร้าน ขึ้นบ้านใหม่ ออกรถ แต่งงาน</li><li><a href="sv-love.html">ดูดวงคู่</a> ความเข้ากันของสองคน</li><li><a href="palangtuaylek.html?m=pin">รหัสล็อกหน้าจอ รหัส ATM มงคล</a> รหัส 6 หลัก เฉพาะดวงและอาชีพ สำหรับคนที่ยังไม่พร้อมเปลี่ยนเบอร์</li><li><a href="sv-today.html">สีมงคลวันนี้</a> สีเสื้อและเลขนำโชคตามดวง</li><li><a href="sv-baby.html">ตั้งชื่อลูก</a> อักษรนำและชื่อมงคลตามวันเกิด</li><li><a href="sv-shop.html">เลขที่ร้าน</a> สำหรับคนค้าขาย</li><li><a href="sv-dir.html">ทิศมงคล</a> ประตูบ้าน หัวนอน ที่เก็บเงิน ตามวันเกิด</li><li><a href="sv-chong.html">ปีชง</a> ปีนี้คุณชงไหม</li><li><a href="duang.html#s-time">ดวงรายปี และจังหวะชีวิต</a> ปีไหนควรเปลี่ยนเบอร์ เปลี่ยนงาน ลงทุน</li><li><a href="duang.html#s-y2570">ดวงปี 2570 ทั้งปี</a> ทีละเดือน ตามวันเกิด</li><li><a href="chong-2570.html">ปีชง 2570</a> ครบ 12 นักษัตร</li><li><a href="fs-2570.html">ฮวงจุ้ยปี 2570</a> ทิศไหนของบ้านดี ทิศไหนต้องระวัง</li><li><a href="sv-plate.html">ทะเบียนรถ</a> ผลรวมทะเบียนและคู่เลขท้าย</li><li><a href="sv-house.html">บ้านเลขที่</a> ก่อนซื้อบ้านหรือเช่าห้อง</li><li><a href="sv-bank.html">เลขบัญชีธนาคาร</a> สำหรับคนค้าขายออนไลน์</li><li><a href="sv-idcard.html">เลขบัตรประชาชน</a> พลังที่ติดตัวมา</li><li><a href="lek.html">ความหมายคู่เลข 00 ถึง 99</a> แยกอ่านทีละคู่</li></ul></details>
+    <details class="sub"><summary>ดูเครื่องมือทั้งหมด <svg class="down" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></summary><ul class="links"><li><a href="compat.html#love">คู่รัก หัวหน้ากับลูกน้อง และหุ้นส่วน</a></li><li><a href="compat.html#name">ชื่อกับเบอร์ส่งเสริมกันตรงไหน</a></li><li><a href="palm.html">ดูลายมือจากภาพบนมือถือ</a></li><li><a href="palangtuaylek.html">วิเคราะห์เบอร์มือถือ</a> ดูการงาน การเงิน ความรัก โชคลาภ และตัวตน</li><li><a href="sv-name.html">วิเคราะห์ชื่อ นามสกุล</a> อักษรกาลกิณีและนามดาวตามวันเกิด</li><li><a href="sv-biz.html">วิเคราะห์ชื่อร้าน ชื่อบริษัท</a> ตามวันเปิดกิจการ</li><li><a href="sv-rk.html">หาฤกษ์มงคล</a> เปิดร้าน ขึ้นบ้านใหม่ ออกรถ แต่งงาน</li><li><a href="sv-love.html">ดูดวงคู่</a> ความเข้ากันของสองคน</li><li><a href="palangtuaylek.html?m=pin">ชุดเลขมงคลตามความเชื่อ</a> เลข 6 หลัก เฉพาะดวงและอาชีพ สำหรับคนที่ยังไม่พร้อมเปลี่ยนเบอร์</li><li><a href="sv-today.html">สีมงคลวันนี้</a> สีเสื้อและเลขนำโชคตามดวง</li><li><a href="sv-baby.html">ตั้งชื่อลูก</a> อักษรนำและชื่อมงคลตามวันเกิด</li><li><a href="sv-shop.html">เลขที่ร้าน</a> สำหรับคนค้าขาย</li><li><a href="sv-dir.html">ทิศมงคล</a> ประตูบ้าน หัวนอน ที่เก็บเงิน ตามวันเกิด</li><li><a href="sv-chong.html">ปีชง</a> ปีนี้คุณชงไหม</li><li><a href="duang.html#s-time">ดวงรายปี และจังหวะชีวิต</a> ปีไหนควรเปลี่ยนเบอร์ เปลี่ยนงาน ลงทุน</li><li><a href="duang.html#s-y2570">ดวงปี 2570 ทั้งปี</a> ทีละเดือน ตามวันเกิด</li><li><a href="chong-2570.html">ปีชง 2570</a> ครบ 12 นักษัตร</li><li><a href="fs-2570.html">ฮวงจุ้ยปี 2570</a> ทิศไหนของบ้านดี ทิศไหนต้องระวัง</li><li><a href="sv-plate.html">ทะเบียนรถ</a> ผลรวมทะเบียนและคู่เลขท้าย</li><li><a href="sv-house.html">บ้านเลขที่</a> ก่อนซื้อบ้านหรือเช่าห้อง</li><li><a href="sv-bank.html">เลขบัญชีธนาคาร</a> สำหรับคนค้าขายออนไลน์</li><li><a href="sv-idcard.html">เลขบัตรประชาชน</a> พลังที่ติดตัวมา</li><li><a href="lek.html">ความหมายคู่เลข 00 ถึง 99</a> แยกอ่านทีละคู่</li></ul></details>
     <a class="ebook" href="ebook.html">
       <span class="cover" aria-hidden="true">อ่าน<span>เบอร์</span></span>
       <span><b>อีบุ๊กสอนอ่านเบอร์</b><span class="price"><b>399</b> บาท</span></span>
@@ -666,10 +751,15 @@ if(!Element.prototype.replaceChildren){
 
   <section id="faq" aria-labelledby="faq-heading">
     <h2 id="faq-heading">คำถามที่พบบ่อย</h2>
+    <details><summary>จ่าย 399 บาทแล้ว เปิดผลไม่ได้ ทำอย่างไร <svg class="down" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></summary>
+      <p>รายงานเบอร์โทรที่เคยซื้อ เปิดได้จากเครื่องเดิม บัญชี LINE ที่ผูกไว้ หรือรหัสเปิดรายงาน 6 หลัก หากลืมรหัสให้ใช้สลิปเดิมพร้อมเบอร์แรกและข้อมูลเกิดตอนซื้อ อย่าเพิ่งโอนซ้ำ</p>
+      <a class="return-help" href="palangtuaylek.html#return-report">เปิดรายงานของฉัน</a>
+      <a class="return-help" href="palangtuaylek.html#recover399">กู้ด้วยสลิปเก่า</a>
+    </details>
     <details><summary>ทำไมต้องใช้วันเวลาเกิด <svg class="down" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></summary><p>เลขแต่ละตัวแทนดาวแต่ละดวง ดาวที่ดีในดวงคนหนึ่งอาจอ่อนในดวงอีกคน เบอร์เดียวกันจึงให้ผลต่างกัน ต้องดูพื้นดวงจริงของเจ้าของเบอร์</p></details>
-    <details><summary>วิเคราะห์เจาะลึก 399 บาทได้อะไรบ้าง <svg class="down" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></summary><p>ดวงพื้นฐาน พลังเลข 0 ถึง 9 ในดวง ด้านชีวิต 12 เรื่อง พรสวรรค์และอาชีพที่เหมาะ อ่านเบอร์ทุกตำแหน่ง คู่เลขที่แนะนำ ตัวอย่างการจัดวางเลข 5 เบอร์ และแถมรหัสมงคล 6 หลักล็อกหน้าจอและ ATM เสริมดวง</p></details>
+    <details><summary>วิเคราะห์เจาะลึก 399 บาทได้อะไรบ้าง <svg class="down" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></summary><p>ดวงพื้นฐาน พลังเลข 0 ถึง 9 ในดวง ด้านชีวิต 12 เรื่อง พรสวรรค์และอาชีพที่เหมาะ อ่านเบอร์ทุกตำแหน่ง คู่เลขที่แนะนำ ตัวอย่างการจัดวางเลข 5 แบบ พร้อมชุดเลขมงคล 6 หลักตามความเชื่อ ใช้เปิดรายงานไม่ได้ และไม่ควรนำไปตั้งรหัสผ่าน</p></details>
     <details><summary>เบอร์ที่ผลรวมดีเป็นเบอร์ดีเสมอไหม <svg class="down" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></summary><p>ไม่เสมอครับ ผลรวมส่งผลระยะยาว แต่ท้ายเบอร์และตำแหน่งดูดทรัพย์ส่งผลแรงกว่า ต้องดูทั้งเบอร์ อาชีพ เพศ วัย และพื้นดวงประกอบกัน</p></details>
-    <p><a class="reads" href="faq.html">ดูคำถามที่พบบ่อยทั้งหมด 20 ข้อ</a></p>
+    <p><a class="reads" href="faq.html">ดูคำถามที่พบบ่อยทั้งหมด</a></p>
     <p><a class="reads" href="bt-jobs.html">คู่มือพิจารณาเบอร์ตามลักษณะงาน</a></p>
   </section>
 </main>
@@ -750,29 +840,51 @@ if(!Element.prototype.replaceChildren){
   }
   const submit=form.querySelector('[type="submit"]'),help=byId('qkHelp'),erase=byId('erase');
   const normalize=s=>s.replace(/[๐-๙]/g,c=>String(c.charCodeAt(0)-3664)).replace(/\D/g,'').replace(/^66(\d{9})$/,'0$1');
-  function handoff(phone,withJob=false){
-    try {
-      sessionStorage.removeItem('plkPh');sessionStorage.removeItem('plkWorkOnce');
-      if(!/^0\d{9}$/.test(phone))return;
-      sessionStorage.setItem('plkPh',phone);
-      if(withJob && work.value.trim())sessionStorage.setItem('plkWorkOnce',JSON.stringify({phone,job:work.value.trim(),until:Date.now()+120000}));
+  function clearHandoff(){
+    try{sessionStorage.removeItem('plkPh');sessionStorage.removeItem('plkWorkOnce');}catch(_){}
+  }
+  // A single, short-lived profile for this tab. Empty values are deliberate, never borrow a previous job.
+  function handoff(phone,occupation){
+    clearHandoff();
+    const job=String(occupation||'').replace(/[\u0000-\u001f\u007f<>]/g,' ').trim().slice(0,80);
+    phone=/^0\d{9}$/.test(phone)?phone:'';
+    try{
+      sessionStorage.setItem('plkWorkOnce',JSON.stringify({phone,job,until:Date.now()+120000}));
+      if(phone)sessionStorage.setItem('plkPh',phone);
+      return true;
+    }catch(_){clearHandoff();return false;}
+  }
+  function currentPhone(){return /^[+๐-๙0-9() .\s-]+$/.test(input.value.trim())?normalize(input.value):'';}
+  document.addEventListener('click',event=>{
+    const a=event.target.closest('a[href]');
+    if(!a||a.origin!==location.origin||!a.pathname.endsWith('/palangtuaylek.html'))return;
+    if(a.hash==='#stock'&&!a.hasAttribute('data-pre'))try{sessionStorage.removeItem('plkStkPreset');}catch(_){}
+    if(a.search||a.hash&&a.hash!=='#deep399')clearHandoff();
+    else if(!a.closest('#assistant'))handoff(currentPhone(),work.value);
+  });
+  function go(phone){handoff(phone||currentPhone(),work.value);location.href='palangtuaylek.html';}
+  function returning(){
+    try{
+      const hasReceipt=Object.keys(JSON.parse(localStorage.getItem('plk_rc')||'{}')).some(k=>/^u\|0\d{9}\|/.test(k));
+      const old=byId('directOld');
+      if(hasReceipt)byId('plkPaths').prepend(old);
+      else form.after(old);
     }catch(_){}
   }
-  byId('direct399').addEventListener('click',()=>handoff(normalize(input.value)));
-  for(const key of ['directOld','directBirth','qkAlt'])byId(key).addEventListener('click',()=>handoff(normalize(input.value),key!=='directOld'));
-  function go(phone){handoff(phone,true);location.href='palangtuaylek.html';}
+  window.addEventListener('pageshow',returning);returning();
   function busy(on){
     result.setAttribute('aria-busy',String(on));submit.disabled=on;see.disabled=on;
-    submit.firstChild.textContent=on?'กำลังอ่านเบอร์… ':byId('workInput').value.trim()?'เทียบเบอร์กับอาชีพฟรี ':'อ่านผลฟรี ';
+    submit.firstChild.textContent=on?'กำลังอ่านเบอร์… ':byId('workInput').value.trim()?'เทียบเบอร์กับอาชีพฟรี ':'ดูผลเบื้องต้นฟรี ';
   }
   function syncPhone(){
     const phone=normalize(input.value),valid=/^0\d{9}$/.test(phone);
     erase.hidden=!input.value;
+    byId('checkNumber').hidden=phone!=='0000000000';
     byId('digits').textContent=phone.length+'/10';
     byId('digits').classList.toggle('done',valid);
     help.hidden=true;busy(false);
   }
-  erase.addEventListener('click',()=>{input.value='';work.value='';refreshJobs();expandJobs(false);warning.textContent='';handoff('');input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();});
+  erase.addEventListener('click',()=>{input.value='';work.value='';refreshJobs();expandJobs(false);warning.textContent='';clearHandoff();input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();});
   window.addEventListener('pageshow',syncPhone);syncPhone();
   const work=byId('workInput'), choices=byId('workChoices'), more=byId('workToggle'), resetJob=byId('workClear'), warning=byId('workAlert');
   const occupations=[["ค้าขาย ขายออนไลน์","ค้าขาย"],["ราชการ","ข้าราชการ"],["พนักงานบริษัท","พนักงานบริษัท"],["เจ้าของกิจการ","เจ้าของกิจการ"],["บริการ ความงาม","งานบริการ"],["การเงิน บัญชี","การเงิน"],["ช่าง ไอที","ช่าง"],["แพทย์ พยาบาล","แพทย์"],["ครู ที่ปรึกษา","ครู"],["ฟรีแลนซ์","ฟรีแลนซ์"],["เกษตร รับจ้าง","เกษตร"],["ขนส่ง ขับรถ","ขนส่ง"],["นักเรียน","นักเรียน"],["แม่บ้าน","แม่บ้าน"],["อาหาร เครื่องดื่ม","ร้านอาหาร"],["นายหน้าอสังหา","นายหน้าอสังหา"],["ปล่อยเงินกู้ หมุนเงิน","ปล่อยเงินกู้"]];
@@ -784,6 +896,9 @@ if(!Element.prototype.replaceChildren){
   }
   function refreshJobs(){
     resetJob.hidden=!work.value;
+    const jobs=byId('occupation');
+    jobs.querySelector('.work-optional').textContent=work.value.trim()?'ระบุแล้ว':'ข้ามได้';
+    if(work.value.trim())jobs.open=true;
     const selected=words();
     for(const b of choices.children)b.setAttribute('aria-pressed',String(selected.includes(b.dataset.word)));
   }
@@ -808,7 +923,7 @@ if(!Element.prototype.replaceChildren){
   work.addEventListener('focus',()=>getEngine().catch(()=>{}),{once:true});
   window.addEventListener('pageshow',refreshJobs);refreshJobs();
   function editWork(pick){
-    expandJobs(pick);work.focus({preventScroll:true});
+    byId('occupation').open=true;expandJobs(pick);work.focus({preventScroll:true});
     byId('occupation').scrollIntoView({block:'center'});
   }
   function workPanel(phone){
@@ -865,19 +980,21 @@ if(!Element.prototype.replaceChildren){
     return container;
   }
   function cta(phone) { const b = el('button', 'cta', phone ? 'เทียบเบอร์นี้กับดวงของคุณ ฟรี' : 'เทียบเบอร์ของคุณกับดวง ฟรี', icon('#i-arrow')); b.type = 'button'; b.onclick = () => go(phone); return b; }
-  function nextSteps(phone) {
+  function nextSteps() {
     const nav = el('div', 'plk-next');
     nav.setAttribute('role', 'group');
     nav.setAttribute('aria-label', 'บริการหลังเช็กเบอร์');
-    nav.innerHTML = `<a data-plk-action="start" href="palangtuaylek.html#deep399">ซื้อรายงาน 399 บาท</a>
-      <a class="plk-preview" href="palangtuaylek.html#sample399">ดูตัวอย่างรายงาน</a>
+    nav.innerHTML = `<a class="old-report" href="palangtuaylek.html#return-report">จ่ายแล้ว เปิดรายงานของฉัน</a>
+      <a data-plk-action="start" href="palangtuaylek.html#deep399">เริ่มทำรายงานเบอร์โทร 399 บาท</a>
+      <a class="plk-preview" href="palangtuaylek.html#sample399">ดูตัวอย่างรายงานฟรี</a>
       <a data-plk-action="existing" href="https://line.me/R/oaMessage/%40367xgtjh/?%E0%B8%9B%E0%B8%A3%E0%B8%B6%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%A1" rel="noopener noreferrer" target="_blank">ปรึกษาผมเรื่องเบอร์นี้</a>
       <a data-plk-action="new" href="https://line.me/R/oaMessage/%40367xgtjh/?%E0%B8%AB%E0%B8%B2%E0%B9%80%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88" rel="noopener noreferrer" target="_blank">ให้ผมหาเบอร์ใหม่ตามงบ</a>
-      <small>สองปุ่มสีเขียวจะเปิด LINE ให้กดส่งเอง โดยไม่แนบเบอร์หรือวันเกิด</small>`;
-    // Use the same per-tab handoff as the free chart. Keep the phone out of URLs.
-    nav.querySelectorAll('a[href^="palangtuaylek.html#"]').forEach(link => link.addEventListener('click', () => {
-      handoff(phone);
-    }));
+      <small>ปุ่มปรึกษาและหาเบอร์ใหม่จะเปิด LINE ให้กดส่งเอง โดยไม่แนบเบอร์หรือวันเกิด</small>`;
+    const extra=el('details','read-more');
+    extra.style.gridColumn='1/-1';
+    extra.append(el('summary','','ดูตัวอย่างฟรีหรือขอคำปรึกษา'));
+    extra.append(...nav.querySelectorAll('a.plk-preview,a[target],small'));
+    nav.append(extra);
     return nav;
   }
   function dismiss(text) { const b = el('button', '', text, icon('#i-up')); b.type = 'button'; b.dataset.dismiss = ''; return b; }
@@ -908,12 +1025,13 @@ if(!Element.prototype.replaceChildren){
     });
   }
   function rough(p, sample) {
-    const num = el('strong', '', '…'), bar = el('i', ''), note = el('p', '', 'กำลังคิดคะแนน'), box = el('div', 'rough', el('div', 'rough-top', el('b', '', sample ? 'คะแนนของเบอร์ตัวอย่าง' : 'คะแนนเบื้องต้น'), el('span', 'rough-num', num, ' / 1,000')), el('div', 'rough-bar', bar), note);
+    const num = el('strong', '', '…'), bar = el('i', ''), note = el('p', '', 'กำลังคิดคะแนน'), box = el('div', 'rough', el('div', 'rough-top', el('b', '', sample ? 'คะแนนของเบอร์ตัวอย่าง' : 'คะแนนเบอร์ทั่วไป'), el('span', 'rough-num', num, ' / 1,000')), el('div', 'rough-bar', bar), note);
     box.setAttribute('role', 'status');
+    box.prepend(el('p','rough-caption','ค่าเฉลี่ยจากข้อมูลจำลอง ยังไม่ใช้วันเกิดหรืออาชีพ'));
     getEngine().then(w => w.roughScore(p)).then(r => {
       if (!r) throw 0;
       num.textContent = r.avg.toLocaleString('en-US'); bar.style.width = r.avg / 10 + '%';
-      note.textContent = 'คะแนนเฉลี่ยจากข้อมูลจำลอง คะแนนนี้ไม่ได้ใช้วันเกิดหรืออาชีพของคุณ' + (r.hi - r.lo >= 30 ? ' ส่วนใหญ่ได้ประมาณ ' + r.lo + ' ถึง ' + r.hi + ' คะแนน' : '');
+      note.textContent = 'เมื่อเทียบกับวันเกิด คะแนนอาจต่างออกไป' + (r.hi - r.lo >= 30 ? ' ส่วนใหญ่ได้ประมาณ ' + r.lo + ' ถึง ' + r.hi + ' คะแนน' : '');
     }).catch(() => box.remove());
     return box;
   }
@@ -963,31 +1081,65 @@ if(!Element.prototype.replaceChildren){
   }
   const KEY = {'98': 'GF', '89': 'FG', '87': 'FE', '78': 'EF', '67': 'DE', '76': 'ED', '56': 'CD', '65': 'DC', '54': 'CB', '45': 'BC', '34': 'AB', '43': 'BA', '93': 'GA', '32': 'A2', '21': '21'}, GK = {good: 'g', fair: 'm', warn: 'b'};
   const GAW = {g: 'คู่ดี', m: 'คู่กลาง', b: 'คู่ควรระวัง'}; // ตำแหน่งคู่ครองใช้เกรดตามบทความคู่ครอง เหมือนหน้าวิเคราะห์
+  function strip(phone,a,b){
+    const bar=el('div','digit-strip');
+    for(let i=0;i<10;i++){
+      const spot=el(i===a||i===b?'b':'span','',i===a||i===b?phone[i]:'•');
+      spot.setAttribute('aria-hidden','true'); bar.append(spot);
+    }
+    bar.append(el('small','','อ่านหลักที่ '+(a+1)+' ไป '+(b+1)));
+    return bar;
+  }
   function build(p, d, sample) {
     const at = (a, b, t, v) => (d.r && posRead(d.r, KEY['' + a + b], t, GK[kind(v[0])])) || v[2];
-    const n = {good: 0, fair: 0, warn: 0}, box = document.createDocumentFragment(), duo = el('div', 'duo'), list = el('ul', 'pairs');
+    const names={good:[],fair:[],warn:[]}, n = {good: 0, fair: 0, warn: 0}, box = document.createDocumentFragment(), duo = el('div', 'duo'), list = el('ul', 'pairs');
     const tr = d.p[p[8] + p[9]][3], tailCare = !!tr && !/^วางท้ายได้ดี/.test(tr); // กฎวางท้าย ใช้เกรดเดียวกับหน้าวิเคราะห์
     const read = (a, b) => { const t = p[a] + p[b]; let v = d.p[t]; if (a + b === 17 && a > 7 && tailCare && kind(v[0]) !== 'warn') v = ['คู่กลางค่อนระวัง', ...v.slice(1)]; if (a === 9 && b === 3 && d.g && d.g[t]) v = [GAW[d.g[t]], ...v.slice(1)]; n[kind(v[0])]++; return [t, v]; };
     for (const [where, a, b, way, ic] of TAIL) {
       const [t, v] = read(a, b), k = kind(v[0]);
+      names[k].push(where);
       duo.append(el('div', '', el('div', 'reading', el('strong', '', t), el('span', '', icon(ic), way)), el('b', '', where), el('div', 'pair-label', el('span', '', v[1]), el('span', 'grade ' + k, /กลางค่อนระวัง/.test(v[0]) && tailCare ? 'กลางค่อนระวัง' : word[k])), el('p', '', at(a, b, t, v)), ...(a === 8 && tr ? [el('p', '', 'เรื่องการวางท้ายเบอร์ ' + tr)] : [])));
     }
-    for (const [title, ...rows] of GROUPS) { list.append(el('li', 'grp', title)); for (const [where, a, b] of rows) { const [t, v] = read(a, b); list.append(line(t, where, [v[0], v[1], at(a, b, t, v)], '', (a === 4 && b === 5) || (a === 4 && b === 3))); } }
+    for (const [title, ...rows] of GROUPS) {
+      list.append(el('li', 'grp', title));
+      for (const [where, a, b] of rows) {
+        const [t, v] = read(a, b);
+        names[kind(v[0])].push(where);
+        const item=line(t, where, [v[0], v[1], at(a, b, t, v)], '', (a === 4 && b === 5) || (a === 4 && b === 3));
+        if(!sample)item.insertBefore(strip(p,a,b),item.lastChild);
+        list.append(item);
+      }
+    }
     const sum = [...p].reduce((s, c) => s + +c, 0), S = d.s[sum];
     if (S) list.append(el('li', 'grp', 'ผลรวมทั้งเบอร์'), line(String(sum), 'ภาพรวมชีวิตระยะยาว', S, 'ผลรวมได้จากการบวกทั้ง 10 หลัก ส่งผลกับภาพรวมชีวิตในระยะยาว 4 ถึง 5 ปีขึ้นไป ยิ่งใช้นานยิ่งเห็นชัด ไม่ใช่เรื่องนิสัยหรือชีวิตประจำวัน'));
     else list.append(el('li', 'grp', 'ผลรวมทั้งเบอร์'), el('li', '', el('p', '', 'บวกทั้ง 10 หลักได้ ' + sum + ' ดูคำอ่านผลรวมพร้อมดวงของคุณได้ในหน้าวิเคราะห์')));
     if (sample === 'positions') return {duo, list};
-    const h = el('h2', '', sample ? 'ตัวอย่างผล 15 ตำแหน่ง' : 'ผลครบ 15 ตำแหน่ง'); h.tabIndex = -1;
-    box.append(el('div', 'result-title', h, dismiss('ซ่อนผล')),
-      el('p', 'notice', sample ? 'นี่คือเบอร์ตัวอย่างที่ลงท้าย 56 ใส่เบอร์ของคุณด้านบนเพื่อดูผลจริงครับ' : 'แต่ละตำแหน่งบอกคนละเรื่อง ผมอ่านคู่เลขตามตำแหน่งที่อยู่ ยังไม่ได้เทียบกับดวงของคุณครับ'),
+    const h=el('h2','',sample?'ตัวอย่างผล 15 ตำแหน่ง':'ผลเบื้องต้น · ลงท้าย '+p.slice(-4));h.tabIndex=-1;
+    const overview=el('div','pair-overview');
+    if(!sample&&p==='0000000000')overview.append(el('p','warn','กรุณาตรวจเบอร์อีกครั้งก่อนเริ่มทำรายงาน 399 บาท'));
+    for(const [k,title] of [['good','จุดเด่น'],['warn','เรื่องที่ควรระวัง']]){
+      const areas=names[k];
+      overview.append(el('p','',el('strong',k,title),areas.length?(areas.slice(0,3).join(' · ')+(areas.length>3?' และอีก '+(areas.length-3)+' ตำแหน่ง':'')):'ไม่มีตำแหน่งในกลุ่มนี้'));
+    }
+    const details=el('details','read-more');
+    details.open=!!sample;
+    if(!sample)TAIL.forEach(([,a,b],i)=>duo.children[i].querySelector('.reading').after(strip(p,a,b)));
+    details.append(el('summary','','ดูความหมายทั้ง 15 ตำแหน่งและผลรวม'),
+      el('p','notice','เบอร์ 10 หลัก อ่านคู่เลขได้หลายตำแหน่ง เช่น เลขท้ายสองตัว อ่านไปกับอ่านกลับจะบอกคนละเรื่อง'),
+      shortcuts(list),balance(p),el('h3','example-title','ท้ายเบอร์ ส่งผลแรงที่สุด'),duo,list);
+    box.append(el('div','result-title',h,dismiss('ซ่อนผล')),
+      el('p','notice',sample?'นี่คือเบอร์ตัวอย่างที่ลงท้าย 56 ใส่เบอร์ของคุณด้านบนเพื่อดูผลจริงครับ':'สรุปจากคู่เลข 15 ตำแหน่งตามความเชื่อ ใช้ประกอบการพิจารณา'),
+      overview,rough(p,sample),
+      el('div','summary',...Object.keys(n).map(k=>el('p',k,word[k]+' ',el('b','',String(n[k]))))),
       sample?document.createDocumentFragment():workPanel(p),
-      rough(p, sample),
-      el('div', 'summary', ...Object.keys(n).map(k => el('p', k, word[k] + ' ', el('b', '', String(n[k]))))),
-      shortcuts(list), balance(p), cta(sample ? '' : p), el('h3', 'example-title', 'ท้ายเบอร์ ส่งผลแรงที่สุด'), duo, list, sample ? cta('') : nextSteps(p));
+      details,cta(sample?'':p),sample?document.createDocumentFragment():nextSteps());
     const end = dismiss('ซ่อนผล'); end.className = 'end'; box.append(end);
     return box;
   }
-  window.PLKQuickRead = Object.freeze({ load, build, getEngine });
+  window.PLKQuickRead = Object.freeze({
+    load,build,getEngine,handoff,clearHandoff,
+    occupationFor:phone=>currentPhone()===phone?work.value:''
+  });
   function problem(message) {
     error.textContent = message;
     input.setAttribute('aria-invalid', String(Boolean(message)));
@@ -1035,7 +1187,7 @@ try{fetch("stock.json",{cache:"no-cache"}).then(function(r){return r.json()}).th
  var c=document.querySelector("[data-stksum]");if(c)c.textContent="พร้อมขาย "+n+" เบอร์ ค่าซิมเริ่มต้น "+mn+" บาท ผมช่วยคัดเบอร์ที่เข้ากับดวงคุณให้ เบอร์เติมเงินส่งซิมฟรี เบอร์ทรูรายเดือนรับซิมที่ศูนย์ทรู";
 }).catch(function(){});}catch(e){}})();</script>
 <script>/* นับการเข้าเว็บทุกครั้งที่เปิดหน้า (ไม่นับเครื่องเจ้าของ) */(function(){try{if(!/github\.io$|palangtuaylek\.com$/.test(location.hostname))return;try{var o=JSON.parse(localStorage.getItem("plk_rc")||"{}");if(Object.keys(o).some(function(p){return p.indexOf("o|")===0})&&localStorage.getItem("plk_ownoff")!=="1")return;}catch(e){}var d=new Date(),day=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);["visit","visit-"+day].forEach(function(k){fetch("https://abacus.jasoncameron.dev/hit/palangtuaylek-lionizev/"+k,{mode:"cors"}).catch(function(){})});}catch(e){}})();</script>
-<script src="/plk-measure.js?v=270101b" defer></script>
+<script src="/plk-measure.js?v=270101ux" defer></script>
 <!--
 Noto Sans Thai, Noto Serif Thai and Noto Serif subsets
 Copyright 2016 Google Inc. and 2015 Google LLC. All Rights Reserved.
@@ -1155,6 +1307,6 @@ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
  THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
 -->
 <script defer src="/plk-campaign.js?v=20261230-3"></script>
-<script defer src="/plk-assistant.js?v=270101rcv"></script>
+<script defer src="/plk-assistant.js?v=270101ux"></script>
 </body>
 </html>

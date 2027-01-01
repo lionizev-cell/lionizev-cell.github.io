@@ -157,6 +157,44 @@
     recent();
   })();
 
+  // Only fixed event names, coarse elapsed times, and the consented, sanitised page identity.
+  if (phone) {
+    const allowed = new Set(['library_open','line_start','line_error','line_open','device_open',
+      'code_start','code_error','code_open','link_start','link_ok','recover_start','recover_check',
+      'recover_image_error','recover_unmatched','recover_unavailable','recover_ok',
+      'pass_choice','pass_skip','pass_confirm','pass_error','pass_open','checkout_issue',
+      'form_phone','form_birth','form_review','form_job']);
+    const sent = new Set();
+    let opened = null;
+    function metric(stage) {
+      if (!allowed.has(stage) || !enabled || read() !== 'yes' || excluded()) return;
+      if (stage.startsWith('form_')) {
+        if (sent.has(stage)) return;
+        sent.add(stage);
+      }
+      if(stage==='library_open' && opened===null)opened=Date.now();
+      if(stage==='recover_ok'||stage==='code_open'||stage==='line_open'||stage==='device_open'){
+        if(opened!==null){
+          const dt=Date.now()-opened;
+          tag('event','report_open_time',{...info,send_to:id,elapsed_group:dt<15000?'under15':dt<60000?'15to59':'60plus'});
+        }
+        opened=null;
+      }
+      tag('event','report_'+stage,{...info,send_to:id});
+    }
+    document.addEventListener('plk-report-stage',e=>metric(e.detail));
+    const fields = new Map([['phone','phone'],['dd','birth'],['mm','birth'],['yy','birth'],
+      ['hh','birth'],['mi','birth'],['notime','birth'],['prov','birth'],['sex','birth'],['job','job']]);
+    document.addEventListener('change',e=>{
+      if(!e.isTrusted||typeof MODE==='undefined'||MODE!=='phone'||document.body.matches('.r10Hub,.r10Manual,.r399Recovering'))return;
+      const step=fields.get(e.target.id);
+      if(step)metric('form_'+step);
+    });
+    document.addEventListener('click',e=>{
+      if(e.isTrusted && e.target.closest?.('#plkNext[data-field="uxReview"],#uxReviewActions button'))metric('form_review');
+    });
+  }
+
   // Count deliberate actions only, using fixed names. Never inspect the LINE draft or contact URL.
   const actions = new Map([
     ['start', 'report_399_start'], ['buy', 'report_399_click'],
@@ -189,7 +227,7 @@
   box.id = 'plkGaChoice';
   box.hidden = true;
   box.setAttribute('aria-label','ตัวเลือกคุกกี้สถิติ');
-  box.innerHTML = '<p>อนุญาตให้ใช้คุกกี้ Google Analytics เพื่อดูที่มาของผู้เข้าชม นับการวิเคราะห์สำเร็จ การกดซื้อหรือปรึกษาทาง LINE หมวดคำถาม การใช้ผู้ช่วย และการชำระสำเร็จหลังใช้ผู้ช่วย ไหมครับ เราไม่ส่งเบอร์หรือข้อมูลที่กรอกให้ Google ปฏิเสธได้และยังใช้เว็บได้ตามปกติ <a href="/privacy.html#analytics" target="_blank" rel="noopener">รายละเอียด</a></p>'+
+  box.innerHTML = '<p>อนุญาตให้ใช้คุกกี้ Google Analytics เพื่อดูที่มาของผู้เข้าชม นับการวิเคราะห์สำเร็จ การกดซื้อหรือปรึกษาทาง LINE ขั้นตอนกรอกข้อมูล เปิดผล กู้สิทธิ์ ผูก LINE และการใช้ผู้ช่วย ไหมครับ เราไม่ส่งเบอร์หรือข้อมูลที่กรอกให้ Google ปฏิเสธได้และยังใช้เว็บได้ตามปกติ <a href="/privacy.html#analytics" target="_blank" rel="noopener">รายละเอียด</a></p>'+
     '<div><button type="button" data-choice="no">ปฏิเสธ</button><button type="button" data-choice="yes">ยอมรับ</button></div>';
   document.body.appendChild(box);
   const edit = document.createElement('button');

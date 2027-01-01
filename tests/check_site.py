@@ -97,7 +97,7 @@ def check_ga(path):
         url = route.request.url
         if url.startswith(origin + "/palangtuaylek.html?"):
             return route.fulfill(path=os.path.abspath(path), content_type="text/html; charset=utf-8")
-        if url == origin + "/plk-measure.js":
+        if url.split("?")[0] == origin + "/plk-measure.js":
             return route.fulfill(path=script, content_type="application/javascript; charset=utf-8")
         if url == "https://www.googletagmanager.com/gtag/js?id=G-EV7BGNEEB8":
             tags.append(url)
@@ -200,7 +200,8 @@ def check_sales(path):
         page.click('.plk-next [data-plk-action="start"]')
         page.wait_for_url(origin + "/palangtuaylek.html#deep399")
         page.wait_for_function("ph => document.querySelector('#phone').value === ph", arg=phone)
-        page.locator("#plkTryPhone").wait_for(state="attached")
+        page.locator("#skSee").wait_for(state="visible")
+        assert not page.locator("#plkTryPhone").count(), "sample must be opt-in"
         assert not page.locator("#copy,#plkReviewText,#payqr,#slipfile").count()
         page.fill("#job", "PRIVATE_INPUT")
         for key, val in BIRTH:
@@ -285,6 +286,8 @@ def main():
     if os.path.isfile(os.path.join(os.path.dirname(__file__), "report_mobile.py")):
         from report_mobile import return_flow
         from success_test import check_positive
+        from customer_paths import check_journeys
+        from test_form10 import check_form
         try:
             with sync_playwright() as pw:
                 browser = pw.chromium.launch()
@@ -292,10 +295,14 @@ def main():
                     check_positive(browser)
                     for viewport in ((360, 780), (390, 844)):
                         return_flow(browser, *viewport)
+                    check_journeys(browser)
+                    check_form(browser)
                 finally:
                     browser.close()
             oks.append("Mobile 360/390: local slip decode, matched and denied recovery, LINE opt-in, quota, original code and app mode")
         except Exception as exc:
+            import traceback
+            traceback.print_exc(limit=5)
             fails.append("Mobile report return check: " + str(exc)[:450])
 
     lines = ["## ผลตรวจเว็บ palangtuaylek", ""]
