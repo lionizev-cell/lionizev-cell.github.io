@@ -740,6 +740,8 @@ if(!Element.prototype.replaceChildren){
 #r399Code .codebox{display:grid;grid-template-columns:100%;gap:4px}
 #r399Code #ucode{max-width:100%;width:100%;min-height:48px}
 #r399Code label{font-weight:700}
+.r399Tools summary{padding:12px 0;color:#b7fcd5;font-size:16px;cursor:pointer}
+.r399Tools input{width:100%;max-width:100%;box-sizing:border-box;min-height:48px;font-size:18px}
 body:has(#r399Code:not([hidden])) #paybar,body:has(#r399Code:not([hidden])) #result section.pay:not(.paiddone){display:none!important}
 #deep:focus{outline:none}#deep{scroll-margin-top:80px}
 #deep .codekeep{overflow-wrap:anywhere}
@@ -794,7 +796,7 @@ body.pr .r399Tools,body.pr #r399Code,.plk-app .r399Tools,.plk-app #r399Code{disp
       <p class="r399tip">ใช้ LINE เดิมบนเครื่องส่วนตัว เปิดแล้วเว็บจะจำสิทธิ์ในเครื่องนี้ <a href="/privacy.html#line-report" target="_blank" rel="noopener noreferrer">การใช้ข้อมูล</a></p>
       <p id="r399Note" hidden role="status"></p>
       <div id="r399List"></div>
-      <button type="button" class="ghost" id="r399Manual">ใช้รหัสเดิม 6 หลัก</button>
+      <button type="button" class="ghost" id="r399Manual">กรอกข้อมูลเพื่อใช้รหัสเดิม 6 หลัก</button>
       <p class="r399tip">ยังไม่เคยผูก LINE ให้ใส่เบอร์เดิม ตรวจเพศ วันเกิด เวลาเกิดและจังหวัด แล้วกด “วิเคราะห์เบอร์” หากผลไม่เปิด ให้กด “เคยชำระแล้ว ใช้รหัสเดิมที่นี่” ใต้หัวข้อผลเบอร์</p>
       <p class="r399tip">ลืมรหัสและยังไม่ได้ผูก LINE <a href="https://lin.ee/TJ05Mnd" target="_blank" rel="noopener noreferrer">ให้ผมช่วยตรวจสิทธิ์</a></p>
     </details>
@@ -12296,7 +12298,7 @@ function clubPinHtml(inp,ch){
     return {phone,dd,mm,yy:String(+y+543),sex,notime:t==='x',hh:t==='x'?'':hh,mi:mi||'',key:p.split('|').slice(2).join('|')}};
   function entry(p){
     const a=parse(p);if(!a || !PLKPAY.phone(a.phone,a.key))return;
-    const s=read('plk_rc')[p],code=String(PLKPAY.code(a.phone)||''),x=read(fields)[p];
+    const s=read('plk_rc')[p],x=read(fields)[p],code=String(x?.verifiedCode||PLKPAY.code(a.phone)||'');
     return {p,s,code,province:x?.province||'',job:x?.job||''};
   }
   const label=a=>'เบอร์ลงท้าย '+a.phone.slice(-4)+' · '+(a.notime?'ไม่ทราบเวลาเกิด':a.hh.padStart(2,'0')+':'+a.mi.padStart(2,'0')+' น.');
@@ -12404,14 +12406,42 @@ function clubPinHtml(inp,ch){
     show('พบสิทธิ์เดิมแล้ว');$('gobtn').click();
     const deep=$('deep');if(deep&&!deep.hidden){deep.tabIndex=-1;deep.focus({preventScroll:true});deep.scrollIntoView({block:'start'})}
   }
+  function verifyPrevious(box,inp,deep,p){
+    const detail=text(box,'details','');
+    text(detail,'summary','ยืนยันรหัสเดิมเพื่อผูก LINE');
+    text(detail,'p','ผลเดิมยังเปิดได้ หากต้องการเก็บไว้ใน LINE ให้ยืนยันรหัสเปิดรายงานครั้งเดียว ไม่ต้องโอนซ้ำ');
+    const label=text(detail,'label','รหัสเปิดรายงาน 6 หลัก');
+    const field=text(label,'input','');
+    field.type='password';field.inputMode='numeric';field.maxLength=6;field.autocomplete='off';
+    const msg=text(detail,'p','');msg.setAttribute('role','status');
+    button(detail,'ตรวจรหัสเดิม',async()=>{
+      const code=normDigits(field.value);
+      if(!/^\d{6}$/.test(code)){msg.textContent='กรอกรหัสเปิดรายงานให้ครบ 6 หลักครับ';return}
+      msg.textContent='กำลังตรวจสิทธิ์…';
+      const key=chartKey(inp),j=await PLKPAY.check(inp.phone,code,{chart:key}).catch(()=>null);
+      if(!deep.isConnected||deep!==$('deep')||deep.hidden||!box.isConnected)return;
+      if(!j?.ok||!PLKPAY.phone(inp.phone,key)||!read('plk_rc')[p]){
+        msg.textContent='ยังยืนยันไม่ได้ ตรวจข้อมูลตอนซื้อหรือติดต่อผู้ดูแล ไม่ต้องโอนซ้ำ';return
+      }
+      field.value='';
+      const meta=read(fields);
+      meta[p]={province:inp.provName,job:inp.jobText||'',verifiedCode:code};
+      try{localStorage.setItem(fields,JSON.stringify(meta))}catch(_){}
+      if(entry(p)?.code!==code){msg.textContent='กรุณาเปิดการจำข้อมูลเว็บ แล้วลองอีกครั้ง';return}
+      box.remove();onPaid(inp,deep);
+    },'r399Green');
+    const help=text(detail,'a','ลืมรหัส ให้ผมช่วยตรวจสิทธิ์');
+    help.href='https://lin.ee/TJ05Mnd';help.target='_blank';help.rel='noopener noreferrer';
+  }
   function onPaid(inp,deep){
     if(isOwner()||!deep||deep.hidden||deep.querySelector('.r399Tools')||MODE!=='phone')return;
     const p='u|'+inp.phone+'|'+chartKey(inp);
-    if(!PLKPAY.phone(inp.phone,chartKey(inp)))return;
+    const valid=PLKPAY.phone(inp.phone,chartKey(inp));
+    if(!valid&&(bundleHas()||!PLKPAY.grace()))return;
     const meta=read(fields);
-    if(!meta[p]){meta[p]={province:inp.provName,job:inp.jobText||''};
+    if(valid&&!meta[p]){meta[p]={province:inp.provName,job:inp.jobText||''};
       try{localStorage.setItem(fields,JSON.stringify(meta))}catch(_){}}
-    const item=entry(p);if(!item)return;
+    const item=entry(p);
     const box=document.createElement('div');box.className='r399Tools noprint';
     const intro=deep.querySelector('.unlocked');if(!intro)return;
     deep.prepend(box);
@@ -12421,10 +12451,10 @@ function clubPinHtml(inp,ch){
       const used=Math.min(CP_N,Math.max(0,+pass.n)),dt=new Date(+pass.t+CP_DAYS*86400000);
       text(box,'p','ตรวจแล้ว '+used+' จาก '+CP_N+' เบอร์ · เหลือ '+(CP_N-used)+' เบอร์ · ถึง '+dt.toLocaleDateString('th-TH',{timeZone:'Asia/Bangkok',day:'numeric',month:'short',year:'numeric'}));
     }else text(box,'p','เปิดผลเบอร์เดิมได้ ไม่ต้องโอนซ้ำ');
-    if(item.s&&item.province&&/^\d{6}$/.test(item.code)){
+    if(item?.s&&item.province&&/^\d{6}$/.test(item.code)){
       if(linked.some(x=>x.p===p))text(box,'p','ผูกรายงานนี้กับ LINE แล้ว');
       else button(box,'ผูกรายงานนี้กับ LINE',()=>signIn(item),'r399Green');
-    }else text(box,'p','เก็บรหัสและลิงก์เดิมไว้สำหรับเครื่องอื่น หากต้องการผูก LINE ให้เปิดด้วยรหัสเดิมก่อน');
+    }else verifyPrevious(box,inp,deep,p);
     button(box,'อ่านสรุปเบอร์ของฉัน',()=>($('plkBrief399')||$('deepgen')).scrollIntoView({block:'start'}),'primary');
     if(deep.querySelector('.nextphin'))button(box,'ตรวจเบอร์เพิ่มในสิทธิ์เดิม',()=>{const el=deep.querySelector('.nextphin');el.focus();el.scrollIntoView({block:'center'})});
     const pdf=deep.querySelector('[data-pdf="phone"]');if(pdf)button(box,'บันทึก PDF',()=>pdf.click());
