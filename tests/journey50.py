@@ -5,9 +5,11 @@ from playwright.sync_api import expect
 from report_mobile import REPORT, ORIGIN, decline_tracking, fits, offline
 from reading40 import _free_analysis
 from choices51 import check_choices51
+from ebook53_qa import check_ebook53
 
 
 def check_journey50(browser):
+    check_ebook53(browser)
     check_choices51(browser)
     for width in (320,390,1280):
         ctx = browser.new_context(viewport={"width":width,"height":800},is_mobile=width<600,
