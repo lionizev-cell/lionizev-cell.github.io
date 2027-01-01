@@ -70,6 +70,38 @@
    });
  }
  if(!home)return;
+ // Show the book outside the analysis and its three offers, with the original
+ // article link still available when scripting is disabled.
+ const result=el('qko'), example=el('example'), nav=el('nav');
+ if(result && example && result.parentNode===example.parentNode && !el('ebook53')){
+   const style=document.createElement('link');
+   style.rel='stylesheet';
+   style.href='/ebook53.css?v=53a';
+   document.head.append(style);
+   const card=document.createElement('section');
+   card.id='ebook53';
+   card.setAttribute('aria-labelledby','bookTitle53');
+   card.innerHTML=`<img src="ebook-cover.jpg" width="120" height="171" alt="ปกอีบุ๊กความลับพลังตัวเลข โดย ธนวัตน์ จิระเมธาทรัพย์" decoding="async">
+      <div class="bookText53">
+        <span class="bookKind53"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg>อีบุ๊ก</span>
+        <h2 id="bookTitle53">อ่านเบอร์มือถือ<wbr>ให้เป็นด้วยตัวเอง</h2>
+        <p>19 บท · 126 หัวข้อ<br>อ่านบนเว็บหรือบันทึกเป็น PDF</p>
+      </div>
+      <div class="bookLinks53">
+        <a href="ebook.html#ebread">ทดลองอ่านฟรี</a>
+        <a href="ebook.html#ebpay">ซื้ออีบุ๊ก 399 บาท</a>
+        <a href="ebook.html#resume">ซื้อแล้ว เปิดอ่านได้ที่นี่ <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a>
+      </div>`;
+   // Keep the live region in place. On desktop the example stays beside the form.
+   result.after(card,example);
+   if(nav){
+     const shortcut=document.createElement('a');
+     shortcut.href='#ebook53';
+     shortcut.textContent='อีบุ๊ก';
+     nav.insertBefore(shortcut,nav.querySelector('a[href="my-purchases.html"]'));
+   }
+   if(location.hash==='#ebook53')card.scrollIntoView({block:'start'});
+ }
  const help=el('homeHelp'), input=el('qkn');
  el('title').tabIndex=-1;
  const jump=()=>{
