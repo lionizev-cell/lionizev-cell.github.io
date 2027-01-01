@@ -35,7 +35,7 @@ def check_forms(browser):
             }""", fields)
         def submit(ok=True):
             p.evaluate("() => document.getElementById('f').requestSubmit()")
-            assert bool(p.locator("#result > *").count()) == ok, p.locator("#err").text_content()
+            assert bool(p.locator("#result > *").count()) == ok, (p.locator("#err").text_content(),errors[:1])
             if not ok:
                 assert p.locator("#err").text_content().strip()
         def empty():
@@ -48,8 +48,13 @@ def check_forms(browser):
         assert p.input_value("#plate") == "1กข 2345"
         assert p.locator("#result section.pay").count()
         score=p.locator("#result .score").first.text_content()
-        p.fill("#plate", "1กข ๒๓45")
+        # A different plate must retire both the result and the payment box.
+        p.fill("#plate", "1กข ๒๓46")
         empty()
+        assert not p.locator("#result section.pay").count()
+        # A mixed Thai/Arabic spelling of the original must yield the same score.
+        p.fill("#plate", "1กข ๒๓45")
+        assert p.input_value("#plate") == "1กข 2345"
         submit()
         assert p.locator("#result .score").first.text_content()==score
         mode("house")
