@@ -160,7 +160,7 @@
 
   // One anonymous event per stage per loaded page, with existing consent and exclusions.
   if (phone || home) {
-    const stages=new Set('guide_start guide_review guide_done guide_error guide_back home_free home_guide home_shop assistant_guide paid_pending paid_open paid_missing paid_recover paid_verified paid_help large_text read_aloud track_open track_found track_missing help_sent order_submit order_ok order_issue'.split(' '));
+    const stages=new Set('guide_start guide_review guide_done guide_error guide_back home_free home_guide home_shop assistant_guide paid_pending paid_open paid_missing paid_recover paid_verified paid_help large_text read_aloud track_open track_found track_missing help_sent order_submit order_ok order_issue home_result home_browse home_restore home_assistant home_example nav_home nav_shop nav_sky nav_tools nav_mine shop_budget read_all'.split(' '));
     const once=new Set();
     window.addEventListener('plk20',e=>{
       const step=e.detail?.step;

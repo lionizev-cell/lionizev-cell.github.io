@@ -138,3 +138,5 @@ body.t-duang{--paper:#0b0907;--sheet:#16120f;--gold:#f59248;--seal:#e0701f;--mid
 .pk details.pkd{border:0!important;margin:0}.pk details.pkd>summary{min-height:56px;padding:8px 0}.pk details.pkd>summary>h2,.pk details.pkd>summary>h3{margin:0!important;padding:0!important;border:0!important;flex:1;font-size:19px;line-height:1.5;color:inherit}.pk details.pkd>summary>h2:before,.pk details.pkd>summary>h2:after{display:none!important}.pk section:has(>details.pkd){padding-top:4px;padding-bottom:4px;margin-top:0;margin-bottom:0}.pk details.pktoc{margin:14px 0;padding:0 14px;border:1px solid var(--edge)!important;border-radius:12px}.pk details.pktoc>summary{min-height:50px}.pk details.pktoc ul{margin:0 0 6px}
 /* โหมดแอป: plk-hide ซ่อนเฉพาะในแอป, plk-only แสดงเฉพาะในแอป */
 html:not(.plk-app) .plk-only{display:none!important}.plk-app .plk-hide{display:none!important}
+
+.pk .pk-mast .pk-brand img[src*="plk-mark.png"]{border-radius:50%;outline:1px solid #a37c46;object-fit:cover}

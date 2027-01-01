@@ -1,0 +1,133 @@
+/* SIM shop. Scope to the web view. Avoid styling controls inside the payment form. */
+@media screen {
+  #stock.shop40 {
+    --shopGold:#f7d597;
+    --shopLine:#4e4133;
+    --shopFace:#1c1a1b;
+    --shopFill:linear-gradient(106deg,#eabc78,#ffe3a6 55%,#edbd75);
+    min-width:0;
+    grid-template-columns:minmax(0,1fr);
+  }
+  #stock.shop40 > section.card {min-width:0;border-color:var(--shopLine)}
+  /* A visitor can open the catalogue while the baby-name tool is still in light mode. */
+  html.kid #stock.shop40 {
+    --bg:#100f12;--surface:#1c1a1b;--ink:#fff6e6;--muted:#e2d6c9;--line:#453b30;
+    --accent:#f2ca88;--accent-deep:#e7b974;--on-accent:#291907;--link:#f5cd8b;
+    --body2:#e3d6c3;--soft:#c9b79e;--rule:#514433;--accent-soft:#382515;
+    background:var(--bg);color:var(--ink);padding-inline:16px;margin-inline:-16px;color-scheme:dark;
+  }
+  #stock.shop40 > .skhd {padding-bottom:0}
+  #stock.shop40 .skhd .heavens {color:#f4c47e;width:67px;top:-9px;right:0}
+  #stock.shop40 #hstock {color:#fff2db;margin:6px 0 12px;padding-right:62px;font-size:clamp(23px,6vw,32px)}
+  #stock.shop40 .skhd > .skf {border-color:var(--shopLine)}
+  #stock.shop40 :is(#simStatus20,.skhd>.skf>summary) {
+    min-height:44px;background:none;border:0;border-radius:0;padding:6px 0;
+    color:#ecddc8;font-size:15px;font-weight:500;
+  }
+  #stock.shop40 #simStatus20 {float:right;position:relative;z-index:1;padding-left:8px;text-decoration:underline;text-underline-offset:4px}
+  #stock.shop40 .skhd>.skf>summary {justify-content:flex-start}
+  #stock.shop40 .skhd>.skf[open]>.prose {clear:both}
+  #stock.shop40 #stfilters {gap:8px;padding:17px 0;border-color:var(--shopLine)}
+  #stock.shop40 #stfilters > :is(label,.libfil,.skgo,#stchips) {margin:0}
+  #stock.shop40 #stfilters > label {gap:6px;line-height:1.55}
+  #stock.shop40 :is(#stfilters,#stkmatch) :is(select,input:not([type=checkbox])):not(.buybox *) {
+    background-color:var(--shopFace);border-color:#88765e;border-radius:12px;
+  }
+  #stock.shop40 #stfilters :is(#stmax,#stq) {font:600 20px/1.4 var(--f-body);padding:10px 14px}
+  #stock.shop40 #stfilters :is(#stmax,#stq)::placeholder {font-size:16px;font-weight:400;color:#bcb5ac;opacity:1}
+  #stock.shop40 #stfilters input[aria-invalid=true] {border-color:#ff918b}
+  #stock.shop40 .libfil button {
+    background:#181616;color:#eee7db;border-color:#6b5944;
+    font-size:16px;border-radius:11px;min-width:0;white-space:normal;overflow-wrap:anywhere;
+  }
+  #stock.shop40 .libfil button[aria-pressed=true] {background:#392917;color:var(--shopGold);border-color:var(--shopGold);box-shadow:inset 0 -2px var(--shopGold)}
+  #stock.shop40 #stfilters .caps40 {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 5px}
+  #stock.shop40 .caps40 button {padding:5px 1px;font-variant-numeric:tabular-nums}
+  #stock.shop40 #stfilters .sttype {gap:6px}
+  #stock.shop40 #stfilters > p.note {color:#cbbfaf;line-height:1.55}
+  #stock.shop40 #stfilters .stfavf button {
+    width:100%;padding:6px 9px;border:1px solid transparent;border-radius:9px;
+    min-height:44px;text-align:left;color:var(--shopGold);background:transparent;
+  }
+  #stock.shop40 #stfilters .stfavf button[aria-pressed=true] {background:#372919;border-color:#d1ad72;box-shadow:none}
+  #stock.shop40 .stfavf button:before {content:"♡";margin-right:9px;font:20px/1 system-ui}
+  #stock.shop40 .stfavf button[aria-pressed=true]:before {content:"♥"}
+  #stock.shop40 #stadvanced {border-block:1px solid var(--shopLine);min-width:0}
+  #stock.shop40 #stadvanced summary {min-height:48px;font-size:16px}
+  #stock.shop40 .stchips button {color:var(--shopGold);border-color:#886a44;background:#231c15}
+  #stock.shop40 :is(#stclr,.stedit,.stklink) {color:var(--shopGold);text-underline-offset:4px}
+  #stock.shop40 #stfilters .skgo {margin-top:5px}
+  #stock.shop40 .skgo button {min-height:52px;line-height:1.45;border-radius:13px;padding:9px 12px;flex-wrap:wrap;gap:5px 10px}
+  #stock.shop40 .skgo button[aria-expanded=false] {background:transparent;border:1px solid #8d704c;color:var(--shopGold)}
+  #stock.shop40 .skgo button[aria-expanded=true],#stock.shop40 #smgo {
+    border:1px solid transparent;background:var(--shopFill);color:#291907;font-weight:700;
+  }
+  #stock.shop40 .skgo button .count40 {border-left:1px solid;padding-left:10px;font-weight:500;font-size:15px}
+  #stock.shop40 :is(#stmanual,#stkmatch) {scroll-margin-top:14px}
+  #stock.shop40 .stchoice {
+    background:transparent;border:0;padding:0;margin:2px 0 10px;
+    display:flex;align-items:center;gap:5px 12px;justify-content:space-between;flex-wrap:wrap;
+  }
+  #stock.shop40 .stchoice br {display:none}
+  #stock.shop40 .stchoice b {font-size:15px;color:#e4d7c5;font-weight:400}
+  #stock.shop40 #stmanual > .libfil {display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #stock.shop40 #stmanual > .libfil button {padding:6px 1px;font-size:15px}
+  #stock.shop40 #stcount {color:#d8c7ae}
+  #stock.shop40 :is(#stlist,#smout>ul.stk) {gap:16px;grid-template-columns:minmax(0,1fr);align-items:start;min-width:0}
+  #stock.shop40 :is(#stlist,#smout>ul.stk) > li {
+    min-width:0;grid-template-columns:minmax(0,1fr);
+    padding:clamp(12px,3.5vw,18px);border:1px solid var(--shopLine);border-radius:17px;
+    background:radial-gradient(ellipse at 100% 0,#54371e55,transparent 53%),#171516;
+  }
+  #stock.shop40 ul.stk > li.sold {opacity:.76}
+  #stock.shop40 .stn {gap:0 8px;padding-bottom:10px;border-bottom:1px solid var(--shopLine)}
+  #stock.shop40 .stn .exn {font-size:clamp(22px,6.8vw,26px);color:#fff4e2;letter-spacing:.025em}
+  #stock.shop40 .stn .stp {color:var(--shopGold);font-size:20px}
+  #stock.shop40 .stn .stp:before {color:#d7cab5}
+  #stock.shop40 ul.stk > li > .note {margin:4px 0;line-height:1.9;color:#dfd7ce}
+  #stock.shop40 ul.stk .pill {white-space:normal;overflow-wrap:anywhere;padding:2px 7px}
+  #stock.shop40 ul.stk > li > .stterm {
+    margin:4px 0 0;padding:10px 12px;line-height:1.65;font-size:15px;
+    background:#221e19;border:0;border-radius:11px;color:#eddfcc;
+  }
+  #stock.shop40 ul.stk > li > .stterm b {color:#ffe3b0}
+  #stock.shop40 .stkd > summary {min-height:44px;color:var(--shopGold);font-size:16px;text-decoration:none;margin:0}
+  #stock.shop40 .stkd > summary:after {content:"+";margin-left:9px}
+  #stock.shop40 .stkd[open] > summary:after {content:"−"}
+  #stock.shop40 ul.stk > li > .btns {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #stock.shop40 ul.stk > li > .btns > * {font-size:16px;line-height:1.55;padding:8px 4px;min-width:0;overflow-wrap:anywhere;white-space:normal}
+  #stock.shop40 ul.stk > li > :is(.btns,.stkact) > .primary {
+    border:1px solid transparent;border-radius:10px;background:var(--shopFill);color:#291907;font-weight:700;
+    min-height:48px;display:inline-flex;align-items:center;justify-content:center;
+  }
+  #stock.shop40 ul.stk > li > .btns > .ghost[data-ph] {border-color:#846a46;color:var(--shopGold)}
+  #stock.shop40 ul.stk > li > .btns > .ghost:not([data-ph]) {border-color:transparent;color:#e4d6c3}
+  #stock.shop40 ul.stk > li > .btns > .stfav[aria-pressed=true] {background:#392918;border-color:#957146;color:var(--shopGold)}
+  #stock.shop40 ul.stk > li > .btns > :last-child:nth-child(odd) {grid-column:1/-1}
+  #stock.shop40 :is(button,a,input,select,summary):focus-visible {outline:3px solid #ffe6b2;outline-offset:3px}
+  #stock.shop40 :is(button,a,summary,input,select) {scroll-margin-block:25px 98px}
+  @media (min-width:540px) {
+    #stock.shop40 .skgo {grid-template-columns:repeat(2,minmax(0,1fr))}
+    #stock.shop40 #stfilters {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-items:end}
+    #stock.shop40 #stfilters > * {grid-column:1/-1}
+    #stock.shop40 #stfilters > label[for=stmax] {grid-column:1}
+    #stock.shop40 #stfilters > .caps40 {grid-column:2;margin:0 0 4px}
+    #stock.shop40 #stfilters > label[for=stq] {grid-column:1}
+    #stock.shop40 #stfilters > .stfavf {grid-column:2;margin:0 0 4px}
+    #stock.shop40 #stfilters .stfavf button {border-color:#59462c;text-align:center}
+  }
+  @media (min-width:920px) {
+    html:not(.er-big) #stock.shop40 #stlist {grid-template-columns:repeat(2,minmax(0,1fr))}
+    #stock.shop40 #stlist > li:has(>.stkd[open],>[data-buyslot]:not(:empty),>p:only-child) {grid-column:1/-1}
+  }
+  @media (max-width:359px) {
+    #stock.shop40 #simStatus20 {float:none;padding-left:0}
+    #stock.shop40 :is(#stmanual>.libfil,.caps40) button {font-size:14px}
+    #stock.shop40 .skhd .heavens {width:50px}
+    #stock.shop40 #hstock {padding-right:46px}
+  }
+  html.er-big #stock.shop40 :is(.libfil,.skgo,.stchips) button,
+  html.er-big #stock.shop40 ul.stk > li > .btns > * {font-size:19px}
+  html.er-big #stock.shop40 #stfilters .caps40 {grid-template-columns:repeat(2,minmax(0,1fr))}
+  html.er-big #stock.shop40 #simStatus20 {float:none;padding-left:0}
+}

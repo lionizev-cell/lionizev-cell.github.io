@@ -276,3 +276,15 @@
    }catch(_){}
  }
 })();
+
+/* Non-blocking, same-origin display controls for pages shared with the reader app.
+   Boot independently of analytics, consent and referral processing. */
+;(function installDisplay40(){
+ if(typeof document==='undefined'||!document.head||typeof location==='undefined'||window.top!==window||
+    !/^\/(?:palangtuaylek|duang)\.html$/.test(location.pathname)||document.getElementById('ui40'))return;
+ const q=new URLSearchParams(location.search);
+ if(q.has('engine')||q.get('app')==='1'||document.documentElement.classList.contains('plk-app')||location.hash==='#clubview')return;
+ const css=document.createElement('link');
+ css.rel='stylesheet';css.href='/paths40.css?v=40a';document.head.append(css);
+ const js=document.createElement('script');js.id='ui40';js.src='/paths40.js?v=40a';document.head.append(js);
+})();

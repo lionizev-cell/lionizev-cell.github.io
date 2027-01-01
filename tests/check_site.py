@@ -322,7 +322,10 @@ def main():
                     from easy_service import check_service
                     from services_mobile30 import check_services30
                     from forms_mobile30 import check_forms
-                    for test in (check_home,lambda b:check_guide(b,360),check_paid,check_service,check_services30,check_forms):
+                    from design40 import check_design40
+                    from reading40 import check_reading40
+                    from commerce40 import check_commerce40
+                    for test in (check_design40,check_reading40,check_commerce40,check_home,lambda b:check_guide(b,360),check_paid,check_service,check_services30,check_forms):
                         print('Testing',test.__name__,flush=True)
                         try:
                             test(browser)
