@@ -188,6 +188,8 @@
     document.addEventListener('change',e=>{
       if(!e.isTrusted||typeof MODE==='undefined'||MODE!=='phone'||document.body.matches('.r10Hub,.r10Manual,.r399Recovering'))return;
       const step=fields.get(e.target.id);
+      // Use the form's own progress indicator. Never inspect the phone number or report data.
+      if(step==='phone' && document.getElementById('plkNext')?.dataset.field==='phone')return;
       if(step)metric('form_'+step);
     });
     document.addEventListener('click',e=>{

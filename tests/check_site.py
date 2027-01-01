@@ -117,6 +117,8 @@ def check_ga(path):
         box.locator('[data-choice="no"]').click()
         page.reload(wait_until="domcontentloaded")
         assert not tags and not box.is_visible() and not page.evaluate("!!window.dataLayer"), "decline ignored"
+        page.evaluate("document.dispatchEvent(new CustomEvent('plk-report-stage',{detail:'recover_start'}))")
+        assert not page.evaluate('!!window.dataLayer')
         page.locator("#plkGaEdit").evaluate("button => button.click()")
         box.locator('[data-choice="yes"]').click()
         page.wait_for_function("() => window.tagStubLoaded")
@@ -130,7 +132,7 @@ def check_ga(path):
         page.evaluate("() => setMode('phone')")
         page.fill("#phone", "123")
         page.click("#gobtn")
-        assert page.evaluate(events) == [["page_view", target]], "invalid submission or duplicate page view"
+        assert page.evaluate(events) == [["page_view", target]], ("invalid submission or duplicate page view", [x[0] for x in page.evaluate(events)])
         phone = CASES[0][1]["#phone"]
         page.fill("#phone", phone)
         page.fill("#job", "PRIVATE_INPUT")
@@ -138,8 +140,19 @@ def check_ga(path):
             page.select_option("#" + key, label=val)
         page.click("#gobtn")
         page.wait_for_function("() => document.querySelector('#result').innerText.trim().length > 200")
-        assert len(tags) == 1 and page.evaluate(events) == [
+        observed = page.evaluate(events)
+        progress = [e for e in observed if e[0] in {"report_form_phone", "report_form_birth", "report_form_job"}]
+        assert [e for e in observed if e not in progress] == [
             ["page_view", target], ["analysis_complete", target]], "GA4 event or UTM mismatch"
+        assert len(tags)==1 and ["report_form_phone",target] in progress
+        assert all(url==target for name,url in progress) and len(progress)==len({e[0] for e in progress})
+        page.evaluate("""() => {
+            for (const detail of ['PRIVATE_INPUT','recover_start','recover_ok','link_start','link_ok'])
+                document.dispatchEvent(new CustomEvent('plk-report-stage',{detail}));
+        }""")
+        assert page.evaluate(events)[-4:]==[[n,target] for n in (
+            "report_recover_start","report_recover_ok","report_link_start","report_link_ok"
+        )]
         payload = page.evaluate("JSON.stringify(window.dataLayer)")
         assert all(s not in payload for s in (phone, "PRIVATE_INPUT", "private_fragment")), "private data in GA4"
 
@@ -274,6 +287,8 @@ def main():
         check_ga(new_path)
         oks.append("GA4 ตรวจคุกกี้ ที่มาโพสต์ และการวิเคราะห์เบอร์สำเร็จโดยไม่ส่งข้อมูลจริง")
     except Exception as exc:
+        import traceback
+        traceback.print_exc(limit=3)
         fails.append("GA4 ไม่ผ่านการทดสอบในเบราว์เซอร์ " + str(exc)[:200])
 
     try:

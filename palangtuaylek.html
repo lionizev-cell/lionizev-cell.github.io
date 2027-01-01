@@ -5873,6 +5873,7 @@ function r10Pending(on){
     if(on===true)localStorage.setItem('plk_recent_check',String(Date.now()));
     if(on===false)localStorage.removeItem('plk_recent_check');
     const when=Number(localStorage.getItem('plk_recent_check'));
+    if(when && Date.now()-when>=86400000)localStorage.removeItem('plk_recent_check');
     $('r10Pending').hidden=!(when&&Date.now()-when<86400000&&MODE==='phone');
   }catch(_){}
 }
@@ -5909,6 +5910,7 @@ function r10PassPanel(inp,deep,open){
     const remaining=Number.isInteger(used)?Math.max(0,CP_N-used):null;
     const expired=!active()&&!legacy()&&old?.t&&old.t+CP_DAYS*864e5<=Date.now();
     action.hidden=false;skip.hidden=false;
+    delete panel.dataset.done;
     title.textContent='เบอร์ลงท้าย '+ph.slice(-4)+' · ยังไม่ได้ใช้สิทธิ์เพิ่ม';
     action.textContent='ยืนยันใช้ 1 สิทธิ์กับเบอร์นี้';
     if(expectedLocal){
@@ -6081,7 +6083,7 @@ function render(inp,r,isSample){
         r10Pending(true);$('r10Pending').hidden=true;
         j=await thunderCheck(b64,inp.phone,PKG,chartKey(inp));
         if(j.ok&&j.code)r10Pending(false);
-        if(!btn.isConnected||!plkStage.valid())return;
+        if(!btn.isConnected||!plkStage.valid()){r10Pending();return;}
         if(j.ok&&j.code===unlockCode(inp.phone)){st.style.color="var(--good)";st.textContent="ตรวจสลิปผ่านแล้ว ขอบคุณครับ รหัสปลดล็อกของคุณคือ "+j.code+" แคปหน้าจอหรือจดเก็บไว้ ใช้เปิดผลเบอร์นี้อีกครั้งได้ แม้เปลี่ยนมือถือ";
           {let sc={};try{sc=JSON.parse(localStorage.getItem("plk_slipcnt")||"{}");}catch(_){} const sk=inp.phone+"|"+j.code; if(!sc[sk]){sc[sk]=Date.now();try{localStorage.setItem("plk_slipcnt",JSON.stringify(sc));}catch(_){} cntHit("slip-ok"); cntHit("pay-phone");}}
           if(typeof plkStage==="undefined"||(plkStage.valid()&&btn.isConnected)){$("ucode").value=j.code;openDeep(true);}
@@ -12841,7 +12843,7 @@ body :is(#r10Start,#r10End,#r399RecoverStart,#r399RecoverEnd,.r399Tools) {scroll
     const s=read('plk_rc')[p],x=read(fields)[p],code=String(x?.verifiedCode||PLKPAY.code(a.phone)||'');
     return {p,s,code,province:x?.province||'',job:x?.job||''};
   }
-  const label=a=>'เบอร์ลงท้าย '+a.phone.slice(-4)+' · '+(a.notime?'ไม่ทราบเวลาเกิด':a.hh.padStart(2,'0')+':'+a.mi.padStart(2,'0')+' น.');
+  const label=a=>'เบอร์ลงท้าย '+a.phone.slice(-4);
   let token='',name='',linked=[],intent=null,expires=0,active=0,epoch=0;
   function leave(){
     const old=token;token='';name='';linked=[];intent=null;epoch++;clearTimeout(expires);
@@ -13268,7 +13270,8 @@ body :is(#r10Start,#r10End,#r399RecoverStart,#r399RecoverEnd,.r399Tools) {scroll
     .observe(go,{childList:true});
   window.addEventListener('pagehide',end);
   function openSlip(){
-    if(location.hash==='#recover399'&&MODE==='phone'&&!live&&!r399Ticket){
+    if(live && location.hash!=='#recover399'){end();if(location.hash==='#return-report')hub(true)}
+    if(location.hash==='#recover399'&&MODE==='phone'&&!live){
       panel.open=true;trigger.click();
     }
   }
