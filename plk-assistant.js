@@ -126,16 +126,13 @@
     await window.PLKQuickRead.load();
     return !document.getElementById('qko').hidden;
   }
-  // Reuse only the existing one-tab keys for the explicit "compare with birth" action.
+  // Use the same one-time profile as the free form for every analysis link.
   function handoff(value, occupation) {
     try {
-      sessionStorage.removeItem('plkPh');
-      sessionStorage.removeItem('plkWorkOnce');
-      const phone = phoneOf(value), job = jobOf(occupation);
-      sessionStorage.setItem('plkPh',phone);
-      if (job) sessionStorage.setItem('plkWorkOnce',JSON.stringify({phone,job,until:Date.now()+120000}));
-      return true;
-    } catch (_) {return false;}
+      const phone=value?phoneOf(value):'';
+      const job=occupation||window.PLKQuickRead.occupationFor(phone);
+      return window.PLKQuickRead.handoff(phone,job);
+    }catch(_){window.PLKQuickRead.clearHandoff();return false;}
   }
   window.PLKRead = Object.freeze({read,show,handoff,links,
     readPair:pair => lookup('p',pair), readSum:sum => lookup('s',sum)});
@@ -894,6 +891,16 @@ function describe(f){
     f.include?.length?'มี '+f.include.join(', '):'',f.exclude?.length?'ไม่มี '+f.exclude.join(', '):'',
     f.sum?'ผลรวม '+f.sum:'',f.suffix?'ท้าย '+f.suffix:'',f.prefix?'ขึ้นต้น '+f.prefix:''].filter(Boolean).join(' · ');
 }
+function stockPreset(f){
+  const preset={};
+  if(f.plan==='prepaid'||f.plan==='monthly')preset.type=f.plan==='prepaid'?'pre':'post';
+  for(const k of ['min','max','sum','fee'])if(Number.isSafeInteger(f[k])&&f[k]>=0)preset[k]=f[k];
+  if(Number.isSafeInteger(f.months)&&f.months>0)preset.con=f.months;
+  if(/^(ais|true|dtac|nt)$/i.test(f.carrier))preset.net=f.carrier.toLowerCase();
+  if(f.include?.length===1&&/^\d+$/.test(f.include[0]))preset.q=f.include[0];
+  if(f.exclude?.length&&f.exclude.every(x=>/^\d$/.test(x)))preset.no=f.exclude.join('');
+  return preset;
+}
 function ui(turn,key,token){
   function add(parent,tag,cls,text){const n=el(tag,cls,text);parent.append(n);return n;}
   const say=(text,parent=turn)=>add(parent,'p','pa-text',text);
@@ -910,6 +917,12 @@ function ui(turn,key,token){
     if(!href)return;
     const a=add(parent,'a',cls,label);a.href=href;
     if(href.startsWith('https://')){a.target='_blank';a.rel='noopener noreferrer';}
+    if(href===L.stock){
+      const preset=stockPreset(state.filters);
+      const filtered=Object.keys(preset).length;
+      if(filtered&&label==='ดูสต็อกทั้งหมด')a.textContent='ดูสต็อกตามตัวกรอง';
+      if(filtered)a.dataset.pre=JSON.stringify(preset);
+    }
     a.addEventListener('click',()=>{track('action',event);if(fn)fn();});
     return a;
   }
@@ -1085,9 +1098,11 @@ async function answer(c,u){
   }
   if(key==='recover'){
     state.mode='recover';
-    say('จ่ายแล้วอย่าเพิ่งโอนซ้ำครับ กด “เปิดรายงานเดิม” แล้วเลือกเบอร์ในเครื่อง หรือเข้า LINE ที่เคยผูกไว้\nลืมรหัสและยังไม่ได้ผูก LINE กด “กู้ด้วยสลิปเก่า” เลือกรูปจากแอปธนาคาร แล้วกรอกข้อมูลเดิม ระบบจะตรวจว่าเป็นรายงานที่เคยซื้อหรือไม่ ไม่ต้องส่งสลิปในแชต\nถ้ายังเก็บรหัสไว้ ให้กรอกเบอร์ เพศ วันเกิด เวลาเกิดและจังหวัดเดิม หากเคยเลือกไม่ทราบเวลาเกิด ให้เลือกเหมือนเดิม กด “วิเคราะห์เบอร์” แล้วใช้รหัสเปิดรายงาน 6 หลักที่ปุ่มใต้หัวข้อผลเบอร์\nเปิดผลได้แล้วกด “ผูกรายงานนี้กับ LINE” ครั้งต่อไปจะเปิดจาก LINE ได้ครับ');
-    const a=actions();link(a,'เปิดรายงานเดิม',L.report,'pa-main');link(a,'กู้ด้วยสลิปเก่า','palangtuaylek.html#recover399','pa-main');line(a,'เคยชำระเงินแล้ว ขอให้ช่วยตรวจสิทธิ์เปิดรายงานเดิมครับ','ไม่มีรหัสหรือเปิดไม่ได้');
-    hint('หากสลิปเก่าไม่มีข้อมูลผูกกับรายงาน ให้ติดต่อผู้ดูแลทาง LINE ครับ');return;
+    say('รายงานเบอร์โทร 399 บาท เปิดจากเครื่องเดิม บัญชี LINE ที่เคยผูก หรือรหัสเปิดรายงาน 6 หลักได้ครับ อย่าเพิ่งโอนซ้ำ');
+    const a=actions();link(a,'เปิดรายงานเดิม',L.report,'pa-main');
+    link(a,'ลืมรหัส กู้ด้วยสลิปเก่า','palangtuaylek.html#recover399');
+    hint('ใช้สลิปที่เห็น QR ชัดเจน เบอร์แรกและข้อมูลเกิดตอนซื้อ กู้คืนแล้วกดยืนยันผูก LINE ได้เลย อย่าส่งรหัสหรือสลิปในแชต');
+    line(a,'เคยชำระเงินแล้ว ขอให้ช่วยตรวจสิทธิ์เปิดรายงานเดิมครับ','ไม่มีหลักฐานหรือเปิดไม่ได้');return;
   }
   if(key==='line'){
     const goal=previous==='recover'?'ตรวจสิทธิ์รายงานเดิม':previous==='report'?'สอบถามรายงานเจาะลึก':previous==='stock'||state.items.length?'หาเบอร์ใหม่'+(state.filters.plan==='prepaid'?'แบบเติมเงิน':state.filters.plan==='monthly'?'แบบรายเดือน':''):previous==='compare'?'ปรึกษาเรื่องเทียบเบอร์':'ปรึกษาเบอร์เดิม';
@@ -1102,9 +1117,9 @@ async function answer(c,u){
       say('ถ้าอยากให้อาจารย์วางเลขให้แล้วหาเบอร์เอง ค่าร้อยเรียง 2,999 บาท ไม่รวมค่าเบอร์ ปรึกษาและตรวจเบอร์ได้ภายใน 30 วันครับ\nถ้าอยากให้จัดหาเบอร์พร้อมใช้ เริ่ม 5,999 บาท ไม่มีค่าร้อยเรียงเพิ่ม');
       const a=actions();line(a,'สนใจวางเลข 2999','คุยเรื่องวางเบอร์');line(a,'สนใจเบอร์ 5999','คุยเรื่องจัดหาเบอร์');link(a,'ดูเงื่อนไข','#services');return;
     }
-    say('เช็กเบอร์และเทียบวันเกิดได้ฟรีครับ รายงานเจาะลึก 399 บาท จ่ายครั้งเดียวสำหรับ 1 พื้นดวง ตรวจได้ 5 เบอร์ภายใน 30 วัน พร้อมคำแนะนำและตัวอย่างการจัดวางเลขเฉพาะดวง');
+    say('เช็กเบอร์และเทียบวันเกิดได้ฟรีครับ รายงานเจาะลึก 399 บาท จ่ายครั้งเดียวสำหรับ 1 พื้นดวง ตรวจได้รวม 5 เบอร์ใน 30 วัน นับเบอร์แรกด้วย ไม่รวมซิม มีคำแนะนำและตัวอย่างจัดวางเลขอีก 5 แบบ');
     const p=state.phones.length===1?state.phones[0]:getFormPhone(),job=state.job;
-    const a=actions();link(a,'ดูตัวอย่างก่อน',L.sample,'pa-main');link(a,'ดูรายละเอียด 399 บาท',L.deep,'','report',()=>read.handoff(p,job));birth(a,p,job);link(a,'เคยซื้อแล้ว',L.report,'','recover');return;
+    const a=actions();link(a,'จ่ายแล้ว เปิดรายงานของฉัน',L.report,'pa-main','recover');link(a,'เริ่มทำรายงาน 399 บาท',L.deep,'','report',()=>read.handoff(p,job));link(a,'ดูตัวอย่างฟรี',L.sample);birth(a,p,job);return;
   }
   if(key==='privacy'){
     say('ผู้ช่วยเริ่มต้นในเครื่องครับ ถ้าเปิด Gemma 4 คำถามปลายเปิดที่ผ่านตัวกรอง บริบทสั้น ๆ และรหัสสุ่มรายวันจะถูกส่งให้ Cloudflare กดเริ่มใหม่เพื่อล้างบทสนทนาและปิดโหมดนี้ได้ครับ ถ้ายอมรับคุกกี้สถิติ เรานับหมวดคำถาม การกดใช้งาน และการชำระสำเร็จหลังใช้ผู้ช่วย โดยไม่ส่งข้อความหรือข้อมูลที่กรอกให้ Google');
@@ -1190,6 +1205,9 @@ async function answer(c,u){
     if(r.ranking)state.stockFit={job:r.ranking.job,focus:r.ranking.focus,match:r.ranking.active};
     state.items=r.items;state.next=r.hasMore?r.nextOffset:0;
     say(filter||'ทุกงบ');
+    if(f.suffix||f.prefix||f.include?.length>1||f.exclude?.length){
+      hint('เมื่อเปิดหน้าสต็อก กรุณาตรวจเลขที่ต้องการอีกครั้ง เงื่อนไขเลขบางอย่างใช้ได้เฉพาะในแชต');
+    }
     if(!r.items.length){
       say(r.hasMore?'ชุดนี้ติดจอง ลองดูชุดถัดไปครับ':'ยังไม่พบเบอร์ที่ตรงครบทุกข้อในสต็อกเว็บครับ ผมยังไม่ได้เพิ่มงบหรือตัดเงื่อนไขให้เอง');
       const a=actions();if(r.hasMore)query(a,'ชุดถัดไป');if(f.exclude?.length||f.include?.length||f.suffix||f.sum)query(a,'ล้างเงื่อนไขเลข');query(a,'ล้างตัวกรอง');link(a,'ดูสต็อกทั้งหมด',L.stock);return;
@@ -1477,10 +1495,19 @@ input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isCompo
 send.addEventListener('click',()=>ask(input.value));
 reset.addEventListener('click',()=>clearChat());
 start.addEventListener('click',e=>{const q=e.target.closest('button')?.dataset.query;if(q)ask(q);});
-back.addEventListener('click',()=>{root.scrollIntoView({block:'start'});input.focus({preventScroll:true});});
+const homeHelp=id('homeHelp');
+function openHelp(){
+  if(homeHelp)homeHelp.open=true;
+  root.scrollIntoView({block:'start'});
+}
+back.addEventListener('click',()=>{openHelp();input.focus({preventScroll:true});});
 root.hidden=false;
-if('IntersectionObserver' in window)new IntersectionObserver(entries=>{back.hidden=entries[0].isIntersecting||entries[0].boundingClientRect.top>0;}).observe(root);
-if(location.hash==='#assistant')root.scrollIntoView({block:'start'});
+if('IntersectionObserver' in window)new IntersectionObserver(entries=>{
+  back.hidden=!homeHelp?.open||entries[0].isIntersecting||entries[0].boundingClientRect.top>0;
+}).observe(root);
+homeHelp?.addEventListener('toggle',()=>{if(!homeHelp.open)back.hidden=true;});
+if(location.hash==='#assistant')openHelp();
+window.addEventListener('hashchange',()=>{if(location.hash==='#assistant')openHelp();});
 window.addEventListener('pagehide',()=>{gemma2.off();input.value='';});
 
 })();

@@ -106,7 +106,7 @@ async function main() {
   const parseKey=real.match(/function chartKey\(inp\)\{[^\n]+/)[0];
   const dbStore=()=>{const map=new Map();return {getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,String(v)),removeItem:k=>map.delete(k)}};
   class El{
-    constructor(tag){this.isConnected=true;this.tagName=tag;this.type='';this.children=[];this.dataset={};this.events={};this.classList={contains:()=>false};this.hidden=false}
+    constructor(tag){this.isConnected=true;this.tagName=tag;this.type='';this.children=[];this.dataset={};this.events={};this.classList={contains:()=>false,add:()=>{},remove:()=>{}};this.hidden=false}
     append(...c){this.children.push(...c);c.forEach(el=>el.parent=this)} prepend(...c){this.children.unshift(...c);c.forEach(el=>el.parent=this)}
     setAttribute(){}remove(){this.parent.children=this.parent.children.filter(c=>c!==this);this.isConnected=false}
     replaceChildren(...c){this.children=c}
@@ -122,7 +122,7 @@ async function main() {
     const nodes={},get=id=>nodes[id]??=new El('div'),win=new El('win');
     win.crypto=webcrypto;
     get('notime').type='checkbox';
-    const doc=new El('document');doc.getElementById=get;doc.createElement=t=>new El(t);doc.documentElement=new El('html');
+    const doc=new El('document');doc.body=new El('body');doc.getElementById=get;doc.createElement=t=>new El(t);doc.documentElement=new El('html');
     const loc={hash:'#return-report',assign:u=>{loc.u=u},protocol:'https:'};
     const remote=async(url,opts)=>{
       const body=JSON.parse(opts.body);
@@ -139,7 +139,7 @@ async function main() {
       return Response.json({ok:true,key:body.key,code:bill.code,rc:[{p:bill.p,s:bill.s}],pass:{n:1,t:now,c:body.chart}});
     };
     const mod=new Function('window','top','document','location','localStorage','sessionStorage','fetch','r399Ticket','CONFIG','setTimeout','clearTimeout',
-      pay+'\n'+parseKey+`\nconst MODE='phone',CP_N=5,CP_DAYS=30,PROV=[['เลย']];const isOwner=()=>false,bundleHas=()=>false,normDigits=s=>s;
+      pay+'\n'+parseKey+`\nconst r10Pending=()=>{},CustomEvent=class {};const MODE='phone',CP_N=5,CP_DAYS=30,PROV=[['เลย']];const isOwner=()=>false,bundleHas=()=>false,normDigits=s=>s;
       function readForm(){const v=k=>document.getElementById(k).value;return {phone:v('phone'),sex:v('sex'),d:+v('dd'),m:+v('mm'),y:+v('yy')-543,h:+v('hh'),mi:+v('mi'),notime:document.getElementById('notime').checked}}
       `+client+'\nreturn PLKPAY')(win,win,doc,loc,dev.local,dev.session,remote,ticket,{club:endpoint.slice(0,-5)},()=>0,()=>{});
     await mod.ready;
