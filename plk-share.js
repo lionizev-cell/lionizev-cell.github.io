@@ -237,3 +237,41 @@
   }
   window.PLKShare=Object.freeze({phone,invite});
 })();
+
+// Shared report page entry. Keep the calculator and payment document unchanged.
+(() => {
+  if(!window.PLKPAY || !document.getElementById('f') || window!==top ||
+     location.hash==='#clubview'||new URLSearchParams(location.search).get('engine')==='1') return;
+  // Keep transfer details inert while checkout is loading, including direct stock links.
+  if(typeof window.buyWire==='function'){
+    const wire=window.buyWire;
+    const pause=box=>{
+      if(!box||box.querySelector('template.s20Waiting')||!box.querySelector('[data-buygo]'))return;
+      const store=document.createElement('template');store.className='s20Waiting';
+      while(box.firstChild)store.content.append(box.firstChild);
+      const msg=document.createElement('p');msg.role='status';msg.className='para';
+      msg.textContent='รอตรวจสอบเบอร์ก่อนโอน หากหน้านี้ค้างให้เปิดใหม่หรือติดต่อร้าน';
+      const a=document.createElement('a');a.href='https://lin.ee/TJ05Mnd';a.textContent='ให้ร้านช่วยตรวจสอบทาง LINE';a.rel='noreferrer noopener';a.target='_blank';
+      box.append(msg,a,store);
+    };
+    window.buyWire=function(box){
+      if(box?.querySelector('.s20Fields'))return wire(box);
+      if(box?.querySelector('[data-buygo]'))return pause(box);
+      return wire(box);
+    };
+    document.querySelectorAll('.buybox').forEach(pause);
+  }
+  const load=(name,css)=>{
+    const file=document.createElement(css?'link':'script'), url='/easy-'+name+(css?'.css':'.js')+'?v=20c';
+    if(css){file.rel='stylesheet';file.href=url}else{file.async=false;file.src=url}
+    return new Promise(done=>{file.onload=()=>done(true);file.onerror=()=>done(false);document.head.append(file)});
+  };
+  const mods=['form','paid','read','inbox','service'];
+  const css=Promise.all(mods.map(x=>load(x,true)));
+  const start=async()=>{
+    const ok=await css;
+    await Promise.all(mods.map((name,i)=>ok[i]&&load(name,false)));
+    await load('connect',false);
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();

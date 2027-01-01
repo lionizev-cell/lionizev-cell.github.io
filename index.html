@@ -394,7 +394,7 @@ if(!Element.prototype.replaceChildren){
 #occupation label{justify-content:space-between;width:100%}
 #workChoices button:focus-visible{outline-offset:1px}
 </style>
-<link rel="stylesheet" href="/plk-assistant.css?v=270101b">
+<link rel="stylesheet" href="/plk-assistant.css?v=20b">
 <style>
 /* Keep the number field and the "already paid" route in the first section. */
 #plkPaths{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);min-width:0}
@@ -479,9 +479,53 @@ if(!Element.prototype.replaceChildren){
 }
 @media print{#plkPaths,#homeHelp,.home-tools{display:none}}
 </style>
+<style>
+/* Direct tasks stay native links when a helper is unavailable. */
+#check #title{font-size:clamp(1.5rem,6vw,2.06rem);line-height:1.48;letter-spacing:0;color:#fff1d9}
+#check #easyPaths{display:grid;gap:9px;min-width:0;grid-template-columns:minmax(0,1fr);margin:0 0 6px}
+#easyPaths>a{background:linear-gradient(110deg,#261e14,#1a1510);border:1px solid #624c32;
+  border-radius:15px;min-height:56px;padding:10px 14px;gap:13px;color:#ffddab;
+  text-align:left;line-height:1.4;font-size:1rem}
+#easyPaths svg{width:1.4rem;height:1.4rem;color:inherit;stroke-width:1.75}
+#easyPaths svg:last-child{margin-left:auto;width:1rem}
+#easyPaths small,#easyPaths strong{display:block}
+#easyPaths strong{font-size:1.12rem}
+#easyPaths small{color:#e5d9c8;font-size:.94rem;margin-top:3px}
+#easyPaths #directFree{background:linear-gradient(110deg,#ffe2b1,#f9bc70);color:#2e1d09;border-color:#f9c78d;min-height:72px}
+#easyPaths #directFree small{color:#523414}
+#easyPaths #directPaid{background:linear-gradient(110deg,#163e31,#10271f);color:#bcf7d5;border-color:#438860;min-height:72px}
+#easyPaths #directPaid small{color:#d0e9df}
+#easyPaths #directHelp{background:#1a1923;border-color:#585574;color:#efebff}
+#easyPaths a:is(:hover,:focus-visible),#directBirth:is(:hover,:focus-visible){box-shadow:inset 0 0 0 1px currentColor}
+#check #directBirth{align-items:center;justify-content:flex-start;border-radius:14px;
+  background:#201a13;color:#ffdbab;border:1px solid #745633;min-height:58px;
+  padding:9px 14px;gap:12px;text-decoration:none;font-size:1.05rem}
+#directBirth svg:last-child{width:1rem;margin-left:auto}
+#check #directStaff{color:#ade8c7;justify-content:center;text-decoration:underline;text-underline-offset:4px;min-height:48px}
+#homeHelp,#check #qk{scroll-margin-top:24px}
+#easyPaths a:focus-visible,#check #directBirth:focus-visible{outline-offset:2px}
+#check #homeHelp[open] .reads{min-height:48px}
+#services #directOld{margin-top:12px;padding:10px 14px;min-height:54px;font-size:1.02rem}
+#services #directOld svg{margin-left:auto}
+@media(max-width:375px){
+ #easyPaths>a{gap:9px;padding:10px}
+ #easyPaths strong{font-size:1.06rem}
+ #easyPaths small{font-size:.92rem}
+}
+@media(max-width:340px){
+ #easyPaths svg:first-child,#check #directBirth svg:first-child{display:none}
+}
+@media(min-width:920px){#check #easyPaths{gap:11px}#easyPaths>a{padding:12px 17px}}
+</style>
+<link rel="stylesheet" href="/easy-service.css?v=20b">
+<link rel="stylesheet" href="/easy-read.css?v=20b">
+<script defer src="/easy-service.js?v=20b"></script>
+<script defer src="/easy-read.js?v=20b"></script>
 </head>
 <body id="home">
 <svg class="assets" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
+  <path id="i-order" d="M3 7.2L12 2.5 21 7.2v10L12 22l-9-4.8zM3 7.2l9 4.7 9-4.7M12 12v10M8 4.6l9 4.7"/>
+  <path id="i-search" d="M17.5 10a7.5 7.5 0 1 1-15 0a7.5 7.5 0 1 1 15 0M15.5 15.5l6 6"/>
   <path id="i-menu" d="M3 5.5H21M3 12H21M3 18.5H21"/>
   <path id="i-close" d="M5 5L19 19M19 5L5 19"/>
   <path id="i-chat" d="M12 3C17.3 3 21.5 6.55 21.5 11.1C21.5 15.7 16.2 19.35 10.4 21L10.8 18.7C6 18.3 2.5 15.2 2.5 11S6.7 3 12 3ZM7.7 11H7.85 M11.95 11H12.1 M16.2 11H16.35"/>
@@ -519,7 +563,14 @@ if(!Element.prototype.replaceChildren){
 <main class="wrap">
   <section class="start" id="check" aria-labelledby="title">
    <div id="plkPaths" role="group" aria-labelledby="title">
-    <h1 id="title"><a href="#qkn" id="directFree">เช็กเบอร์มือถือฟรี <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a></h1>
+    <h1 id="title">วันนี้อยากทำอะไรครับ</h1>
+    <div id="easyPaths" role="group" aria-labelledby="title">
+      <a id="directFree" href="#qkn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span><strong>เช็กเบอร์ของฉันฟรี</strong><small>ใส่แค่เบอร์ก็อ่านผลเบื้องต้นได้</small></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></a>
+      <a id="directPaid" href="palangtuaylek.html#return-report"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>จ่าย 399 แล้ว อยากดูผล</strong><small>ตรวจสถานะ เปิดผลเดิม หรือกู้สิทธิ์</small></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></a>
+      <a id="directShop" href="palangtuaylek.html#stock"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><strong>หาเบอร์ใหม่ตามงบ</strong><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></a>
+      <a id="directTrack" href="https://lin.ee/TJ05Mnd"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-order"/></svg><strong>ติดตามซิมและเรื่องที่แจ้ง</strong><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></a>
+      <a id="directHelp" href="#homeHelp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg><strong>ใช้งานไม่เป็น ช่วยทีละขั้น</strong><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></a>
+    </div>
     <form id="qk" autocomplete="off" novalidate>
       <label for="qkn"><b>ใส่เบอร์ของคุณ</b> <span>ใช้เลขไทยหรือ +66 ได้</span></label>
       <div class="input-shell">
@@ -553,11 +604,7 @@ if(!Element.prototype.replaceChildren){
       </div>
     </form>
 
-    <a class="home-action" href="palangtuaylek.html#return-report" id="directOld">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>
-      <span><strong>จ่ายแล้ว เปิดรายงานของฉัน</strong><small>ใช้ LINE รหัสเดิม หรือกู้ด้วยสลิปเก่า</small></span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg>
-    </a>
+    <a id="directBirth" href="palangtuaylek.html?guide=1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>เทียบวันเกิดฟรี ทีละข้อ<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></a>
     <a class="home-action" href="palangtuaylek.html#deep399" id="direct399" data-plk-action="start">
       <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg>
       <span><strong>เริ่มทำรายงานเบอร์โทร 399 บาท</strong><small>1 พื้นดวง รวม 5 เบอร์ใน 30 วัน ไม่รวมซิม</small></span>
@@ -565,13 +612,12 @@ if(!Element.prototype.replaceChildren){
     </a>
    </div>
    <div class="home-tools" role="group" aria-label="ทางลัด">
-     <a href="palangtuaylek.html" id="directBirth">เทียบวันเกิดฟรี</a>
-     <a href="palangtuaylek.html#stock">เลือกซื้อซิม</a>
+     <a href="palangtuaylek.html#return-report" id="directAccount">รายงานของฉัน</a>
      <a href="#services">บริการอื่น</a>
    </div>
     <details id="homeHelp">
       <summary><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg>ถามวิธีใช้กับผู้ช่วย AI<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <a class="reads" href="faq.html">ดูคำถามที่พบบ่อย</a>
+
       <section id="assistant" aria-label="ผู้ช่วย AI พลังตัวเลข" hidden>
     <div class="pa-head">
       <svg class="pa-star" viewBox="0 0 32 32" aria-hidden="true"><path d="M14 3C13 12 11 14 3 16c8 2 10 4 11 13 2-9 4-11 12-13C18 14 16 12 14 3Z"/><path d="m25 2 1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/></svg>
@@ -607,6 +653,8 @@ if(!Element.prototype.replaceChildren){
     </div>
     <p id="paNote" hidden>อ่านเบอร์ในเครื่อง · อย่าส่งรหัส สลิป หรือเลขบัตร</p>
   </section>
+      <a id="directStaff" href="https://lin.ee/TJ05Mnd">ขอให้เจ้าหน้าที่ช่วย</a>
+      <a class="reads" href="faq.html">ดูคำถามที่พบบ่อย</a>
     </details>
     <button id="paBack" type="button" hidden aria-controls="assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4Z"/><path d="M8 10h8m-8 3h5"/></svg> ถาม AI</button>
     <div id="qko" role="region" aria-label="ผลการอ่านเบอร์" hidden></div>
@@ -636,7 +684,7 @@ if(!Element.prototype.replaceChildren){
 
   <section id="services" aria-labelledby="services-heading">
     <h2 id="services-heading"><span id="svc">เลือกบริการที่ต้องการ</span></h2>
-    <a class="return-help" href="palangtuaylek.html#return-report">จ่ายแล้ว เปิดรายงานของฉัน <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a>
+    <a class="return-help" id="directOld" href="palangtuaylek.html#return-report">เปิดผลเดิมด้วย LINE รหัส หรือสลิป <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a>
     <a class="service" href="palangtuaylek.html">
       <span class="row"><strong>วิเคราะห์เบอร์เทียบดวง</strong><b class="green">ฟรี</b><svg class="next" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></span>
       <span class="note">กรอกข้อมูลเกิดครั้งเดียว เว็บผูกดวงให้เอง ถ้าไม่รู้เวลาเกิดให้เลือก “ไม่ทราบเวลาเกิด”</span>
@@ -859,19 +907,45 @@ if(!Element.prototype.replaceChildren){
     const a=event.target.closest('a[href]');
     if(!a||a.origin!==location.origin||!a.pathname.endsWith('/palangtuaylek.html'))return;
     if(a.hash==='#stock'&&!a.hasAttribute('data-pre'))try{sessionStorage.removeItem('plkStkPreset');}catch(_){}
-    if(a.search||a.hash&&a.hash!=='#deep399')clearHandoff();
+    if((a.search&&a.search!=='?guide=1')||(a.hash&&a.hash!=='#deep399'))clearHandoff();
     else if(!a.closest('#assistant'))handoff(currentPhone(),work.value);
   });
-  function go(phone){handoff(phone||currentPhone(),work.value);location.href='palangtuaylek.html';}
+  function step20(step){
+    try{window.dispatchEvent(new CustomEvent('plk20',{detail:{step}}));}catch(_){}
+  }
+  function go(phone){
+    handoff(phone||currentPhone(),work.value);
+    step20('home_guide');
+    location.href='palangtuaylek.html?guide=1';
+  }
   function returning(){
     try{
-      const hasReceipt=Object.keys(JSON.parse(localStorage.getItem('plk_rc')||'{}')).some(k=>/^u\|0\d{9}\|/.test(k));
-      const old=byId('directOld');
-      if(hasReceipt)byId('plkPaths').prepend(old);
-      else form.after(old);
+      const hasReceipt=Object.keys(JSON.parse(localStorage.getItem('plk_rc')||'{}')).some(k=>/^u[|]0[0-9]{9}[|]/.test(k));
+      const tasks=byId('easyPaths'), first=byId(hasReceipt?'directPaid':'directFree');
+      if(tasks.firstElementChild!==first)tasks.prepend(first);
     }catch(_){}
   }
   window.addEventListener('pageshow',returning);returning();
+  for(const [key,route] of Object.entries({directPaid:'paid',directTrack:'track',directAccount:'account',directStaff:'help'})){
+    byId(key).addEventListener('click',e=>{
+      if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||typeof window.plkEasy!=='function')return;
+      try{if(window.plkEasy(route)!==false)e.preventDefault();}catch(_){}
+    });
+  }
+  byId('directFree').addEventListener('click',()=>step20('home_free'));
+  byId('directShop').addEventListener('click',()=>step20('home_shop'));
+  byId('directBirth').addEventListener('click',()=>step20('home_guide'));
+  byId('directHelp').addEventListener('click',e=>{
+    if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    const box=byId('homeHelp');
+    box.open=true;
+    if(!byId('assistant').hidden){
+      e.preventDefault();
+      box.querySelector('summary').focus({preventScroll:true});
+      box.scrollIntoView({block:'start'});
+      byId('assistant').dispatchEvent(new Event('plk-help-start'));
+    }
+  });
   function busy(on){
     result.setAttribute('aria-busy',String(on));submit.disabled=on;see.disabled=on;
     submit.firstChild.textContent=on?'กำลังอ่านเบอร์… ':byId('workInput').value.trim()?'เทียบเบอร์กับอาชีพฟรี ':'ดูผลเบื้องต้นฟรี ';
@@ -1187,7 +1261,7 @@ try{fetch("stock.json",{cache:"no-cache"}).then(function(r){return r.json()}).th
  var c=document.querySelector("[data-stksum]");if(c)c.textContent="พร้อมขาย "+n+" เบอร์ ค่าซิมเริ่มต้น "+mn+" บาท ผมช่วยคัดเบอร์ที่เข้ากับดวงคุณให้ เบอร์เติมเงินส่งซิมฟรี เบอร์ทรูรายเดือนรับซิมที่ศูนย์ทรู";
 }).catch(function(){});}catch(e){}})();</script>
 <script>/* นับการเข้าเว็บทุกครั้งที่เปิดหน้า (ไม่นับเครื่องเจ้าของ) */(function(){try{if(!/github\.io$|palangtuaylek\.com$/.test(location.hostname))return;try{var o=JSON.parse(localStorage.getItem("plk_rc")||"{}");if(Object.keys(o).some(function(p){return p.indexOf("o|")===0})&&localStorage.getItem("plk_ownoff")!=="1")return;}catch(e){}var d=new Date(),day=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);["visit","visit-"+day].forEach(function(k){fetch("https://abacus.jasoncameron.dev/hit/palangtuaylek-lionizev/"+k,{mode:"cors"}).catch(function(){})});}catch(e){}})();</script>
-<script src="/plk-measure.js?v=270101ux" defer></script>
+<script src="/plk-measure.js?v=20b" defer></script>
 <!--
 Noto Sans Thai, Noto Serif Thai and Noto Serif subsets
 Copyright 2016 Google Inc. and 2015 Google LLC. All Rights Reserved.
@@ -1307,6 +1381,6 @@ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
  THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
 -->
 <script defer src="/plk-campaign.js?v=20261230-3"></script>
-<script defer src="/plk-assistant.js?v=270101ux"></script>
+<script defer src="/plk-assistant.js?v=20b"></script>
 </body>
 </html>

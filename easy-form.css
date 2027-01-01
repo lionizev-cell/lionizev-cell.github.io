@@ -1,0 +1,41 @@
+/* The full form remains the fallback whenever the guide is inactive. */
+#f{--eg-ready:1}
+#f #egStart{width:100%;background:#12352b;border-color:#478970;color:#c9f6e5;min-height:52px;font-size:18px;line-height:1.5;white-space:normal;scroll-margin-top:92px}
+#f #egStart[hidden],#f .eg-part[hidden],#f #egBack[hidden],
+body:is(.r10Manual,.r10Hub,.r399Recovering) #f #egStart,
+#f.eg-on>:not(.eg-show):not(.eg-part):not(.eg-keep),
+#f.eg-on #plkPath>:not(#uxProfile),#f.eg-on .skquick,#f.eg-on .uxNum,
+#f.eg-on .skn :is(#nicklab,#nickaddp),body.eg-guiding :is(#result,#paybar,#plkChange,.skmodes){display:none!important}
+#f.eg-on .skn,#f.eg-on label[for="phone"]{grid-template-columns:minmax(0,1fr)}
+#f.eg-on .skn>label[for="sex"]{grid-column:1/-1}
+#f.eg-on #uxProfile{padding:0;margin:0;border:none}
+#f.eg-on #egHead{scroll-margin-top:80px;margin:2px 0 20px}
+#egCount{color:#9fe0bf;display:block;font-weight:700;font-size:16px;line-height:1.6}
+#egProgress{appearance:none;display:block;border:none;border-radius:8px;overflow:hidden;width:100%;height:6px;color:#82d7ae;background:#54452f;margin:7px 0 18px}
+#egProgress::-webkit-progress-bar{background:#54452f}#egProgress::-webkit-progress-value{background:#82d7ae;border-radius:8px}#egProgress::-moz-progress-bar{background:#82d7ae}
+#f #egQuestion,#egPlain #egBriefTitle{font-family:var(--f-display);font-weight:700;font-size:clamp(22px,6vw,27px);color:var(--ink);margin:0;line-height:1.5}
+#egHint,#egError,#egWho,#egPlain p{line-height:1.65;font-size:17px;color:var(--body2);margin:6px 0 0;overflow-wrap:anywhere}
+#f #egWho{color:#bcf5d4;font-weight:700;font-size:20px;margin:0 0 8px}
+#f #egError{background:#391d16;color:#ffceb0;margin:8px 0 14px;padding:10px;border-radius:10px}
+#egControls,#egEdits,#egPlain>div{display:flex;flex-wrap:wrap;gap:8px}
+#f #egControls{margin:10px 0 8px}
+#f .eg-part button,#f #egGuest,#f #egNext,#egPlain button{font-size:16px;min-height:48px;padding:10px 12px;white-space:normal;line-height:1.45;max-width:100%;min-width:0;overflow-wrap:anywhere}
+#f #egNext,#f #egGuest{width:100%;margin:9px 0 0}
+#f #egNext{min-height:56px;font-size:19px}
+#egFull,#egBack{flex:1 1 auto}
+#f #egFull{border:0;color:var(--body2);text-decoration:underline;text-underline-offset:4px}
+#f #egEdits button{flex:1 1 95px}
+#f.eg-on label[for="notime"]{padding:10px 12px;border:1px solid #79af94;border-radius:12px;min-height:56px;margin:12px 0;width:100%;background:#102b22;color:#bff2d6}
+#egPlain{margin:18px 0;border:1px solid #5b4933;border-radius:15px;min-width:0;padding:16px;background:var(--surface);overflow-wrap:anywhere}
+#egPlain #egBriefTitle{font-size:20px}
+#egPlain>div{align-items:center;margin:12px 0}
+#egPlain b{flex:0 0 90px;color:var(--body2)}
+#egPlain details{border-top:1px solid var(--line);padding:6px 0 0}
+#egPlain summary{cursor:pointer;color:var(--link);font-size:16px;line-height:1.6;padding:10px 0;min-height:44px}
+#egPlain :is(summary,button):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#result.sk details.sktopic>summary{scroll-margin-top:120px}
+@media(max-width:540px){
+  #f.eg-on .row.skd{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+  #f.eg-on .row.skd label[for="yy"]{grid-column:1/-1}
+  #egPlain b{flex:1 0 100%}
+}

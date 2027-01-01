@@ -1,0 +1,49 @@
+/* Compact, in-flow accessibility controls. No sticky or floating overlay. */
+#erBar{container-name:erbar;container-type:inline-size;max-width:100%;min-width:0;width:100%;box-sizing:border-box;line-height:1.55;color:#f5e3cb}
+main.wrap>#erBar{margin-block:-8px}
+#egHead>#erBar{margin-bottom:12px}
+#erTools{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;max-width:100%;min-width:0}
+#erBar #erTools :is(button,a),#egPlain #erBrief{flex:1 1 58px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0;max-width:100%;min-height:44px;white-space:normal;text-align:center;padding:8px 3px;line-height:1.42;font:inherit;font-size:16px;font-weight:600;color:#f2dabb;background:#221b14;border:1px solid #725a41;border-radius:10px;cursor:pointer;touch-action:manipulation;text-decoration:none;margin:0;overflow-wrap:anywhere}
+#erBar #erTools #erSpeech{flex-basis:74px}
+#erBar #erTools #erHelp,#egPlain #erBrief{color:#bdf0d7;background:#142c23;border-color:#467e64}
+#erBar #erTools button[aria-pressed=true],#egPlain #erBrief[aria-pressed=true]{color:#1e160b;background:#ffcf8d;border-color:#ffcf8d}
+#erBar #erTools :is(button,a):focus-visible,#egPlain #erBrief:focus-visible{outline:3px solid #ffce87;outline-offset:2px}
+#erBar #erStatus,#egPlain #erBriefStatus{font-size:17px;line-height:1.65;text-align:left;margin:10px 0 4px;padding:10px 12px;background:#17332b;color:#dcffeb;border-radius:12px;overflow-wrap:anywhere}
+#egPlain #erBrief{width:100%;padding:10px 12px;margin:10px auto 4px}
+#erBar #erStatus[hidden],#egPlain #erBriefStatus[hidden]{display:none!important}
+@container erbar (max-width:279px){#erTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen{
+  html.er-big #home{font-size:1.2rem}
+  html.er-big #home #check #easyPaths strong,html.er-big #home #check .go-direct a,
+  html.er-big #home main :is(button:not(#erase,#workClear),input:not(#qkn),label,summary,p,.note,li),
+  html.er-big #home #directBirth,html.er-big #home #directStaff{font-size:max(20px,1.2rem)!important;line-height:1.6;overflow-wrap:anywhere}
+  html.er-big #home #easyPaths small,html.er-big #home #qk label span{font-size:18px;line-height:1.55}
+  html.er-big #home #qkn{font-size:clamp(20px,5.8vw,26px);letter-spacing:0}
+  html.er-big #home #qk label{flex-wrap:wrap}
+  html.er-big #home #check #title{font-size:clamp(27px,7vw,36px)}
+  html.er-big #home #check #easyPaths>a{height:auto}
+  html.er-big #f :is(label,select,button,input:not([type=checkbox],#phone,#phone2),summary,p,.note,.uxHint,#uxReview,#uxReview span,#uxYearHelp,#uxProfileStatus,.flink),
+  html.er-big #result :is(.para,p,.note,dt,dd,.sksay p,.sktopic h3,.uxScoreContext,.skverd,.paidmsg,.flink),
+  html.er-big #result #egPlain :is(summary,button,b),html.er-big #plkBrief399 :is(dt,dd),
+  html.er-big #stock :is(p,.note,label,select,summary),html.er-big #erStatus,html.er-big #egPlain #erBriefStatus,
+  html.er-big .skintro :is(.uxLead,.lead),html.er-big #plkReturn :is(a,summary,button),
+  html.er-big #appview #p20Upload :is(p,strong),html.er-big #erBar #erTools :is(button,a){
+    font-size:max(20px,1.2rem)!important;line-height:1.6!important;overflow-wrap:anywhere;white-space:normal}
+  html.er-big #f #egQuestion{font-size:max(27px,1.45rem)}
+  html.er-big #f #egCount{font-size:19px}
+  html.er-big #f :is(input:not([type=checkbox]),button,select){min-height:54px;min-width:0}
+  html.er-big #f #phone,html.er-big #f #phone2{font-size:clamp(20px,5.8vw,27px);letter-spacing:0}
+  html.er-big #f #uxReview strong,html.er-big #egPlain #egBriefTitle{font-size:22px}
+  html.er-big #f .row.skt,html.er-big #f .row.skd,html.er-big #f .row.skn{align-items:end}
+  html.er-big #erBar #erTools :is(a,button){min-height:50px}
+  @media(max-width:480px){
+    html.er-big #f .row.skt,html.er-big #f .row.skd,html.er-big #f .row.skn{grid-template-columns:minmax(0,1fr)}
+    html.er-big #f .row.skd label[for="yy"]{grid-column:auto}
+    html.er-big #result.sk details.sktopic>summary{grid-template-columns:minmax(0,1fr) auto auto 16px}
+    html.er-big #result.sk details.sktopic>summary>.ski{display:none}
+    html.er-big #result.sk details.sktopic .sktrack{grid-column:1/-2}
+    html.er-big #erBar #erTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    html.er-big #home #erBar #erTools{display:flex}
+  }
+}
+@media print{#erBar,#erBrief,#erBriefStatus{display:none!important}}

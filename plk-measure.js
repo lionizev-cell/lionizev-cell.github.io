@@ -130,6 +130,7 @@
       forget();
       emit(sim ? 'assistant_paid_sim' : 'assistant_paid_report');
     }
+    window.addEventListener('plk20',e=>{if(e.detail?.step==='order_ok')paid(true)});
     window.PLKMetrics = Object.freeze({track, verified: () => paid(false)});
     if (phone && window.MutationObserver) {
       // Observe only the clicked SIM checkout box. Its success button requires a verified slip.
@@ -156,6 +157,18 @@
     window.addEventListener('pageshow', recent);
     recent();
   })();
+
+  // One anonymous event per stage per loaded page, with existing consent and exclusions.
+  if (phone || home) {
+    const stages=new Set('guide_start guide_review guide_done guide_error guide_back home_free home_guide home_shop assistant_guide paid_pending paid_open paid_missing paid_recover paid_verified paid_help large_text read_aloud track_open track_found track_missing help_sent order_submit order_ok order_issue'.split(' '));
+    const once=new Set();
+    window.addEventListener('plk20',e=>{
+      const step=e.detail?.step;
+      if (!enabled || read()!=='yes' || excluded() || !stages.has(step) || once.has(step)) return;
+      once.add(step);
+      tag('event','easy20_'+step,{...info,send_to:id});
+    });
+  }
 
   // Only fixed event names, coarse elapsed times, and the consented, sanitised page identity.
   if (phone) {
