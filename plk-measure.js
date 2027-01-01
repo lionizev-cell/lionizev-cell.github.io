@@ -242,9 +242,12 @@
   box.id = 'plkGaChoice';
   box.hidden = true;
   box.setAttribute('aria-label','ตัวเลือกคุกกี้สถิติ');
-  box.innerHTML = '<p>อนุญาตให้ใช้คุกกี้ Google Analytics เพื่อดูที่มาของผู้เข้าชม นับการวิเคราะห์สำเร็จ การกดซื้อหรือปรึกษาทาง LINE ขั้นตอนกรอกข้อมูล เปิดผล กู้สิทธิ์ ผูก LINE และการใช้ผู้ช่วย ไหมครับ เราไม่ส่งเบอร์หรือข้อมูลที่กรอกให้ Google ปฏิเสธได้และยังใช้เว็บได้ตามปกติ <a href="/privacy.html#analytics" target="_blank" rel="noopener">รายละเอียด</a></p>'+
+  box.innerHTML = '<p>อนุญาตให้ใช้คุกกี้ Google Analytics เพื่อดูที่มาของผู้เข้าชม นับการวิเคราะห์สำเร็จ การกดซื้อหรือปรึกษาทาง LINE การเลือกเมนูและตัวกรอง ขั้นตอนกรอกข้อมูล เปิดผล กู้สิทธิ์ ผูก LINE และการใช้ผู้ช่วย ไหมครับ เราไม่ส่งเบอร์หรือข้อมูลที่กรอกให้ Google ปฏิเสธได้และยังใช้เว็บได้ตามปกติ <a href="/privacy.html#analytics" target="_blank" rel="noopener">รายละเอียด</a></p>'+
     '<div><button type="button" data-choice="no">ปฏิเสธ</button><button type="button" data-choice="yes">ยอมรับ</button></div>';
-  document.body.appendChild(box);
+  // Leave the first action and mobile controls reachable before a choice.
+  const flow=home && document.getElementById('plkPaths');
+  if(flow)flow.after(box);
+  else document.body.appendChild(box);
   const edit = document.createElement('button');
   edit.type = 'button';
   edit.id = 'plkGaEdit';

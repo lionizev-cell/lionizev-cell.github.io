@@ -28,7 +28,11 @@ def check_design40(browser):
             page.evaluate("document.fonts.ready.then(()=>true)")
             assert 'stock.json' not in reqs
             assert page.evaluate("document.querySelector('.brand img').naturalWidth>0")
-            if loc('#plkGaChoice').is_visible():expect(loc('#dock40')).to_be_hidden()
+            if loc('#plkGaChoice').is_visible():
+                assert page.evaluate("""() => {
+                    const r=sel=>document.querySelector(sel).getBoundingClientRect();
+                    return r('#plkGaChoice').top >= r('#resume40').bottom;
+                }""")
             decline_tracking(page)
             fits(page,'#plkPaths',('qkn','directShop','browse40','resume40'))
             expect(loc('#qk .cta')).to_contain_text('เช็กเบอร์ฟรี')

@@ -134,6 +134,6 @@ def check_commerce40(browser):
             print("Offline SIM shop", width, "layout, budgets, sorting, favorites and modes passed", flush=True)
         except Exception as exc:
             # Playwright diagnostics can contain form contents and phone numbers.
-            raise AssertionError(f"Offline shop {width}, {step}: {type(exc).__name__}") from None
+            raise AssertionError(f"Offline shop {width}, {step}: {type(exc).__name__}, line {exc.__traceback__.tb_lineno}") from None
         finally:
             ctx.close()

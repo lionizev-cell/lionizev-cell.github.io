@@ -16,14 +16,14 @@
 #home #check{padding:0;min-width:0}
 .intro40{min-width:0;position:relative}
 #home #plkPaths{display:block;text-align:center;position:relative;padding-top:clamp(29px,8vw,44px)}
-#home #plkPaths:before,#home #plkPaths:after{content:"";position:absolute;pointer-events:none;width:92px;height:85px;top:0;left:calc(0px - var(--gutter));background:repeating-radial-gradient(circle at -9px -14px,transparent 0 79px,#ce935244 79.4px,transparent 80.4px 88px,#ce935244 88.6px,transparent 89.4px 94px,#ce93524a 94.6px,transparent 95.5px 101px)}
-#home #plkPaths:after{left:auto;right:calc(0px - var(--gutter));transform:scaleX(-1)}
+#home .intro40:before,#home .intro40:after{content:"";position:absolute;pointer-events:none;width:92px;height:85px;top:0;left:calc(0px - var(--gutter));background:repeating-radial-gradient(circle at -9px -14px,transparent 0 79px,#ce935244 79.4px,transparent 80.4px 88px,#ce935244 88.6px,transparent 89.4px 94px,#ce93524a 94.6px,transparent 95.5px 101px)}
+#home .intro40:after{left:auto;right:calc(0px - var(--gutter));transform:scaleX(-1)}
 #home #check #title,#home #check #title span{font:700 clamp(26px,7.75vw,37px)/1.4 'Thai Body',Arial,sans-serif;letter-spacing:-.012em;text-wrap:balance}
 #home #check #title{color:#fff6e7}
 #home #check #title span{color:#ffda96}
-#home #check #title:before{content:'✦';display:inline-block;font-size:14px;color:#efd39a;vertical-align:middle;margin:-6px 15px 0 0}
+#home #check #title:before{content:'✦';font-size:14px;color:#efd39a;position:absolute;top:calc(clamp(29px,8vw,44px) + .87em);right:calc(50% + clamp(80px,21vw,105px))}
 #home #check #title span:before{content:'✦';position:absolute;top:calc(clamp(29px,8vw,44px) + .87em);left:calc(50% + clamp(80px,21vw,105px));font-size:14px;color:#efd39a}
-#home #check #title{text-indent:-26px}
+#home #check #title{text-indent:0}
 #home #check #title span{text-indent:0}
 #home .sub40{margin:12px auto 18px;line-height:1.55;color:#e1d9d1;font-size:1.025rem}
 #home #check #easyPaths{margin:0;min-width:0}
@@ -120,7 +120,7 @@
  #home #nav a{white-space:nowrap;font-size:clamp(.91rem,1.45vw,1.03rem)}
  #home #check{padding-block:clamp(44px,5vw,76px) 0}
  #home #plkPaths{padding:0}
- #home #plkPaths:before,#home #plkPaths:after{display:none}
+ #home .intro40:before,#home .intro40:after{display:none}
  #home #check #title,#home #check #title span{font-size:clamp(33px,3.38vw,43px)}
  #home #check #title:before,#home #check #title span:before{display:none}
  #home #check #title{text-indent:0}
