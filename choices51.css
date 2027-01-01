@@ -1,0 +1,60 @@
+/* Shared by the quick result and the free web report. */
+@media screen {
+ :is(#home #qko,#result.sk) .plans51 {
+   container-type:inline-size;
+   margin:20px 0 0; padding:0; text-align:left; min-width:0;
+   color:#faf3e8; font-size:1rem; line-height:1.58; overflow-wrap:anywhere;
+ }
+ :is(#home #qko,#result.sk) .plans51 .title51 {
+   display:flex; align-items:center; gap:10px; margin:0; padding:0; color:#ffe1a8;
+   font-size:clamp(1.22rem,5.7vw,1.5rem); font-weight:700; line-height:1.5;
+ }
+ .plans51 .title51::before {content:"";height:1em;width:4px;flex:none;border-radius:4px;background:#efbc68}
+ :is(#home #qko,#result.sk) .plans51 p {margin:0; font-size:1rem; line-height:1.58; color:#f2e8db; text-align:left}
+ :is(#home #qko,#result.sk) .plans51 .intro51 {margin:5px 0 14px; color:#dfd1bf}
+ .plans51 .choice51 {
+   display:grid; grid-template-columns:minmax(0,1fr); gap:5px; margin:10px 0; min-width:0;
+   border:1px solid #775b37; border-radius:17px; padding:clamp(12px,4cqi,18px);
+   background:linear-gradient(130deg,#312619 0%,#211e1d 56%,#1c1a1b 100%);
+ }
+ .plans51 .head51 {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; column-gap:8px; margin:0 0 2px}
+ :is(#home #qko,#result.sk) .plans51 .name51 {
+   display:flex;align-items:center;gap:8px;color:#fff8ed;font-size:1.05rem;font-weight:700;
+   margin:0;padding:0;line-height:1.55;
+ }
+ .plans51 .num51 {display:grid;place-items:center;flex:none; width:25px;height:25px;
+   border-radius:50%;border:1px solid #c49a5e;color:#ffda97;font:600 15px/1 system-ui}
+ :is(#home #qko,#result.sk) .plans51 .price51 {
+   color:#ffd38b; font-size:1.19rem; font-weight:700; font-variant-numeric:tabular-nums;
+ }
+ :is(#home #qko,#result.sk) .plans51 .terms51 {color:#decdb8; font-size:.94rem}
+ :is(#home #qko,#result.sk) .plans51 .actions51 {display:grid;grid-template-columns:minmax(0,1fr);gap:5px;min-width:0;margin-top:7px}
+ :is(#home #qko,#result.sk) .plans51 .actions51 :is(a,button) {
+   display:flex;align-items:center;justify-content:center;gap:8px;grid-column:auto;
+   width:100%;min-width:0;min-height:46px;padding:8px 9px;margin:0;box-sizing:border-box;
+   border:1px solid #638e77;border-radius:11px;background:#15372c;color:#c3f6da;
+   text-align:center;text-decoration:none;cursor:pointer;
+   font-family:inherit;font-size:1rem;line-height:1.5;font-weight:600;white-space:normal;
+   scroll-margin-block:95px;
+ }
+ :is(#home #qko,#result.sk) .plans51 .actions51 .jump51 {
+   color:#291905;background:linear-gradient(105deg,#edbd78,#ffe3a8 54%,#eebb70);border-color:transparent
+ }
+ :is(#home #qko,#result.sk) .plans51 .actions51 a.plk-preview {
+   color:#ffda9c;background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:4px
+ }
+ :is(#home #qko,#result.sk) .plans51 .actions51 :is(a,button):focus-visible {outline:3px solid #ffe3ac; outline-offset:2px}
+ :is(#home #qko,#result.sk) .plans51 .actions51 :is(a,button):hover {filter:brightness(1.12);text-decoration:underline}
+ :is(#home #qko,#result.sk) .plans51 .goals51 {margin:12px 0 0;text-align:center;text-wrap:balance;color:#ffdb9e}
+ #result.sk .o50-bridge.plans51 {border:0;margin-bottom:20px}
+ #home #qko .q50-offer>a.old-report {margin:0 0 2px;text-decoration:underline;text-underline-offset:4px}
+ @container (min-width:560px) {
+   .plans51 .choice51 {grid-template-columns:minmax(0,1fr) minmax(196px,34%);column-gap:18px}
+   .plans51 .actions51 {grid-area:1/2/4/3;align-self:center;margin:0}
+ }
+ @container (max-width:355px) {
+   .plans51 .head51 {flex-direction:column;align-items:flex-start}
+   .plans51 .price51 {margin-left:33px}
+ }
+}
+@media print { .plans51 {display:none!important} }
