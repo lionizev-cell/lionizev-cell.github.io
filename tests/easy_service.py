@@ -99,7 +99,7 @@ def check_service(browser):
         page.goto(REPORT)
         decline_tracking(page)
         page.wait_for_function("() => typeof window.plkBuy20 === 'function' && "
-                               "typeof window.plkEasy === 'function' && window.__stkReady")
+                               "typeof window.plkEasy === 'function' && typeof window.PLKPAY?.service20==='function' && window.__stkReady")
         loc = page.locator
         panel = loc("#s20Panel")
         def button(label):

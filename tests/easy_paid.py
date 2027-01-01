@@ -53,7 +53,7 @@ def _exercise(browser, scenario):
         page.goto(_LOCAL + _PAGE)
         decline_tracking(page)
         loc = page.locator
-        page.wait_for_function("typeof window.plkPaidOpen==='function' && typeof window.plkBuy20==='function'")
+        page.wait_for_function("typeof window.plkPaidOpen==='function' && typeof window.plkBuy20==='function' && typeof window.PLKPAY?.service20==='function'")
         page.evaluate("window.plkPaidOpen('paid')")
         fits(page, "#plkReturn", ("p20Status", "p20History", "p20Lost", "p20Code", "r399Login"))
         expect(loc("#r399Recover")).to_be_hidden()

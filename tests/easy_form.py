@@ -56,7 +56,7 @@ def check_guide(browser,width):
         run_analysis(page)
         expect(loc('#egHead')).to_be_hidden()
         expect(loc('#egPlain')).to_be_visible()
-        first=loc('#egPlain button').first
+        first=loc('#egPlain button[aria-label^="อ่านเรื่อง"]').first
         label=first.inner_text()
         first.click()
         expect(loc('#result .sktopic[open] summary h3').filter(has_text=label).first).to_be_visible()
@@ -64,6 +64,8 @@ def check_guide(browser,width):
         page.goto(REPORT+'?guide=1#return-report')
         decline_tracking(page)
         expect(loc('#plkReturn')).to_be_visible()
+        expect(loc('#egHead')).to_be_attached()
+        page.wait_for_timeout(180)  # Cover the deferred auto-start on guide links.
         expect(loc('#egStart')).to_be_hidden()
         expect(loc('#egHead')).to_be_hidden()
         page.goto(REPORT)
