@@ -115,6 +115,39 @@
     function emit(name) {
       try { tag('event', name, {...info, send_to:id}); } catch (_) {}
     }
+    // Compare the three visible options only on real free web results. A render
+    // is an event; GA's Total users, not this count, deduplicates visitors.
+    const rendered=new WeakSet();
+    let interested399=new WeakSet(), viaCard=false;
+    function freePanel(panel) {
+      if(!panel?.isConnected || !panel.matches?.('.plans51') || panel.closest('[hidden]') ||
+         document.documentElement.matches('.kid,.plk-app') ||
+         document.body.matches('.pr,.r10Hub,.r10Manual,.r399Recovering'))return false;
+      if(home)return !!panel.closest('#qko .q50-offer');
+      const root=phone && panel.closest('#result');
+      return !!(root && root.querySelector('#deep[hidden]') &&
+        !root.querySelector('.smphead,#r10Pass,#r399Code:not([hidden]),section.pay.paiddone'));
+    }
+    window.addEventListener('plk-plans-ready',event=>{
+      const panel=event.detail;
+      if(!allowed() || !freePanel(panel) || rendered.has(panel))return;
+      rendered.add(panel);
+      // The current pass may immediately restore an unlocked result.
+      requestAnimationFrame(()=>{
+        if(allowed() && freePanel(panel))emit('free_result_ready');
+      });
+    });
+    document.addEventListener('click',event=>{
+      if(!event.isTrusted || !allowed())return;
+      const action=event.target.closest?.('.jump51,[data-plk-action="plan"],[data-plk-action="source"]');
+      const panel=action?.closest('.plans51');
+      if(!freePanel(panel))return;
+      if(action.matches('.jump51')){
+        if(phone)interested399.add(panel);
+        emit('package_399_interest');
+      }else if(action.dataset.plkAction==='plan')emit('package_2999_interest');
+      else if(action.dataset.plkAction==='source')emit('package_5999_interest');
+    },true);
     function track(type, topic) {
       if (type === 'reset') forget();
       if (!types.has(type) || !allowed()) return;
@@ -139,6 +172,8 @@
       const submit=event.target.closest?.('#result section.pay[aria-labelledby="hpay"] #slipgo');
       if(!submit||submit.disabled||!submit.closest('#payopen:not([hidden])'))return;
       attempted=submit;
+      const panel=submit.closest('#result')?.querySelector('.plans51');
+      viaCard=interested399.has(panel) && freePanel(panel);
     },true);
     function verified(){
       const submit=attempted;
@@ -146,7 +181,14 @@
       if(submit?.isConnected && submit.disabled && allowed() && submit.closest('#payopen:not([hidden])')
          && document.getElementById('slipgo')===submit){
         emit('report_399_slip_confirmed');
+        // This is a subset of the verified events above, never a second sale.
+        const panel=submit.closest('#result')?.querySelector('.plans51');
+        if(viaCard && interested399.has(panel) && freePanel(panel)) {
+          interested399.delete(panel);
+          emit('package_399_slip_confirmed');
+        }
       }
+      viaCard=false;
       paid(false);
     }
     window.PLKMetrics = Object.freeze({track, verified});
@@ -166,11 +208,17 @@
         watcher.observe(box, {childList:true});
       }, true);
     }
+    function clearCard(){
+      interested399=new WeakSet();
+      viaCard=false;
+    }
+    document.addEventListener('plk399-paid',clearCard);
+    window.addEventListener('pagehide',clearCard);
     document.addEventListener('click', event => {
-      if (event.target.closest?.('#plkGaChoice button[data-choice="no"]')) { attempted=null; forget(); }
+      if (event.target.closest?.('#plkGaChoice button[data-choice="no"]')) { attempted=null; clearCard(); forget(); }
     }, true);
     window.addEventListener('storage', event => {
-      if (event.key === key || event.key === 'plk_notrack' || event.key === null) { attempted=null; recent(); }
+      if (event.key === key || event.key === 'plk_notrack' || event.key === null) { attempted=null; clearCard(); recent(); }
     });
     window.addEventListener('pageshow', recent);
     recent();

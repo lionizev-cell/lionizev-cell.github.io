@@ -78,6 +78,16 @@
      const nav=window.PLKChoices51(jump);
      nav.classList.add('o50-bridge');
      story.after(nav);
+     const compare=make('a','compare52','เทียบ 3 บริการ');
+     compare.href='#title51';
+     compare.onclick=e=>{
+       e.preventDefault();
+       const title=nav.querySelector('#title51');
+       title.focus({preventScroll:true});
+       title.scrollIntoView({block:'start',behavior:'instant'});
+     };
+     root.querySelector('.rjump [data-j="hpay"]')?.before(compare);
+     window.dispatchEvent(new CustomEvent('plk-plans-ready',{detail:nav}));
    }
    if(window.IntersectionObserver){
      inView=new IntersectionObserver(entries=>{
@@ -93,6 +103,7 @@
  document.addEventListener('plk399-paid',()=>{
    inView?.disconnect();
    root.querySelector('.o50-bridge')?.remove();
+   root.querySelector('.compare52')?.remove();
    root.querySelector('section.o50')?.classList.remove('o50');
  });
  document.addEventListener('click',e=>{
