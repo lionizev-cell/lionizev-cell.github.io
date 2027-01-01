@@ -79,3 +79,7 @@ body:has(#plkGaChoice:not([hidden])) #paBack{display:none}
 #assistant .pa-v2{font-size:.78em;font-weight:normal;color:#efc087}
 #assistant .pa-mode+[hidden],#assistant [hidden]{display:none!important}
 @media(max-width:360px){#paCloud{padding-inline:9px;font-size:.88rem}#paInfo{font-size:.8rem}#assistant .pa-head strong{font-size:.98rem}#paMode{font-size:.86rem}}
+
+#assistant .pa-actions.pa-guided{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+#assistant .pa-guided :is(button,a){min-height:46px;justify-content:space-between;text-align:left;font-size:1rem;gap:6px}
+#assistant .pa-guided :is(button,a)::after{content:"";width:.48em;height:.48em;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:3px;flex:none}

@@ -312,6 +312,13 @@ def main():
                         return_flow(browser, *viewport)
                     check_journeys(browser)
                     check_form(browser)
+                    from easy_form import check_guide
+                    from easy_home import check_home
+                    from easy_paid import check_paid
+                    from easy_service import check_service
+                    for test in (check_home,lambda b:check_guide(b,360),check_paid,check_service):
+                        print('Testing',test.__name__,flush=True)
+                        test(browser)
                 finally:
                     browser.close()
             oks.append("Mobile 360/390: local slip decode, matched and denied recovery, LINE opt-in, quota, original code and app mode")

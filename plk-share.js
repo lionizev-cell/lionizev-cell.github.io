@@ -237,3 +237,22 @@
   }
   window.PLKShare=Object.freeze({phone,invite});
 })();
+
+// Shared report page entry. Keep the calculator and payment document unchanged.
+(() => {
+  if(!window.PLKPAY || !document.getElementById('f') || window!==top ||
+     location.hash==='#clubview'||new URLSearchParams(location.search).get('engine')==='1') return;
+  const load=(name,css)=>{
+    const file=document.createElement(css?'link':'script'), url='/easy-'+name+(css?'.css':'.js')+'?v=20c';
+    if(css){file.rel='stylesheet';file.href=url}else{file.async=false;file.src=url}
+    return new Promise(done=>{file.onload=()=>done(true);file.onerror=()=>done(false);document.head.append(file)});
+  };
+  const mods=['form','paid','read','inbox','service'];
+  const css=Promise.all(mods.map(x=>load(x,true)));
+  const start=async()=>{
+    const ok=await css;
+    await Promise.all(mods.map((name,i)=>ok[i]&&load(name,false)));
+    await load('connect',false);
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();

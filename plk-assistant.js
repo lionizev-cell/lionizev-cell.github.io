@@ -793,6 +793,108 @@ function advice2(c){
   return null;
 }
 
+// Task menus are local, deterministic, and never receive generated actions.
+// The only values carried across turns here are an enumerated step and fixed links.
+function easyStep(raw,previous){
+  const s=raw.replace(/\s+/g,'').replace(/(?:นะครับ|นะคะ|ครับ|ค่ะ|คะ|คับ|จ้า|[?!？]+)+$/g,'');
+  if(/เลขหลังบัตร|เลขบัตร|เลขบัญชี|รหัสผ่าน|พาสเวิร์ด|otp|password/.test(s))return '';
+  if(/ตาม(?:คำสั่งซื้อ|ออเดอร์|ซิม|พัสดุ)|เลข(?:พัสดุ|จองซิม)|สถานะ(?:คำสั่งซื้อ|พัสดุ|ซิม)|ซิม.*(?:ถึงไหน|ส่งหรือยัง|ส่งเมื่อไหร่|ไม่ได้รับ)|(?:โอน|จ่าย|ชำระ|ซื้อ).*ซิม.*แล้ว|ยังไม่ได้(?:รับ)?ซิม/.test(s))return 'track';
+  if(/(?:โอน|ชำระ|จ่าย).*ซ้ำ.*แล้ว|ขอคืนเงิน|ขอ(?:เจ้า)?หน้าที่|ให้เจ้าหน้าที่ช่วย/.test(s))return 'staff';
+  if(/ไม่มีทั้งสอง|ไม่มีหลักฐาน|ไม่มีอะไรเลย/.test(s)&&previous==='recover'||/ไม่มีสลิป|สลิปหาย/.test(s)&&/ลืม(?:รหัส|โค้ด)|ไม่มี(?:รหัส|โค้ด)|จำรหัสไม่ได้/.test(s))return 'staff';
+  if(/(?:ผูก|เชื่อม)(?:ไลน์|line)|ลืมรหัส|ลืมโค้ด|กู้(?:สิทธิ์?|คืน).*สลิป|เปิดผลเก่า|เปิดรายงานเดิม|เปิดผลเดิม|เปลี่ยนเครื่อง|ลูกค้าเก่า|ไม่มีสลิป/.test(s)||previous==='recover'){
+    if(/(?:ยังไม่|ไม่เคย|ไม่ได้|ไม่)(?:ได้)?(?:ผูก|เชื่อม)|ไม่มีไลน์|ไม่มีline|ลืมรหัส|ลืมโค้ด|กู้(?:สิทธิ์?|คืน).*สลิป|^มีสลิปเก่า$/.test(s))return 'proof';
+    if(/ไม่มีสลิป/.test(s))return 'proof';
+    if(/ไม่แน่ใจ|จำไม่ได้|ไม่รู้ว่า.*ผูก/.test(s))return 'unsure';
+    if(/^(?:เคย|ผูกแล้ว|เคยผูก|เคยแล้ว|ใช่)$|(?:ผูก|เชื่อม)(?:ไลน์|line)(?:ไว้)?แล้ว|เคย(?:ผูก|เชื่อม)(?:ไลน์|line)/.test(s))return 'linked';
+    if(/^(?:ยังไม่เคย|ยังไม่ได้ผูก|ไม่เคย|ยังไม่ได้|ไม่)$/.test(s))return 'proof';
+    if(/(?:ผูก|เชื่อม)(?:ไลน์|line)|(?:เปลี่ยนเครื่อง|ลูกค้าเก่า|เปิดผลเดิม|เปิดรายงานเดิม|เปิดผลเก่า)/.test(s))return 'paid';
+  }
+  if(/(?:เพิ่ง|พึ่ง)(?:โอน|จ่าย|ชำระ)|ยอดไม่เข้า|เช็[กค]ยอดที่โอน|ตรวจยอด|รอตรวจ(?:ยอด|สลิป)|สถานะ(?:หลังโอน|การโอน|การชำระ)|ส่งสลิป.*แล้ว|(?:โอน|ชำระ|จ่าย).*(?:ยังไม่|ไม่ได้(?:ผล|รับ|รหัส))/.test(s))return 'pending';
+  if(/(?:โอน|ชำระ|จ่าย)(?:เงิน)?(?:ไป)?(?:399(?:บาท)?)?แล้ว|ขอเปิดผล399|^จ่าย399(?:บาท)?$|ซื้อรายงานแล้ว|ดูรายงานของฉัน/.test(s))return 'paid';
+  if(/พา(?:ฉัน|ผม)?กรอก|กรอก(?:วันเกิด|ข้อมูล)?(?:ไม่เป็น|ไม่ได้|ยังไง|ทีละ)|ทีละข้อ|(?:ไม่รู้|ไม่ทราบ|ลืม|จำไม่ได้).*เวลาเกิด|จำเวลาเกิดไม่ได้|ผูกดวงไม่เป็น/.test(s))return 'guide';
+  if(/(?:ใช้|ใช้งาน)(?:เว็บ|ระบบ|เวป|เว็ป)?ไม่เป็น|ไม่รู้จะเริ่ม|เริ่มยังไง|สอนใช้|ช่วย(?:ฉัน|ผม|หนู)?ทีละ(?:ขั้น|หน้า)|ไม่(?:เก่ง|ถนัด)(?:ไอที|มือถือ)|^ช่วยหน่อย$/.test(s))return 'start';
+  return '';
+}
+function markGuide(){
+  try{window.dispatchEvent(new CustomEvent('plk20',{detail:{step:'assistant_guide'}}));}catch(_){}
+}
+function guidedBirth(u,area,phone,job){
+  return u.link(area,'เริ่มกรอกทีละข้อ ฟรี',L.birth+'?guide=1','pa-main','birth',()=>{
+    read.handoff(phone,job);
+    markGuide();
+  });
+}
+function taskMenu(c,u){
+  const {say,query,actions,link,hint}=u;
+  const task=c.task||'paid';
+  delete state.dialog2;
+  state.pending='';
+  state.mode=['guide','start','track','staff'].includes(task)?'help':'recover';
+  function list(text){
+    say(text);
+    const a=actions();
+    a.classList.add('pa-guided');
+    return a;
+  }
+  function open(a,label,to,fallback,style=''){
+    const item=link(a,label,fallback,style);
+    item.addEventListener('click',e=>{
+      if(e.defaultPrevented||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||typeof window.plkEasy!=='function')return;
+      try{if(window.plkEasy(to)!==false)e.preventDefault();}catch(_){}
+    });
+  }
+  if(task==='start'){
+    const a=list('เลือกเรื่องที่อยากทำได้เลยครับ ไม่ต้องพิมพ์');
+    link(a,'เช็กเบอร์ฟรี','#qkn','pa-main','phone');
+    query(a,'พากรอกวันเกิดทีละข้อ','พากรอกวันเกิดทีละข้อ');
+    query(a,'จ่าย 399 แล้ว เปิดผล','เปิดรายงานเดิม');
+    link(a,'เลือกซื้อซิมตามงบ',L.stock,'','stock');
+    open(a,'ติดตามซิมที่สั่งไว้','track',L.line);
+    return;
+  }
+  if(task==='guide'){
+    const p=c.phones[0]||(state.phones.length===1?state.phones[0]:'')||getFormPhone();
+    const a=list((p?'ใช้เบอร์ '+masked(p)+' ได้ครับ ':'')+'ไม่ต้องเดาเวลาเกิดครับ ถ้าจำไม่ได้ เลือก “ไม่ทราบเวลาเกิด” ผลส่วนที่ใช้เวลาจะเป็นค่าประมาณ');
+    guidedBirth(u,a,p,c.job||state.job);
+    link(a,'เช็กแค่เบอร์ ยังไม่ใส่วันเกิด','#qkn','','phone');
+    return;
+  }
+  if(task==='track'){
+    const a=list('ดูรายการซิมที่สั่งไว้ผ่านหน้าเว็บครับ อย่าส่งที่อยู่ เบอร์เต็ม หรือสลิปในแชตนี้');
+    open(a,'ดูสถานะซิมของฉัน','track',L.line,'pa-main');
+    open(a,'ให้เจ้าหน้าที่ช่วย','help',L.line);return;
+  }
+  if(task==='staff'){
+    const a=list('ให้เจ้าหน้าที่ช่วยตรวจต่อครับ ยังไม่ต้องโอนซ้ำ อย่าส่งรหัส สลิป หรือข้อมูลส่วนตัวในแชตนี้');
+    open(a,'ขอให้เจ้าหน้าที่ช่วย','help',L.line,'pa-main');
+    open(a,'กลับไปดูวิธีเปิดผล','paid',L.report);return;
+  }
+  if(task==='pending'){
+    const a=list('อย่าเพิ่งโอนซ้ำนะครับ ถ้าเป็นรายงานเบอร์โทร 399 บาท ให้ตรวจรายการเดิมก่อน');
+    open(a,'ตรวจรายการที่เพิ่งโอน','pending',L.report,'pa-main');
+    query(a,'เคยเปิดผลแล้ว','เปิดรายงานเดิม');
+    open(a,'ฉันสั่งซิม','track',L.line);return;
+  }
+  if(task==='linked'||task==='unsure'){
+    const a=list('ลองเข้า LINE บัญชีเดิม หรือเปิดจากเครื่องที่เคยอ่านผลครับ ถ้ายังไม่พบ ให้เลือกใช้หลักฐานเดิม');
+    open(a,'เปิดรายงานของฉัน','account',L.report,'pa-main');
+    query(a,'ใช้รหัสหรือสลิปเก่า','ยังไม่ได้ผูก LINE');
+    open(a,'ให้เจ้าหน้าที่ช่วย','help',L.line);return;
+  }
+  if(task==='proof'){
+    const a=list('ใช้สลิปที่เห็น QR ชัดเจน พร้อมเบอร์แรกและข้อมูลเกิดเดิม หรือใช้รหัสเปิดรายงาน 6 หลักครับ');
+    link(a,'กู้ด้วยสลิปเก่า','/palangtuaylek.html#recover399','pa-main');
+    open(a,'ใช้รหัสเปิดรายงานเดิม','paid',L.report);
+    open(a,'ไม่มีทั้งสองอย่าง','help',L.line);
+    hint('ใช้ได้เมื่อยืนยันรายการเดิมสำเร็จ แล้วเลือกผูก LINE ได้ อย่าส่งรหัสหรือสลิปในแชต');return;
+  }
+  const a=list('รายงานเบอร์ 399 บาท เคยผูกกับ LINE ไว้ไหมครับ ยังไม่ต้องจ่ายซ้ำ');
+  query(a,'เคยผูกแล้ว','เคยผูก LINE แล้ว','pa-main');
+  query(a,'ยังไม่ได้ผูก','ยังไม่ได้ผูก LINE');
+  query(a,'จำไม่ได้','จำไม่ได้ว่าผูก LINE ไหม');
+  open(a,'เพิ่งโอน อยากตรวจรายการ','pending',L.report);
+  open(a,'ดูทางเลือกทั้งหมด','paid',L.report);
+}
 function route(text){
   const raw=normalizeInput(text).replace(/เเ/g,'แ').replace(/^(?:ขอ|เอา|อยากได้)?รวม(?=\s*\d{1,2}(?!\d))/,'ผลรวม');
   const q=raw.replace(/^(?:สวัสดี|หวัดดี)(?:ครับ|คับ|จ้า|ค่ะ|คะ)?\s*(?=.{4})/,'');
@@ -807,6 +909,8 @@ function route(text){
   if(exactFaq)return choose('faq'+exactFaq[0]);
   const direct=rules.find(([,pattern])=>pattern.test(q))?.[0];
   if(/(otp|เลขหลังบัตร|รหัสผ่าน|พาสเวิร์ด|password|รหัสยืนยัน)|^\d{6}$/.test(q))return choose('protect');
+  const task=easyStep(simple,state.mode);
+  if(task)return choose(['start','track','staff','guide'].includes(task)?'help':'recover',{task});
   if(/(?:โอน|ชำระ|จ่าย)(?:เงิน)?ไป\s*399|รหัสผิด|ไม่ได้รับโค้ด|ไม่มีรหัสเปิด/.test(q))return choose('recover');
   if(state.mode==='recover'&&/ไม่มีรหัส|ไม่มีโค้ด|ไม่ได้รหัส|ยังไม่ได้|ยังไม่ขึ้น|จ่ายอีก|จ่ายซ้ำ|ไม่ได้รับ|ทำไม่ได้|ติดตรง|รหัสผิด|ซื้อใหม่|เข้าไม่ได้/.test(q))return choose('recover');
   if(['recover','privacy','bank','idcard','pin','plan','line','policy','club','report'].includes(direct))return choose(direct);
@@ -1016,6 +1120,7 @@ const gemma2=(()=>{
     if(/ฆ่าตัวตาย|ทำร้ายตัวเอง|อยากตาย|ไม่อยากมีชีวิต|ไม่อยากอยู่แล้ว|ถูกทำร้าย/.test(q)){
       u.say('ขอบคุณที่ไว้ใจเล่าให้ผมฟังครับ ตอนนี้คุณอยู่ในที่ปลอดภัยไหมครับ ถ้าเสี่ยงจะบาดเจ็บหรือมีอันตรายทันที ขอให้ไปอยู่กับคนที่ไว้ใจและติดต่อบริการฉุกเฉินในพื้นที่หรือโรงพยาบาลใกล้ที่สุดทันทีครับ');recent='';return true;
     }
+    if(c.task||key==='recover'){recent='';return false;}
     const open=!!d||!!recent&&/^faq(?:[2-9]|1[014578])$/.test(key)&&!/ราคา|ซื้อ|รายงาน|ค่าส่ง|เครื่องมือ|แพ็กเกจ/.test(q)&&faq[key.slice(3)]?.[0]!==q||key==='unknown'||(key==='phone'&&!state.phones.length&&/ทำไม|อย่างไร|ช่วยคิด|กังวล|แนะนำ|ปรึกษา|ควร|ขอคำแนะนำ/.test(q));
     if(!open){recent='';return false;}
     const privateTopic=['privacy','service'].includes(d?.topic)||
@@ -1078,15 +1183,16 @@ const gemma2=(()=>{
 async function answer(c,u){
   const {key,q,phones,fields}=c,{hint,say,card,actions,button,link,query,fillLink,birth,line,basic,current}=u;
   const previous=state.mode,wait=state.pending;
-  if(c.job)state.job=c.job;
+  if(c.job&&!c.task&&key!=='recover')state.job=c.job;
   if(c.baseline)state.baseline=c.baseline;
   if(key==='phone'&&phones.length===1&&!state.items.some(x=>x.phone===phones[0]))state.baseline=phones[0];
-  if(c.focus)state.focus=c.focus;
-  const advice=advice2(c);
+  if(c.focus&&!c.task&&key!=='recover')state.focus=c.focus;
+  const advice=c.task||key==='recover'?null:advice2(c);
   if(await gemma2.respond(c,u,advice)||!current()){
     if(current())state.pending='';
     return;
   }
+  if(c.task||key==='recover'){taskMenu(c,u);return;}
   if(key==='protect'){
     say('เพื่อความปลอดภัย อย่าใส่รหัสผ่าน OTP หรือรหัสปลดล็อกในแชตนะครับ ถ้าจะเปิดผลที่เคยซื้อ ให้กรอกรหัสในช่องเปิดผลโดยตรง');
     link(actions(),'เปิดรายงานเดิม',L.report,'pa-main','recover');return;
@@ -1095,14 +1201,6 @@ async function answer(c,u){
   if(key==='invalid'){
     say('ผมยังอ่านเบอร์นี้ไม่ได้ครับ ลองตรวจว่าใส่ครบ 10 หลัก ขึ้นต้นด้วย 0 หรือใช้ +66 ตามด้วย 9 หลักได้ครับ');
     state.pending=wait||'phone';return;
-  }
-  if(key==='recover'){
-    state.mode='recover';
-    say('รายงานเบอร์โทร 399 บาท เปิดจากเครื่องเดิม บัญชี LINE ที่เคยผูก หรือรหัสเปิดรายงาน 6 หลักได้ครับ อย่าเพิ่งโอนซ้ำ');
-    const a=actions();link(a,'เปิดรายงานเดิม',L.report,'pa-main');
-    link(a,'ลืมรหัส กู้ด้วยสลิปเก่า','palangtuaylek.html#recover399');
-    hint('ใช้สลิปที่เห็น QR ชัดเจน เบอร์แรกและข้อมูลเกิดตอนซื้อ กู้คืนแล้วกดยืนยันผูก LINE ได้เลย อย่าส่งรหัสหรือสลิปในแชต');
-    line(a,'เคยชำระเงินแล้ว ขอให้ช่วยตรวจสิทธิ์เปิดรายงานเดิมครับ','ไม่มีหลักฐานหรือเปิดไม่ได้');return;
   }
   if(key==='line'){
     const goal=previous==='recover'?'ตรวจสิทธิ์รายงานเดิม':previous==='report'?'สอบถามรายงานเจาะลึก':previous==='stock'||state.items.length?'หาเบอร์ใหม่'+(state.filters.plan==='prepaid'?'แบบเติมเงิน':state.filters.plan==='monthly'?'แบบรายเดือน':''):previous==='compare'?'ปรึกษาเรื่องเทียบเบอร์':'ปรึกษาเบอร์เดิม';
@@ -1143,7 +1241,7 @@ async function answer(c,u){
     const p=phones[0]||(state.phones.length===1?state.phones[0]:'')||getFormPhone(),job=state.job;
     if(p)state.phones=[p];
     say((p?'ผมจะนำเบอร์ '+masked(p)+' ไปให้เมื่อกดปุ่มครับ ':'')+'กรอกวันเกิด เวลาเกิด และจังหวัดในหน้าเทียบดวง ถ้าจำเวลาไม่ได้ ให้เลือก “ไม่ทราบเวลาเกิด” ครับ');
-    birth(actions(),p,job);return;
+    const a=actions();guidedBirth(u,a,p,job);birth(a,p,job,'เปิดแบบฟอร์มเต็ม');return;
   }
   if(tools[key]){
     state.mode=key;
@@ -1329,6 +1427,7 @@ function clearChat(manual=true){
 }
 function showQuestion(q,c){
   if(['protect','idcard','bank','pin','invalid'].includes(c.key)||/\d{6,}/.test(c.q.replace(/\D/g,''))&&!c.phones.length)return 'ข้อความที่มีตัวเลขหรือข้อมูลส่วนตัว';
+  if(c.task)return ({start:'พาฉันทีละขั้น',track:'ติดตามซิม',staff:'ขอให้เจ้าหน้าที่ช่วย',guide:'กรอกข้อมูลทีละข้อ',pending:'ตรวจรายการหลังโอน',linked:'เคยผูก LINE',unsure:'จำไม่ได้ว่าผูก LINE ไหม',proof:'ใช้หลักฐานเดิม'})[c.task]||'เปิดรายงานเดิม';
   if(c.fields)return tools[c.key][0];
   if(c.key==='recover')return 'ขอความช่วยเหลือเรื่องเปิดผลเดิม';
   if(c.q.includes('@')||/เลขบัตร|วันเกิด.{0,12}\d|รหัส|สลิป|บัญชี|https?:/.test(c.q))return 'คำถามส่วนตัว';
@@ -1501,6 +1600,11 @@ function openHelp(){
   root.scrollIntoView({block:'start'});
 }
 back.addEventListener('click',()=>{openHelp();input.focus({preventScroll:true});});
+root.addEventListener('plk-help-start',()=>{
+  if(busy||input.value.trim())return;
+  markGuide();
+  ask('ช่วยฉันทีละขั้น');
+});
 root.hidden=false;
 if('IntersectionObserver' in window)new IntersectionObserver(entries=>{
   back.hidden=!homeHelp?.open||entries[0].isIntersecting||entries[0].boundingClientRect.top>0;

@@ -1,0 +1,26 @@
+/* Keep legacy recovery views usable on their own URLs and after leaving the guided panel. */
+#p20Menu[hidden],#p20Upload[hidden],#plkReturn[data-p20]>#p20Legacy,
+#plkReturn[data-p20]>p:not(.r399tip,#r399Note),#plkReturn[data-p20=paid]>:is(#r399Local,#r399Recover,#r399Manual,a.flink),
+#plkReturn[data-p20=pending]>:not(summary,#p20Menu,#r10Home),
+#plkReturn[data-p20=account]>.r399tip:has(+#r399Note:not([hidden])),
+body.p20Upload :is(#paybar,#result .pay .paybox,#result .pay .bsteps,#result .pay .skstep,#result .pay .paygo,#result .midcta,#result .pay #payedit),
+body:is(.r10Manual,.r10Hub,.r399Recovering) #p20Upload{display:none!important}
+#p20Menu,#p20Upload,#p20Reminder,#plkReturn .p20Card,#plkReturn .p20Card p{
+  overflow-wrap:anywhere;line-height:1.65;font-size:16px;text-align:left
+}
+#plkReturn #p20Menu>strong,#p20Upload strong,#p20Reminder{display:block;font-size:18px;line-height:1.55;color:#ffe0a3}
+#plkReturn #p20Menu p,#p20Upload p,#plkReturn .p20Card p{margin:6px 0 10px}
+#p20Menu .p20Notice,#p20Upload,#plkReturn .p20Card,#p20Reminder{
+  border-radius:14px;padding:12px 14px;background:#19332c;border:1px solid #557c6f;color:#eafff8
+}
+#plkReturn #p20Menu .p20Notice{background:#362918;border-color:#be904a;color:#ffdfa9}
+#plkReturn .p20Card strong{font-size:16px;color:#cfffe6}
+#plkReturn .p20Card details{border-color:#618576;padding-bottom:0}
+#plkReturn .p20Card details summary{color:#fbefd9;min-height:44px;font-size:15px}
+#plkReturn .p20Card details button{color:#fff3d8}
+#plkReturn #r399Local>details{margin-bottom:22px;border-top:0}
+#plkReturn #r399Local>button{font-size:17px;line-height:1.65}
+#p20Menu,#p20Upload,#p20Reminder{margin:14px 0;scroll-margin-top:88px}
+#p20Upload button,button.p20Action{display:block;width:100%;min-height:48px;white-space:normal;line-height:1.6;font-size:16px;margin:8px 0}
+#p20Menu button:focus-visible,#p20Upload button:focus-visible,.p20Action:focus-visible{outline:3px solid #ffdb86;outline-offset:3px}
+@media print{#p20Menu,#p20Upload,#p20Reminder,.p20Action{display:none!important}}
