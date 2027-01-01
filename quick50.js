@@ -157,20 +157,16 @@
    const paid=offer.querySelector('[data-plk-action="start"]'),sample=offer.querySelector('a.plk-preview');
    const old=offer.querySelector('.old-report'),contact=offer.querySelector('details');
    if(!paid||!sample||!old||!contact)return;
-   const lead=make('section','q50-plan');
-   const title=make('h3','','อยากรู้ว่าควรวางเลขอะไร ตรงไหน?');
-   const desc=make('p','','รายงานเจาะลึกจะแนะนำคู่เลขและตำแหน่งที่เหมาะกับพื้นดวง พร้อมตัวอย่างการจัดเบอร์');
-   const terms=make('p','q50-terms','จ่ายครั้งเดียวสำหรับ 1 พื้นดวง ตรวจได้รวม 5 เบอร์ใน 30 วัน นับเบอร์แรกด้วย ไม่รวมค่าซิม');
-   const cost=make('p','q50-cost');cost.append(make('strong','','399'),' บาท');
-   const actions=make('div','q50-actions');
+   if(!window.PLKChoices51)return; // Native links remain usable if an asset fails.
    paid.textContent='เริ่มทำรายงาน 399 บาท';
    sample.textContent='ดูตัวอย่างฟรี 3 หน้า';
-   actions.append(sample,paid);
-   lead.append(title,desc,cost,terms,actions);
-   contact.querySelector('summary').textContent='ปรึกษาผมหรือหาเบอร์ใหม่ทาง LINE';
+   const plans=window.PLKChoices51(paid,sample);
+   plans.querySelector('.choice51').classList.add('q50-plan');
+   plans.querySelector('.actions51').classList.add('q50-actions');
+   contact.querySelector('summary').textContent='ปรึกษาเรื่องเบอร์เดิมหรือสอบถามเพิ่มเติม';
    old.textContent='จ่ายแล้ว เปิดผลเดิมได้ที่นี่';
    offer.classList.add('q50-offer');
-   offer.replaceChildren(lead,old,contact);
+   offer.replaceChildren(plans,old,contact);
    preview(sample,paid);
    const free=out.querySelector(':scope > button.cta');
    if(free)free.before(make('p','q50-free','อยากอ่านเบอร์นี้กับวันเกิดของคุณ?'));

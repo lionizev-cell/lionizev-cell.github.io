@@ -69,15 +69,15 @@
      title.remove();
      block.addEventListener('toggle',()=>{if(block.open)metric('offer_details')});
    }
-   // A concise way to reach the live example from the free reading, without opening a QR.
+   // Both layouts keep the report controls. Jump to terms without opening the QR.
    const story=root.querySelector('.skfirst ol.story');
-   if(story && !root.querySelector('.bdeep')){
-     const nav=make('div','o50-bridge noprint plk-hide');
-     const ask=make('strong','','คู่เลขไหนเหมาะกับพื้นดวงของคุณ?');
+   if(story && window.PLKChoices51){
      const jump=make('button','','ดูสิ่งที่ได้ในรายงาน 399 บาท');
      jump.setAttribute('aria-controls','hpay');
      jump.onclick=()=>{metric('offer_jump');showPrice()};
-     nav.append(ask,jump);story.after(nav);
+     const nav=window.PLKChoices51(jump);
+     nav.classList.add('o50-bridge');
+     story.after(nav);
    }
    if(window.IntersectionObserver){
      inView=new IntersectionObserver(entries=>{
