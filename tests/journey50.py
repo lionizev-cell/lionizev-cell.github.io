@@ -9,9 +9,11 @@ from ebook53_qa import check_ebook53
 from home54_qa import check_home54
 from share63_qa import check_share63
 from metrics64 import check_metrics64, check_rates64
+from guide70 import check_guide70
 
 
 def check_journey50(browser):
+    check_guide70(browser)
     check_home54(browser)
     check_rates64(browser)
     check_metrics64(browser)
