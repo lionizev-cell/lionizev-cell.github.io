@@ -50,6 +50,7 @@
 
   let enabled = false;
   let added = false;
+  let resetViews = () => {};
   function tag() { window.dataLayer.push(arguments); }
   function start() {
     if (enabled || policy || excluded()) return;
@@ -76,6 +77,7 @@
   }
   function stop() {
     enabled = false;
+    resetViews();
     window['ga-disable-' + id] = true;
     if (added) tag('consent','update',{analytics_storage:'denied'});
     for (const cookie of ['_ga','_ga_'+id.slice(2)]) {
@@ -128,13 +130,69 @@
       return !!(root && root.querySelector('#deep[hidden]') &&
         !root.querySelector('.smphead,#r10Pass,#r399Code:not([hidden]),section.pay.paiddone'));
     }
+    // GA event counts per offer: card_N_first_interest / card_N_view.
+    // Keep repeated clicks in package_N_interest. These aren't unique people.
+    const packages = new Map([['plan52','2999'],['source52','5999'],['report52','399']]);
+    let views = new WeakMap(), watching = false, queued = false;
+    resetViews = () => { views = new WeakMap(); watching = false; };
+    function visible(node, tapped) {
+      if (document.hidden || !node || node.closest('[hidden]')) return false;
+      const rect = node.getBoundingClientRect();
+      const dock = document.getElementById('dock40')?.getBoundingClientRect();
+      const bar = phone && document.querySelector('#result .rjump')?.getBoundingClientRect();
+      const top = bar && bar.top <= 1 ? Math.max(0, bar.bottom) : 0;
+      const bottom = dock?.height ? Math.min(innerHeight, dock.top) : innerHeight;
+      const y1 = Math.max(top, rect.top), y2 = Math.min(bottom, rect.bottom);
+      const x1 = Math.max(0, rect.left), x2 = Math.min(innerWidth, rect.right);
+      if (y2 <= y1 || x2 <= x1) return false;
+      // Half the card, or half the usable screen on short mobile displays.
+      // A real click on a visible action also counts, even before the next frame.
+      if (!tapped && y2-y1 < Math.min(rect.height, bottom-top)/2) return false;
+      return node.contains(document.elementFromPoint((x1+x2)/2, (y1+y2)/2));
+    }
+    function countCard(state, number, tapped) {
+      if (!state.has(number)) {
+        state.set(number, false);
+        emit('card_'+number+'_view');
+      }
+      if (tapped && !state.get(number)) {
+        state.set(number, true);
+        emit('card_'+number+'_first_interest');
+      }
+      if (state.size === packages.size) watching = false;
+    }
+    function scan() {
+      if (!watching || queued || document.hidden) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        const panel = document.querySelector(home ? '#qko .plans51' : '#result .plans51');
+        const state = views.get(panel);
+        if (!state) watching = false;
+        if (!watching || !freePanel(panel)) return;
+        for (const [id, number] of packages) {
+          if (!state.has(number) && visible(panel.querySelector('#'+id), false) && allowed())
+            countCard(state, number, false);
+        }
+      });
+    }
+    window.addEventListener('scroll', scan, {passive:true});
+    window.addEventListener('resize', scan);
+    window.addEventListener('pageshow', scan);
+    document.addEventListener('visibilitychange', scan);
+    document.addEventListener('toggle', scan, true);
     window.addEventListener('plk-plans-ready',event=>{
       const panel=event.detail;
       if(!allowed() || !freePanel(panel) || rendered.has(panel))return;
       rendered.add(panel);
+      views.set(panel, new Map());
       // The current pass may immediately restore an unlocked result.
       requestAnimationFrame(()=>{
-        if(allowed() && freePanel(panel))emit('free_result_ready');
+        if(allowed() && freePanel(panel)){
+          emit('free_result_ready');
+          watching = true;
+          scan();
+        }
       });
     });
     document.addEventListener('click',event=>{
@@ -147,6 +205,10 @@
         emit('package_399_interest');
       }else if(action.dataset.plkAction==='plan')emit('package_2999_interest');
       else if(action.dataset.plkAction==='source')emit('package_5999_interest');
+      const state = views.get(panel);
+      const number = packages.get(action.closest('.choice51')?.id);
+      if (state && number && !state.get(number) && visible(action, true))
+        countCard(state, number, true);
     },true);
     function track(type, topic) {
       if (type === 'reset') forget();
@@ -308,7 +370,7 @@
   box.id = 'plkGaChoice';
   box.hidden = true;
   box.setAttribute('aria-label','ตัวเลือกคุกกี้สถิติ');
-  box.innerHTML = '<p>อนุญาตให้ใช้คุกกี้ Google Analytics เพื่อดูที่มาของผู้เข้าชม นับการวิเคราะห์สำเร็จ การกดซื้อหรือปรึกษาทาง LINE การเลือกเมนูและตัวกรอง ขั้นตอนกรอกข้อมูล เปิดผล กู้สิทธิ์ ผูก LINE และการใช้ผู้ช่วย ไหมครับ เราไม่ส่งเบอร์หรือข้อมูลที่กรอกให้ Google ปฏิเสธได้และยังใช้เว็บได้ตามปกติ <a href="/privacy.html#analytics" target="_blank" rel="noopener">รายละเอียด</a></p>'+
+  box.innerHTML = '<p>อนุญาตให้ใช้คุกกี้ Google Analytics เพื่อดูที่มาของผู้เข้าชม นับการวิเคราะห์สำเร็จ การเห็นและกดสนใจแพ็กเกจ การกดซื้อหรือปรึกษาทาง LINE การเลือกเมนูและตัวกรอง ขั้นตอนกรอกข้อมูล เปิดผล กู้สิทธิ์ ผูก LINE และการใช้ผู้ช่วย ไหมครับ เราไม่ส่งเบอร์หรือข้อมูลที่กรอกให้ Google ปฏิเสธได้และยังใช้เว็บได้ตามปกติ <a href="/privacy.html#analytics" target="_blank" rel="noopener">รายละเอียด</a></p>'+
     '<div><button type="button" data-choice="no">ปฏิเสธ</button><button type="button" data-choice="yes">ยอมรับ</button></div>';
   // Leave the first action and mobile controls reachable before a choice.
   const flow=home && document.getElementById('plkPaths');

@@ -85,6 +85,21 @@
     if(deep)new MutationObserver(()=>{
       if(!deep.hidden)clear();
     }).observe(deep,{attributes:true,attributeFilter:['hidden']});
+    // Reuse the report's grades, order and topic reader. No extra prediction.
+    const suggestion=['b','m','g'].map(code=>topics.find(t=>t.grade===code)).find(Boolean);
+    if(suggestion){
+      const tip=document.createElement('aside');
+      tip.className='tip55 noprint';
+      const caption=document.createElement('span');
+      caption.textContent=suggestion.grade==='b'?'ลองดูเรื่องที่ควรระวังก่อน':
+        suggestion.grade==='m'?'ลองดูจุดที่ยังพัฒนาได้':'ลองดูวิธีใช้จุดเด่นของคุณ';
+      const jump=document.createElement('button');
+      jump.type='button';jump.className='read55';
+      jump.textContent='อ่านเรื่อง'+suggestion.title+' ›';
+      jump.onclick=()=>follow(topics.indexOf(suggestion));
+      tip.append(caption,jump);
+      menu.querySelector('details')?.before(tip);
+    }
   }
 
   function enhance(){

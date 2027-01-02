@@ -77,7 +77,7 @@
  if(quick && birth && !el('free54')){
    const sheet=document.createElement('link');
    sheet.rel='stylesheet';
-   sheet.href='/home54.css?v=54a';
+   sheet.href='/home54.css?v=61a';
    sheet.addEventListener('load',()=>{
      if(el('free54') || !quick.isConnected)return;
      const pair=document.createElement('div');
@@ -110,7 +110,7 @@
      quick.replaceChildren(status);
      label(quick,'เช็กเบอร์เบื้องต้นฟรี','quickHint54','ใช้แค่เบอร์มือถือ',
        'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3M9 18h2M9 6h2M12 11l3 3 6-7');
-     label(guide,'เช็กเบอร์กับพื้นดวงฟรี','birthHint54','เพิ่มวันและเวลาเกิด',
+     label(guide,'เช็กเบอร์กับพื้นดวงฟรี','birthHint54','ใช้วันเกิด ไม่รู้เวลาก็เช็กได้',
        'M19.5 15A9 9 0 0 1 9 4.5 8.6 8.6 0 1 0 19.5 15ZM17 2l1 4 4 1-4 1-1 4-1-4-4-1Z');
      const job=el('workInput');
      const refresh=()=>{

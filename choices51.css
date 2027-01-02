@@ -93,3 +93,52 @@
  body:has(#result.sk .plans51):has(#result #deep[hidden]) #paybar {display:none!important}
 }
 @media print { .plans51 {display:none!important} }
+
+/* Keep the recommendation close to the original grade and the choices in one column. */
+@media screen {
+ :is(#home #qko,#result.sk) .tip55 {
+   display:flex;align-items:center;justify-content:space-between;gap:3px 12px;
+   flex-wrap:wrap;border-top:1px solid #77634288;padding:9px 0 2px;margin-top:5px;
+   color:#ede0cc;font-size:.97rem;line-height:1.55;
+ }
+ :is(#home #qko,#result.sk #egPlain) .tip55 .read55 {
+   display:inline-flex;width:auto;max-width:100%;min-height:44px;text-align:left;
+   padding:7px 11px;white-space:normal;overflow-wrap:anywhere;align-items:center;
+   border-radius:10px;background:#363025;border:1px solid #88704a;
+   font:inherit;font-weight:600;cursor:pointer;color:#ffe2af;
+ }
+ #result:has(#deep:not([hidden]),#r10Pass,section.pay.paiddone) .tip55 {display:none}
+ :is(#home #qko,#result.sk) .plans51 :is(.head51,.choice51,.actions51) {min-width:0}
+ :is(#home #qko,#result.sk) .plans51 .example56 {
+   display:flex;align-items:center;gap:2px 12px;flex-wrap:wrap;margin:5px 0;
+   line-height:1.55;border-radius:11px;padding:10px 12px;background:#141314;
+   border:1px solid #4d4335;font-size:.92rem;color:#e1cba8;
+ }
+ .plans51 .example56 b {font:600 1.1rem/1.6 system-ui;letter-spacing:.045em;color:#ffe0a4}
+ .plans51 .example56 small {flex:1 0 100%;font:inherit;color:#efe6db}
+ :is(#home #qko,#result.sk) .plans51 .credit58 {
+   padding:2px 0 2px 12px;border-left:3px solid #97dfc3;
+   font-size:.95rem;color:#f2ede5;
+ }
+ .plans51 .credit58 b {color:#acebd4}
+ :is(#home #qko,#result.sk) .plans51 .select62 {
+   display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;min-width:0;
+   font-size:1rem;line-height:1.5;color:#fbecd4;font-weight:600;margin:5px 0;
+ }
+ :is(#home #qko,#result.sk) .select62 select {
+   flex:1 1 170px;display:block;min-width:0;max-width:100%;width:100%;min-height:46px;
+   box-sizing:border-box;background:#181617;color:#ffdfaa;color-scheme:dark;
+   border:1px solid #8c7450;border-radius:10px;line-height:1.45;
+   padding:8px 9px;margin:0;font:inherit;font-size:16px;font-weight:500;
+   cursor:pointer;appearance:auto;
+ }
+ :is(#home #qko,#result.sk) .plans51 .draft62 {font-size:.91rem;color:#dacbb7;margin-bottom:12px}
+ :is(#home #qko,#result.sk) :is(.select62 select,.tip55 .read55):focus-visible {
+   outline:3px solid #ffe0a6;outline-offset:2px;
+ }
+}
+@media print {.tip55 {display:none!important}}
+
+.plans51 .review60 {border-top:1px solid #6c5639;padding:12px 0 0;margin:8px 0 0}
+.plans51 .review60 blockquote {margin:0;font-size:1rem;line-height:1.68;color:#f7e8cc}
+.plans51 .review60 figcaption {margin-top:5px;color:#d2c3b1;font-size:.9rem;line-height:1.5}

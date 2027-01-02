@@ -298,11 +298,11 @@
  const q=new URLSearchParams(location.search);
  if(q.has('engine')||q.get('app')==='1'||/^#(owner|admin|clubview)/.test(location.hash))return;
  const home=!!document.getElementById('qko');
- const mods=home?['choices51','quick50']:['choices51','report50','offer50','trust50','services50'];
+ const mods=home?['choices51','quick50','share63']:['choices51','report50','offer50','trust50','services50','share63'];
  for(const mod of mods){
    const css=document.createElement('link');
    const ordered=['choices51','quick50','offer50'].includes(mod);
-   const version=ordered?'52a':'50a';
+   const version=(ordered || mod==='report50' || mod==='share63')?'64a':'50a';
    css.rel='stylesheet';css.href='/'+mod+'.css?v='+version;document.head.append(css);
    const js=document.createElement('script');
    if(mod===mods[0])js.id='ui50';

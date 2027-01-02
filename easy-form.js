@@ -70,7 +70,7 @@
     return last;
   }
 
-  let index = -1, correcting = false, badField, priorInvalid;
+  let index = -1, correcting = false, fromHome = false, badField, priorInvalid;
   const start = button('egStart', 'พาฉันกรอกทีละข้อ', startGuide);
   start.classList.add('noprint');
   start.setAttribute('aria-controls', 'egHead');
@@ -101,6 +101,7 @@
   const who = el('div','egWho');
   const sessionOnly = button('egGuest', 'กรอกให้คนอื่น ไม่จำข้อมูลเกิดครั้งนี้', () => {
     // Reuse the existing guest action. Preserve the incoming phone and occupation on a fresh form.
+    const resume = index;
     const current = field('phone'), job = field('job');
     get('uxOtherPerson').click();
     if (current) {
@@ -111,7 +112,7 @@
       get('job').value = job;
       get('job').dispatchEvent(new Event('input',{bubbles:true}));
     }
-    change(0);
+    change(resume === 1 && !issue(0) ? 1 : 0);
   });
   for (const node of [head, controls, error, next, edits, who, sessionOnly]) {
     node.classList.add('eg-part');
@@ -144,6 +145,8 @@
     badField.focus({preventScroll:true});
     badField.scrollIntoView({block:'center'});
   }
+  const atHandoff = () => fromHome && index===1 && !correcting && !issue(0);
+  const atProfile = () => index===0 || atHandoff();
   function change(n) {
     clearError();
     index = n;
@@ -153,15 +156,17 @@
     count.textContent = 'ข้อ '+(n+1)+' จาก '+steps.length;
     progress.value = n + 1;
     title.textContent = name;
-    hint.textContent = help;
+    const handedOff = atHandoff();
+    hint.textContent = handedOff ? 'เบอร์ลงท้าย '+phone().slice(-4)+' · '+help : help;
     for (const item of form.children) item.classList.toggle('eg-show',item.matches(selector));
-    anchor.classList.toggle('eg-show', n===0 && !get('uxProfile').hidden);
-    sessionOnly.hidden = n!==0 || !get('uxProfile').hidden || Boolean(field('sex') || field('yy'));
+    const offerProfile = atProfile();
+    anchor.classList.toggle('eg-show', offerProfile && !get('uxProfile').hidden);
+    sessionOnly.hidden = !offerProfile || !get('uxProfile').hidden || Boolean(field('sex') || field('yy'));
     who.hidden = edits.hidden = n !== last;
     who.textContent = n === last ? 'เบอร์ '+phone().replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3') +
       (field('nick').trim() ? ' · '+field('nick').trim() : '') : '';
     back.hidden = !correcting && n===0;
-    back.textContent = correcting ? 'กลับไปทวนข้อมูล' : 'ย้อนกลับ';
+    back.textContent = correcting ? 'กลับไปทวนข้อมูล' : handedOff ? 'แก้เบอร์' : 'ย้อนกลับ';
     next.textContent = (correcting || n===last-1) ? 'ทวนข้อมูล' : 'ถัดไป';
     if (n===last) {
       if (document.body.classList.contains('p20Upload'))
@@ -194,17 +199,25 @@
     for (const item of form.children) item.classList.remove('eg-show');
     for (const item of form.querySelectorAll('.eg-part')) item.hidden = true;
     who.textContent = '';
+    hint.textContent = '';
+    fromHome = false;
     start.hidden = !allowed();
     if (focus && !start.hidden) showAt(start);
   }
-  function startGuide() {
+  function startGuide(auto = false) {
     if (!allowed()) return false;
     if (index < 0) {
       emit('guide_start');
       form.classList.add('eg-on');
       document.body.classList.add('eg-guiding');
       start.hidden = true;
-      change(0);
+      // Only the original receiver of the fresh, single-use phone/job handoff
+      // sets this flag. Never skip for a saved profile, legacy number or URL.
+      fromHome = auto===true && query.get('guide')==='1' && !location.hash &&
+        !query.has('app') && !query.has('ph') && !document.documentElement.classList.contains('plk-app') &&
+        typeof plk10Profile !== 'undefined' && plk10Profile.jobFromHome === true &&
+        !issue(0) && get('fromLink')?.dataset.suffix === phone().slice(-4);
+      change(fromHome ? 1 : 0);
     } else showAt(title);
     return true;
   }
@@ -226,8 +239,8 @@
     if (index === last) change(last);
   });
   get('uxUseSaved').addEventListener('click', () => {
-    if (index === 0) queueMicrotask(() => {
-      if (index === 0) change(firstIssue());
+    if (atProfile()) queueMicrotask(() => {
+      if (atProfile()) change(firstIssue());
     });
   });
   get('uxOtherPerson').addEventListener('click', () => { if (index >= 0) change(0); });
@@ -255,7 +268,7 @@
     setTimeout(() => {
       if (index < 0 && (!location.hash || location.hash === '#deep399') &&
           !['r','u','d','m','admin'].some(key => query.has(key)) && !get('r10Pass') &&
-          !get('r399Code') && !get('h1r') && get('r10Pending').hidden) startGuide();
+          !get('r399Code') && !get('h1r') && get('r10Pending').hidden) startGuide(true);
     }, 110);
   }
 

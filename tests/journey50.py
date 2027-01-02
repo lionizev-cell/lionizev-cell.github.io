@@ -7,10 +7,14 @@ from reading40 import _free_analysis
 from choices51 import check_choices51
 from ebook53_qa import check_ebook53
 from home54_qa import check_home54
+from share63_qa import check_share63
+from metrics64 import check_metrics64
 
 
 def check_journey50(browser):
     check_home54(browser)
+    check_metrics64(browser)
+    check_share63(browser)
     check_ebook53(browser)
     check_choices51(browser)
     for width in (320,390,1280):
@@ -94,7 +98,7 @@ def check_journey50(browser):
                 expect(loc('#payqr')).to_have_count(0)
                 _free_analysis(page)
                 expect(loc('#result section.o50')).to_be_visible(timeout=12_000)
-                loc('.o50-bridge button').click()
+                loc('.o50-bridge #report52 .jump51').click()
                 expect(loc('#hpay')).to_be_focused()
                 expect(loc('#payopen')).to_be_hidden()
                 expect(loc('.o50-restore')).to_have_attribute('href','#return-report')
