@@ -86,6 +86,22 @@ def check_journey80(browser):
             l("#plkGaChoice button[data-choice=no]").click()
             expect(l(".via80")).to_be_hidden()
             assert "PLK-" not in unquote(a.get_attribute("href"))
+            if source=="palm":
+                # Carry only an allowed source, for one visit to the report.
+                l("#plkGaEdit").evaluate("el=>el.click()")
+                l("#plkGaChoice button[data-choice=yes]").click()
+                start=l('#report52 a[data-plk-action="start"]')
+                start.evaluate("el=>el.addEventListener('click',e=>e.preventDefault(),{once:true})")
+                start.click()
+                assert p.evaluate("JSON.parse(sessionStorage.getItem('plk_source80'))[0]")=="palm"
+                p.goto(ORIGIN+"/palangtuaylek.html#deep399")
+                assert p.evaluate("window.PLKMetrics.path80()")=="palm"
+                assert p.evaluate("sessionStorage.getItem('plk_source80')") is None
+                p.reload()
+                assert p.evaluate("window.PLKMetrics.path80()")=="phone"
+                l("#plkGaEdit").evaluate("el=>el.click()")
+                l("#plkGaChoice button[data-choice=no]").click()
+                assert p.evaluate("window.PLKMetrics.path80()")==""
             print("Source allowlist and consent withdrawal passed",source,flush=True)
         finally:ctx.close()
 

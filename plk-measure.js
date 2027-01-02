@@ -160,12 +160,12 @@
     }
     // One-use same-tab hand-off to the report start only. Do not assign
     // subsequent direct visits or purchased-report recovery to the old click.
-    if(phone&&typeof location!=='undefined'){
+    if(typeof location!=='undefined'){
       try{
         const [name,stamp]=JSON.parse(sessionStorage.getItem(pass80)||'[]');
         const age=Date.now()-stamp;
         sessionStorage.removeItem(pass80);
-        if(location.hash==='#deep399'&&read()==='yes'&&!excluded()&&routes80.includes(name)&&age>=0&&age<90000)
+        if(phone&&location.hash==='#deep399'&&read()==='yes'&&!excluded()&&routes80.includes(name)&&age>=0&&age<90000)
           handoff80=name;
       }catch(_){drop80()}
     }
@@ -461,10 +461,9 @@
   });
   function sync() {
     const value = read();
-    status();
     box.hidden = policy || excluded() || value === 'yes' || value === 'no';
     if (value === 'yes' && !excluded()) start(); else if (enabled) stop();
-    window.dispatchEvent(new Event('plk-consent80'));
+    status();
   }
   window.addEventListener('storage', event => {if (event.key === key || event.key === 'plk_notrack' || event.key === null) sync();});
   window.addEventListener('pageshow',sync);
