@@ -5,7 +5,7 @@
   const hypot=Math.hypot, abs=Math.abs, min=Math.min, max=Math.max;
   const clamp=(a,l,h)=>min(h,max(l,a));
   function frame(lm,W,H,side) {
-    if(!lm || lm.length!==21 || lm.some(p=>!Number.isFinite(p.x+p.y)))return {error:'hand'};
+    if(!Array.isArray(lm) || lm.length!==21 || lm.some(p=>!Number.isFinite(p?.x)||!Number.isFinite(p?.y)))return {error:'hand'};
     const p=lm.map(a=>[a.x*W,a.y*H]);
     const [X,Y]=p[5], ux=p[17][0]-X,uy=p[17][1]-Y;
     const vx=p[0][0]-X-.45*ux,vy=p[0][1]-Y-.45*uy;
@@ -31,19 +31,36 @@
       const i=x|0, j=y|0, a=x-i,b=y-j,k=j*W+i;
       return (1-b)*((1-a)*pixels[k]+a*pixels[k+1])+b*((1-a)*pixels[k+W]+a*pixels[k+W+1]);
     };
-    const light=[],noise=[];
+    const light=[],noise=[],valleys=[];
+    const d=max(3,Math.round(min(F.height,F.width)*.022));
     for(let i=0;i<38;i++)for(let j=0;j<42;j++){
       const [x,y]=F.at(.07+i*.022,.1+j*.017),k=Math.round(y)*W+Math.round(x);
       if(x<2||y<2||x>=W-2||y>=H-2)continue;
       light.push(pixels[k]);
       noise.push(abs(pixels[k]-.25*(pixels[k-1]+pixels[k+1]+pixels[k-W]+pixels[k+W])));
+      // A smoothed, grainy photo can look quiet at one pixel but contain many
+      // false valleys as wide as a crease. Measure those at two nearby scales.
+      if(x>d+3&&y>d+3&&x<W-d-4&&y<H-d-4){
+        const valley=step=>min(pixels[k-step],pixels[k+step])-pixels[k];
+        valleys.push(max(valley(d),valley(d+2),valley(d*W),valley((d+2)*W)));
+      }
     }
     light.sort((a,b)=>a-b);noise.sort((a,b)=>a-b);
     const q=a=>light[Math.floor(a*(light.length-1))];
     if(light.length<950)return {error:'crop'};
     if(q(.55)<33||q(.45)>247||q(.22)>239||q(.77)<46)return {error:'light'};
     const n=noise[noise.length>>1];
-    return {sample,threshold:max(2.8,.014*q(.5),1.22*n),noise:n};
+    valleys.sort((a,b)=>a-b);
+    const texture=valleys[Math.floor(.9*valleys.length)]||0;
+    // Subtract pixel noise already handled by the three-sample ridge filter.
+    const pixelFloor=1.22*n;
+    // Very smooth images have little independent noise to subtract.
+    const threshold=max(2.8,.014*q(.5),pixelFloor,n<1?texture:texture-pixelFloor);
+    const quality={
+      lighting:q(.8)-q(.2)>q(.5)*.36?'uneven':'even',
+      texture:n>=6||threshold>=8?'grainy':'smooth'
+    };
+    return {sample,threshold,noise:n,quality};
   }
   // Canonical coordinates run from index to little finger, then from knuckles to wrist.
   // Search different parts of the palm and allow curves and broken segments.
@@ -133,15 +150,24 @@
     const all=runs.flat(),ratio=all.length/N;
     if(ratio<.31 || !runs.some(a=>a.length>=7))return null;
     const A=all[0],B=all[all.length-1],span=(B.i-A.i+1)/N;
-    if(span<.46 || all.reduce((a,p)=>a+min(p.strength,4),0)/all.length<1.42)return null;
+    const strength=all.reduce((a,p)=>a+min(p.strength,4),0)/all.length;
+    if(span<.46 || strength<1.42)return null;
+    // A collection of short, scattered marks cannot support a curve reading.
+    const longest=max(...runs.map(r=>r.length));
+    if(longest<N*.18 && ratio<.6)return null;
     if(id===0&&(!all.some(p=>p.v<.56)||!all.some(p=>p.v>.55)))return null;
     if(id===1&&(!all.some(p=>p.u<.44)||!all.some(p=>p.u>.52)))return null;
     if(id===2&&(!all.some(p=>p.u>.66)||!all.some(p=>p.u<.59)))return null;
     const [x,y]=A.point,dx=B.point[0]-x,dy=B.point[1]-y,dd=dx*dx+dy*dy;
     const deviations=all.map(({point:p})=>abs((p[0]-x)*dy-(p[1]-y)*dx)/dd).sort((a,b)=>a-b);
-    return {id,ratio,span,curve:deviations[Math.floor(all.length*.8)],runs:runs.map(r=>r.map(o=>o.point))};
+    // Describes the sampled trace only. Neither value is a prediction confidence.
+    const coverage=ratio>=.78&&longest>=N*.65?'continuous':ratio>=.5?'partial':'limited';
+    const evidence=strength>=2.5?'clear':'soft';
+    return {id,ratio,span,coverage,evidence,sections:runs.length,
+      curve:deviations[Math.floor(all.length*.8)],runs:runs.map(r=>r.map(o=>o.point))};
   }
   function find(data,W,H,lm,side){
+    if(!Number.isInteger(W)||!Number.isInteger(H)||W<=0||H<=0||data?.length!==W*H*4)return {error:'file'};
     const F=frame(lm,W,H,side);
     if(F.error)return F;
     const im=prepare(data,W,H,F);if(im.error)return im;
@@ -168,7 +194,7 @@
       }
     }
     const lines=traces.map(assess).filter(Boolean);
-    return {lines,error:lines.length?'':'faint',width:F.width};
+    return {lines,error:lines.length?'':'faint',width:F.width,quality:im.quality};
   }
   root.palmCreases={find};
 })(typeof module==='object'?module.exports:window);
