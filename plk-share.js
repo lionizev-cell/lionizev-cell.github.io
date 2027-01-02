@@ -262,7 +262,7 @@
     document.querySelectorAll('.buybox').forEach(pause);
   }
   const load=(name,css)=>{
-    const file=document.createElement(css?'link':'script'), url='/easy-'+name+(css?'.css':'.js')+'?v=20c';
+    const file=document.createElement(css?'link':'script'), url='/easy-'+name+(css?'.css':'.js')+(name==='form'?'?v=61a':'?v=20c');
     if(css){file.rel='stylesheet';file.href=url}else{file.async=false;file.src=url}
     return new Promise(done=>{file.onload=()=>done(true);file.onerror=()=>done(false);document.head.append(file)});
   };

@@ -62,6 +62,37 @@ def _choices(page, home, allowed):
         url = unquote(link.get_attribute("href"))
         assert url == "https://line.me/R/oaMessage/@367xgtjh/?" + keyword
         assert link.bounding_box()["height"] >= 44
+    # Only fixed, chosen options reach the corresponding editable LINE draft.
+    expect(panel.locator(".example56")).to_have_count(2)
+    expect(panel.locator("#plan52 .example56")).to_contain_text("ตัวอย่างสมมติ")
+    expect(panel.locator("#source52 .example56")).to_contain_text("ไม่ใช่เบอร์ในสต็อก")
+    expect(panel.locator(".credit58")).to_contain_text("ถ้าหาเบอร์ไม่ได้ภายใน 30 วัน")
+    expect(panel.locator(".credit58")).to_contain_text("2,999 บาทหักเป็นส่วนลด")
+    fits(page, ".plans51", ("goal62","budget57"))
+    for quote in panel.locator(".review60").all():
+        assert quote.locator('img,a').count() == 0
+        expect(quote).to_contain_text("อนุญาตให้เผยแพร่")
+    goal, budget = panel.locator("#goal62"), panel.locator("#budget57")
+    first, second = panel.locator("#plan52 .line51"), panel.locator("#source52 .line51")
+    originals = [x.get_attribute('href') for x in (first,second)]
+    goal.select_option(label="ค้าขาย")
+    budget.select_option(label="8,000 บาท")
+    assert unquote(first.get_attribute('href')) == unquote(originals[0]) + "\nเป้าหมาย ค้าขาย"
+    assert unquote(second.get_attribute('href')) == unquote(originals[1]) + "\nเป้าหมาย ค้าขาย\nงบ 8,000 บาท"
+    goal.select_option(value="")
+    budget.select_option(value="")
+    assert originals == [x.get_attribute('href') for x in (first,second)]
+    assert "ค้าขาย" not in page.evaluate("JSON.stringify(window.dataLayer||[])")
+    if home:
+        expect(page.locator("#qko .pair-overview .read55")).to_be_visible()
+        page.locator("#qko .read55").click()
+        expect(page.locator("#qko .q50-match")).to_be_focused()
+        page.locator("#qko .q50-back").click()
+    else:
+        page.locator("#egPlain .read55").click()
+        expect(page.locator(".r50-steps")).to_be_visible()
+        expect(page.locator("#deep")).to_be_hidden()
+
     def tracked():
         return page.evaluate('''() => (window.dataLayer||[]).map(x=>x[1]).filter(x=>
           typeof x==="string" && (x==="free_result_ready" || x.startsWith("package_")))''')
@@ -91,6 +122,28 @@ def _choices(page, home, allowed):
 
 
 def check_choices51(browser):
+    # This test page and its sentinel text exist only in an isolated memory context.
+    ctx = browser.new_context(service_workers="block")
+    ctx.route("**/*", offline)
+    try:
+        from pathlib import Path
+        page = ctx.new_page()
+        js = Path('choices51.js').read_text()
+        a = js.index("const approvedReviews60 = [") + len("const approvedReviews60 = [")
+        b = js.index("];", a)
+        fixtures = """
+          {service:'plan52',quote:'TEST BLOCKED'},
+          {service:'plan52',approved:true,quote:'TEST 123'},
+          {service:'source52',approved:false,quote:'TEST BLOCKED'},
+          {service:'source52',approved:true,quote:'TEST ALLOWED'}
+        """
+        page.add_script_tag(content=js[:a]+fixtures+js[b:])
+        page.evaluate("() => {document.body.append(PLKChoices51(document.createElement('button')))}")
+        expect(page.locator('.review60')).to_have_count(1)
+        expect(page.locator('#source52 blockquote')).to_contain_text('TEST ALLOWED')
+        print('Review permission, service and redaction guards passed', flush=True)
+    finally:
+        ctx.close()
     for width in (320, 390, 1280):
         for variant in ("home", "a", "b", "app"):
             if variant == "app" and width != 390:

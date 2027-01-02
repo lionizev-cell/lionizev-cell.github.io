@@ -1,0 +1,36 @@
+@media screen {
+  :is(#home #qko,#result.sk) button.share63-open {
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;min-width:0;min-height:46px;padding:8px 5px;margin:12px 0;
+    border:1px solid #46675f;border-radius:11px;background:#14221f;color:#c6eddd;
+    font:inherit;font-weight:600;line-height:1.55;font-size:clamp(.91rem,4vw,1rem);
+    box-sizing:border-box;cursor:pointer;text-align:center;white-space:normal;
+  }
+  .share63-open svg {flex:none}
+  :is(html.kid,html.plk-app,body.pr,body.r10Hub,body.r10Manual,body.r399Recovering) .share63-open,
+  #result:has(#deep:not([hidden]),#r10Pass,#r399Code:not([hidden]),section.pay.paiddone) .share63-open,
+  #share63 [hidden],#share63:not([open]) {display:none!important}
+  #share63[open] {
+    display:block;box-sizing:border-box;position:fixed;inset:0;z-index:10000;margin:auto;
+    width:min(94vw,425px);max-height:94vh;max-height:94dvh;overflow:auto;
+    border:1px solid #765933;border-radius:17px;padding:14px;
+    color:#fff4e5;background:#191616;font:inherit;text-align:center;overscroll-behavior:contain;
+  }
+  #share63::backdrop {background:#080709da}
+  #share63 .top63 {display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:1.12rem}
+  #share63 p {margin:6px 0 10px;font-size:.91rem;line-height:1.55;color:#ecdec9}
+  #share63 img {display:block;margin:auto;border-radius:11px;max-width:100%;width:auto;height:auto;max-height:49vh;max-height:49dvh;user-select:auto;-webkit-touch-callout:default}
+  #share63 .actions63 {display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 8px}
+  #share63 .actions63>* {flex:1 1 105px}
+  #share63 :is(a,button,input) {
+    display:block;box-sizing:border-box;cursor:pointer;margin:0;padding:9px;min-height:44px;min-width:0;
+    font:inherit;font-weight:600;font-size:16px;line-height:1.5;text-decoration:none;
+    color:#ffdda8;background:#2b211a;border:1px solid #806648;border-radius:10px;
+  }
+  #share63 .top63 button {width:auto;min-width:48px}
+  #share63 .actions63 button {color:#24190c;background:#ffce8d}
+  #share63 .copy63,#share63 input {width:100%}
+  #share63 input {margin-top:8px;cursor:text}
+  #share63 :focus-visible,.share63-open:focus-visible {outline:2px solid #ffda98;outline-offset:2px}
+}
+@media print {.share63-open,#share63 {display:none!important}}

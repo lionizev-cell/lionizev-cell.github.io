@@ -1,5 +1,5 @@
-/* One set of visible choices for the quick and birth-chart web results.
-   Callers supply their own report controls. LINE gets only a fixed service keyword. */
+/* Shared free web offers. The two LINE drafts contain only service keywords
+   and choices from the fixed lists below. No input from the reading is used. */
 ;(function(){
   'use strict';
   function item(tag,cls,label){
@@ -17,6 +17,72 @@
     a.rel='noopener noreferrer';
     a.target='_blank';
     return a;
+  }
+  function optionList(id,caption,empty,values){
+    const field=item('label','select62');
+    const input=item('select','');
+    input.id=id;
+    input.autocomplete='off';
+    input.add(new Option(empty,''));
+    values.forEach((value,i)=>input.add(new Option(value,String(i+1))));
+    field.append(item('span','',caption),input);
+    return {field,input,selected:()=>values[input.selectedIndex-1]||''};
+  }
+  function example(mask,detail){
+    const box=item('div','example56');
+    box.append(item('span','','ตัวอย่างสมมติ'),item('b','',mask),item('small','',detail));
+    return box;
+  }
+  // Only manually redacted, explicitly licensed text belongs here. No automatic
+  // import from old review pages, customer records, chats or images.
+  const approvedReviews60 = [
+  ];
+  function reviews60(box){
+    const seen=new Set();
+    for(const entry of approvedReviews60){
+      if(entry?.approved!==true || !['plan52','source52','report52'].includes(entry.service)
+        || seen.has(entry.service) || typeof entry.quote!=='string')continue;
+      const quote=entry.quote.trim();
+      if(!quote || quote.length>180 || /[0-9๐-๙<>@/:#]|www\.|line\.|[\r\n]/i.test(quote))continue;
+      const card=box.querySelector('#'+entry.service);
+      if(!card)continue;
+      const block=item('figure','review60');
+      block.append(item('blockquote','','“'+quote+'”'),
+        item('figcaption','','จากลูกค้าที่อนุญาตให้เผยแพร่ · ประสบการณ์แต่ละคนอาจต่างกัน'));
+      card.append(block);
+      seen.add(entry.service);
+    }
+  }
+  function consultation(box,guide){
+    const plan=box.querySelector('#plan52'),source=box.querySelector('#source52');
+    const planAction=plan.querySelector('.actions51'),sourceAction=source.querySelector('.actions51');
+    const goal=optionList('goal62','อยากเน้นเรื่องไหน','เลือกได้ถ้าต้องการ',
+       ['การเงิน','การงาน','ค้าขาย','ความรัก','อยากปรึกษาก่อนเลือก']);
+    const budget=optionList('budget57','งบสำหรับเบอร์พร้อมใช้','แจ้งงบภายหลัง',
+       ['5,999 บาท','8,000 บาท','10,000 บาท','15,000 บาท','อื่น ๆ แจ้งในแชต']);
+    const help=item('p','draft62','เป้าหมายและงบที่เลือกจะอยู่ในข้อความ LINE คุณแก้ไขก่อนกดส่งได้');
+    help.id='draftHelp62';
+    for(const control of [goal,budget])control.input.setAttribute('aria-describedby',help.id);
+    guide.after(goal.field,help);
+    const credit=item('p','credit58');
+    credit.append(item('b','','ถ้าหาเบอร์ไม่ได้ภายใน 30 วัน'),
+      document.createTextNode(' ใช้ค่าร้อยเรียง 2,999 บาทหักเป็นส่วนลดเมื่อซื้อเบอร์กับผมได้ ค่าร้อยเรียงไม่คืนเงิน'));
+    planAction.before(example('0XX XXX 456X','ตัวอย่างการวางคู่ 45 ที่หลัก 7–8 และคู่ 56 ที่หลัก 8–9 สำหรับโจทย์เรื่องงาน'),
+      credit);
+    sourceAction.before(example('0XX XXX 2456','ตัวอย่างรูปแบบเบอร์สำหรับโจทย์ค้าขาย ไม่ใช่เบอร์ในสต็อก ราคาจริงขึ้นกับเบอร์ที่หาได้'),
+      budget.field);
+    const links=[planAction,sourceAction].map(group=>{
+      const anchor=group.querySelector('a.line51');
+      return {anchor,original:anchor.getAttribute('href')};
+    });
+    function drafts(){
+      const focus=goal.selected(),limit=budget.selected();
+      links.forEach(({anchor,original},i)=>{
+        const suffix=(focus?'\nเป้าหมาย '+focus:'')+(i===1 && limit?'\nงบ '+limit:'');
+        anchor.setAttribute('href',original+encodeURIComponent(suffix));
+      });
+    }
+    goal.input.onchange=budget.input.onchange=drafts;
   }
   window.PLKChoices51=function(report,sample){
     const box=item('div','plans51 noprint plk-hide');
@@ -53,18 +119,19 @@
     }
     report.classList.add('jump51');
     choice('plan52','ให้ผมวางเลข','ผมร้อยเรียงเลขให้ คุณหาเบอร์เอง','2,999 บาท',
-      'ผมวางเลขให้เฉพาะคุณตามดวง งาน และวัย เมื่อเจอเบอร์ที่สนใจ ส่งมาให้ผมเช็กได้ไม่จำกัด',
-      'ปรึกษาผมได้จนกว่าจะได้เบอร์ภายใน 30 วัน ราคานี้ไม่รวมค่าเบอร์',
+      'ผมวางเลขตามดวง งาน และวัย คุณส่งเบอร์ที่จะใช้เองมาให้ผมเช็กได้ไม่จำกัด',
+      'ปรึกษาได้จนกว่าจะได้เบอร์ภายใน 30 วัน ไม่รวมค่าเบอร์',
       line('plan','สนใจวางเลข 2999','คุยกับผมเรื่องวางเลขทาง LINE'));
     choice('source52','ให้ผมหาเบอร์','ผมจัดหาเบอร์ให้พร้อมใช้','5,999 บาทขึ้นไป',
-      'บอกงบและเป้าหมายมาได้เลยครับ ผมร้อยเรียงเลขตามดวงและหาเบอร์ให้ คุณไม่ต้องไปหาเอง',
-      'ราคาเบอร์อิงตลาด ฟรีค่าร้อยเรียงและค่าจัดส่งซิม',
+      'บอกงบและเป้าหมาย ผมวางเลขตามดวงและหาเบอร์ให้คุณเลือก พร้อมแนะนำวิธีลงทะเบียนซิม',
+      'รวมค่าเบอร์ ฟรีค่าร้อยเรียงและจัดส่งซิม ชำระเต็มจำนวน ไม่รับจอง',
       line('source','สนใจเบอร์ 5999','แจ้งงบให้ผมหาเบอร์ทาง LINE'));
     choice('report52','ดูรายงานเอง','วิเคราะห์เจาะลึกบนเว็บ','399 บาท',
       'ดูคู่เลขที่ควรมีในเบอร์และตำแหน่งที่ควรวาง พร้อมตัวอย่าง 5 เบอร์ แล้วคุณไปหาเบอร์เอง',
       'จ่ายครั้งเดียวสำหรับ 1 พื้นดวง ตรวจได้รวม 5 เบอร์ใน 30 วัน นับเบอร์แรกด้วย ไม่รวมค่าซิม',
       report,...(sample?[sample]:[]));
-    box.append(item('p','goals51','อยากให้เบอร์ส่งเสริมเรื่องไหน แจ้งเป้าหมายเพิ่มเติมกับผมได้เลยครับ'));
+    consultation(box,guide);
+    reviews60(box);
     return box;
   };
 })();

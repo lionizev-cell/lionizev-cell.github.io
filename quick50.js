@@ -154,6 +154,23 @@
    if(score)deck.append(score);
    deck.append(intro);
    if(!offer)return; // Sample visitors stay on the free path.
+   // Read a position from the existing grades; never infer a new score or a need to change.
+   const rows=[...details.querySelectorAll('.duo > div, .pairs > li:not(.grp)')].slice(0,15);
+   const grade=['warn','fair','good'].find(key=>rows.some(r=>r.querySelector('.grade.'+key)));
+   const focus=rows.find(r=>r.querySelector('.grade.'+grade));
+   const topic=focus?.querySelector('.row strong,:scope > b')?.textContent.trim();
+   const target=sum.querySelector('button.'+grade);
+   if(topic && target){
+     const tip=make('div','tip55');
+     const summary=grade==='warn'?'ลองเทียบข้อควรระวังกับสิ่งที่เจอช่วงนี้ก่อนตัดสินใจเปลี่ยนเบอร์':grade==='fair'?'ลองเทียบเรื่องที่ได้ระดับกลางกับเป้าหมายของคุณ':'ลองเลือกจุดเด่นที่ตรงกับเป้าหมายของคุณ';
+     const go=make('button','read55','อ่านเรื่อง'+topic+' ›');
+     go.onclick=()=>{
+       if(target.getAttribute('aria-expanded')!=='true')target.click();
+       picker.querySelector('.q50-row')?.click();
+     };
+     tip.append(make('span','',summary),go);
+     intro.append(tip);
+   }
    const paid=offer.querySelector('[data-plk-action="start"]'),sample=offer.querySelector('a.plk-preview');
    const old=offer.querySelector('.old-report'),contact=offer.querySelector('details');
    if(!paid||!sample||!old||!contact)return;

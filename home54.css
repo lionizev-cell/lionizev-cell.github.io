@@ -22,6 +22,7 @@
 }
 #home #free54 strong{font-weight:700;font-size:inherit}
 #home #free54 small{font-weight:400;font-size:clamp(13px,3.92cqi,16px);line-height:1.45}
+#home #free54 #birthHint54{max-width:100%;white-space:normal;text-wrap:balance;overflow-wrap:anywhere}
 #home #check #qk #free54 > :is(button,a):hover{filter:brightness(1.07)}
 #home #check #qk #free54 > :is(button,a):active{filter:brightness(.94)}
 #home #check #qk #free54 > :is(button,a):focus-visible{outline:3px solid #fff3d9;outline-offset:2px}
