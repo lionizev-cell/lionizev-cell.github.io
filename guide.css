@@ -1,0 +1,85 @@
+/* Thai type falls back to the system Thai family. No external font requests. */
+:root{color-scheme:dark;--bg:#121113;--line:#473c32;--gold:#ffd18b;--text:#fff6e9;--soft:#d6c8b8;--card:#201d1c}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:radial-gradient(800px 440px at 75% 0,#32231755,transparent),var(--bg);color:var(--text);font:17px/1.65 "Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(92%,960px);margin-inline:auto}
+a{color:var(--gold);text-decoration:none}button,a{touch-action:manipulation}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffd698;outline-offset:3px}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+header,footer,.brand,.buttons,.return{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding:14px 0}
+.brand{color:var(--text);font-weight:bold}.brand img{border-radius:50%;border:1px solid #ab8150}
+h1,h2,h3,p,li,ol,ul{margin:0}h1,h2,h3{line-height:1.45;text-wrap:balance}
+h1{font-size:clamp(1.65rem,4.3vw,2.55rem);margin:6px 0 9px}
+h2{font-size:clamp(1.4rem,3.2vw,1.92rem)}h3{font-size:1.15rem}
+[tabindex="-1"]{outline:none;scroll-margin-top:22px}
+.eyebrow{font-weight:bold;color:var(--gold);font-size:.96rem}
+.hero{position:relative;padding:clamp(30px,5vw,52px) 20% clamp(24px,5vw,48px) 0;isolation:isolate}
+.hero p:last-child,.intro p:last-child,.fine,small{color:var(--soft)}
+.orbit{position:absolute;width:min(19%,172px);top:50%;right:0;transform:translateY(-50%);fill:none;stroke:#d4a665;stroke-width:1;z-index:-1}
+.orbit path{fill:#ffd79c;stroke:#ffd79c}.orbit circle:last-child{fill:#fff}
+.main-topics,.more-topics,#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#topics nav a{display:flex;align-items:center;gap:16px;color:var(--text);position:relative;min-width:0}
+#topics nav a::after{content:'›';font:25px/1 Georgia;color:var(--gold);margin-left:auto}
+#topics nav a:hover{background-color:#31261c;text-decoration:none}
+#topics nav svg{fill:none;stroke:var(--gold);width:27px;flex:none;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.main-topics a{background:linear-gradient(112deg,#38291790,transparent),#201d1b;border:1px solid #755535;border-radius:17px;padding:22px}
+.main-topics b{font-size:1.22rem;color:#ffdfa9}
+small{display:block;font-size:.93rem;line-height:1.5;margin-top:3px}
+.aside-title{display:flex;align-items:center;gap:1rem;color:var(--soft);margin:34px 0 4px;font-size:1.05rem}
+.aside-title:after{content:'';height:1px;flex:1;background:var(--line)}
+.more-topics{gap:0 26px}.more-topics a{padding:15px 5px;border-bottom:1px solid #3c332c}
+#topics .more-topics svg{stroke:#d2baa0;width:22px}
+footer{justify-content:center;flex-wrap:wrap;gap:8px 22px;margin-top:44px;padding:22px 0 max(36px,env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:.93rem}
+footer a,header>a,.return{display:flex;min-height:44px;align-items:center}
+#reader{max-width:790px;margin:auto}
+.return{width:max-content;margin-top:10px}
+.intro{margin:14px 0 22px}
+#analysis,.summary,#practical,#cards article{border-radius:18px;padding:clamp(16px,3vw,26px);border:1px solid var(--line);background:var(--card);min-width:0}
+#fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+#fields>div{min-width:0}#fields>div:last-child:nth-child(odd),.consent{grid-column:1/-1}
+label{font-weight:bold;display:block}
+input,select,button,.buttons a{font:inherit;border:1px solid #89725b;border-radius:11px;color:var(--text);background:#151416;max-width:100%;min-width:0}
+input,select{width:100%;padding:10px;line-height:1.5;min-height:51px;margin-top:5px;font-size:16px}
+input[type=tel]{font-size:1.08rem;letter-spacing:.035em}
+input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--gold)}
+.consent label{display:flex;align-items:flex-start;gap:12px;cursor:pointer}
+.fine{font-size:.93rem;margin-top:16px}
+#warning:not(:empty),#status:not(:empty){margin-top:14px;color:#ffc4aa;font-size:1rem}
+[aria-invalid=true]{border-color:#ff9970}
+.buttons{flex-wrap:wrap;margin-top:17px;gap:10px}
+button,.buttons a{padding:10px 17px;min-height:48px;cursor:pointer;background:#272320;font-weight:600;line-height:1.55;color:var(--gold)}
+button:hover,.buttons a:hover{border-color:var(--gold)}
+.primary{flex:1 1 auto;color:#261a0a;background:linear-gradient(100deg,#efbe7b,#ffe1a8);border:1px solid #ffdc9b;font-weight:bold}
+button:disabled{opacity:.7;cursor:progress}
+#result{margin-top:30px}
+.summary{border-color:#956f40;background:linear-gradient(120deg,#3b2b18,#211d1c)}
+.summary h2{margin:5px 0 8px}
+#cards{margin:15px 0}
+#cards article:first-child,#cards article:last-child:nth-child(even){grid-column:1/-1}
+#cards article h3,#practical h3{color:#ffdb9d;margin-bottom:8px}
+#cards article p,li{white-space:pre-line}
+ol,ul{padding-left:1.3em}li::marker{color:var(--gold)}
+#cards p+ul,li+li{margin-top:.55em}
+#practical{background:#162722;border-color:#385447}
+#practical h3,#practical li::marker{color:#a4e8c9}
+#related{display:grid;margin-top:22px}
+#related a{border-bottom:1px solid var(--line);padding:14px 0;display:flex;align-items:center;gap:12px}
+#related a:after{content:'›';margin-left:auto}
+@media(max-width:680px){
+ body{font-size:16px}header{padding:10px 0}.brand{gap:8px}.brand img{width:36px;height:36px}
+ .hero{padding-right:0}.orbit{opacity:.11;width:34%}.main-topics,.more-topics,#fields,#cards{grid-template-columns:minmax(0,1fr)}
+ .main-topics{gap:10px}.main-topics a{padding:16px}.main-topics b{font-size:1.12rem}
+ #topics nav a{gap:12px}.aside-title{margin-top:27px}small{font-size:.91rem}
+ .buttons button,.buttons a{padding:10px 13px}#analysis button{flex:auto}
+ #fields>div{grid-column:1/-1}.intro{margin:8px 0 18px}
+ #cards article{grid-column:1/-1}
+}
+@media print{
+ :root{color-scheme:light}body{font-size:11pt;background:white}
+ body *{color:#151515!important;background:white!important}
+ header,.intro,.return,footer,#topics,#analysis,.buttons,#offers,#related{display:none!important}
+ main,#reader{width:100%;max-width:none}#result{margin:0}
+ #cards{display:block}#cards article,.summary,#practical{break-inside:avoid;border-color:#aaa;margin:10px 0;padding:12px}
+ li::marker{color:#333!important}
+}
