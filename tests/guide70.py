@@ -119,7 +119,7 @@ def _run(browser, width):
             _fill(page, values)
             _fits(page, topic)
             submit.click()
-            page.wait_for_function("!document.querySelector('#run').disabled", timeout=30_000)
+            expect(submit).to_be_enabled(timeout=30_000)
             assert not loc("#warning").text_content(), (topic, loc("#warning").text_content())
             expect(result).to_be_visible(timeout=20_000)
             expect(page).to_have_url(target)
@@ -137,7 +137,7 @@ def _run(browser, width):
             expect(loc("#print")).to_be_visible()
             if topic == "dual":
                 loc("#print").click()
-                page.wait_for_function("window.printCalls === 1")
+                assert page.evaluate("() => window.printCalls") == 1
                 page.emulate_media(media="print")
                 expect(loc("#analysis")).to_be_hidden()
                 expect(loc("#offers")).to_be_hidden()
