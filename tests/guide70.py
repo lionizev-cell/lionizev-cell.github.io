@@ -71,6 +71,7 @@ def _run(browser, width):
     page.set_default_timeout(10_000)
     page.add_init_script("window.printCalls = 0; window.print = () => { window.printCalls++ };")
     problems = []
+    page.on("pageerror", lambda e: print("Guide browser error", str(e)[:160], flush=True))
 
     def isolated(route):
         req = route.request
@@ -118,6 +119,8 @@ def _run(browser, width):
             _fill(page, values)
             _fits(page, topic)
             submit.click()
+            page.wait_for_function("!document.querySelector('#run').disabled", timeout=30_000)
+            assert not loc("#warning").text_content(), (topic, loc("#warning").text_content())
             expect(result).to_be_visible(timeout=20_000)
             expect(page).to_have_url(target)
             content = result.inner_text()

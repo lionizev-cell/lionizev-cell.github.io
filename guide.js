@@ -2,6 +2,8 @@
 'use strict';
 const $=id=>document.getElementById(id), guides=window.plkGuide||{};
 const form=$('analysis'), result=$('result'), topics=$('topics');
+// A named form control can mask the native reset method.
+const resetFields=()=>HTMLFormElement.prototype.reset.call(form);
 const phonePages=new Set(['dual','work','change','identity','business','couple']);
 const asDigits=s=>s.replace(/[๐-๙]/g,c=>String(c.charCodeAt(0)-3664));
 const today=()=>new Date(Date.now()+7*3600000).toISOString().slice(0,10);
@@ -118,7 +120,7 @@ function makeField(d){
 }
 function route(){
   discard();
-  form.reset();$('fields').replaceChildren();fields=[];
+  resetFields();$('fields').replaceChildren();fields=[];
   const hash=location.hash.slice(1);
   mode=Object.hasOwn(guides,hash)?hash:'';
   const spec=guides[mode];
@@ -197,14 +199,14 @@ function changed(){discard();readFields(false)}
 form.addEventListener('input',changed);
 form.addEventListener('change',changed);
 $('reset').onclick=()=>{
-  form.reset();changed();
+  resetFields();changed();
   fields[0]?.box.focus();
 };
-$('done').onclick=()=>{form.reset();discard();location.hash='topics'};
+$('done').onclick=()=>{resetFields();discard();location.hash='topics'};
 $('edit').onclick=()=>focusOn($('toolTitle'));
 $('print').onclick=()=>window.print();
 window.addEventListener('hashchange',route);
-window.addEventListener('pagehide',()=>{discard();form.reset();$('fields').replaceChildren();fields=[]});
+window.addEventListener('pagehide',()=>{discard();resetFields();$('fields').replaceChildren();fields=[]});
 window.addEventListener('pageshow',event=>{if(event.persisted)route()});
 route();
 })();
