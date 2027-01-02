@@ -12,6 +12,8 @@ unexpected = []
 errors = []
 # Check the common header assets on the same origin, with no parameters or bodies.
 header_assets = {"plk-site.css": "stylesheet", "plk-mark.png": "image"}
+asset_queries = {"palm.css":"v=3", "palm.js":"v=3", "palm-reading.js":"v=3",
+                 "palm-demo.js":"v=2", "palm-lines.js":"v=2"}
 
 
 def local(route, landmark_stub=None):
@@ -28,7 +30,7 @@ def local(route, landmark_stub=None):
     allowed.update("palm-model/wasm/vision_wasm_" + name + ext
                    for name in ["internal", "nosimd_internal"] for ext in [".js", ".wasm"])
     if (req.method != "GET" or not req.url.startswith(origin + "/") or path not in allowed
-            or u.query not in ("", "v=2") or req.post_data is not None):
+            or u.query != asset_queries.get(path, "") or req.post_data is not None):
         unexpected.append((req.method, path))
         return route.abort()
     paths.append(path)
@@ -46,11 +48,15 @@ def fixtures():
     """Supply only landmark positions to the test double, leaving detection of folds to the site."""
     source = """
       const {fixture}=require('./tests/palm-fixtures.cjs');
+      const {palmCreases}=require('./palm-lines.js');
       const data={};
-      for (const key of ['regular','missingHeart','blankPalm']){
-        const {data:rgb,width,height,landmarks}=fixture(key);
+      for (const key of ['regular','missingHeart','blankPalm','weak']){
+        const {data:rgb,width,height,landmarks}=fixture(key==='weak'?{strength:.16}:key);
         data[key]={width,height,pixels:Buffer.from(rgb).toString('base64')};
-        if(key==='regular')data.points=landmarks;
+        if(key==='regular'){
+          data.points=landmarks;
+          data.lines=palmCreases.find(rgb,width,height,landmarks).lines;
+        }
       }
       process.stdout.write(JSON.stringify(data));
     """
@@ -93,8 +99,35 @@ def fits(page):
 def empty_image(page):
     expect(page.locator("#work")).to_be_hidden()
     expect(page.locator("#reading article")).to_have_count(0)
+    for field in ("headline", "intro", "exercise", "detailTitle", "basis", "practiceTitle"):
+        expect(page.locator("#"+field)).to_have_text("")
     assert page.locator("#photo").evaluate("c => c.width <= 1 && c.height <= 1")
     assert page.evaluate("() => ['cam','disk'].every(id=>!document.getElementById(id).files.length)")
+
+
+def check_topics(page, lines):
+    """Check the on-screen words, not just the active state of the topic button."""
+    loc = page.locator
+    seen = {name:set() for name in ("headline", "intro", "exercise")}
+    for topic in ("overview", "love", "balance", "work"):
+        button = loc(f"#focus button[data-focus='{topic}']")
+        button.click()
+        expect(button).to_have_attribute("aria-pressed", "true")
+        expect(loc("#reading article")).to_have_count(3)
+        report = page.evaluate("([lines,topic]) => window.PalmReading.read(lines,topic)", [lines,topic])
+        for name in seen:
+            field = loc("#"+name)
+            expect(field).to_be_visible()
+            expect(field).to_have_text(report[name])
+            seen[name].add(field.inner_text())
+        for card in report["cards"]:
+            assert card["usable"]
+            article = loc(f"#reading article[data-line='{card['id']}']")
+            expect(article).to_be_visible()
+            for name in ("meaning","caution","action"):
+                assert card[name] and card[name] in article.inner_text(), (topic,card["id"],name)
+        fits(page)
+    assert all(len(words) == 4 and all(words) for words in seen.values())
 
 
 def check_readings(browser, images, stub, width):
@@ -124,6 +157,14 @@ def check_readings(browser, images, stub, width):
         expect(cards).to_have_count(3)
         expect(loc("#compareStart")).to_be_hidden()
         fits(page)
+        demo = page.evaluate("() => window.PalmIllustration(document.createElement('canvas')).lines")
+        check_topics(page, demo)
+        loc("#jumpReading").click()
+        expect(loc("#detailTitle")).to_be_focused()
+        expect(loc("#detailTitle")).to_contain_text("การงาน")
+        loc("#backFocus").click()
+        expect(loc("#focusLabel")).to_be_focused()
+        assert page.evaluate("() => window.detections") == 0
         loc("#clear").click()
         empty_image(page)
         loc("#disk").set_input_files({"name":"wrong.txt", "mimeType":"text/plain", "buffer":b"x"})
@@ -143,14 +184,7 @@ def check_readings(browser, images, stub, width):
         expect(loc("#demoNotice")).to_be_hidden()
         expect(cards).to_have_count(3)
         assert page.evaluate("() => window.detections") == 1
-        readings = set()
-        for topic in ("overview", "love", "balance", "work"):
-            focus = loc(f"#focus button[data-focus='{topic}']")
-            focus.click()
-            expect(focus).to_have_attribute("aria-pressed", "true")
-            expect(cards).to_have_count(3)
-            readings.add(loc("#exercise").inner_text())
-        assert len(readings) == 4 and all(readings)
+        check_topics(page, images["lines"])
         assert page.evaluate("() => window.detections") == 1
         line = loc("#key button[data-line='0']")
         line.click()
@@ -169,6 +203,9 @@ def check_readings(browser, images, stub, width):
         expect(loc("#plot")).to_be_hidden()
         expect(loc("#print")).to_be_hidden()
         expect(loc("#reading")).to_be_visible()
+        for field in ("headline", "intro", "exercise"):
+            expect(loc("#"+field)).to_be_visible()
+        expect(loc("#focus")).to_be_hidden()
         expect(loc("#photo")).to_be_hidden()
         assert "private-fixture.png" not in loc("body").inner_text()
         page.emulate_media(media="screen")
@@ -184,6 +221,9 @@ def check_readings(browser, images, stub, width):
         expect(cards).to_have_count(2)
         expect(loc("#key button[data-line='2']")).to_have_count(0)
         expect(loc("#retry")).to_contain_text("เส้นหัวใจ")
+        assert "เส้นหัวใจ" not in loc("#reading").inner_text()
+        assert "เส้นหัวใจ" not in loc("#basis").inner_text()
+        expect(loc("#basis")).to_contain_text("เฉพาะภาพที่สอง")
         expect(loc("#compareResult")).to_be_visible()
         fits(page)
         loc("#clear").click()
@@ -193,8 +233,18 @@ def check_readings(browser, images, stub, width):
         choose(page, images["blankPalm"])
         expect(loc("#state")).to_contain_text("รอยพับ")
         empty_image(page)
+        choose(page, images["weak"])
+        expect(cards).to_have_count(3)
+        expect(loc("#headline")).to_contain_text("ยังไม่ชัดพอ")
+        expect(loc("#exercise")).to_contain_text("ถ่ายใหม่")
+        expect(loc("#focus")).to_be_hidden()
+        expect(loc("#basis")).to_be_hidden()
+        expect(loc("#reading b")).to_have_count(0)
+        expect(loc("#reading p.fine")).to_have_count(3)
+        fits(page)
         choose(page, images["regular"])
         expect(cards).to_have_count(3)
+        expect(loc("#focus")).to_be_visible()
         expect(loc("#compareResult")).to_be_hidden()
         loc("#compareStart").click()
         loc("#clearAll").click()
@@ -203,7 +253,7 @@ def check_readings(browser, images, stub, width):
         assert "private-fixture.png" not in page.content()
         assert not unexpected, unexpected
         assert not errors, errors
-        print("Palm demo, fixture readings, overlay, comparison, privacy and clearing passed", width)
+        print("Palm demo, four distinct topics, fixture readings, print, comparison, privacy and clearing passed", width)
     finally:
         page.close()
 
@@ -215,6 +265,7 @@ with sync_playwright() as p:
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.goto(origin + "/palm.html")
     assert set(header_assets).issubset(paths), "Missing shared header assets"
+    assert set(asset_queries).issubset(paths), "Missing palm reader assets"
     assert page.locator(".pk-brand img").evaluate("img => img.complete && img.naturalWidth > 0")
     assert page.evaluate("""() => [...document.styleSheets].some(sheet =>
         sheet.href === location.origin + '/plk-site.css' && sheet.cssRules.length > 0)""")

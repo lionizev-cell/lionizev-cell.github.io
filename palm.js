@@ -55,7 +55,7 @@
     scan=null;sample=false;visible=true;zoom=false;selected=-1;
     if(!first)focus='overview';
     el('cam').value=el('disk').value='';
-    for(const id of ['reading','key','resultTitle','summary','topic','headline','intro','exercise','quality','retry','compareResult'])el(id).replaceChildren();
+    for(const id of ['reading','key','resultTitle','summary','topic','headline','intro','basis','detailTitle','practiceTitle','exercise','quality','retry','compareResult'])el(id).replaceChildren();
     el('work').hidden=el('retry').hidden=el('compareResult').hidden=el('demoNotice').hidden=true;
     el('compareHint').hidden=!first;
     el('photo').classList.remove('enlarged');
@@ -123,25 +123,33 @@
   }
   function showReading(){
     const r=window.PalmReading.read(scan.lines,focus);
-    el('topic').textContent='คำอ่านตามความเชื่อ · '+topics[focus];
+    const usable=r.cards.filter(c=>c.usable);
+    const enough=usable.length>0;
+    el('topic').textContent=enough?(sample?'ตัวอย่าง · ':'')+'ฟันธง'+(focus==='overview'?'ภาพรวม':'เรื่อง'+topics[focus])+' ตามความเชื่อ':'ตรวจความชัดของภาพ';
     el('headline').textContent=r.headline;
     el('intro').textContent=r.intro;
+    el('basis').textContent=enough?(first?'เฉพาะภาพที่สอง · ':'')+'อ่านจาก'+usable.map(c=>names[c.id]).join(' · '):'';
+    el('detailTitle').textContent=enough?'เจาะทีละเส้น · '+topics[focus]:'รอยพับที่ตรวจพบ';
+    el('practiceTitle').textContent=enough?'ลองนำไปใช้':'วิธีถ่ายให้ชัดขึ้น';
+    for(const id of ['focusLabel','focus','backFocus','jumpReading','basis'])el(id).hidden=!enough;
     el('exercise').textContent=r.exercise;
     for(const b of el('focus').children)b.setAttribute('aria-pressed',String(b.dataset.focus===focus));
     el('reading').replaceChildren();
     for(const c of r.cards){
-      const line=scan.lines.find(row=>row.id===c.id);
       const article=block('article','',el('reading'));
       article.dataset.line=String(c.id);
       article.classList.toggle('spot',visible&&selected===c.id);
       article.style.setProperty('--trace',colors[c.id]);
       block('h3',c.title,article);
-      const clarity=line.evidence==='soft'?' · รอยพับค่อนข้างจาง':'';
-      block('p',c.observation+clarity,article).className='observation';
+      block('p',c.observation,article).className='observation';
+      if(!c.usable){
+        block('p','ข้ามเส้นนี้ในการทำนาย ลองถ่ายใหม่ให้เห็นรอยพับชัดขึ้น',article).className='fine';
+        continue;
+      }
       block('p',c.meaning,article);
-      for(const [name,value] of [['ชวนทบทวน',c.caution],['ลองนำไปใช้',c.action]]){
+      for(const [name,value] of [['จุดที่มักพลาด',c.caution],['คำแนะนำ',c.action]]){
         const row=block('p','',article);
-        block('b',name,row);row.append(document.createTextNode(value));
+        block('b',name,row);row.append(document.createTextNode(' '+value));
       }
     }
   }
@@ -156,7 +164,7 @@
       if(!a&&!b)continue;
       const shape=l=>l?(l.shape||window.PalmReading.shape(l)):'เห็นไม่ชัด';
       const row=block('div','',box);row.className='pair';
-      const usable=a&&b&&[a,b].every(l=>l.coverage!=='limited'&&l.evidence!=='soft');
+      const usable=a&&b&&a.usable&&window.PalmReading.usable(b);
       const similar=shape(a)===shape(b);
       if(usable){if(similar)same++;else different++}
       block('b',names[i]+' · '+(usable?(similar?'แนวใกล้กัน':'แนวต่างกัน'):'ยังเทียบได้ไม่ชัด'),row);
@@ -164,15 +172,16 @@
       block('span','ภาพที่สอง · '+shape(b),row);
     }
     block('p',same+different?'พบแนวใกล้กัน '+same+' เส้น และแนวต่างกัน '+different+' เส้น นับเฉพาะคู่ที่เห็นชัดพอทั้งสองภาพ':'ยังไม่มีเส้นที่ชัดพอให้เทียบทั้งสองภาพ ลองถ่ายอีกครั้งในมุมเดิม',box);
-    block('p','แสงและมุมถ่ายอาจทำให้แนวเส้นดูต่างกัน คำอ่านด้านล่างอ้างอิงเฉพาะภาพที่สอง',box).className='fine';
+    block('p','แสงและมุมถ่ายอาจทำให้แนวเส้นดูต่างกัน คำทำนายรอบนี้ใช้เฉพาะภาพที่สอง',box).className='fine';
   }
   function result(r){
     if(!r.lines?.length)throw Error('faint');
     scan=r;
     const count=r.lines.length;
-    const text=count===3?'อ่านได้ครบ 3 เส้น':'อ่านได้ '+count+' จาก 3 เส้น';
+    const used=r.lines.filter(window.PalmReading.usable).length;
+    const text=used===3?'อ่านได้ครบ 3 เส้น':used?'อ่านได้ '+used+' จาก 3 เส้น':'รอยพับยังไม่ชัดพอ';
     el('resultTitle').textContent=sample?'ตัวอย่างการอ่าน 3 เส้น':(first?'ภาพที่สอง · ':'')+text;
-    el('summary').textContent=sample?'ลองเลือกเส้นสีและเปลี่ยนหัวข้อด้านล่าง':'ตรวจพบ'+r.lines.map(l=>names[l.id]).join(' · ');
+    el('summary').textContent=sample?'เลือกหัวข้อเพื่อดูว่าลายมือเดียวกันอ่านได้อย่างไรบ้าง':used===3?'เลือกอ่านได้ทั้ง 4 เรื่องจากภาพเดียว':'พบแนวรอยพับ '+count+' เส้น ใช้ทำนายเฉพาะเส้นที่เห็นชัด';
     el('demoNotice').hidden=!sample;
     el('compareStart').hidden=sample||!!first;
     el('compareNote').hidden=sample||!!first;
@@ -190,7 +199,7 @@
     const notes=[];
     if(r.quality?.lighting==='uneven')notes.push('แสงบนมือไม่สม่ำเสมอ ลองใช้แสงกระจาย');
     if(r.quality?.texture==='grainy')notes.push('ภาพมีเกรน ลองเพิ่มแสงโดยไม่เปิดแฟลช');
-    if(r.lines.some(l=>l.coverage==='limited'||l.evidence==='soft'))notes.push('บางเส้นจางหรือเห็นเป็นช่วง ควรเทียบกับรูปต้นฉบับ');
+    if(used<count)notes.push('ข้ามเส้นที่จางหรือเห็นสั้นเกินไปในการทำนาย');
     el('quality').textContent=sample?'เส้นในภาพนี้วาดไว้เพื่อสาธิตเท่านั้น':notes.join(' · ')||'ตรวจแนวสีกับรอยพับจริงได้ด้วยปุ่มซ่อนเส้นสี';
     if(count<3){
       const missing=names.filter((_,i)=>!r.lines.some(l=>l.id===i));
@@ -199,7 +208,7 @@
     }
     showReading();draw();compare();
     el('work').hidden=false;
-    status(sample?'เปิดภาพตัวอย่างแล้ว':text+' ดูคำอ่านใต้ภาพได้เลย');
+    status(sample?'เปิดภาพตัวอย่างแล้ว':text);
     go(el('work'));
   }
   // Stop waiting immediately on cancel. Close a late model as well as a completed one.
@@ -286,13 +295,15 @@
   };
   el('toggle').onclick=()=>{if(scan){visible=!visible;draw()}};
   el('zoom').onclick=()=>{if(scan){zoom=!zoom;draw()}};
+  el('jumpReading').onclick=()=>go(el('detailTitle'));
+  el('backFocus').onclick=()=>go(el('focusLabel'));
   for(const b of el('focus').children)b.onclick=()=>{
     if(scan){focus=b.dataset.focus;showReading()}
   };
   el('compareStart').onclick=()=>{
     if(!scan||sample||first)return;
     // No image, landmarks, trace coordinates or raw measurements retained.
-    first=scan.lines.map(l=>({id:l.id,shape:window.PalmReading.shape(l),coverage:l.coverage,evidence:l.evidence}));
+    first=scan.lines.map(l=>({id:l.id,shape:window.PalmReading.shape(l),usable:window.PalmReading.usable(l)}));
     wipe(true);go(el('take'));
   };
   el('cancel').onclick=()=>{

@@ -55,16 +55,24 @@
 #compareResult .pair{padding:12px 0;border-top:1px solid #544333}
 #compareResult b{display:block;color:#fbecdc}
 #compareResult .pair span{color:var(--pale);display:block;font-size:.98rem}
-#work .subhead{margin:26px 0 0}
+#work .subhead{margin:15px 0 0;font-size:1.09rem}
+#detailTitle,#focusLabel{scroll-margin-top:16px}
+#work #detailTitle{margin:24px 0 12px;font-size:1.28rem}
+#work #jumpReading{margin:0 auto 16px;display:flex;color:var(--am);background:transparent;border-color:#725634}
+#work #jumpReading[hidden],#work #focus[hidden]{display:none}
 #focus button{flex:1 1 auto}
 #insight,#practice{margin:18px 0;background:linear-gradient(120deg,#2d2115,#1b1612);border:1px solid #67492c;border-radius:16px;padding:clamp(14px,3vw,22px)}
 #insight #topic{font-size:.95rem;color:var(--am);margin:0 0 4px}
 #work #headline,#practice h3{margin:0 0 7px;font-size:1.22rem}
+#work #headline{color:#ffe3ad;font-size:clamp(1.22rem,4vw,1.54rem);line-height:1.46;text-wrap:balance}
+#insight #intro{font-size:1.07rem;line-height:1.72}
+#insight #basis{font-size:.94rem;border-top:1px solid #60472f;padding-top:10px;margin:12px 0 0;color:var(--pale)}
 #insight #intro,#practice p,#reading p:last-child{margin:0}
 #reading article{border-top:1px solid #4e3926;padding:18px 0;scroll-margin-top:12px}
 #reading h3{color:var(--trace);display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:1.18rem}
 #reading article p{margin:0 0 10px;line-height:1.68}
-#reading b{font-size:.97rem;margin-right:8px}
+#reading b{font-size:.97rem;margin-right:4px;color:#ffce92}
+#reading article p:last-child b{color:#a8e4c4}
 #reading .observation{padding:9px 12px;border-radius:10px;background:var(--deep);font-size:.96rem}
 #reading .spot{background:#261c115c;border-top-color:var(--trace)}
 #work #practice{border-color:#395548;background:#14241c;margin-top:0}
@@ -111,6 +119,6 @@
  #reading article,#practice,#compareResult .pair,#insight{break-inside:avoid}
  #work article,#work #insight,#work #practice{padding:8px 0}
  #work h3,#work h2{break-after:avoid}
- #work p,#work .fine,#work #reading b,#work #reading p,#work #compareResult span{font-size:11pt}
+ #work p,#work .fine,#work #reading b,#work #reading p,#work #compareResult span,#work #intro,#work #basis{font-size:11pt}
  #work #compareResult,#work #insight,#work #practice{border:0}
 }
