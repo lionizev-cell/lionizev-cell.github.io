@@ -108,7 +108,7 @@
    let n=0;
    for(const {box,rows} of groups){
      const hits=rows.map(row=>{
-       if(!cat&&!term&&row.a.hasAttribute('data-guide-search')){row.a.hidden=true;return {...row,rank:0}}
+       if(!cat&&!term&&row.a.dataset.guideSearch!==undefined){row.a.hidden=true;return {...row,rank:0}}
        const rank=cat&&group40(row.a)!==cat?0:!term?1:row.title===term?5:row.title.startsWith(term)?4:row.title.includes(term)?3:row.body.includes(term)?2:words.length&&words.every(w=>row.body.includes(w))?1:0;
        row.a.hidden=!rank;
        return {...row,rank};
