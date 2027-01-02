@@ -1,5 +1,7 @@
-"""Phone-sized smoke test with the real local model and an empty synthetic image."""
+"""Offline smoke tests with a local hand model and generated image fixtures."""
+import json
 from pathlib import Path
+import subprocess
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright, expect
 
@@ -12,11 +14,12 @@ errors = []
 header_assets = {"plk-site.css": "stylesheet", "plk-mark.png": "image"}
 
 
-def local(route):
+def local(route, landmark_stub=None):
     req = route.request
     u = urlsplit(req.url)
     path = u.path.lstrip("/")
     allowed = {"palm.html", "palm.js", "palm-lines.js", "plk-share.js",
+               "palm.css", "palm-reading.js", "palm-demo.js",
                "plk-guide.css", "logo.jpg", "favicon.ico", "palm-model/hand_landmarker.task",
                "palm-model/vision_bundle.mjs"}
     if (path in header_assets and req.url == origin + "/" + path
@@ -25,10 +28,12 @@ def local(route):
     allowed.update("palm-model/wasm/vision_wasm_" + name + ext
                    for name in ["internal", "nosimd_internal"] for ext in [".js", ".wasm"])
     if (req.method != "GET" or not req.url.startswith(origin + "/") or path not in allowed
-            or u.query not in ("", "v=auto1", "v=1") or req.post_data is not None):
+            or u.query not in ("", "v=2") or req.post_data is not None):
         unexpected.append((req.method, path))
         return route.abort()
     paths.append(path)
+    if path == "palm-model/vision_bundle.mjs" and landmark_stub is not None:
+        return route.fulfill(body=landmark_stub, content_type="application/javascript")
     file = root / path
     if not file.is_file():
         return route.fulfill(status=404, body="")
@@ -37,10 +42,176 @@ def local(route):
     return route.fulfill(path=file)
 
 
+def fixtures():
+    """Supply only landmark positions to the test double, leaving detection of folds to the site."""
+    source = """
+      const {fixture}=require('./tests/palm-fixtures.cjs');
+      const data={};
+      for (const key of ['regular','missingHeart','blankPalm']){
+        const {data:rgb,width,height,landmarks}=fixture(key);
+        data[key]={width,height,pixels:Buffer.from(rgb).toString('base64')};
+        if(key==='regular')data.points=landmarks;
+      }
+      process.stdout.write(JSON.stringify(data));
+    """
+    images = json.loads(subprocess.check_output(["node", "-e", source], cwd=root))
+    stub = """
+      export const FilesetResolver={forVisionTasks:async()=>({})};
+      export const HandLandmarker={createFromOptions:async()=>{
+        document.documentElement.dataset.readerWaiting='yes';
+        await window.readerGate;
+        return {close(){},detect(){
+          window.detections++;
+          return {landmarks:[POINTS],handedness:[[{categoryName:'Left',score:.96}]]};
+        }};
+      }};
+    """.replace("POINTS", json.dumps(images.pop("points")))
+    return images, stub
+
+
+def choose(page, image, selector="#disk"):
+    # Exercise actual file decoding and the canvas with the same PNG on repeat selection.
+    page.evaluate("""async ({image,selector}) => {
+        const {width, height, pixels}=image;
+        const raw=atob(pixels), rgba=new Uint8ClampedArray(raw.length);
+        for(let i=0; i<raw.length; i++) rgba[i]=raw.charCodeAt(i);
+        const canvas=document.createElement('canvas');
+        canvas.width=width; canvas.height=height;
+        canvas.getContext('2d').putImageData(new ImageData(rgba,width,height),0,0);
+        const blob=await new Promise(done=>canvas.toBlob(done));
+        const input=document.querySelector(selector), data=new DataTransfer();
+        data.items.add(new File([blob], 'private-fixture.png', {type:'image/png'}));
+        input.files=data.files;
+        input.dispatchEvent(new Event('change',{bubbles:true}));
+    }""", {"image": image, "selector": selector})
+
+
+def fits(page):
+    assert page.evaluate("() => document.documentElement.scrollWidth <= innerWidth + 1"), page.viewport_size
+
+
+def empty_image(page):
+    expect(page.locator("#work")).to_be_hidden()
+    expect(page.locator("#reading article")).to_have_count(0)
+    assert page.locator("#photo").evaluate("c => c.width <= 1 && c.height <= 1")
+    assert page.evaluate("() => ['cam','disk'].every(id=>!document.getElementById(id).files.length)")
+
+
+def check_readings(browser, images, stub, width):
+    mobile = width < 700
+    page = browser.new_page(viewport={"width":width, "height":844}, is_mobile=mobile,
+                            has_touch=mobile, locale="th-TH", timezone_id="Asia/Bangkok",
+                            reduced_motion="reduce", service_workers="block")
+    page.set_default_timeout(8000)
+    page.route("**/*", lambda route: local(route, stub))
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    page.add_init_script("""
+        window.detections=0; window.printCalls=0;
+        window.readerGate=new Promise(resolve=>window.releaseReader=resolve);
+        window.print=()=>{window.printCalls++};
+        Object.defineProperty(navigator,'share',{value:async data=>{window.inviteData=data}});
+    """)
+    start = len(paths)
+    loc = page.locator
+    work, cards = loc("#work"), loc("#reading article")
+    try:
+        page.goto(origin + "/palm.html")
+        expect(loc("main a[href='guide.html']").first).to_be_attached()
+        fits(page)
+        loc("#demo").click()
+        expect(work).to_be_visible()
+        expect(loc("#demoNotice")).to_be_visible()
+        expect(cards).to_have_count(3)
+        expect(loc("#compareStart")).to_be_hidden()
+        fits(page)
+        loc("#clear").click()
+        empty_image(page)
+        loc("#disk").set_input_files({"name":"wrong.txt", "mimeType":"text/plain", "buffer":b"x"})
+        expect(loc("#state")).to_contain_text("JPG")
+        empty_image(page)
+        assert not any(path.startswith("palm-model/") for path in paths[start:])
+        if width == 390:
+            # Hold the local reader pending and cancel before it can inspect the picture.
+            choose(page, images["regular"])
+            expect(loc("html")).to_have_attribute("data-reader-waiting", "yes")
+            expect(loc("#cancel")).to_be_visible()
+            loc("#cancel").click()
+            empty_image(page)
+        page.evaluate("() => window.releaseReader()")
+        choose(page, images["regular"])
+        expect(work).to_be_visible()
+        expect(loc("#demoNotice")).to_be_hidden()
+        expect(cards).to_have_count(3)
+        assert page.evaluate("() => window.detections") == 1
+        readings = set()
+        for topic in ("overview", "love", "balance", "work"):
+            focus = loc(f"#focus button[data-focus='{topic}']")
+            focus.click()
+            expect(focus).to_have_attribute("aria-pressed", "true")
+            expect(cards).to_have_count(3)
+            readings.add(loc("#exercise").inner_text())
+        assert len(readings) == 4 and all(readings)
+        assert page.evaluate("() => window.detections") == 1
+        line = loc("#key button[data-line='0']")
+        line.click()
+        expect(line).to_have_attribute("aria-pressed", "true")
+        loc("#zoom").click()
+        expect(loc("#zoom")).to_have_attribute("aria-pressed", "true")
+        fits(page)
+        loc("#zoom").click()
+        loc("#toggle").click()
+        expect(loc("#toggle")).to_have_attribute("aria-pressed", "false")
+        loc("#toggle").click()
+        expect(loc("#toggle")).to_have_attribute("aria-pressed", "true")
+        loc("#print").click()
+        assert page.evaluate("() => window.printCalls") == 1
+        page.emulate_media(media="print")
+        expect(loc("#plot")).to_be_hidden()
+        expect(loc("#print")).to_be_hidden()
+        expect(loc("#reading")).to_be_visible()
+        expect(loc("#photo")).to_be_hidden()
+        assert "private-fixture.png" not in loc("body").inner_text()
+        page.emulate_media(media="screen")
+        loc("#invite").click()
+        payload = page.evaluate("() => window.inviteData")
+        assert set(payload) == {"title","url"}
+        assert payload["url"] == ("https://www.palangtuaylek.com/palm.html"
+                                  "?utm_source=visitor&utm_medium=share&utm_campaign=invite&utm_content=palm")
+        loc("#compareStart").click()
+        expect(loc("#compareHint")).to_be_visible()
+        empty_image(page)
+        choose(page, images["missingHeart"], "#cam")
+        expect(cards).to_have_count(2)
+        expect(loc("#key button[data-line='2']")).to_have_count(0)
+        expect(loc("#retry")).to_contain_text("เส้นหัวใจ")
+        expect(loc("#compareResult")).to_be_visible()
+        fits(page)
+        loc("#clear").click()
+        empty_image(page)
+        expect(loc("#compareResult")).to_be_hidden()
+        expect(loc("#compareHint")).to_be_hidden()
+        choose(page, images["blankPalm"])
+        expect(loc("#state")).to_contain_text("รอยพับ")
+        empty_image(page)
+        choose(page, images["regular"])
+        expect(cards).to_have_count(3)
+        expect(loc("#compareResult")).to_be_hidden()
+        loc("#compareStart").click()
+        loc("#clearAll").click()
+        empty_image(page)
+        expect(loc("#compareHint")).to_be_hidden()
+        assert "private-fixture.png" not in page.content()
+        assert not unexpected, unexpected
+        assert not errors, errors
+        print("Palm demo, fixture readings, overlay, comparison, privacy and clearing passed", width)
+    finally:
+        page.close()
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch(args=["--enable-unsafe-swiftshader"])
     page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
-    page.route("**/*", local)
+    page.route("**/*", lambda route: local(route))
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.goto(origin + "/palm.html")
     assert set(header_assets).issubset(paths), "Missing shared header assets"
@@ -70,4 +241,8 @@ with sync_playwright() as p:
     assert not unexpected, unexpected
     assert not errors, errors
     print("Local hand model loaded, blank image rejected without upload or manual input")
+    page.close()
+    images, stub = fixtures()
+    for width in (320,390,1280):
+        check_readings(browser, images, stub, width)
     browser.close()
