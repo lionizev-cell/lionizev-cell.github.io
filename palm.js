@@ -47,12 +47,35 @@
     node.focus({preventScroll:true});
     node.scrollIntoView({block:'start'});
   }
+  function phoneCheck(show){
+    const panel=el('palmPhone80');
+    panel.replaceChildren();
+    panel.hidden=!show;
+    el('palmOther80').hidden=show;
+    if(!show)return;
+    // The topic affects the visible words only. Never send images, readings or topics.
+    const [hint,button]={
+      overview:['ดูอีกมุมจากความหมายของคู่เลขในเบอร์ที่ใช้อยู่','เช็กเบอร์เดิมฟรี'],
+      work:['อยากดูคู่เลขกับงานที่ทำ ให้เลือก “เพิ่มอาชีพ” ก่อนเช็กเบอร์','เช็กเบอร์กับอาชีพฟรี'],
+      love:['อ่านเรื่องความรักแล้ว ลองดูความหมายของคู่เลขในเบอร์ที่ใช้คุยกัน','ดูคู่เลขในเบอร์ฟรี'],
+      balance:['ลองเทียบสิ่งที่อ่านกับคำอธิบายคู่เลขในเบอร์ที่ใช้ทุกวัน','ดูความหมายเบอร์เดิมฟรี']
+    }[focus];
+    const copy=block('div',hint,panel);
+    copy.id='palmNext80';
+    block('small','เปิดแท็บใหม่โดยไม่ส่งรูปหรือผลลายมือ',copy);
+    const link=block('a',button,panel);
+    link.href='/?from=palm#qkn';
+    link.rel='noopener noreferrer';
+    link.target='_blank';
+    link.setAttribute('aria-describedby',copy.id);
+  }
   function wipe(keepFirst=false){
     ++revision;
     abort?.();abort=null;
     if(!keepFirst)first=null;
     cv.width=cv.height=source.width=source.height=1;
     scan=null;sample=false;visible=true;zoom=false;selected=-1;
+    phoneCheck(false);
     if(!first)focus='overview';
     el('cam').value=el('disk').value='';
     for(const id of ['reading','key','resultTitle','summary','topic','headline','intro','basis','detailTitle','practiceTitle','exercise','quality','retry','compareResult'])el(id).replaceChildren();
@@ -125,6 +148,7 @@
     const r=window.PalmReading.read(scan.lines,focus);
     const usable=r.cards.filter(c=>c.usable);
     const enough=usable.length>0;
+    phoneCheck(enough&&!sample);
     el('topic').textContent=enough?(sample?'ตัวอย่าง · ':'')+'ฟันธง'+(focus==='overview'?'ภาพรวม':'เรื่อง'+topics[focus])+' ตามความเชื่อ':'ตรวจความชัดของภาพ';
     el('headline').textContent=r.headline;
     el('intro').textContent=r.intro;

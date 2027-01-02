@@ -12,7 +12,7 @@ unexpected = []
 errors = []
 # Check the common header assets on the same origin, with no parameters or bodies.
 header_assets = {"plk-site.css": "stylesheet", "plk-mark.png": "image"}
-asset_queries = {"palm.css":"v=3", "palm.js":"v=3", "palm-reading.js":"v=3",
+asset_queries = {"palm.css":"v=4", "palm.js":"v=4", "palm-reading.js":"v=3",
                  "palm-demo.js":"v=2", "palm-lines.js":"v=2"}
 
 
@@ -98,6 +98,8 @@ def fits(page):
 
 def empty_image(page):
     expect(page.locator("#work")).to_be_hidden()
+    expect(page.locator("#palmPhone80 a")).to_have_count(0)
+    expect(page.locator("#palmOther80")).to_be_visible()
     expect(page.locator("#reading article")).to_have_count(0)
     for field in ("headline", "intro", "exercise", "detailTitle", "basis", "practiceTitle"):
         expect(page.locator("#"+field)).to_have_text("")
@@ -105,7 +107,7 @@ def empty_image(page):
     assert page.evaluate("() => ['cam','disk'].every(id=>!document.getElementById(id).files.length)")
 
 
-def check_topics(page, lines):
+def check_topics(page, lines, *, demo=False):
     """Check the on-screen words, not just the active state of the topic button."""
     loc = page.locator
     seen = {name:set() for name in ("headline", "intro", "exercise")}
@@ -113,6 +115,17 @@ def check_topics(page, lines):
         button = loc(f"#focus button[data-focus='{topic}']")
         button.click()
         expect(button).to_have_attribute("aria-pressed", "true")
+        quick = loc("#palmPhone80 a")
+        if demo:
+            expect(quick).to_have_count(0)
+        else:
+            expect(quick).to_be_visible()
+            expect(quick).to_have_attribute("href", "/?from=palm#qkn")
+            expect(quick).to_have_attribute("rel", "noopener noreferrer")
+            expect(quick).to_have_attribute("target", "_blank")
+            expect(quick).to_have_text({"overview":"เช็กเบอร์เดิมฟรี", "work":"เช็กเบอร์กับอาชีพฟรี",
+                                        "love":"ดูคู่เลขในเบอร์ฟรี", "balance":"ดูความหมายเบอร์เดิมฟรี"}[topic])
+            expect(loc("#palmOther80")).to_be_hidden()
         expect(loc("#reading article")).to_have_count(3)
         report = page.evaluate("([lines,topic]) => window.PalmReading.read(lines,topic)", [lines,topic])
         for name in seen:
@@ -150,6 +163,7 @@ def check_readings(browser, images, stub, width):
     try:
         page.goto(origin + "/palm.html")
         expect(loc("main a[href='guide.html']").first).to_be_attached()
+        expect(loc("#palmPhone80 a")).to_have_count(0)
         fits(page)
         loc("#demo").click()
         expect(work).to_be_visible()
@@ -158,7 +172,7 @@ def check_readings(browser, images, stub, width):
         expect(loc("#compareStart")).to_be_hidden()
         fits(page)
         demo = page.evaluate("() => window.PalmIllustration(document.createElement('canvas')).lines")
-        check_topics(page, demo)
+        check_topics(page, demo, demo=True)
         loc("#jumpReading").click()
         expect(loc("#detailTitle")).to_be_focused()
         expect(loc("#detailTitle")).to_contain_text("การงาน")
@@ -200,6 +214,7 @@ def check_readings(browser, images, stub, width):
         loc("#print").click()
         assert page.evaluate("() => window.printCalls") == 1
         page.emulate_media(media="print")
+        expect(loc("#palmPhone80 a")).to_be_hidden()
         expect(loc("#plot")).to_be_hidden()
         expect(loc("#print")).to_be_hidden()
         expect(loc("#reading")).to_be_visible()
@@ -225,6 +240,8 @@ def check_readings(browser, images, stub, width):
         assert "เส้นหัวใจ" not in loc("#basis").inner_text()
         expect(loc("#basis")).to_contain_text("เฉพาะภาพที่สอง")
         expect(loc("#compareResult")).to_be_visible()
+        expect(loc("#palmPhone80 a")).to_have_count(1)
+        expect(loc("#palmPhone80 a")).to_have_attribute("href", "/?from=palm#qkn")
         fits(page)
         loc("#clear").click()
         empty_image(page)
@@ -236,6 +253,7 @@ def check_readings(browser, images, stub, width):
         choose(page, images["weak"])
         expect(cards).to_have_count(3)
         expect(loc("#headline")).to_contain_text("ยังไม่ชัดพอ")
+        expect(loc("#palmPhone80 a")).to_have_count(0)
         expect(loc("#exercise")).to_contain_text("ถ่ายใหม่")
         expect(loc("#focus")).to_be_hidden()
         expect(loc("#basis")).to_be_hidden()

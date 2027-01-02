@@ -10,7 +10,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://www.palangtuaylek.com/palm.html", "inLanguage": "th", "name": "ดูลายมือฟรีจากรูป อ่าน 3 เส้นและเทียบสองมือ", "description": "ถ่ายรูปฝ่ามือทีละข้าง ดูเส้นชีวิต เส้นสมอง และเส้นหัวใจ เทียบสองมือได้พร้อมคำอ่านตามความเชื่อ ประมวลผลบนเครื่อง ไม่อัปโหลดรูป"}</script>
 <meta name="theme-color" content="#0b0907">
 <link rel="stylesheet" href="plk-site.css">
-<link rel="stylesheet" href="palm.css?v=3">
+<link rel="stylesheet" href="palm.css?v=4">
 </head><body class="pk tool t-palm">
 <header class="pk-mast"><a class="pk-brand" href="/"><img src="plk-mark.png" alt="โลโก้ ความลับพลังตัวเลข" width="48" height="48">ความลับพลังตัวเลข</a><button type="button" id="pkm" aria-expanded="false" aria-controls="pkn" aria-label="เปิดเมนู"><i></i></button></header>
 <div class="pk-nav" role="navigation" id="pkn" aria-label="เมนูทุกหน้า" hidden><div><b>เบอร์มือถือ</b><a href="/">หน้าแรก</a><a href="palangtuaylek.html">วิเคราะห์เบอร์</a><a href="palangtuaylek.html#stock">เลือกซื้อเบอร์</a><a href="compat.html">เทียบเบอร์</a><a href="sv-name.html">วิเคราะห์ชื่อ</a></div><div><b>ดูดวง</b><a href="duang.html">ผูกดวง</a><a href="daily.html">ดวงวันนี้</a><a href="chong-2570.html">ดวงปี 2570</a><a href="fan.html">ทำนายฝัน</a><a href="palm.html" aria-current="page">ดูลายมือ</a></div><div><b>เรียนรู้เรื่องตัวเลข</b><a href="lek.html">คู่เลข 00 ถึง 99</a><a href="bt-sum.html">ผลรวมเบอร์</a><a href="bt-triples.html">เลข 3 ตัว</a><a href="discover.html">บทความและเครื่องมือ</a><a href="ebook.html">อีบุ๊ก</a></div><div><b>ช่วยเหลือ</b><a href="faq.html">คำถามที่พบบ่อย</a><a href="palangtuaylek.html#policy">วิธีซื้อและนโยบายร้าน</a><a href="privacy.html">ความเป็นส่วนตัว</a><a href="https://lin.ee/TJ05Mnd" class="ln" target="_blank" rel="noopener">แอดไลน์</a></div></div>
@@ -62,6 +62,7 @@
 <button data-focus="balance" aria-pressed="false">สมดุลชีวิต</button>
 </div>
 <section id="insight" aria-live="polite" aria-atomic="true"><p id="topic"></p><h3 id="headline"></h3><p id="intro"></p><p id="basis" class="fine"></p></section>
+<aside id="palmPhone80" hidden></aside>
 <button type="button" id="jumpReading">อ่านคำทำนายทีละเส้น ↓</button>
 <div id="plot">
 <canvas id="photo" width="1" height="1" aria-label="ภาพฝ่ามือพร้อมแนวรอยพับที่ตรวจพบ"></canvas>
@@ -98,13 +99,13 @@
 <details><summary>เปิดกล้องหรือเลือกรูปไม่ได้</summary><p>ลองเปิดเว็บใน Chrome หรือ Safari แล้วกดเลือกรูปจากอัลบั้ม ใช้ JPG, PNG หรือ WebP ได้ รวมถึง HEIC บนเครื่องที่รองรับ หากโหลดตัวตรวจจับไม่ได้ ให้ตรวจสัญญาณอินเทอร์เน็ตหรือทดลองด้วยภาพตัวอย่างก่อน</p></details>
 </section>
 <nav class="more" aria-label="บริการอื่น">
-<a class="tile" href="/#qkn"><span><b>เช็กเบอร์มือถือฟรี</b><small>ดูคำอ่านจากเบอร์ที่ใช้อยู่ หรือเทียบกับพื้นดวง</small></span></a>
+<a class="tile" id="palmOther80" href="/#qkn"><span><b>เช็กเบอร์มือถือฟรี</b><small>ดูคำอ่านจากเบอร์ที่ใช้อยู่ หรือเทียบกับพื้นดวง</small></span></a>
 <a class="tile" href="guide.html"><span><b>เทียบสองซิมและเบอร์กับอาชีพ</b><small>เลือกดูเครื่องมือฟรีทั้ง 10 เรื่อง</small></span></a>
 </nav>
 <div class="actions tail"><button id="invite">แชร์เฉพาะลิงก์ให้เพื่อนลอง</button><a class="btn" href="daily.html">เปิดไพ่วันนี้</a></div>
 <p class="fine">การอ่านลายมือเป็นความเชื่อส่วนบุคคล ระบบค้นหาแนวเส้นอัตโนมัติยังอาจคลาดเคลื่อนได้</p>
 </main>
 <footer class="pk-foot"><h2>อยากให้ผมดูเบอร์ให้ ทักมาได้ครับ</h2><a class="pk-line" href="https://lin.ee/TJ05Mnd" target="_blank" rel="noopener">แอดไลน์</a><p>ตอบไลน์ทุกวัน 9.00 ถึง 21.00 น.</p><p class="fl"><a href="https://www.facebook.com/share/1DrFcWc5it/" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@chv_numerology" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/share/g/1EbxvHQ6F6/" target="_blank" rel="noopener">กลุ่มพูดคุยเรื่องเบอร์</a></p><p class="fl"><a href="palangtuaylek.html#policy">วิธีซื้อและนโยบายร้าน</a><a href="privacy.html">นโยบายความเป็นส่วนตัว</a></p><p class="fine">การวิเคราะห์ตัวเลขเป็นศาสตร์ความเชื่อ ใช้ประกอบการตัดสินใจ ไม่ใช่การรับประกันผล</p></footer>
-<script src="plk-share.js"></script><script src="palm-lines.js?v=2"></script><script src="palm-reading.js?v=3"></script><script src="palm-demo.js?v=2"></script><script src="palm.js?v=3"></script>
+<script src="plk-share.js"></script><script src="palm-lines.js?v=2"></script><script src="palm-reading.js?v=3"></script><script src="palm-demo.js?v=2"></script><script src="palm.js?v=4"></script>
 <script>(function(){var b=document.getElementById("pkm"),n=document.getElementById("pkn");function s(o){n.hidden=!o;b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"ปิดเมนู":"เปิดเมนู")}b.onclick=function(){s(n.hidden)};document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!n.hidden){s(false);b.focus()}});try{if(sessionStorage.getItem("plk_app")==="1")document.documentElement.classList.add("plk-app")}catch(e){}var f=document.getElementById("pkf");if(f)f.onsubmit=function(e){e.preventDefault();var i=f.querySelector("input"),r=f.querySelector(".err"),p=i.value.replace(/[๐-๙]/g,function(c){return c.charCodeAt(0)-3664}).replace(/\D/g,"");if(p.length===11&&p.indexOf("66")===0)p="0"+p.slice(2);if(!/^0\d{9}$/.test(p)){r.textContent="ใส่เบอร์ 10 หลัก ขึ้นต้นด้วย 0 ตอนนี้มี "+p.length+" หลัก";r.hidden=false;i.focus();return}try{sessionStorage.setItem("plkPh",p)}catch(x){}location.href=f.getAttribute("action")}})();</script>
 </body></html>

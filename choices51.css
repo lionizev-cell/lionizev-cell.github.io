@@ -142,3 +142,33 @@
 .plans51 .review60 {border-top:1px solid #6c5639;padding:12px 0 0;margin:8px 0 0}
 .plans51 .review60 blockquote {margin:0;font-size:1rem;line-height:1.68;color:#f7e8cc}
 .plans51 .review60 figcaption {margin-top:5px;color:#d2c3b1;font-size:.9rem;line-height:1.5}
+
+/* Sales guidance stays secondary to the reading and does not hide any package. */
+@media screen {
+ .plans51 .picker80{display:grid;grid-template-columns:minmax(0,1fr);gap:2px 12px;margin:10px 0 6px}
+ .plans51 .picker80 .select62 {min-width:0;align-content:start}
+ .plans51 .picker80 select,.plans51 .invite80 select {min-width:0;max-width:100%;width:100%;font:inherit}
+ @container (min-width:560px){
+  .plans51 .picker80{grid-template-columns:1fr 1fr}
+  .plans51 .picker80 label>span{width:100%}
+  .plans51 :is(.case80,.review60){grid-column:1/-1}
+ }
+ .plans51 .answer80 {border-left:3px solid #a8dbbd;border-radius:0 12px 12px 0;padding:12px 14px;background:#162a24;color:#d1fce1;margin:8px 0}
+ .plans51 .answer80 b{display:block;color:#bcf5d1;font-size:1.08rem}
+ .plans51 .answer80 p{margin-top:5px!important;font-size:.96rem!important}
+ .plans51 .guide52 a[aria-current="true"],.plans51 .chosen80{border-color:#b8eacb!important;box-shadow:inset 0 0 0 1px #8ecfad}
+ .plans51 :is(.jump80,.reviewLine80){display:inline-flex;width:auto;max-width:100%;align-items:center;justify-content:center;border:1px solid #91cdaf;border-radius:12px;color:#caffe0;background:#19382a;padding:9px 14px;min-height:44px;cursor:pointer;line-height:1.5;font:inherit;text-decoration:none;margin-top:9px}
+ .plans51 :is(.jump80,.reviewLine80,summary,input,select):focus-visible{outline:3px solid #ffdf94;outline-offset:2px}
+ .plans51 .case80,.plans51 .invite80{display:block;box-sizing:border-box;min-width:0;width:100%;border:0;background:transparent;padding:0;margin:4px 0 0;color:#efe8da}
+ .plans51 .example56 .case80{flex-basis:100%;border-top:1px solid #574630}
+ .plans51 :is(.case80,.invite80)>summary{display:list-item;color:#ffdda4;font:inherit;font-weight:600;cursor:pointer;min-height:44px;padding:10px 0;line-height:1.55}
+ .plans51 .example56 .case80>b,.plans51 .case80 li,.plans51 :is(.case80,.invite80) small{display:block;font:inherit;letter-spacing:normal;line-height:1.65}
+ .plans51 .case80 ol{padding:0 0 0 22px;margin:10px 0}
+ .plans51 .case80 ol li{display:list-item;padding:3px 0}
+ .plans51 :is(.case80,.invite80) small{color:#d5c8b7;font-size:.9rem}
+ .plans51 :is(.permit80,.via80){display:flex;align-items:flex-start;gap:9px;cursor:pointer;padding:9px 0;font-size:.93rem;color:#e5d4bd;min-height:44px;line-height:1.6}
+ .plans51 :is(.permit80,.via80) input{width:20px;height:20px;min-height:0;flex:none;padding:0;margin:2px 0;accent-color:#dfb475;appearance:auto}
+ .plans51 :is(.via80,.answer80,.reviewLine80)[hidden]{display:none!important}
+ .plans51 .invite80{margin-top:12px;font-size:.97rem}
+}
+

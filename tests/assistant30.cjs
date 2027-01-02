@@ -26,6 +26,8 @@ class El {
   find(text){if(this.textContent===text)return this;for(const el of this.children){let n=el.find(text);if(n)return n}}
 }
 
+// Isolate the full original suite in each configuration, including counters and chat history.
+async function test(advisor) {
 const ids={},store=new Map();
 let chatCount=0,checks=0,failed=false;
 const ctx={
@@ -55,8 +57,9 @@ async function ask(q,re,link){
   ++checks;
 }
 async function consent(){ids.paCloud.click();ids.paAgree.click();assert.equal(ids.paCloud.attrs['aria-pressed'],'true')}
-async function test(){
+    if(advisor) vm.runInNewContext(fs.readFileSync('advisor80.js','utf8'),ctx,{filename:'advisor80.js'});
     vm.runInNewContext(src,ctx,{filename:'plk-assistant.js'});
+    assert.equal(typeof ctx.PLKAdvisor80,advisor?'function':'undefined');
     ids.paConsent.hidden=true;
     await consent();
     await ask('ซื้อแล้วเปิดไม่ได้',/ซื้อบริการไหน/,'/my-purchases.html');
@@ -96,6 +99,22 @@ async function test(){
     await ask('OTP 616161',/เพื่อความปลอดภัย/);
     await ask('เบอร์คะแนนสูงหมายความว่าดีทุกด้านหรือไม่',/คะแนนรวมเป็นการประเมิน/);
     await ask('เบอร์คะแนนสูงหมายความว่าดีทุกด้านหรือไม่ครับ?',/คะแนนรวมเป็นการประเมิน/);
+    if(advisor){
+      const draft=title=>'https://line.me/R/oaMessage/%40367xgtjh/?'+encodeURIComponent(title);
+      await ask('อยากให้คุณธันวางเลขแล้วจะหาเบอร์เอง', /2,999.*30 วัน.*ไม่รวมค่าเบอร์/,draft('สนใจวางเลข 2999'));
+      await ask('อยากได้เบอร์พร้อมใช้', /เริ่ม 5,999.*รวมค่าเบอร์/,draft('สนใจเบอร์ 5999'));
+      await ask('อยากทราบ 2999 ถ้าหาเบอร์ไม่ได้', /ส่วนลด.*ไม่คืนเงิน/);
+      await ask('เบอร์พร้อมใช้มีค่ารายเดือนหรือไม่', /สัญญา/,'/palangtuaylek.html#policy');
+      await ask('ควรเปลี่ยนเบอร์ไหม', /ไม่จำเป็น/,'#qkn');
+      await ask('งบ 4000 อยากได้เบอร์พร้อมใช้',/ยังไม่ถึง/,'/palangtuaylek.html#stock');
+      await ask('ดูรายงานเบอร์ 399 ได้กี่เบอร์',/ตัวอย่าง 5 เบอร์.*รวม 5 เบอร์/,'/palangtuaylek.html#sample399');
+      await ask('เลือกแพ็กเกจไหนดี',/2,999[\s\S]+5,999[\s\S]+399/);
+      last().find('ให้จัดหาพร้อมซิม').click();
+      await new Promise(done=>setImmediate(done));
+      assert.match(last().text(),/เริ่ม 5,999.*รวมค่าเบอร์/);
+      await ask('โอน 399 แล้ว',/ซื้อบริการไหน/,'/my-purchases.html');
+      await ask('OTP 616161',/เพื่อความปลอดภัย/);
+    }
     assert.equal(chatCount,0);
     const general='อยากปรึกษาเรื่องการงานครับ';
     await ask(general,/เริ่มจากดูเรื่องที่สนใจ/);
@@ -113,6 +132,6 @@ async function test(){
 
     assert.equal(failed,false);
     assert.deepEqual([...store.keys()],['plk_web_chat_day_v2']);
-    console.log('PASS',checks,'turns; fixed service answers, payment routing, privacy, isolation, FAQ, duplicate, reset and limit (mock).');
+    console.log('PASS',checks,'turns with advisor',advisor?'on':'off','- fixed service answers, payment routing, privacy, isolation, FAQ, duplicate, reset and limit (mock).');
 }
-test().catch(e=>{console.error(e);process.exitCode=1});
+test(false).then(()=>test(true)).catch(e=>{console.error(e);process.exitCode=1});
