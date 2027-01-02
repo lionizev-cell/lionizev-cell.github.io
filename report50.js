@@ -91,8 +91,8 @@
       const tip=document.createElement('aside');
       tip.className='tip55 noprint';
       const caption=document.createElement('span');
-      caption.textContent=suggestion.grade==='b'?'ลองดูเรื่องที่ควรระวังก่อน':
-        suggestion.grade==='m'?'ลองดูจุดที่ยังพัฒนาได้':'ลองดูวิธีใช้จุดเด่นของคุณ';
+      caption.textContent=suggestion.grade==='b'?'ลองเทียบข้อควรระวังกับสิ่งที่เจอช่วงนี้ก่อนตัดสินใจเปลี่ยนเบอร์':
+        suggestion.grade==='m'?'ลองเทียบเรื่องที่ได้ระดับกลางกับเป้าหมายของคุณ':'ลองเลือกจุดเด่นที่ตรงกับเป้าหมายของคุณ';
       const jump=document.createElement('button');
       jump.type='button';jump.className='read55';
       jump.textContent='อ่านเรื่อง'+suggestion.title+' ›';

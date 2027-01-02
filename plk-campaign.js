@@ -311,3 +311,69 @@
    js.src='/'+mod+'.js?v='+version;document.head.append(js);
  }
 })();
+
+/* Per-result interest, computed locally in the existing statistics tab.
+   Only aggregate counts are entered, never GA or customer credentials. */
+;(function offerRates64(){
+  'use strict';
+  if(typeof document==='undefined'||!document.getElementById||window.top!==window||
+    location.pathname!=='/palangtuaylek.html'||typeof MutationObserver!=='function')return;
+  const host=document.getElementById('adminpage');
+  if(!host)return;
+  function mount(){
+    const pane=host.querySelector('#admp-stats'), admin=host.querySelector('#admin');
+    if(!pane||!admin||!pane.querySelector('#salesFile30')||pane.querySelector('#rates64'))return;
+    const block=document.createElement('details');
+    block.id='rates64';block.className='libd';
+    block.innerHTML='<summary>เห็นแพ็กเกจแล้วกดสนใจกี่เปอร์เซ็นต์</summary>'+
+      '<p class="note">กรอกจำนวนเหตุการณ์ (Event count) จาก GA4 ช่วงเวลาเดียวกันทั้งสองช่อง เฉพาะผู้ยินยอม ระบบนับครั้งแรกต่อการ์ดต่อผลฟรี คนเดียวอาจเช็กหลายเบอร์ได้</p>'+
+      '<p class="note">นับเมื่อเห็นอย่างน้อยครึ่งการ์ด หรือครึ่งจอที่ใช้งานได้สำหรับการ์ดสูง รวมการแตะปุ่มที่มองเห็น ค่าที่ได้เป็นสัดส่วนการกดสนใจ ไม่ยืนยันการทักหรือซื้อ</p>';
+    function element(tag,value){
+      const el=document.createElement(tag);
+      if(value)el.textContent=value;
+      return el;
+    }
+    const clear=element('button','ล้างจำนวนทั้งหมด');clear.type='button';clear.className='ghost';
+    const resets=[];
+    for(const code of ['2999','5999','399']){
+      const group=element('div');
+      group.style.cssText='padding:12px 0;border-top:1px solid var(--line)';
+      const name=code==='2999'?'2,999 บาท':code==='5999'?'5,999 บาทขึ้นไป':'399 บาท';
+      const output=element('output');
+      output.style.cssText='display:block;margin-top:8px;font-weight:700';
+      group.append(element('b',name));
+      function field(title,tail){
+        const label=element('label',title+' · card_'+code+'_'+tail);
+        label.style.cssText='display:block;overflow-wrap:anywhere;margin:8px 0 0';
+        const input=element('input');
+        input.id='rate64-'+code+'-'+tail;input.inputMode='numeric';input.autocomplete='off';
+        input.style.cssText='display:block;width:100%;min-height:44px;font-size:16px';
+        label.append(input);group.append(label);return input;
+      }
+      const viewed=field('เห็น','view'), tapped=field('กดครั้งแรก','first_interest');
+      const number=value=>{
+        const s=value.trim().replace(/[๐-๙]/g,x=>x.charCodeAt(0)-3664);
+        if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(s))return null;
+        const n=Number(s.replace(/,/g,''));
+        return Number.isSafeInteger(n)?n:null;
+      };
+      function render(){
+        const v=number(viewed.value), t=number(tapped.value);
+        output.textContent=v===null||t===null||v===0?'ยังคำนวณไม่ได้':
+          t>v?'ตรวจช่วงเวลาและชื่อเหตุการณ์อีกครั้ง':(100*t/v).toFixed(2)+'%';
+      }
+      group.addEventListener('input',render);
+      resets.push(()=>{viewed.value=tapped.value='';render()});
+      group.append(output);block.append(group);render();
+    }
+    const reset=()=>resets.forEach(fn=>fn());
+    clear.onclick=reset;
+    block.append(clear);pane.insertBefore(block,pane.querySelector('#admstats'));
+    addEventListener('pagehide',reset);
+    const watch=new MutationObserver(()=>{if(pane.hidden||host.hidden||admin.hidden)reset()});
+    for(const el of [pane,host,admin])watch.observe(el,{attributes:true,attributeFilter:['hidden']});
+    waiting.disconnect();
+  }
+  const waiting=new MutationObserver(mount);
+  waiting.observe(host,{childList:true,subtree:true});mount();
+})();

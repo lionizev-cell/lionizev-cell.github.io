@@ -162,7 +162,7 @@
    const target=sum.querySelector('button.'+grade);
    if(topic && target){
      const tip=make('div','tip55');
-     const summary=grade==='warn'?'ลองดูเรื่องที่ควรระวังก่อน':grade==='fair'?'ลองดูจุดที่ยังพัฒนาได้':'ลองดูวิธีใช้จุดเด่นของคุณ';
+     const summary=grade==='warn'?'ลองเทียบข้อควรระวังกับสิ่งที่เจอช่วงนี้ก่อนตัดสินใจเปลี่ยนเบอร์':grade==='fair'?'ลองเทียบเรื่องที่ได้ระดับกลางกับเป้าหมายของคุณ':'ลองเลือกจุดเด่นที่ตรงกับเป้าหมายของคุณ';
      const go=make('button','read55','อ่านเรื่อง'+topic+' ›');
      go.onclick=()=>{
        if(target.getAttribute('aria-expanded')!=='true')target.click();

@@ -81,3 +81,34 @@ def check_metrics64(browser):
         finally:
             ctx.close()
     print("Verified package views, first interest, repeated taps, consent withdrawal and paid exclusions", flush=True)
+
+
+def check_rates64(browser):
+    # No live page, authentication, or access to the owner's account.
+    ctx = browser.new_context(viewport={'width': 320, 'height': 650}, service_workers='block')
+    ctx.route("**/*", lambda route: route.fulfill(body='<section id="adminpage"></section>',
+              content_type="text/html") if route.request.url == REPORT else route.abort())
+    try:
+        page = ctx.new_page()
+        page.goto(REPORT)
+        code = Path('plk-campaign.js').read_text()
+        page.add_script_tag(content=code[code.index(';(function offerRates64()'):])
+        assert page.locator("#rates64").count() == 0
+        page.locator('#adminpage').evaluate("""el=>{el.innerHTML='<div id=admin><div id=admp-stats><div id=admstats></div><input id=salesFile30></div></div>'}""")
+        page.locator('#rates64 summary').click(timeout=5000)
+        from playwright.sync_api import expect
+        for i, code in enumerate(('2999', '5999', '399')):
+            res = page.locator('#rates64 output').nth(i)
+            v, t = [page.locator('#rate64-' + code + '-' + k) for k in ('view','first_interest')]
+            for views, taps, result in [('1,000','๑๒๓','12.30%'), ('20','0','0.00%'),
+                                       ('0','0','ยังคำนวณไม่ได้'),('10','','ยังคำนวณไม่ได้'),
+                                       ('9','10','ตรวจช่วงเวลาและชื่อเหตุการณ์อีกครั้ง'),
+                                       ('20','5','25.00%')]:
+                v.fill(views)
+                t.fill(taps)
+                expect(res).to_have_text(result)
+        page.locator('#admp-stats').evaluate('el => el.hidden=true')
+        expect(page.locator('#rates64 input').first).to_have_value('')
+        print("Owner package rates, missing numbers and local reset passed", flush=True)
+    finally:
+        ctx.close()

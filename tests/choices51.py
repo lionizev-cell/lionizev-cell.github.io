@@ -122,6 +122,28 @@ def _choices(page, home, allowed):
 
 
 def check_choices51(browser):
+    # This test page and its sentinel text exist only in an isolated memory context.
+    ctx = browser.new_context(service_workers="block")
+    ctx.route("**/*", offline)
+    try:
+        from pathlib import Path
+        page = ctx.new_page()
+        js = Path('choices51.js').read_text()
+        a = js.index("const approvedReviews60 = [") + len("const approvedReviews60 = [")
+        b = js.index("];", a)
+        fixtures = """
+          {service:'plan52',quote:'TEST BLOCKED'},
+          {service:'plan52',approved:true,quote:'TEST 123'},
+          {service:'source52',approved:false,quote:'TEST BLOCKED'},
+          {service:'source52',approved:true,quote:'TEST ALLOWED'}
+        """
+        page.add_script_tag(content=js[:a]+fixtures+js[b:])
+        page.evaluate("() => {document.body.append(PLKChoices51(document.createElement('button')))}")
+        expect(page.locator('.review60')).to_have_count(1)
+        expect(page.locator('#source52 blockquote')).to_contain_text('TEST ALLOWED')
+        print('Review permission, service and redaction guards passed', flush=True)
+    finally:
+        ctx.close()
     for width in (320, 390, 1280):
         for variant in ("home", "a", "b", "app"):
             if variant == "app" and width != 390:
