@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>สรุปยอดขายตามที่มา | ความลับพลังตัวเลข</title>
+<link rel="stylesheet" href="sales80.css">
+<script defer src="sales80-core.js"></script>
+<script defer src="sales80.js"></script>
+</head>
+<body>
+<header><div><small>ความลับพลังตัวเลข · สำหรับเจ้าของร้าน</small><h1>จากผลฟรีถึงยอดรับจริง</h1><p>สรุปจากหลักฐานที่คุณเลือกบนเครื่องนี้เท่านั้น ปิดหน้าแล้วข้อมูลจะหายไป</p></div></header>
+<main>
+<section>
+<h2>เลือกช่วงและที่มา</h2>
+<div class="three">
+<label>เริ่มวันที่<input id="from80" type="date"></label>
+<label>ถึงวันที่<input id="to80" type="date"></label>
+<label>ที่มาของรายการ<select id="origin80"></select></label>
+</div>
+<p>ใช้วันไทยตามวันที่ทักและวันที่รับเงินจริง เลือกช่วงสะสมเพื่อไม่นับคนซ้ำและให้รวมยอดคืนของรายการเดิม</p>
+</section>
+<section>
+<h2>ทักจริงและยอดรับสุทธิ</h2>
+<div class="buttons">
+<label class="btn">เลือกไฟล์ CSV<input type="file" id="ledgerFile80" accept=".csv,text/csv"></label>
+<button id="template80" type="button">ดาวน์โหลดหัวตาราง</button>
+<button id="demo80" type="button">ลองข้อมูลจำลอง</button>
+</div>
+<p>ใช้แบบฟอร์มด้านล่างหรือไฟล์ CSV ตามหัวตาราง UTF-8 ไม่เกิน 4 MB ใช้รหัสสมมติเท่านั้น ห้ามใส่ชื่อ เบอร์ รหัสสลิปจริง ข้อความสนทนา หรือไฟล์ลูกค้าต้นฉบับ</p>
+<details id="entry80">
+<summary>บันทึกทีละรายการบนเครื่อง</summary>
+<form id="append80" autocomplete="off">
+<div class="three">
+<label>วันที่ไทย<input type="date" id="day80" required></label>
+<label>ที่มาจากร่าง LINE หรือหลักฐาน<select id="via80"></select></label>
+<label>บริการที่สนใจหรือซื้อ<select id="sku80">
+<option value="2999">2,999 · วางเลข</option><option value="5999">5,999+ · หาเบอร์</option>
+<option value="399">399 · รายงาน</option><option value="other">อื่น ๆ / แยกไม่ได้</option></select></label>
+<label>หลักฐาน<select id="kind80"><option>ทัก</option><option>รับ</option><option>คืน</option><option>ยกเลิก</option></select></label>
+<label>รหัสคนเดิม เช่น C1<input id="person80" required maxlength="16" placeholder="C1"></label>
+<label id="orderBox80" hidden>รหัสรายการเดิม เช่น T1<input id="order80" maxlength="16" placeholder="T1"></label>
+<label id="moneyBox80" hidden><span id="moneyLabel80">รับจริง (บาท)</span><input id="money80" inputmode="decimal" placeholder="0.00"></label>
+<label id="slipBox80" hidden>ยอดในสลิป (บาท)<input id="slip80" inputmode="decimal" placeholder="0.00"></label>
+</div>
+<label class="check" id="verifiedBox80" hidden><input id="verified80" type="checkbox">ตรวจแล้วว่าสลิปผ่าน เงินเข้า ตรงยอด และใช้รหัสเดียวกันสำหรับหลักฐานซ้ำ</label>
+<button type="submit">เพิ่มรายการ</button> <button type="button" id="undo80">ยกเลิกแถวที่เพิ่งเพิ่ม</button>
+</form>
+<p>ถ้าปิดหน้านี้รายการจะหายไป ให้ดาวน์โหลดก่อนปิด เมื่อต้องการทำต่อให้เปิด CSV ที่เก็บไว้แล้วค่อยเพิ่มรายการ</p>
+</details>
+<details>
+<summary>วิธีจับคู่ข้อมูล LINE กับยอดเงิน</summary>
+<ol>
+<li>บันทึก “ทัก” เมื่อมีข้อความเข้าที่ระบุบริการและวันจริงเท่านั้น ใช้รหัสสมมติเดียวต่อหนึ่งคนหรือห้อง เช่น C1 เมื่อทักซ้ำ หรือเปลี่ยนแพ็กเกจก็ยังใช้รหัสเดิม</li>
+<li>ใช้ที่มาตามรหัสในข้อความที่ได้รับ เช่น PLK-PALM หากไม่มีหลักฐาน เลือก “ไม่ทราบ” รหัสนี้บอกทางเข้าที่วัดได้ อาจถูกแก้ไขหรือลบก่อนส่ง</li>
+<li>เทียบแท็บลูกค้าและรับเงินใน PLK-LINE-Sales กับหลักฐานสลิปผ่าน เลือกสินค้าจากคำสั่งซื้อ ห้ามเดาจากราคาหรือหมวด num ลำพัง แปลงเลขอ้างอิงเป็นรหัสสมมติเดียวกันทุกแหล่ง เช่น T1 บันทึกเฉพาะเงินที่รับเพิ่มหลังส่วนลด</li>
+<li>หากคืนเงิน เลือก “คืน” และใส่จำนวนที่คืนเป็นบวก รวมการคืนภายในวันเดียวต่อรายการก่อนบันทึก หากยกเลิกเต็มยอดเลือก “ยกเลิก” ใช้รหัสคนและรายการเดิมเสมอ</li>
+<li>ตัวกรองเลือกวันรับและหักคืนจนถึงวันสุดท้ายที่เลือก หากคืนข้ามเดือน ให้เริ่มช่วงก่อนวันที่รับรายการนั้น สรุปนี้ใช้กระทบยอดตามวันขาย</li>
+</ol>
+</details>
+<div class="buttons"><button id="download80" disabled>เก็บรายการเป็น CSV</button><button id="clear80">ล้างทั้งหมด</button></div>
+<p id="note80" role="status"></p>
+<div id="sample80" hidden>ข้อมูลจำลองเพื่อทดลองเท่านั้น</div>
+<div id="totals80" aria-live="polite"></div>
+<div id="summary80"></div>
+<small>ขีดหมายถึงยังไม่มีหลักฐานในข้อมูลที่เลือก ยอดสุทธิหักคืนและยกเลิกแล้ว แต่ยังไม่หักต้นทุนและค่าใช้จ่าย จำนวนผู้ซื้อและห้องทักรวมตัดรหัสซ้ำข้ามบริการแล้ว</small>
+</section>
+<section>
+<h2>เทียบกับความสนใจใน GA4</h2>
+<p>เปิดรายงานเหตุการณ์ของช่วงเดียวกัน แยกผู้ใช้รวม (Total users) จากจำนวนครั้ง (Event count) เฉพาะผู้ยินยอม กรอกเฉพาะช่องที่ยืนยันได้</p>
+<div id="metrics80"></div>
+<p>การกด LINE ยังไม่ยืนยันการทัก ห้ามบวกผู้ใช้ต่างเหตุการณ์หรือต่างวัน และไม่บวกเหตุการณ์ยืนยันสลิปซ้ำกับยอดรับจริง</p>
+<details><summary>อ่านสถิติให้ตรงกับเส้นทาง</summary>
+<p>เลือกที่มาเพื่อดูชื่อเหตุการณ์เฉพาะช่องทาง การติดตามเริ่มเมื่อเปิดใช้รุ่นนี้ ใช้ลิงก์ <code>/?from=facebook#qkn</code> จากเพจ หรือ <code>/?from=line#qkn</code> จาก LINE ที่มาหน้าแรกหรือหน้าเทียบพื้นดวงอาจเป็นจุดเข้าที่วัดได้ครั้งแรก</p>
+<p>การเปรียบเทียบเป็นยอดรวมคนละแหล่ง ผู้ปฏิเสธสถิติอาจทักหรือซื้อได้ ยอดทักกับยอดซื้ออาจคนละช่วงกับผลฟรี จึงใช้เปรียบเทียบแนวโน้มเท่านั้น</p>
+</details>
+</section>
+</main></body></html>

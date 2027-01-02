@@ -247,7 +247,7 @@ def main():
     old_path, new_path = sys.argv[1], sys.argv[2]
     import subprocess
     # Run new purchase, assistant, totals and form tests from the site root.
-    for suite in ("assistant30", "forms30", "sales30", "services30", "metrics50"):
+    for suite in ("assistant30", "forms30", "sales30", "services30", "metrics50", "sales80", "advisor80", "match80"):
         subprocess.run(["node", "tests/"+suite+".cjs"],check=True,cwd=os.path.dirname(os.path.abspath(new_path)))
     fails, warns, oks = [], [], []
 
@@ -329,7 +329,12 @@ def main():
                     from report50 import check_report50
                     from trust50 import check_trust50
                     from services50 import check_services50
-                    for test in (check_journey50,check_report50,check_trust50,check_services50,check_design40,check_reading40,check_commerce40,check_home,lambda b:check_guide(b,360),check_paid,check_service,check_services30,check_forms):
+                    from journey80 import check_journey80
+                    from choices51 import check_choices51
+                    from bridge80 import check_bridge80
+                    from stock80 import check_stock80
+                    from metrics64 import check_metrics64, check_rates64
+                    for test in (check_journey80,check_bridge80,check_stock80,check_choices51,check_metrics64,check_rates64,check_journey50,check_report50,check_trust50,check_services50,check_design40,check_reading40,check_commerce40,check_home,lambda b:check_guide(b,360),check_paid,check_service,check_services30,check_forms):
                         print('Testing',test.__name__,flush=True)
                         try:
                             test(browser)

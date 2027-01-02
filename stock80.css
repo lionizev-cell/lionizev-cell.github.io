@@ -1,0 +1,9 @@
+.plans51 #source52 #browse80{font-size:.96rem;min-height:46px;color:#f3d6a6;border:1px solid #896439;background:#2a2118;text-decoration:none;border-radius:11px;white-space:normal;padding:9px;line-height:1.45;display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;overflow-wrap:anywhere}
+.plans51 #stockNote80{display:block;min-width:0;font-weight:400;color:#decdb8;font-size:.91rem;line-height:1.5;overflow-wrap:anywhere}
+#stock #stockShort80{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:10px 0;padding:12px;border:1px solid var(--rule);background:var(--surface);border-radius:13px;color:var(--ink);overflow-wrap:anywhere}
+#stock #stockShort80[hidden]{display:none!important}
+#stock #stockShort80 :is(b,small){flex-basis:100%;font-size:1rem;line-height:1.55}
+#stock #stockShort80 small{font-size:.94rem;color:var(--body2)}
+#stock #stockShort80 button{flex:1 1 162px;font:inherit;font-size:1rem;white-space:normal;min-width:0;min-height:46px;border:1px solid #92754d;color:var(--link);background:var(--surface);border-radius:10px;padding:8px 6px;cursor:pointer}
+#stock #stlist li[tabindex="-1"]:focus,.plans51 #source52 #browse80:focus-visible,#stock #stockShort80 button:focus-visible{outline:3px solid var(--accent,#e1ab5f);outline-offset:3px}
+@media print{#stock #stockShort80{display:none}}

@@ -298,11 +298,15 @@
  const q=new URLSearchParams(location.search);
  if(q.has('engine')||q.get('app')==='1'||/^#(owner|admin|clubview)/.test(location.hash))return;
  const home=!!document.getElementById('qko');
- const mods=home?['choices51','quick50','share63']:['choices51','report50','offer50','trust50','services50','share63'];
+ const mods=['match80','stock80','choices51',...(home?['quick50','share63']:['report50','offer50','trust50','services50','share63'])];
+ if(home){
+   const advisor=document.createElement('script');
+   advisor.src='/advisor80.js?v=80a';document.head.append(advisor);
+ }
  for(const mod of mods){
    const css=document.createElement('link');
-   const ordered=['choices51','quick50','offer50'].includes(mod);
-   const version=(ordered || mod==='report50' || mod==='share63')?'64a':'50a';
+   const ordered=['match80','stock80','choices51','quick50','offer50'].includes(mod);
+   const version=['match80','stock80','choices51'].includes(mod)?'80a':(ordered || mod==='report50' || mod==='share63')?'64a':'50a';
    css.rel='stylesheet';css.href='/'+mod+'.css?v='+version;document.head.append(css);
    const js=document.createElement('script');
    if(mod===mods[0])js.id='ui50';
@@ -334,6 +338,9 @@
       return el;
     }
     const clear=element('button','ล้างจำนวนทั้งหมด');clear.type='button';clear.className='ghost';
+    const ledger=element('a','ติดตามยอดขาย 3 บริการตามที่มา · เปิดเครื่องมือในเครื่อง');
+    ledger.href='/sales80.html';ledger.target='_blank';ledger.rel='noopener noreferrer';ledger.className='btn';
+    pane.insertBefore(ledger,pane.querySelector('#admstats'));
     const resets=[];
     for(const code of ['2999','5999','399']){
       const group=element('div');
@@ -376,4 +383,12 @@
   }
   const waiting=new MutationObserver(mount);
   waiting.observe(host,{childList:true,subtree:true});mount();
+})();
+
+;(function chartPhone80(){
+ if(typeof document==='undefined'||!document.head||window!==window.top||location.pathname!=='/duang.html'||
+    document.documentElement.classList.contains('plk-app')||document.getElementById('chartPhone80'))return;
+ const q=new URLSearchParams(location.search);
+ if(q.has('engine')||q.get('app')==='1'||/^#(owner|admin|clubview)/.test(location.hash))return;
+ const js=document.createElement('script');js.id='chartPhone80';js.src='/bridge80.js?v=80a';document.head.append(js);
 })();

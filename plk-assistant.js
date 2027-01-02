@@ -1314,6 +1314,9 @@ async function answer(c,u){
   if(c.baseline)state.baseline=c.baseline;
   if(key==='phone'&&phones.length===1&&!state.items.some(x=>x.phone===phones[0]))state.baseline=phones[0];
   if(c.focus&&!c.service&&!c.task&&key!=='recover')state.focus=c.focus;
+  if(key!=='protect'&&key!=='recover'&&window.PLKAdvisor80?.(c,u,L)){
+    state.pending='';state.mode='plan';delete state.dialog2;return;
+  }
   const advice=c.service||c.fixedFaq||c.task||key==='recover'?null:advice2(c);
   if(await gemma2.respond(c,u,advice)||!current()){
     if(current())state.pending='';

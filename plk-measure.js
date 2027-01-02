@@ -130,6 +130,62 @@
       return !!(root && root.querySelector('#deep[hidden]') &&
         !root.querySelector('.smphead,#r10Pass,#r399Code:not([hidden]),section.pay.paiddone'));
     }
+    // Fixed route names only. No query value, goal, budget, user identifier or
+    // reading ever reaches the event payload. An opening is not a conversation.
+    const routes80=['palm','duang','facebook','line','guide','home','phone'];
+    const pass80='plk_source80';
+    let handoff80='';
+    function route80(){
+      if(!allowed())return '';
+      if(handoff80)return handoff80;
+      if(typeof location!=='undefined'){
+        const search=new URLSearchParams(location.search);
+        const source=search.get('from')||search.get('utm_source');
+        if(['palm','duang','facebook','line','guide'].includes(source))return source;
+        try{
+          const site=new URL(document.referrer);
+          if(/(^|\.)facebook\.com$/.test(site.hostname))return 'facebook';
+          if(site.origin===location.origin && site.pathname==='/guide.html')return 'guide';
+        }catch(_){}
+      }
+      return home?'home':'phone';
+    }
+    function drop80(){
+      handoff80='';
+      try{sessionStorage.removeItem(pass80)}catch(_){}
+    }
+    function sync80(){
+      if(!allowed())drop80();
+      document.querySelectorAll?.('.plans51').forEach(box=>box.dispatchEvent(new Event('plk-refresh-source')));
+    }
+    // One-use same-tab hand-off to the report start only. Do not assign
+    // subsequent direct visits or purchased-report recovery to the old click.
+    if(typeof location!=='undefined'){
+      try{
+        const [name,stamp]=JSON.parse(sessionStorage.getItem(pass80)||'[]');
+        const age=Date.now()-stamp;
+        sessionStorage.removeItem(pass80);
+        if(phone&&location.hash==='#deep399'&&read()==='yes'&&!excluded()&&routes80.includes(name)&&age>=0&&age<90000)
+          handoff80=name;
+      }catch(_){drop80()}
+    }
+    window.addEventListener('plk-consent80',sync80);
+    window.addEventListener('pageshow',sync80);
+    function pathEvent80(step){
+      const via=route80();
+      if(routes80.includes(via))emit('path80_'+via+'_'+step);
+    }
+    document.addEventListener('change',event=>{
+      if(!event.isTrusted||!allowed()||!freePanel(event.target.closest?.('.plans51')))return;
+      if(event.target.id==='need80'&&event.target.value)pathEvent80('advice');
+    },true);
+    document.addEventListener('click',event=>{
+      if(!event.isTrusted||!allowed())return;
+      const target=event.target.closest?.('#browse80,.case80>summary');
+      if(!target||!freePanel(target.closest('.plans51')))return;
+      if(target.id==='browse80')pathEvent80('stock');
+      else if(!target.parentElement.open)pathEvent80(target.closest('#plan52')?'example2999':'example5999');
+    },true);
     // GA event counts per offer: card_N_first_interest / card_N_view.
     // Keep repeated clicks in package_N_interest. These aren't unique people.
     const packages = new Map([['plan52','2999'],['source52','5999'],['report52','399']]);
@@ -190,6 +246,7 @@
       requestAnimationFrame(()=>{
         if(allowed() && freePanel(panel)){
           emit('free_result_ready');
+          pathEvent80('result');
           watching = true;
           scan();
         }
@@ -207,6 +264,10 @@
       else if(action.dataset.plkAction==='source')emit('package_5999_interest');
       const state = views.get(panel);
       const number = packages.get(action.closest('.choice51')?.id);
+      if(number)pathEvent80('interest'+number);
+      if(number==='399'&&home){
+        try{sessionStorage.setItem(pass80,JSON.stringify([route80(),Date.now()]))}catch(_){}
+      }
       if (state && number && !state.get(number) && visible(action, true))
         countCard(state, number, true);
     },true);
@@ -248,12 +309,16 @@
         if(viaCard && interested399.has(panel) && freePanel(panel)) {
           interested399.delete(panel);
           emit('package_399_slip_confirmed');
+          pathEvent80('paid399');
+        }else if(handoff80){
+          pathEvent80('paid399');
         }
       }
       viaCard=false;
+      if(submit)drop80();
       paid(false);
     }
-    window.PLKMetrics = Object.freeze({track, verified});
+    window.PLKMetrics = Object.freeze({track, verified,path80:route80});
     if (phone && window.MutationObserver) {
       // Observe only the clicked SIM checkout box. Its success button requires a verified slip.
       document.addEventListener('click', event => {
@@ -382,6 +447,7 @@
   const holder = document.getElementById('plkGaSettings') || document.querySelector('footer') || document.body;
   holder.appendChild(edit);
   function status() {
+    window.dispatchEvent(new Event('plk-consent80'));
     edit.textContent = 'ตั้งค่าคุกกี้สถิติ' + (read()==='yes' ? ' (เปิด)' : ' (ปิด)');
   }
   edit.addEventListener('click', () => {box.hidden = false; box.querySelector('button').focus();});
@@ -395,9 +461,9 @@
   });
   function sync() {
     const value = read();
-    status();
     box.hidden = policy || excluded() || value === 'yes' || value === 'no';
     if (value === 'yes' && !excluded()) start(); else if (enabled) stop();
+    status();
   }
   window.addEventListener('storage', event => {if (event.key === key || event.key === 'plk_notrack' || event.key === null) sync();});
   window.addEventListener('pageshow',sync);
